@@ -690,22 +690,28 @@
     var pairText = s.aLabel + ' × ' + s.bLabel;
     if (pair.textContent !== pairText) pair.textContent = pairText;
 
-    var head;
+    var head, phaseKey;
     if (state.clock < MEET_AT) {
       var lap = Math.min(s.laps, Math.floor(s.laps * weaveP(Math.min(1, state.clock / T_BUILD))) + 1);
+      phaseKey = 'w';
       if (s.same) head = '— 같은 궤적을 함께 도는 중';
       else head = '— <b>' + lap + '</b> / ' + s.laps + '번째 바퀴' + (lap < s.laps ? '…' : '');
     } else {
+      phaseKey = 'm';
       if (s.same) head = '— 같은 자리에서 하나가 된 궤적';
       else head = '— ' + s.laps + '번째 바퀴에서 만남';
     }
     if (state.headline !== head) {
       state.headline = head;
       tail.innerHTML = head;
-      var cap = document.getElementById('caption');
-      cap.classList.remove('flash-in');
-      void cap.offsetWidth;
-      cap.classList.add('flash-in');
+      /* 숫자가 오르는 동안에는 다시 페이드되지 않고, 단계가 바뀔 때만 한 번 */
+      if (state.capPhase !== phaseKey) {
+        state.capPhase = phaseKey;
+        var cap = document.getElementById('caption');
+        cap.classList.remove('flash-in');
+        void cap.offsetWidth;
+        cap.classList.add('flash-in');
+      }
     }
   }
 
@@ -716,6 +722,7 @@
     state.clock = 0;
     state.metAt = -1;
     state.headline = '';
+    state.capPhase = '';
     state.painted = false;
     resetPaint();
     if (!autoplay) {
@@ -1180,6 +1187,7 @@
       resetPaint();
       state.metAt = -1;
       state.headline = '';
+      state.capPhase = '';
       paintTo(sec < T_BUILD ? weaveP(sec / T_BUILD) : 1);
       if (state.clock >= MEET_AT) state.metAt = MEET_AT;
       updateCaption();
