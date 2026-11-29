@@ -100,17 +100,19 @@ h1{
 .subtitle{
   margin:2px 0 0;
   font-family:var(--serif);
-  font-size:clamp(18px,4.9vw,20px);
+  font-size:clamp(17px,4.6vw,19px);
   line-height:1.5;
   color:var(--silver);
   opacity:.94;
   letter-spacing:-.005em;
-  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .42em;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .4em;
   text-wrap:balance;
+  min-height:1.5em;
 }
 .subtitle .pair{white-space:nowrap;color:#f6e6c4;font-variant-numeric:tabular-nums}
 .subtitle .dash{color:rgba(243,208,138,.7)}
-.subtitle .tail{color:#cfdcf3}
+.subtitle .tail{color:#cfdcf3;white-space:nowrap}
+.subtitle .tail b{color:#ffeec4;font-weight:600;font-variant-numeric:tabular-nums}
 .subtitle.flash-in{animation:capIn .5s ease both}
 @keyframes capIn{from{opacity:.25;transform:translateY(4px)}to{opacity:.94;transform:none}}
 
