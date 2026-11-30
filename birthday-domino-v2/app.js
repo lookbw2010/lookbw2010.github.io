@@ -81,6 +81,7 @@ const state = {
   sound: true,
 };
 let sheetOcc = DEFAULT_OCC;   // 시트에서 고르는 중인 기념일(적용 전)
+let justBuilt = false;        // '도미노 세우기' 직후 — 하단 바를 공유 버튼으로 바꾼다
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isNarrow = () => innerWidth / innerHeight < 0.9;
@@ -1719,6 +1720,42 @@ async function copyLink() {
   closeSheet();
 }
 
+/* 세운 직후 메인 화면에서 바로 공유 — 모바일은 공유 시트, 아니면 링크 복사 */
+async function shareOrCopy() {
+  const url = shareUrl();
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches;
+  if (navigator.share && mobile) {
+    try {
+      await navigator.share({ title: '도미노 데이 🎉', text: `${state.digits} 도미노를 톡 밀어봐요 — ${state.message}`, url });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('공유 링크를 복사했어요 · 바로 붙여넣어 보내세요');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('공유 링크를 복사했어요 · 바로 붙여넣어 보내세요'); }
+    catch (err) { toast('복사가 안 되면 주소창의 링크를 복사해 주세요'); }
+    ta.remove();
+  }
+}
+
+/* 하단 바 — 세운 직후엔 '🔗 만든 도미노 공유하기' */
+function paintCta() {
+  if (!dom.cta || !dom.ctaText) return;
+  dom.cta.classList.toggle('share', justBuilt);
+  if (justBuilt) dom.ctaText.innerHTML = '🔗 만든 도미노 공유하기<span class="ctaSub">눌러서 링크 복사 · 바로 붙여넣어 보내세요</span>';
+  else dom.ctaText.innerHTML = '도미노를 모두 넘어뜨리면<br>메시지가 나타나요';
+  dom.cta.setAttribute('aria-label', justBuilt ? '만든 도미노 공유하기 — 링크 복사' : '내 도미노 만들기');
+}
+
 function applySettings() {
   const digits = normalizeDigits(dom.numInput.value);
   if (digits.replace(/\./g, '').length < 2) {
@@ -1748,9 +1785,11 @@ function applySettings() {
   syncDateFromText();
 
   rebuildAll();
+  justBuilt = true;   // 세운 직후 — 시트를 다시 열지 않고 하단 바에서 바로 공유
+  paintCta();
   updateUrl(true);
   closeSheet();
-  toast(link.url ? '도미노를 세웠어요 · 다 넘어지면 링크 버튼이 나타나요' : '새 도미노를 세웠어요 · 톡 밀어보세요');
+  toast(link.url ? '도미노를 세웠어요 · 아래 버튼으로 바로 공유하세요' : '새 도미노를 세웠어요 · 아래 버튼으로 바로 공유하세요');
 }
 
 /* 기념일 칩 — 시트에서 고르는 중인 값만 바꾸고, '도미노 세우기'를 눌러야 반영 */
@@ -1804,7 +1843,11 @@ function bindUI() {
     }
   });
 
-  dom.cta.addEventListener('click', (e) => { e.stopPropagation(); openSheet(); });
+  dom.cta.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (justBuilt) { shareOrCopy(); return; }
+    openSheet();
+  });
   dom.menuBtn.addEventListener('click', (e) => { e.stopPropagation(); openSheet(); });
   dom.closeBtn.addEventListener('click', closeSheet);
   dom.scrim.addEventListener('click', closeSheet);
@@ -1969,6 +2012,8 @@ function applyEntrance(t) {
 /* debug hooks for QA */
 window.__bday = {
   get phase() { return state.phase; },
+  get justBuilt() { return justBuilt; },
+  get ctaText() { return dom.ctaText ? dom.ctaText.textContent : ''; },
   get digits() { return state.digits; },
   get message() { return state.message; },
   get occasion() { return state.occasion; },

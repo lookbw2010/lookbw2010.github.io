@@ -90,6 +90,7 @@ const state = {
   sound: true,
 };
 let sheetOcc = DEFAULT_OCC;   // 시트에서 고르는 중인 기념일(적용 전)
+let justBuilt = false;        // '도미노 세우기' 직후 — 하단 바를 공유 버튼으로 바꾼다
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isNarrow = () => innerWidth / innerHeight < 0.9;
@@ -1635,6 +1636,8 @@ function initDom() {
   dom.ctaText = $('#ctaText');
   dom.menuBtn = $('#menuBtn');
   dom.sheet = $('#sheet');
+  dom.sheetTitle = $('#sheetTitle');
+  dom.sheetSub = $('#sheetSub');
   dom.scrim = $('#scrim');
   dom.numInput = $('#numInput');
   dom.datePick = $('#datePick');
@@ -1687,6 +1690,12 @@ function digitsToDateValue(raw) {
 function syncDateFromText() {
   if (!dom.dateNative) return;
   dom.dateNative.value = digitsToDateValue(dom.numInput.value);
+}
+
+/* 오늘 날짜를 숫자 칸 형식(YYYY.MM.DD)으로 — '나도 도미노 보내기'의 기본값 */
+function todayDigits() {
+  const d = new Date();
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 
 function syncTextFromDate() {
@@ -1742,17 +1751,35 @@ function paintLinkFields() {
   dom.fieldLt.hidden = dom.urlInput.value.trim() === '';
 }
 
-function openSheet() {
+/* opts.reply === true : '✨ 나도 도미노 보내기' — 받은 사람 정보는 모두 비우고 새로 쓰게 한다 */
+function openSheet(opts) {
   if (dom.sheet.classList.contains('on')) return;
-  dom.numInput.value = state.digits;
-  syncDateFromText();
+  const reply = !!(opts && opts.reply);
   sheetOcc = state.occasion;
   paintChips();
-  dom.msgInput.value = state.message;
-  dom.fromInput.value = state.from;
-  dom.urlInput.value = state.url;
-  dom.ltInput.value = state.linkLabel;
-  dom.ltInput.placeholder = occ(state.occasion).link;
+  if (reply) {
+    dom.numInput.value = todayDigits();
+    dom.msgInput.value = occ(sheetOcc).def;
+    dom.fromInput.value = '';
+    dom.urlInput.value = '';
+    dom.ltInput.value = '';
+    dom.ltInput.placeholder = occ(state.occasion).link;
+    dom.sheetTitle.textContent = '나도 도미노 보내기';
+    dom.sheetSub.textContent = '오늘 날짜와 내 마음으로 새 도미노를 세워보세요';
+    dom.applyBtn.textContent = '내 도미노 세우기';
+  } else {
+    dom.numInput.value = state.digits;
+    dom.msgInput.value = state.message;
+    dom.fromInput.value = state.from;
+    dom.urlInput.value = state.url;
+    dom.ltInput.value = state.linkLabel;
+    dom.ltInput.placeholder = occ(state.occasion).link;
+    dom.sheetTitle.textContent = '나만의 도미노 데이';
+    dom.sheetSub.textContent = '어떤 날인지 고르고, 마음과 링크를 담아보세요';
+    dom.applyBtn.textContent = '도미노 세우기';
+  }
+  dom.numInput.value = normalizeDigits(dom.numInput.value);
+  syncDateFromText();
   paintLinkFields();
   paintAllClears();
   dom.formError.hidden = true;
@@ -1824,14 +1851,44 @@ async function copyLink() {
   closeSheet();
 }
 
-/* 하단 바 — 편지지가 펼쳐지면 '✨ 나도 도미노 보내기' 바이럴 버튼으로 바뀐다 */
+/* 세운 직후 메인 화면에서 바로 공유 — 모바일은 공유 시트, 아니면 링크 복사 */
+async function shareOrCopy() {
+  const url = shareUrl();
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches;
+  if (navigator.share && mobile) {
+    try {
+      await navigator.share({ title: '도미노 데이 🎉', text: `${state.digits} 도미노를 톡 밀어봐요 — ${state.message}`, url });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;   // 사용자가 공유 시트를 닫음
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('공유 링크를 복사했어요 · 바로 붙여넣어 보내세요');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('공유 링크를 복사했어요 · 바로 붙여넣어 보내세요'); }
+    catch (err) { toast('복사가 안 되면 주소창의 링크를 복사해 주세요'); }
+    ta.remove();
+  }
+}
+
+/* 하단 바 — 세운 직후엔 '🔗 만든 도미노 공유하기', 편지지가 펼쳐지면 '✨ 나도 도미노 보내기' */
 function paintCta() {
   if (!dom.cta || !dom.ctaText) return;
   const viral = state.phase === 'revealed';
+  const share = !viral && justBuilt;
   dom.cta.classList.toggle('viral', viral);
+  dom.cta.classList.toggle('share', share);
   if (viral) dom.ctaText.textContent = '✨ 나도 도미노 보내기';
+  else if (share) dom.ctaText.innerHTML = '🔗 만든 도미노 공유하기<span class="ctaSub">눌러서 링크 복사 · 바로 붙여넣어 보내세요</span>';
   else dom.ctaText.innerHTML = '도미노를 모두 넘어뜨리면<br>메시지가 나타나요';
-  dom.cta.setAttribute('aria-label', viral ? '나도 도미노 보내기 — 만들기 열기' : '내 도미노 만들기');
+  dom.cta.setAttribute('aria-label', viral ? '나도 도미노 보내기 — 만들기 열기' : share ? '만든 도미노 공유하기 — 링크 복사' : '내 도미노 만들기');
 }
 
 function applySettings() {
@@ -1867,9 +1924,11 @@ function applySettings() {
   syncDateFromText();
 
   rebuildAll();
+  justBuilt = true;   // 세운 직후 — 시트를 다시 열지 않고 하단 바에서 바로 공유
+  paintCta();
   updateUrl(true);
   closeSheet();
-  toast(link.url ? '도미노를 세웠어요 · 다 넘어지면 링크 버튼이 나타나요' : '새 도미노를 세웠어요 · 톡 밀어보세요');
+  toast(link.url ? '도미노를 세웠어요 · 아래 버튼으로 바로 공유하세요' : '새 도미노를 세웠어요 · 아래 버튼으로 바로 공유하세요');
 }
 
 /* 기념일 칩 — 시트에서 고르는 중인 값만 바꾸고, '도미노 세우기'를 눌러야 반영 */
@@ -1925,7 +1984,12 @@ function bindUI() {
     }
   });
 
-  dom.cta.addEventListener('click', (e) => { e.stopPropagation(); openSheet(); });
+  dom.cta.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (state.phase === 'revealed') { openSheet({ reply: true }); return; }
+    if (justBuilt) { shareOrCopy(); return; }
+    openSheet();
+  });
   dom.menuBtn.addEventListener('click', (e) => { e.stopPropagation(); openSheet(); });
   dom.closeBtn.addEventListener('click', closeSheet);
   dom.scrim.addEventListener('click', closeSheet);
@@ -2094,6 +2158,8 @@ window.__bday = {
   get from() { return state.from; },
   get linkLabel() { return state.linkLabel; },
   get ctaText() { return dom.ctaText ? dom.ctaText.textContent : ''; },
+  get ctaClass() { return dom.cta ? dom.cta.className : ''; },
+  get justBuilt() { return justBuilt; },
   get share() { return shareUrl(); },
   get link() {
     const el = dom.cardLink;

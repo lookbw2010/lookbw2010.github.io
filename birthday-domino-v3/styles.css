@@ -233,6 +233,16 @@ input,textarea{font-family:inherit}
 .cta.viral .giftBadge{background:#FDE0CE}
 .cta.viral .ctaText{color:#C2441A;font-weight:800;font-size:15.5px;letter-spacing:-.02em}
 .cta.viral .chev{color:#E07A4F}
+/* '도미노 세우기' 직후 하단 바 — '🔗 만든 도미노 공유하기' */
+.cta.share{
+  background:linear-gradient(180deg,#FFF8EE 0%,#FFE9D3 100%);
+  box-shadow:0 16px 34px rgba(240,116,74,.26), 0 3px 8px rgba(240,116,74,.10);
+  border:1.5px solid rgba(247,141,97,.42);
+}
+.cta.share .giftBadge{background:#FDE3CF}
+.cta.share .ctaText{color:#B8421A;font-weight:800;font-size:16px;line-height:1.32;letter-spacing:-.02em}
+.cta.share .ctaSub{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:#8C6A52;letter-spacing:-.01em}
+.cta.share .chev{color:#E07A4F}
 
 /* ───────── 시트 ───────── */
 .scrim{
