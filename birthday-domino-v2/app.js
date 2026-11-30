@@ -17,7 +17,8 @@ const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2
 const easeOutBack = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 const smoothstep = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
-const DEFAULT_D = '1973.11.06';
+/* 기본 날짜 — 기기에 보이는 오늘 날짜(YYYY.MM.DD). 공유 링크의 d 값이 있으면 그 값을 쓴다 */
+const DEFAULT_D = todayDigits();
 const DEFAULT_OCC = 'birthday';
 
 /* 기념일 성격 — 고르면 그 기념일에 어울리는 기본 문구와 편지지 상단 배지가 바뀐다 */
@@ -82,6 +83,7 @@ const state = {
 };
 let sheetOcc = DEFAULT_OCC;   // 시트에서 고르는 중인 기념일(적용 전)
 let justBuilt = false;        // '도미노 세우기' 직후 — 하단 바를 공유 버튼으로 바꾼다
+let isSharedView = false;     // 공유 링크(?d=…)로 '받은' 화면 — ≡ 메뉴에서는 원 발신자 정보를 비우고 연다
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isNarrow = () => innerWidth / innerHeight < 0.9;
@@ -1627,6 +1629,12 @@ function syncDateFromText() {
   dom.dateNative.value = digitsToDateValue(dom.numInput.value);
 }
 
+/* 오늘 날짜를 숫자 칸 형식(YYYY.MM.DD)으로 — 공유 받은 화면에서 새로 쓸 때의 기본값 */
+function todayDigits() {
+  const d = new Date();
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function syncTextFromDate() {
   if (!dom.dateNative) return;
   const v = dom.dateNative.value;
@@ -1644,15 +1652,24 @@ function paintMsgClear() {
   dom.msgClear.hidden = dom.msgInput.value.length === 0;
 }
 
+/* 공유 링크로 받은 화면에서 ≡를 눌렀을 때(!justBuilt)는 원 발신자의 링크·메시지·날짜를 그대로 보여주지 않고
+   오늘 날짜·기본 문구의 새 작성 모드로 연다. 본인이 방금 세운 뒤라면 내가 넣은 값이 그대로 보인다. */
 function openSheet() {
   if (dom.sheet.classList.contains('on')) return;
-  dom.numInput.value = state.digits;
-  syncDateFromText();
+  const fresh = isSharedView && !justBuilt;
   sheetOcc = state.occasion;
   paintChips();
-  dom.msgInput.value = state.message;
+  if (fresh) {
+    dom.numInput.value = todayDigits();
+    dom.msgInput.value = occ(sheetOcc).def;
+    dom.urlInput.value = '';
+  } else {
+    dom.numInput.value = state.digits;
+    dom.msgInput.value = state.message;
+    dom.urlInput.value = state.url;
+  }
+  syncDateFromText();
   paintMsgClear();
-  dom.urlInput.value = state.url;
   dom.formError.hidden = true;
   dom.urlError.hidden = true;
   dom.sheet.hidden = false;
@@ -1785,7 +1802,8 @@ function applySettings() {
   syncDateFromText();
 
   rebuildAll();
-  justBuilt = true;   // 세운 직후 — 시트를 다시 열지 않고 하단 바에서 바로 공유
+  justBuilt = true;      // 세운 직후 — 시트를 다시 열지 않고 하단 바에서 바로 공유
+  isSharedView = false;  // 이제 내가 세운 도미노 — ≡에는 내가 넣은 값이 그대로 보인다
   paintCta();
   updateUrl(true);
   closeSheet();
@@ -1935,6 +1953,7 @@ function resize() {
 
 function boot() {
   initDom();
+  if (dom.numInput) dom.numInput.placeholder = todayDigits();   // 빈 칸 안내도 오늘 날짜로
   W = innerWidth; H = innerHeight;
 
   const params = new URLSearchParams(location.search);
@@ -1945,6 +1964,8 @@ function boot() {
   state.digits = d.replace(/\./g, '').length >= 2 ? d : DEFAULT_D;
   state.occasion = OCCASIONS[c] ? c : DEFAULT_OCC;
   state.url = lk.url;
+  // 공유 링크로 들어온 '받은 화면'인지 — 값이 하나라도 실려 있으면 받은 화면으로 본다.
+  isSharedView = ['d', 'm', 'c', 'u'].some((k) => (params.get(k) || '').trim() !== '');
   sheetOcc = state.occasion;
   state.message = m || occ(state.occasion).def;
   paintChips();
