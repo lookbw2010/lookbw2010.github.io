@@ -207,6 +207,7 @@ body.mode-keep #cvGold { opacity: 1; }
   letter-spacing: -.012em;
   word-break: keep-all;
 }
+.field-label .lb-keep { display: inline-block; }
 .field { position: relative; }
 #note {
   display: block;

@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070A16'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23F4C868'/%3E%3Cpath d='M32 6a26 26 0 0 1 24 16' stroke='%23FFE6AE' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 58A26 26 0 0 1 8 42' stroke='%23FFE6AE' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=1">
+<link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body class="mode-write">
 
@@ -26,7 +26,7 @@
 <div id="app">
 
   <!-- ═══════════ 1. 쓰기 화면 (밤하늘 · 날려버리기) ═══════════ -->
-  <section id="writeScreen" class="screen write is-on" aria-label="고민 블랙홀 — 오늘의 후회를 적어 날려버리기">
+  <section id="writeScreen" class="screen write is-on" aria-label="고민 블랙홀 — 잊고 싶은 고민은 날려버리고 남기고 싶은 순간은 각인하기">
 
     <header class="topbar">
       <button type="button" id="menuBtn" class="icon-btn" aria-label="메뉴 열기">
@@ -39,16 +39,16 @@
 
     <main class="write-main">
       <div class="hero" id="hero">
-        <h1 class="hero-title">모든 후회는 바람이 되고<br><span>당신의 성장은 빛이 됩니다</span></h1>
+        <h1 class="hero-title">버릴 마음은 바람으로 보내고<br><span>남길 순간은 빛으로 새겨보세요</span></h1>
         <div class="hero-rule" aria-hidden="true"><i></i><b>✦</b><i></i></div>
       </div>
 
       <div class="hero-space" aria-hidden="true"></div>
 
       <form id="writeForm" class="glass-card" autocomplete="off">
-        <label class="field-label" for="note">오늘의 후회나 실수를 적어보세요</label>
+        <label class="field-label" for="note">잊고 싶은 고민이나 <span class="lb-keep">남기고 싶은 순간을 적어보세요</span></label>
         <div class="field">
-          <textarea id="note" name="note" rows="3" maxlength="200" placeholder="여기에 적어보세요..." aria-describedby="countLine"></textarea>
+          <textarea id="note" name="note" rows="3" maxlength="200" placeholder="비우고 싶은 고민이나 간직할 순간..." aria-describedby="countLine"></textarea>
           <button type="button" id="clearBtn" class="clear-btn" aria-label="입력한 글 지우기" hidden>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
@@ -162,6 +162,6 @@
 
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#070A16;color:#F4C868;font-size:18px;padding:24px;text-align:center">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
 
-<script src="./app.js?v=1"></script>
+<script src="./app.js?v=2"></script>
 </body>
 </html>
