@@ -109,6 +109,14 @@
   }
   .chips button .cp{width:8px;height:8px;border-radius:2px;flex:0 0 auto;background:#CFC6B6}
   .chips button .n{font-size:13px;font-weight:800;color:#98A2B0}
+  .chips .sep{flex:0 0 auto;align-self:stretch;width:1px;margin:6px 2px;background:#DDD5C6}
+  .chips button[data-series="live"]{border-color:#BFE3CC;background:#F3FBF6;color:#128347}
+  .chips button[data-series="live"] .n{color:#3E9A6A}
+  .chips button[data-series="live"][aria-pressed="true"]{
+    background:#128347;border-color:#128347;color:#fff;
+    box-shadow:0 3px 10px rgba(18,131,71,.26);
+  }
+  .chips button[data-series="live"][aria-pressed="true"] .n{color:#D6F2E1}
   .chips button[data-value="bday"] .cp{background:var(--bday)}
   .chips button[data-value="spiral"] .cp{background:var(--spiral)}
   .chips button[data-value="hello"] .cp{background:var(--hello)}
@@ -136,6 +144,7 @@
     .grid > .card{margin:0 0 20px;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
   }
   .card{
+    position:relative;
     background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
     box-shadow:0 1px 3px rgba(23,26,31,.05);
   }
@@ -191,6 +200,14 @@
     border:0;background:none;font-family:inherit;padding:0;
   }
   .stamp .big:focus-visible{outline:3px solid #E6C583;outline-offset:2px;border-radius:6px}
+  .live-tag{
+    margin-left:auto;display:inline-flex;align-items:center;gap:4px;
+    padding:4px 10px;border-radius:999px;border:1px solid #BFE3CC;background:#F1FAF4;
+    color:#128347;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;
+    text-decoration:none;white-space:nowrap;
+  }
+  .live-tag:active{transform:scale(.97)}
+  .live-tag:focus-visible{outline:3px solid #E6C583;outline-offset:2px}
 
   .empty{
     display:none;margin:24px 0;padding:26px 18px;text-align:center;
@@ -275,6 +292,16 @@
   }
   .lb-cap h3{margin:0 0 5px;font-size:20px;line-height:1.4;font-weight:800;color:#FFFDF8;letter-spacing:-.02em}
   .lb-cap p.d{margin:0 auto;max-width:560px;font-size:16.5px;line-height:1.62;color:#CFD3DB}
+  .lb-live{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:50px;padding:13px 22px;margin:15px 0 2px;border-radius:999px;
+    background:#128347;color:#fff;text-decoration:none;
+    font-size:17px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 6px 18px rgba(18,131,71,.40);
+  }
+  .lb-live[hidden]{display:none}
+  .lb-live:active{transform:scale(.985)}
+  .lb-live:focus-visible{outline:3px solid #E6C583;outline-offset:3px}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -365,17 +392,20 @@
   <header>
     <p class="kicker">Idea Gallery · 2026.11.27 — 11.30</p>
     <h1>아이디어 <em>시안 갤러리</em></h1>
-    <p class="lead">2026년 11월 27~30일 <b>이미지 컷으로만</b> 뽑아 둔 게임·웹앱·서비스 아이디어 34장입니다. 만든 것과 접은 것을 함께 두었고, 카드나 이미지를 누르면 원본 크기와 함께 <b>핵심 기획 · 작동 방식 · 구현 구조 · 다음 작업</b>이 열립니다. 대화 속 아이디어까지 정리한 목록은 <a href="../idea-archive/" style="color:#1D4ED8;font-weight:800;text-decoration:none">📝 전체 아이디어 문서 →</a></p>
+    <p class="lead">2026년 11월 27~30일 <b>이미지 컷으로만</b> 뽑아 둔 게임·웹앱·서비스 아이디어 34장입니다. 만든 것과 접은 것을 함께 두었고, 카드나 이미지를 누르면 원본 크기와 함께 <b>핵심 기획 · 작동 방식 · 구현 구조 · 다음 작업</b>이 열립니다. <b>🟢 구현 완료</b>가 붙은 시안은 이미 웹앱으로 만들어져, 카드의 초록 배지나 상세 화면에서 라이브로 바로 열 수 있습니다. 대화 속 아이디어까지 정리한 목록은 <a href="../idea-archive/" style="color:#1D4ED8;font-weight:800;text-decoration:none">📝 전체 아이디어 문서 →</a></p>
     <div class="facts">
       <span><i aria-hidden="true"></i>시안 <b>34</b>장</span>
       <span><i aria-hidden="true"></i>시리즈 <b>9</b>개</span>
+      <span>🟢 구현 완료 <b id="factLive">1</b>건</span>
       <span><i aria-hidden="true"></i>제작 <b>2026.11.27~30</b></span>
     </div>
   </header>
 
-  <nav class="rail" aria-label="시리즈 필터">
-    <div class="chips" role="group" aria-label="시리즈">
+  <nav class="rail" aria-label="시리즈·구현 상태 필터">
+    <div class="chips" role="group" aria-label="시리즈와 구현 상태">
       <button type="button" data-series="all" aria-pressed="true">전체 <span class="n">34</span></button>
+      <button type="button" data-series="live" aria-pressed="false">🟢 구현 완료 <span class="n">1</span></button>
+      <span class="sep" aria-hidden="true"></span>
       <button type="button" data-series="pi" aria-pressed="false"><i class="cp" aria-hidden="true"></i>원 궤적 <span class="n">2</span></button>
       <button type="button" data-series="cinema" aria-pressed="false"><i class="cp" aria-hidden="true"></i>감정 교차 <span class="n">3</span></button>
       <button type="button" data-series="scene" aria-pressed="false"><i class="cp" aria-hidden="true"></i>CutChord <span class="n">6</span></button>
@@ -445,16 +475,16 @@
       </div>
     </article>
 
-    <article class="card" data-series="bday">
+    <article class="card" data-series="bday" data-live="https://lookbw2010.github.io/birthday-domino/">
       <button type="button" class="shot" data-full="assets/view/bday-2-1-domino-chain.jpg" data-title="생일 도미노" data-desc="1973.11.06 도미노를 손끝으로 밀면 마지막 장이 '당신의 모든 날을 응원해요'로 넘어집니다." data-alt="생일 도미노 시안">
         <img src="assets/thumb/bday-2-1-domino-chain.jpg" alt="1973.11.06 도미노를 쓰러뜨리면 당신의 모든 날을 응원해요 카드가 열리는 화면" width="720" height="480" loading="lazy" decoding="async">
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">05</span><i class="sg bday" aria-hidden="true"></i><span class="cat">생일·숫자</span></div>
+        <div class="meta"><span class="no">05</span><i class="sg bday" aria-hidden="true"></i><span class="cat">생일·숫자</span><a class="live-tag" href="https://lookbw2010.github.io/birthday-domino/" target="_blank" rel="noopener" aria-label="생일 도미노 라이브 앱 새 창에서 열기">🟢 구현 완료</a></div>
         <h2>생일 도미노</h2>
         <p>1973.11.06 도미노를 손끝으로 밀면 마지막 장이 '당신의 모든 날을 응원해요'로 넘어집니다.</p>
-        <div class="stamp"><span>2026.11.27 · 시안</span><button type="button" class="big" data-full="assets/view/bday-2-1-domino-chain.jpg" data-title="생일 도미노" data-desc="1973.11.06 도미노를 손끝으로 밀면 마지막 장이 '당신의 모든 날을 응원해요'로 넘어집니다." data-alt="생일 도미노 시안">크게 보기 →</button></div>
+        <div class="stamp"><span>2026.11.27 시안 · 11.30 라이브</span><button type="button" class="big" data-full="assets/view/bday-2-1-domino-chain.jpg" data-title="생일 도미노" data-desc="1973.11.06 도미노를 손끝으로 밀면 마지막 장이 '당신의 모든 날을 응원해요'로 넘어집니다." data-alt="생일 도미노 시안">크게 보기 →</button></div>
       </div>
     </article>
 
@@ -872,6 +902,7 @@
     <p class="cno" id="lbNo">01 · 생일·숫자</p>
     <h3 id="lbTitle"></h3>
     <p class="d" id="lbDesc"></p>
+    <a class="lb-live" id="lbLive" href="" target="_blank" rel="noopener" hidden>🟢 라이브 열기 →</a>
     <div class="lb-more" id="lbMore"></div>
   </div>
 </div>
@@ -885,29 +916,40 @@
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chips button'));
   var result = document.getElementById('result');
   var empty = document.getElementById('empty');
-  var CAT = { pi: '원 궤적', cinema: '감정 교차', scene: 'CutChord', dotmap: '점·선', merge: '합체', bday: '생일·숫자', spiral: '나선·소용돌이', hello: '인사·안부', meal: '식사·기프티쇼' };
+  var CAT = { live: '구현 완료', pi: '원 궤적', cinema: '감정 교차', scene: 'CutChord', dotmap: '점·선', merge: '합체', bday: '생일·숫자', spiral: '나선·소용돌이', hello: '인사·안부', meal: '식사·기프티쇼' };
   var state = { series: 'all' };
 
   /* 칩 숫자는 실제 카드 수로 다시 계산해 화면과 데이터가 어긋나지 않게 한다 */
-  var counts = { all: cards.length, pi: 0, cinema: 0, scene: 0, dotmap: 0, merge: 0, bday: 0, spiral: 0, hello: 0, meal: 0 };
+  var counts = { all: cards.length, live: 0, pi: 0, cinema: 0, scene: 0, dotmap: 0, merge: 0, bday: 0, spiral: 0, hello: 0, meal: 0 };
   cards.forEach(function (c) {
     var s = c.getAttribute('data-series');
     if (counts[s] != null) counts[s] += 1;
+    if (c.hasAttribute('data-live')) counts.live += 1;
   });
   chips.forEach(function (b) {
     var n = b.querySelector('.n');
     if (n) n.textContent = counts[b.getAttribute('data-series')];
   });
+  var factLive = document.getElementById('factLive');
+  if (factLive) factLive.textContent = counts.live;
 
   function visible() { return cards.filter(function (c) { return !c.hidden; }); }
 
+  function matches(c) {
+    if (state.series === 'all') return true;
+    if (state.series === 'live') return c.hasAttribute('data-live');
+    return c.getAttribute('data-series') === state.series;
+  }
   function apply() {
     cards.forEach(function (c) {
-      c.hidden = !(state.series === 'all' || c.getAttribute('data-series') === state.series);
+      c.hidden = !matches(c);
     });
     var n = visible().length;
-    result.innerHTML = (state.series === 'all' ? '전체' : CAT[state.series]) +
-      ' <b>' + n + '</b>장 <span class="hint">· 누르면 크게 보기와 상세가 함께 열려요</span>';
+    var hint = state.series === 'live'
+      ? '· 카드 초록 배지나 상세의 🟢 라이브 버튼으로 앱이 열려요'
+      : '· 누르면 크게 보기와 상세가 함께 열려요';
+    result.innerHTML = (state.series === 'all' ? '전체' : (state.series === 'live' ? '🟢 구현 완료' : CAT[state.series])) +
+      ' <b>' + n + '</b>장 <span class="hint">' + hint + '</span>';
     empty.classList.toggle('show', n === 0);
   }
 
@@ -955,6 +997,14 @@
     lbNo.textContent = no + ' · ' + CAT[card.getAttribute('data-series')];
     lbTitle.textContent = btn.getAttribute('data-title') || '';
     lbDesc.textContent = btn.getAttribute('data-desc') || '';
+    var live = card.getAttribute('data-live');
+    if (live) {
+      lbLive.href = live;
+      lbLive.hidden = false;
+    } else {
+      lbLive.hidden = true;
+      lbLive.removeAttribute('href');
+    }
     paintDetail(btn.getAttribute('data-full') || '');
     lbCount.textContent = (idx + 1) + ' / ' + list.length;
     lbPrev.disabled = list.length < 2;
@@ -969,6 +1019,7 @@
   }
 
   var lbMore = document.getElementById('lbMore');
+  var lbLive = document.getElementById('lbLive');
   function paintDetail(full) {
     lbMore.innerHTML = '';
     var key = (full || '').split('/').pop();
@@ -1076,6 +1127,7 @@
     total: function () { return cards.length; },
     visible: function () { return visible().length; },
     counts: counts,
+    live: function () { return counts.live; },
     set: function (s) {
       var b = chips.filter(function (x) { return x.getAttribute('data-series') === s; })[0];
       if (b) b.click();
