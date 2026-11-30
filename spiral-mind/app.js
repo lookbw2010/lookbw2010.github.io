@@ -9,7 +9,7 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var TAU = Math.PI * 2;
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var DPR = Math.min(1.5, window.devicePixelRatio || 1);
   var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Segoe UI",sans-serif';
   var SERIF = '"AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Georgia,serif';
   var isTouch = window.matchMedia('(pointer: coarse)').matches;
@@ -225,16 +225,18 @@
           halo: !!opts.halo
         };
       }
+      var q = window.innerWidth < 620 ? 0.62 : 0.82;
+      var N_DUST = Math.round(3800 * q), N_HALO = Math.round(700 * q), N_SPARK = Math.round(340 * q);
       /* 나선 팔의 고운 먼지 */
-      for (i = 0; i < 3800; i++) {
+      for (i = 0; i < N_DUST; i++) {
         this.dust.push(mk({ pow: 0.78, tmin: 0.03, s0: 0.7, s1: 1.6, a0: 0.13, a1: 0.30, p0: 0.55, p1: 0.7, wob: 0.05 }));
       }
       /* 원반 전체의 옅은 안개 */
-      for (i = 0; i < 700; i++) {
+      for (i = 0; i < N_HALO; i++) {
         this.dust.push(mk({ halo: true, pow: 0.55, tmin: 0.04, s0: 2.2, s1: 5.4, a0: 0.02, a1: 0.05, p0: 0.25, p1: 0.4, wob: 0.24 }));
       }
       /* 반짝이는 입자 */
-      for (i = 0; i < 340; i++) {
+      for (i = 0; i < N_SPARK; i++) {
         this.sparks.push(mk({ pow: 0.7, tmin: 0.03, s0: 1.5, s1: 3.2, a0: 0.42, a1: 0.48, p0: 0.6, p1: 0.7, wob: 0.04 }));
       }
       for (i = 0; i < 170; i++) {
@@ -325,54 +327,60 @@
         drawSprite(g, near > 0.62 ? SPR_WHITE : SPR_WARM, q.x, q.y, size, alpha);
       }
     },
-    frame: function (dt) {
-      var g = this.g;
-      if (!g) return;
-      var W = view.W, H = view.H, cx = view.write.cx, cy = view.write.cy, R = view.write.R;
-      g.clearRect(0, 0, W, H);
-      g.globalCompositeOperation = 'lighter';
+    ensureCache: function () {
+      if (!this.cache) {
+        this.cache = document.createElement('canvas');
+        this.cc = this.cache.getContext('2d');
+        this.cacheRot = -99;
+        this.cacheW = 0;
+      }
+      var W = view.W, H = view.H;
+      if (this.cacheW !== W || this.cacheH !== H) {
+        var cd = DPR * 0.75;
+        this.cache.width = Math.round(W * cd);
+        this.cache.height = Math.round(H * cd);
+        this.cc.setTransform(cd, 0, 0, cd, 0, 0);
+        this.cacheW = W; this.cacheH = H;
+        this.cacheRot = -99;
+        this.core = null;
+      }
+    },
+    drawStatic: function () {
+      var cc = this.cc, W = view.W, H = view.H;
+      var cx = view.write.cx, cy = view.write.cy, R = view.write.R;
+      var time = performance.now() / 1000;
+      cc.clearRect(0, 0, W, H);
+      cc.globalCompositeOperation = 'lighter';
 
       /* 성운 */
       for (var n = 0; n < this.neb.length; n++) {
         var nb = this.neb[n], nx = nb.x * W, ny = nb.y * H, nr = nb.r * Math.min(W, H);
-        var rg = g.createRadialGradient(nx, ny, 0, nx, ny, nr);
+        var rg = cc.createRadialGradient(nx, ny, 0, nx, ny, nr);
         rg.addColorStop(0, 'rgba(' + nb.h + ',' + nb.a + ')');
         rg.addColorStop(1, 'rgba(' + nb.h + ',0)');
-        g.globalAlpha = 1;
-        g.fillStyle = rg;
-        g.fillRect(nx - nr, ny - nr, nr * 2, nr * 2);
+        cc.globalAlpha = 1;
+        cc.fillStyle = rg;
+        cc.fillRect(nx - nr, ny - nr, nr * 2, nr * 2);
       }
-
-      /* 별 */
-      var time = performance.now() / 1000;
-      for (var s = 0; s < this.stars.length; s++) {
-        var st = this.stars[s];
-        var tw = 0.55 + 0.45 * Math.sin(time * 1.1 + st.p);
-        g.globalAlpha = st.a * tw;
-        g.fillStyle = '#FFF3D6';
-        g.fillRect(st.x * W, st.y * H, st.s, st.s);
-      }
-
-      this.rot += dt * 0.075;
 
       /* 은하 전체의 부드러운 빛 */
       var haloR = R * 1.16;
-      var hg = g.createRadialGradient(cx, cy, 0, cx, cy, haloR);
+      var hg = cc.createRadialGradient(cx, cy, 0, cx, cy, haloR);
       hg.addColorStop(0, 'rgba(255,206,130,.20)');
       hg.addColorStop(0.35, 'rgba(255,186,104,.10)');
       hg.addColorStop(0.72, 'rgba(250,170,90,.03)');
       hg.addColorStop(1, 'rgba(240,160,80,0)');
-      g.globalAlpha = 1;
-      g.fillStyle = hg;
-      g.beginPath();
-      g.arc(cx, cy, haloR, 0, TAU);
-      g.fill();
+      cc.globalAlpha = 1;
+      cc.fillStyle = hg;
+      cc.beginPath();
+      cc.arc(cx, cy, haloR, 0, TAU);
+      cc.fill();
 
       /* 밝게 뭉치는 덩어리 */
       for (var c2 = 0; c2 < this.clumps.length; c2++) {
         var cl = this.clumps[c2];
         var cq = this.pos(cl.t, cl.aoff, Math.sin(time * 0.4 + cl.w) * 0.02, cl.ox, cl.oy, cx, cy, R);
-        drawSprite(g, SPR_AMBER, cq.x, cq.y, cl.size, cl.a * (1 + 0.25 * Math.sin(time * 0.9 + cl.w)));
+        drawSprite(cc, SPR_AMBER, cq.x, cq.y, cl.size, cl.a * (1 + 0.25 * Math.sin(time * 0.9 + cl.w)));
       }
 
       /* 팔의 결 — 길쭉한 붓터치 */
@@ -385,12 +393,12 @@
         var fx = p1.x + fe.ox * spread;
         var fy = p1.y + fe.oy * spread * 0.85;
         var near = Math.pow(1 - fe.t, 1.25);
-        g.save();
-        g.translate(fx, fy);
-        g.rotate(angF);
-        g.globalAlpha = fe.a * (0.30 + near * 1.05) * (fe.aoff ? 0.78 : 1.25);
-        g.drawImage(SPR_AMBER, -fe.w / 2, -fe.h / 2, fe.w, fe.h);
-        g.restore();
+        cc.save();
+        cc.translate(fx, fy);
+        cc.rotate(angF);
+        cc.globalAlpha = fe.a * (0.30 + near * 1.05) * (fe.aoff ? 0.78 : 1.25);
+        cc.drawImage(SPR_AMBER, -fe.w / 2, -fe.h / 2, fe.w, fe.h);
+        cc.restore();
       }
 
       /* 팔을 따라 흐르는 연기 */
@@ -398,27 +406,63 @@
         var sm = this.smoke[m];
         var sq = this.pos(sm.t, sm.aoff, 0, sm.ox, sm.oy, cx, cy, R);
         var snear = Math.pow(1 - sm.t, 1.1);
-        drawSprite(g, SPR_AMBER, sq.x, sq.y, sm.size * (0.7 + snear * 0.9), sm.a * (0.4 + snear * 1.2));
+        drawSprite(cc, SPR_AMBER, sq.x, sq.y, sm.size * (0.7 + snear * 0.9), sm.a * (0.4 + snear * 1.2));
       }
+      cc.globalAlpha = 1;
+      this.cacheRot = this.rot;
+    },
+    coreSprite: function () {
+      if (this.core) return this.core;
+      var R = view.write.R, cr = R * 0.30;
+      var size = Math.ceil(cr * 2 + 4);
+      var c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      var g = c.getContext('2d');
+      var cg = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, cr);
+      cg.addColorStop(0, 'rgba(255,253,242,.96)');
+      cg.addColorStop(0.06, 'rgba(255,240,196,.66)');
+      cg.addColorStop(0.2, 'rgba(255,198,112,.22)');
+      cg.addColorStop(0.55, 'rgba(255,160,70,.06)');
+      cg.addColorStop(1, 'rgba(255,140,50,0)');
+      g.fillStyle = cg;
+      g.beginPath();
+      g.arc(size / 2, size / 2, cr, 0, TAU);
+      g.fill();
+      this.core = c;
+      return c;
+    },
+    frame: function (dt) {
+      var g = this.g;
+      if (!g) return;
+      var W = view.W, H = view.H, cx = view.write.cx, cy = view.write.cy, R = view.write.R;
+      this.ensureCache();
+      this.rot += dt * 0.075;
+      if (Math.abs(this.rot - this.cacheRot) > 0.03) this.drawStatic();
+
+      g.clearRect(0, 0, W, H);
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = 1;
+      g.drawImage(this.cache, 0, 0, W, H);
+
+      /* 별 (반짝임은 매 프레임) */
+      var time = performance.now() / 1000;
+      for (var s = 0; s < this.stars.length; s++) {
+        var st = this.stars[s];
+        var tw = 0.55 + 0.45 * Math.sin(time * 1.1 + st.p);
+        g.globalAlpha = st.a * tw;
+        g.fillStyle = '#FFF3D6';
+        g.fillRect(st.x * W, st.y * H, st.s, st.s);
+      }
+      g.globalAlpha = 1;
 
       /* 나선 입자 */
       this.step(this.dust, dt, cx, cy, R);
       this.step(this.sparks, dt, cx, cy, R);
 
       /* 중심 핵 */
-      var cr = R * 0.30;
-      var cg = g.createRadialGradient(cx, cy, 0, cx, cy, cr);
-      cg.addColorStop(0, 'rgba(255,253,242,.96)');
-      cg.addColorStop(0.06, 'rgba(255,240,196,.66)');
-      cg.addColorStop(0.2, 'rgba(255,198,112,.22)');
-      cg.addColorStop(0.55, 'rgba(255,160,70,.06)');
-      cg.addColorStop(1, 'rgba(255,140,50,0)');
+      var core = this.coreSprite();
       g.globalAlpha = 1;
-      g.globalCompositeOperation = 'lighter';
-      g.fillStyle = cg;
-      g.beginPath();
-      g.arc(cx, cy, cr, 0, TAU);
-      g.fill();
+      g.drawImage(core, cx - core.width / 2, cy - core.height / 2);
 
       var pulse = 0.86 + 0.14 * Math.sin(time * 2.1);
       drawSprite(g, SPR_AMBER, cx, cy, R * 0.52, 0.30);
@@ -1331,10 +1375,25 @@
     view.write.cx = W / 2;
     view.write.cy = H * 0.40;
     view.write.R = Math.min(W * 0.56, H * 0.58, 340);
+    dark.cacheW = 0;
+    dark.core = null;
     if (S.busy) fx.clear();
   }
 
   var last = 0;
+  var perf = { acc: 0, n: 0, level: 2 };
+  /* 약한 기기에서도 60fps를 지키도록 입자 수를 한 단계씩 줄인다 */
+  function degrade() {
+    if (perf.level <= 0) return;
+    perf.level--;
+    var k = perf.level === 1 ? 0.74 : 0.55;
+    var thin = function (arr) {
+      for (var i = arr.length - 1; i >= 0; i--) { if (Math.random() > k) arr.splice(i, 1); }
+    };
+    thin(dark.dust);
+    thin(dark.sparks);
+    dark.cacheRot = -99;
+  }
   function loop(now) {
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
@@ -1342,6 +1401,17 @@
     if (S.mode === 'write' || fading) dark.frame(dt);
     if (S.mode === 'keep' || fading) gold.frame(dt);
     fx.frame(dt, now);
+
+    if (now > 3200) {
+      perf.acc += dt; perf.n++;
+      if (perf.n >= 100) {
+        var avg = perf.acc / perf.n;
+        if (avg > 0.0205 && perf.level > 0 && S.mode === 'write' && !S.busy) {
+          degrade();
+          perf.acc = 0; perf.n = 0;
+        } else { perf.acc = 0; perf.n = 0; }
+      }
+    }
     requestAnimationFrame(loop);
   }
 
