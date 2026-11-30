@@ -27,6 +27,8 @@ const OCCASIONS = {
   school:   { chip: '졸업·입학', emoji: '🎓', color: '#7FB4DA', def: '새로운 계절로 가는 첫걸음, 응원할게요 🎓' },
   open:     { chip: '개업·오픈', emoji: '🎉', color: '#EFA24A', def: '첫 문을 여는 날, 좋은 일만 가득하길 🎉' },
   anniv:    { chip: '기념일',    emoji: '✨', color: '#B49BDB', def: '함께한 시간만큼 더 빛나는 하루가 되길 ✨' },
+  christmas:{ chip: '크리스마스', emoji: '🎄', color: '#2F9C63', def: '따뜻한 크리스마스, 사랑하는 사람과 함께 보내세요 🎄' },
+  newyear:  { chip: '새해',      emoji: '🌅', color: '#E08B2C', def: '새해 첫날, 바라는 모든 일이 이루어지길 바라요 🌅' },
 };
 const occ = (k) => OCCASIONS[k] || OCCASIONS[DEFAULT_OCC];
 const DEFAULT_M = OCCASIONS[DEFAULT_OCC].def;
@@ -1583,6 +1585,7 @@ function initDom() {
   dom.datePick = $('#datePick');
   dom.dateNative = $('#dateNative');
   dom.msgInput = $('#msgInput');
+  dom.msgClear = $('#msgClear');
   dom.applyBtn = $('#applyBtn');
   dom.copyBtn = $('#copyBtn');
   dom.resetBtn = $('#resetBtn');
@@ -1635,6 +1638,11 @@ function sanitizeMessage(raw) {
   return (raw || '').replace(/[<>\u0000-\u001f\u007f]/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, 48);
 }
 
+function paintMsgClear() {
+  if (!dom.msgClear) return;
+  dom.msgClear.hidden = dom.msgInput.value.length === 0;
+}
+
 function openSheet() {
   if (dom.sheet.classList.contains('on')) return;
   dom.numInput.value = state.digits;
@@ -1642,6 +1650,7 @@ function openSheet() {
   sheetOcc = state.occasion;
   paintChips();
   dom.msgInput.value = state.message;
+  paintMsgClear();
   dom.urlInput.value = state.url;
   dom.formError.hidden = true;
   dom.urlError.hidden = true;
@@ -1805,6 +1814,17 @@ function bindUI() {
     dom.chips.addEventListener('click', (e) => {
       const btn = e.target.closest('.chip');
       if (btn) selectOccasion(btn.dataset.occ);
+    });
+  }
+  dom.msgInput.addEventListener('input', paintMsgClear);
+  if (dom.msgClear) {
+    dom.msgClear.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dom.msgInput.value = '';
+      paintMsgClear();
+      dom.msgInput.focus();
+      try { dom.msgInput.setSelectionRange(0, 0); } catch (err) {}
     });
   }
   if (dom.urlInput) {

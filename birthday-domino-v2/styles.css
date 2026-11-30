@@ -198,8 +198,11 @@ input,textarea{font-family:inherit}
 }
 .hero .cake{font-size:.86em;vertical-align:.02em;letter-spacing:0}
 .hero p{
-  margin:9px 0 0;font-size:13.5px;color:#8B7B6B;font-weight:500;letter-spacing:-.015em;
+  margin:10px 0 0;font-size:16.5px;line-height:1.5;color:#6F5F51;font-weight:600;letter-spacing:-.012em;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);
 }
+/* 부제는 위아래 두 줄로 고정 — 모바일·데스크톱 모두 정확히 2줄 */
+.hero p span{display:block;white-space:nowrap}
 
 /* ───────── 하단 카드 ───────── */
 .cta{
@@ -278,7 +281,22 @@ input,textarea{font-family:inherit}
 }
 #numInput::placeholder,#msgInput::placeholder{color:#C3B6A8;font-weight:600;letter-spacing:0}
 #msgInput{font-size:18px;font-weight:600;line-height:1.5;letter-spacing:-.02em;resize:none;min-height:82px}
-#numInput:focus,#msgInput:focus{border-color:#F5A582;background:#fff;box-shadow:0 0 0 4px rgba(245,140,96,.14)}
+#numInput:focus{border-color:#F5A582;background:#fff;box-shadow:0 0 0 4px rgba(245,140,96,.14)}
+#msgInput:focus{border-color:#F5A582;background:#fff;box-shadow:0 0 0 4px rgba(245,140,96,.14)}
+/* 메시지 입력창 안쪽 X(지우기) 버튼 */
+.msgWrap{position:relative}
+.msgWrap #msgInput{padding-right:56px}
+.msgClear{
+  position:absolute;top:9px;right:9px;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;background:#F0E5D5;color:#7A6453;
+  transition:background .15s ease, color .15s ease, transform .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.msgClear svg{width:16px;height:16px;display:block}
+.msgClear[hidden]{display:none}
+.msgClear:hover{background:#E9DCC8;color:#5E4C3E}
+.msgClear:active{background:#E2D0B8;transform:scale(.93)}
+.msgClear:focus-visible{outline:2px solid #F5A582;outline-offset:2px}
 .formError{margin:-6px 0 12px;font-size:13px;font-weight:600;color:#D9542E}
 .primaryBtn{
   width:100%;height:58px;border-radius:18px;color:#fff;font-size:18.5px;font-weight:800;letter-spacing:-.02em;
@@ -332,7 +350,7 @@ input,textarea{font-family:inherit}
   :root{--bar-h:62px}
   .hero{padding-top:56px}
   .hero h1{font-size:36px}
-  .hero p{font-size:14.5px;margin-top:10px}
+  .hero p{font-size:17px;margin-top:11px;line-height:1.52}
   .cta{left:50%;right:auto;transform:translateX(-50%);width:min(430px,calc(100vw - 48px));height:82px}
   .cta:active{transform:translateX(-50%) scale(.985)}
   .ctaText{font-size:14.5px}
@@ -344,13 +362,13 @@ input,textarea{font-family:inherit}
 @media (min-width:1024px){
   .hero{padding-top:64px}
   .hero h1{font-size:40px}
-  .hero p{font-size:15px}
+  .hero p{font-size:17px}
 }
 
 @media (max-height:700px){
   .hero{padding-top:26px}
   .hero h1{font-size:27px}
-  .hero p{margin-top:6px;font-size:12.5px}
+  .hero p{margin-top:7px;font-size:15.5px;line-height:1.42}
   .cta{height:72px}
   .giftBadge{width:46px;height:46px}
   .ctaText{font-size:13.5px}
@@ -386,7 +404,8 @@ input,textarea{font-family:inherit}
    ═══════════════════════════════════════ */
 
 /* 기념일 선택 칩 */
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chipRow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .chip{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   height:46px;padding:0 14px;border-radius:15px;

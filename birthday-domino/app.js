@@ -1444,6 +1444,7 @@ function initDom() {
   dom.datePick = $('#datePick');
   dom.dateNative = $('#dateNative');
   dom.msgInput = $('#msgInput');
+  dom.msgClear = $('#msgClear');
   dom.applyBtn = $('#applyBtn');
   dom.copyBtn = $('#copyBtn');
   dom.resetBtn = $('#resetBtn');
@@ -1491,11 +1492,17 @@ function sanitizeMessage(raw) {
   return (raw || '').replace(/[<>\u0000-\u001f\u007f]/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, 48);
 }
 
+function paintMsgClear() {
+  if (!dom.msgClear) return;
+  dom.msgClear.hidden = dom.msgInput.value.length === 0;
+}
+
 function openSheet() {
   if (dom.sheet.classList.contains('on')) return;
   dom.numInput.value = state.digits;
   syncDateFromText();
   dom.msgInput.value = state.message;
+  paintMsgClear();
   dom.formError.hidden = true;
   dom.sheet.hidden = false;
   dom.scrim.hidden = false;
@@ -1623,6 +1630,18 @@ function bindUI() {
     dom.soundBtn.setAttribute('aria-pressed', String(state.sound));
     if (state.sound) Sound.unlock();
   });
+
+  dom.msgInput.addEventListener('input', paintMsgClear);
+  if (dom.msgClear) {
+    dom.msgClear.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dom.msgInput.value = '';
+      paintMsgClear();
+      dom.msgInput.focus();
+      try { dom.msgInput.setSelectionRange(0, 0); } catch (err) {}
+    });
+  }
 
   dom.numInput.addEventListener('input', () => {
     const v = sanitizeDigits(dom.numInput.value);
