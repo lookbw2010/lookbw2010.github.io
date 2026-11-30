@@ -1,0 +1,27 @@
+{
+  "name": "산출물 허브 · 내 작업용",
+  "short_name": "산출물 허브",
+  "description": "회사·제안 자료부터 웹앱·신사업 시제품, 두뇌 게임까지 GitHub에 올린 산출물을 한 곳에서 여는 작업용 통합 목차.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/my-hub/",
+  "start_url": "/my-hub/",
+  "scope": "/my-hub/",
+  "display": "standalone",
+  "background_color": "#FBFAF7",
+  "theme_color": "#FBFAF7",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
