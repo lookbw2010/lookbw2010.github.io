@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생일 도미노 — 특별한 생일에, 특별한 메시지를</title>
+<meta name="description" content="1973.11.06처럼 소중한 날짜가 파스텔 도미노 글자로 서 있어요. 톡 밀면 도미노가 차례로 넘어지고, 그 자리에 따뜻한 편지가 나타납니다. 날짜와 메시지를 바꿔 링크로 보내보세요.">
+<meta name="theme-color" content="#FBF3E7">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="생일 도미노 🎂">
+<meta property="og:description" content="도미노를 모두 넘어뜨리면 메시지가 나타나요. 특별한 생일에, 특별한 메시지를 전해보세요.">
+<meta property="og:site_name" content="생일 도미노">
+<meta name="twitter:card" content="summary">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23FBF3E7'/%3E%3Crect x='20' y='10' width='24' height='44' rx='7' fill='%23F6E7D4'/%3E%3Ccircle cx='32' cy='23' r='3.4' fill='%23F0876A'/%3E%3Ccircle cx='32' cy='41' r='3.4' fill='%23F0876A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="./styles.css?v=3">
+</head>
+<body>
+<div class="loading" id="loading" aria-hidden="true"><span></span></div>
+
+<!-- ───── 방 배경 (CSS 보케) ───── -->
+<div class="room" aria-hidden="true">
+  <div class="sunlight"></div>
+  <div class="wall"></div>
+  <div class="props">
+    <div class="lampGlow"></div>
+    <div class="lamp"><i class="stand"></i><i class="shade"></i><i class="bulb"></i></div>
+    <div class="frame"><i></i></div>
+    <div class="plant">
+      <i class="pot"></i>
+      <i class="leaf l1"></i><i class="leaf l2"></i><i class="leaf l3"></i><i class="leaf l4"></i><i class="leaf l5"></i><i class="leaf l6"></i>
+    </div>
+  </div>
+  <div class="table">
+    <div class="tableEdge"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="vignette"></div>
+  <div class="noise"></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- ───── 상단 바 ───── -->
+<header class="bar">
+  <div class="brand">
+    <svg class="dominoIco" viewBox="0 0 26 36" fill="none" aria-hidden="true">
+      <rect x="2.1" y="2.1" width="21.8" height="31.8" rx="6.4" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M4.6 18h16.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <circle cx="9.1" cy="10.2" r="2.05" fill="currentColor"/>
+      <circle cx="16.9" cy="10.2" r="2.05" fill="currentColor"/>
+      <circle cx="9.1" cy="25.8" r="2.05" fill="currentColor"/>
+      <circle cx="16.9" cy="25.8" r="2.05" fill="currentColor"/>
+    </svg>
+    <span>생일 도미노</span>
+  </div>
+  <button type="button" class="menuBtn" id="menuBtn" aria-label="메뉴 열기" aria-haspopup="dialog">
+    <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <path d="M4 7.4h18M4 13h18M4 18.6h18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    </svg>
+  </button>
+</header>
+
+<!-- ───── 히어로 ───── -->
+<main class="hero" id="hero">
+  <h1>생일 도미노 <span class="cake">🎂</span></h1>
+  <p>특별한 생일에, 특별한 메시지를 전해보세요</p>
+</main>
+
+<!-- ───── 3D 무대 + 탭 영역 ───── -->
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="도미노를 톡 밀어 메시지 보기">
+  <div class="ringWrap" id="ringWrap" aria-hidden="true"><i class="pulse"></i><i class="core"></i></div>
+  <div class="hint hidden" id="hint" aria-hidden="true">
+    <span class="hintTop">톡!</span>
+    <span class="hintBot">밀어보세요</span>
+  </div>
+</div>
+
+<!-- ───── 하단 카드 ───── -->
+<button type="button" class="cta" id="cta">
+  <span class="giftBadge" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none">
+      <path d="M6.4 14.2h19.2v11.1a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z" stroke="#F07A4B" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M4.6 10.3h22.8v3.9H4.6z" stroke="#F07A4B" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M16 10.3v17.4" stroke="#F07A4B" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M16 10.1c-1.3-3.9-4-5-5.7-3.9-1.7 1.1-1.4 3.9.7 3.9z" stroke="#F07A4B" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M16 10.1c1.3-3.9 4-5 5.7-3.9 1.7 1.1 1.4 3.9-.7 3.9z" stroke="#F07A4B" stroke-width="1.9" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <span class="ctaText" id="ctaText">도미노를 모두 넘어뜨리면<br>메시지가 나타나요</span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5.4 16.4 12 9 18.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- ───── 만들기 시트 ───── -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheetHead">
+    <div>
+      <h2 id="sheetTitle">나만의 생일 도미노</h2>
+      <p class="sheetSub">날짜와 메시지를 바꿔 링크로 보내보세요</p>
+    </div>
+    <button type="button" class="closeBtn" id="closeBtn" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <label class="field" for="numInput">
+    <span class="label">숫자 <em>생일·기념일, 숫자와 점 (10자)</em></span>
+    <input id="numInput" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="10" placeholder="1973.11.06">
+  </label>
+
+  <label class="field" for="msgInput">
+    <span class="label">메시지 <em>최대 48자</em></span>
+    <textarea id="msgInput" rows="2" maxlength="48" placeholder="당신의 모든 날을 응원해요 ❤️"></textarea>
+  </label>
+
+  <p class="formError" id="formError" hidden>숫자를 2자 이상 넣어주세요</p>
+
+  <button type="button" class="primaryBtn" id="applyBtn">도미노 세우기</button>
+
+  <div class="sheetTools">
+    <button type="button" class="toolBtn" id="copyBtn">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11.4" height="11.4" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M15 6.2V6a3 3 0 0 0-3-3H6.6a3 3 0 0 0-3 3V13a3 3 0 0 0 3 3H7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      링크 복사
+    </button>
+    <button type="button" class="toolBtn" id="resetBtn">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4.6 10.6A7.7 7.7 0 1 1 5 15.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4.4 5.3v5.6h5.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      다시 세우기
+    </button>
+    <button type="button" class="toolBtn" id="soundBtn" aria-pressed="true">
+      <svg class="sndOn" viewBox="0 0 24 24" fill="none"><path d="M4.4 9.5h3.2L12 5.3v13.4L7.6 14.5H4.4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.6 9.3a3.9 3.9 0 0 1 0 5.4M18.3 6.7a7.6 7.6 0 0 1 0 10.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <svg class="sndOff" viewBox="0 0 24 24" fill="none"><path d="M4.4 9.5h3.2L12 5.3v13.4L7.6 14.5H4.4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.8 9.6l4.6 4.8M20.4 9.6l-4.6 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      소리
+    </button>
+  </div>
+  <p class="sheetNote">받은 링크에는 숫자와 메시지가 담겨 있어요. 직접 열어보면 똑같이 넘어뜨릴 수 있어요.</p>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="./app.js?v=3"></script>
+</body>
+</html>
