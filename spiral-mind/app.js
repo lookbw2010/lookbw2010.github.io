@@ -28,6 +28,10 @@
   var ownActions = $('#ownActions'), sharedActions = $('#sharedActions'), fromLine = $('#fromLine');
   var keepMain = $('#keepMain');
   var toastEl = $('#toast');
+  var blowDone = $('#blowDone'), chipPrivate = $('#chipPrivate'), chipPublic = $('#chipPublic');
+  var bdHint = $('#bdHint'), shareBlowBtn = $('#shareBlowBtn'), newWriteBtn = $('#newWriteBtn');
+  var blowRecv = $('#blowRecv'), brStage = $('#brStage'), brText = $('#brText'), brFoot = $('#brFoot');
+  var replayBtn = $('#replayBtn'), joinBtn = $('#joinBtn');
 
   var S = {
     mode: 'write',
@@ -36,7 +40,10 @@
     busy: false,
     items: [],
     sound: true,
-    current: null
+    current: null,
+    blown: null,        /* 방금 날려버린 글 — 메모리에만, 어디에도 저장하지 않음 */
+    blowMode: 'private',
+    recv: false
   };
 
   function p_scale(t) { return 0.3 + 0.7 * t; }
@@ -614,6 +621,10 @@
     t0: 0, dur: 0,
     parts: [],
     burstParts: [],
+    recvParts: [],
+    recvKind: 'private',
+    recvT0: 0,
+    recvDur: 0,
     flash: 0,
     dirty: false,
     init: function () { this.g = cvFx.getContext('2d'); },
@@ -622,14 +633,23 @@
       this.g.clearRect(0, 0, view.W, view.H);
       this.dirty = false;
     },
-    /* 입력 문장을 금빛 모래 입자로 */
-    buildSink: function (text) {
+    /* 진행 중인 효과를 즉시 끝내고 캔버스를 비운다 (화면을 떠날 때 잔류 0) */
+    stop: function () {
+      this.mode = 'idle';
       this.parts.length = 0;
+      this.recvParts.length = 0;
       this.burstParts.length = 0;
+      this.ghost = null;
+      this.flash = 0;
+      this.clear();
+    },
+    /* 문장을 캔버스에 새겨 입자 좌표로 뽑아낸다 */
+    textLayer: function (text, opts) {
+      opts = opts || {};
       var W = view.W, H = view.H;
       var maxW = Math.min(W - 44, 560);
-      var boxH = Math.min(H * 0.30, 320);
-      var fs = clamp(Math.round(W * 0.082), 19, 38);
+      var boxH = Math.min(H * (opts.boxH || 0.30), 320);
+      var fs = clamp(Math.round(W * (opts.fs || 0.082)), 19, 38);
       var off = document.createElement('canvas');
       off.width = Math.round(W);
       off.height = Math.round(boxH + 60);
@@ -655,43 +675,53 @@
       }
 
       /* 같은 글자를 금빛으로 한 겹 — 입자가 흩어지는 동안 밑에서 은은하게 빛난다 */
-      var ghost = document.createElement('canvas');
-      ghost.width = off.width; ghost.height = off.height;
-      var gg = ghost.getContext('2d');
-      gg.font = '800 ' + fs + 'px ' + FONT;
-      gg.textAlign = 'center';
-      gg.textBaseline = 'middle';
-      var tg = gg.createLinearGradient(0, top, 0, top + textH);
-      tg.addColorStop(0, '#FFF0CC');
-      tg.addColorStop(0.6, '#F6C979');
-      tg.addColorStop(1, '#E4A443');
-      gg.fillStyle = tg;
-      gg.shadowColor = 'rgba(255,190,100,.85)';
-      gg.shadowBlur = Math.max(6, fs * 0.28);
-      for (var l2 = 0; l2 < lines.length; l2++) {
-        gg.fillText(lines[l2], off.width / 2, top + lineH * (l2 + 0.5));
+      var ghost = null;
+      if (opts.ghost) {
+        ghost = document.createElement('canvas');
+        ghost.width = off.width; ghost.height = off.height;
+        var gg = ghost.getContext('2d');
+        gg.font = '800 ' + fs + 'px ' + FONT;
+        gg.textAlign = 'center';
+        gg.textBaseline = 'middle';
+        var tg = gg.createLinearGradient(0, top, 0, top + textH);
+        tg.addColorStop(0, '#FFF0CC');
+        tg.addColorStop(0.6, '#F6C979');
+        tg.addColorStop(1, '#E4A443');
+        gg.fillStyle = tg;
+        gg.shadowColor = 'rgba(255,190,100,.85)';
+        gg.shadowBlur = Math.max(6, fs * 0.28);
+        for (var l2 = 0; l2 < lines.length; l2++) {
+          gg.fillText(lines[l2], off.width / 2, top + lineH * (l2 + 0.5));
+        }
       }
-      this.ghost = ghost;
 
       var data = o.getImageData(0, 0, off.width, off.height).data;
-      var step = fs <= 20 ? 2 : 2;
-      var cx = view.write.cx, cy = view.write.cy;
+      var step = 2;
       var pts = [];
       for (var y = 0; y < off.height; y += step) {
         for (var x = 0; x < off.width; x += step) {
           if (data[(y * off.width + x) * 4 + 3] > 140) pts.push(x, y);
         }
       }
-      /* 너무 많으면 솎아 낸다 */
       var total = pts.length / 2;
-      var keep = Math.min(total, 5200);
+      var keep = Math.min(total, opts.maxParts || 5200);
       var stride = total > keep ? total / keep : 1;
-
-      var offsetY = H * 0.215 - off.height / 2;
-      this.ghostY = offsetY;
-      for (var i = 0; i < keep; i++) {
-        var idx = Math.floor(i * stride) * 2;
-        var px = pts[idx], py = pts[idx + 1] + offsetY;
+      return {
+        pts: pts, keep: keep, stride: stride,
+        ghost: ghost,
+        ghostY: H * (opts.center || 0.215) - off.height / 2
+      };
+    },
+    buildSink: function (text) {
+      this.parts.length = 0;
+      this.burstParts.length = 0;
+      var lay = this.textLayer(text, { ghost: true, maxParts: 5200 });
+      var cx = view.write.cx, cy = view.write.cy;
+      this.ghost = lay.ghost;
+      this.ghostY = lay.ghostY;
+      for (var i = 0; i < lay.keep; i++) {
+        var idx = Math.floor(i * lay.stride) * 2;
+        var px = lay.pts[idx], py = lay.pts[idx + 1] + lay.ghostY;
         var dx = px - cx, dy = py - cy;
         this.parts.push({
           x: px, y: py,
@@ -703,7 +733,34 @@
           tw: Math.random() * TAU
         });
       }
-      return screenY;
+    },
+    /* 받은 날려버리기 — 비공개: 고요히 피어올랐다 흩어짐 / 공개: 떠올랐다가 블랙홀로 빨려 들어감 */
+    startRecv: function (text, kind) {
+      this.recvParts.length = 0;
+      this.burstParts.length = 0;
+      this.recvKind = kind === 'public' ? 'public' : 'private';
+      var lay = this.textLayer(text, { ghost: false, maxParts: 3600, fs: 0.075 });
+      var cx = view.write.cx, cy = view.write.cy;
+      for (var i = 0; i < lay.keep; i++) {
+        var idx = Math.floor(i * lay.stride) * 2;
+        var px = lay.pts[idx], py = lay.pts[idx + 1] + lay.ghostY;
+        var dx = px - cx, dy = py - cy;
+        this.recvParts.push({
+          x: px, y: py,
+          r0: Math.max(10, Math.sqrt(dx * dx + dy * dy)),
+          a0: Math.atan2(dy, dx),
+          spin: 1.7 + Math.random() * 1.6,
+          delay: Math.random() * 0.34,
+          size: 1.5 + Math.random() * 1.9,
+          tw: Math.random() * TAU,
+          vx: (Math.random() * 2 - 1) * 54,
+          vy: 22 + Math.random() * 58
+        });
+      }
+      this.recvT0 = performance.now();
+      this.recvDur = this.recvKind === 'public' ? 5900 : 4800;
+      this.mode = 'recv';
+      this.dirty = true;
     },
     startSink: function (text) {
       this.buildSink(text);
@@ -789,6 +846,54 @@
           this.parts.length = 0;
           this.ghost = null;
           this.flash = 0;
+          this.dirty = true;
+        }
+      }
+
+      if (this.mode === 'recv') {
+        var e2 = now - this.recvT0;
+        var pub = this.recvKind === 'public';
+        var holdEnd = pub ? 2800 : 3200;
+        for (var k2 = 0; k2 < this.recvParts.length; k2++) {
+          var rp = this.recvParts[k2];
+          var px2, py2, a2, s2;
+          if (e2 < holdEnd) {
+            /* 블랙홀에서 금빛으로 떠오르기 */
+            var tRise = clamp((e2 - rp.delay * 420) / (pub ? 1150 : 1450), 0, 1);
+            var eR = 1 - Math.pow(1 - tRise, 3);
+            var sy = rp.y + (pub ? 66 : 18);
+            px2 = cx + (rp.x - cx) * eR;
+            py2 = cy + (sy - cy) * eR;
+            a2 = 0.92 * eR;
+            s2 = rp.size * (1.15 - eR * 0.15);
+          } else if (pub) {
+            /* 블랙홀로 다시 빨려 들어가기 */
+            var eS = clamp((e2 - holdEnd) / 2700, 0, 1);
+            var eS2 = Math.pow(eS, 2.4);
+            var rr2 = rp.r0 * Math.pow(1 - eS2, 2.0);
+            var ang2 = rp.a0 + eS2 * rp.spin * 2.6;
+            px2 = cx + Math.cos(ang2) * rr2;
+            py2 = cy + Math.sin(ang2) * rr2;
+            a2 = (1 - Math.pow(eS, 3.2)) * 0.92;
+            s2 = rp.size * (1.25 - eS * 0.6) + 0.4;
+          } else {
+            /* 바람에 고요히 흩어지기 */
+            var eD = clamp((e2 - holdEnd - rp.delay * 240) / 1500, 0, 1);
+            px2 = rp.x + rp.vx * eD;
+            py2 = rp.y - rp.vy * eD - 34 * eD * eD;
+            a2 = (1 - eD) * 0.85;
+            s2 = rp.size * (1 - eD * 0.45);
+          }
+          var twk2 = 0.9 + 0.1 * Math.sin(now / 180 + rp.tw);
+          drawSprite(g, e2 > holdEnd && pub ? SPR_WHITE : SPR_WARM, px2, py2, s2 * 1.35, a2 * twk2);
+        }
+        if (pub && e2 > 5250) {
+          var fl2 = clamp((e2 - 5250) / 440, 0, 1);
+          drawSprite(g, SPR_WHITE, cx, cy, view.write.R * (0.35 + fl2 * 0.55), 0.42 * (1 - fl2) + 0.18);
+        }
+        if (e2 >= this.recvDur) {
+          this.mode = 'idle';
+          this.recvParts.length = 0;
           this.dirty = true;
         }
       }
@@ -981,23 +1086,18 @@
     if (S.busy) return;
     S.busy = true;
     closeAllSheets();
+    S.blown = text;
     AU.whoosh();
     writeScreen.classList.add('sinking');
     fx.startSink(text);
-
-    sinkTimers.push(setTimeout(function () {
-      toast('모든 후회가 바람이 되어 사라졌어요');
-    }, 2500));
 
     sinkTimers.push(setTimeout(function () {
       note.value = '';
       syncCount();
       writeScreen.classList.remove('sinking');
       S.busy = false;
-      if (S.mode === 'write') {
-        try { note.focus({ preventScroll: true }); } catch (e) {}
-      }
-    }, 3260));
+      if (S.mode === 'write') showDone();
+    }, 3180));
   }
 
   /* ═══════════ 황금 각인 ═══════════ */
@@ -1033,15 +1133,21 @@
   /* ═══════════ 새로 쓰기 ═══════════ */
   function goWrite() {
     closeAllSheets();
+    hideRecv();
+    hideDone();
     S.shared = false;
     S.current = null;
+    S.blown = null;
     note.value = '';
     syncCount();
     setMode('write');
     if (location.search) {
       try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
     }
-    fx.clear();
+    fx.stop();
+    setTimeout(function () {
+      try { note.focus({ preventScroll: true }); } catch (e) {}
+    }, 80);
   }
 
   /* ═══════════ 공유 링크 ═══════════ */
@@ -1060,7 +1166,8 @@
       fallbackCopy(url);
     }
   }
-  function fallbackCopy(url) {
+  function fallbackCopy(url, msg) {
+    msg = msg || '공유 링크를 복사했어요 · 붙여넣어 보내세요';
     var ta = document.createElement('textarea');
     ta.value = url;
     ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
@@ -1069,13 +1176,124 @@
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) {}
     ta.remove();
-    if (ok) { toast('공유 링크를 복사했어요 · 붙여넣어 보내세요'); return; }
+    if (ok) { toast(msg); return; }
     if (navigator.share) {
-      navigator.share({ title: '황금 각인 · 고민 블랙홀', text: '오늘의 순간이 황금 카드로 각인됐어요', url: url })
+      navigator.share({ title: '고민 블랙홀 × 황금 각인', text: '고민은 날려버리고, 좋은 순간은 각인하기', url: url })
         .catch(function () { toast('복사가 안 되면 주소창의 링크를 복사해 주세요'); });
       return;
     }
     toast('복사가 안 되면 주소창의 링크를 복사해 주세요');
+  }
+
+  /* ═══════════ 날려버리기 완료 · 공개/비공개 공유 ═══════════ */
+  function paintBlowMode() {
+    var priv = S.blowMode !== 'public';
+    chipPrivate.classList.toggle('is-on', priv);
+    chipPublic.classList.toggle('is-on', !priv);
+    chipPrivate.setAttribute('aria-pressed', priv ? 'true' : 'false');
+    chipPublic.setAttribute('aria-pressed', !priv ? 'true' : 'false');
+    bdHint.textContent = priv
+      ? '글 내용은 링크에 담기지 않아요'
+      : '방금 적은 문장이 링크에 함께 담겨요';
+  }
+
+  function showDone() {
+    S.blowMode = 'private';
+    paintBlowMode();
+    writeScreen.classList.add('is-done');
+    document.body.classList.add('blow-done-on');
+    blowDone.hidden = false;
+    setTimeout(function () {
+      try { shareBlowBtn.focus({ preventScroll: true }); } catch (e) {}
+    }, 60);
+  }
+  function hideDone() {
+    writeScreen.classList.remove('is-done');
+    document.body.classList.remove('blow-done-on');
+    blowDone.hidden = true;
+  }
+
+  function blowURL() {
+    var base = location.origin + location.pathname + '?mode=blow';
+    if (S.blowMode === 'public' && S.blown) base += '&b=' + encodeURIComponent(S.blown);
+    return base;
+  }
+
+  function shareBlow() {
+    var url = blowURL();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        toast('공유 링크를 복사했어요');
+      }, function () { fallbackCopy(url, '공유 링크를 복사했어요'); });
+    } else {
+      fallbackCopy(url, '공유 링크를 복사했어요');
+    }
+  }
+
+  /* ═══════════ 공유받은 날려버리기 ═══════════ */
+  var recvTimers = [];
+  function clearRecvTimers() { recvTimers.forEach(clearTimeout); recvTimers = []; }
+
+  function fitRecvText() {
+    var base = window.innerWidth >= 760 ? 29 : (window.innerHeight <= 720 ? 22 : 25);
+    var max = Math.max(130, brStage.clientHeight - 26);
+    var size = base;
+    brText.style.fontSize = size + 'px';
+    while (size > 15 && brText.getBoundingClientRect().height > max) {
+      size -= 1;
+      brText.style.fontSize = size + 'px';
+    }
+  }
+
+  function startBlowRecv(rawText) {
+    var text = rawText ? String(rawText).slice(0, 200) : '';
+    S.recv = true;
+    S.blown = text || null;
+    S.blowMode = text ? 'public' : 'private';
+    writeScreen.classList.add('is-recv');
+    blowRecv.hidden = false;
+    hideDone();
+    setMode('write');
+    playRecv();
+  }
+
+  function playRecv() {
+    clearRecvTimers();
+    var pub = S.blowMode === 'public';
+    brText.classList.remove('on');
+    brText.textContent = '';
+    brText.style.fontSize = '';
+    brFoot.classList.remove('on');
+    brFoot.textContent = pub ? '‘' + S.blown + '’' : '';
+    fx.startRecv(pub ? S.blown : '누군가 오늘의 고민 하나를\n바람에 날려 보냈어요 ✨', pub ? 'public' : 'private');
+    if (pub) {
+      /* 문장은 입자로 떠올랐다가 빨려 들어가고, 끝에 한 줄 남긴다 */
+      recvTimers.push(setTimeout(function () {
+        brText.textContent = '그 고민, 블랙홀이 대신 삼켜버렸어요 ✨';
+        fitRecvText();
+        brText.classList.add('on');
+      }, 5350));
+      recvTimers.push(setTimeout(function () {
+        brFoot.classList.add('on');
+      }, 5700));
+    } else {
+      recvTimers.push(setTimeout(function () {
+        brFoot.textContent = '누군가 오늘의 고민 하나를 바람에 날려 보냈어요 ✨';
+        brFoot.classList.add('on');
+      }, 4800));
+    }
+  }
+
+  function hideRecv() {
+    clearRecvTimers();
+    S.recv = false;
+    writeScreen.classList.remove('is-recv');
+    blowRecv.hidden = true;
+    brText.classList.remove('on');
+    brText.textContent = '';
+    brFoot.classList.remove('on');
+    brFoot.textContent = '';
+    fx.stop();
   }
   /* ═══════════ 이미지 저장 (9:16 · 1080×1920) ═══════════ */
   function seeded(seed) {
@@ -1293,6 +1511,10 @@
   function readLink() {
     var q;
     try { q = new URLSearchParams(location.search); } catch (e) { return false; }
+    if (q.get('mode') === 'blow') {
+      startBlowRecv(q.get('b'));
+      return 'blow';
+    }
     var k = q.get('k');
     if (!k) return false;
     var text = k.slice(0, 200);
@@ -1300,7 +1522,7 @@
     if (!/^\d{4}\.\d{2}\.\d{2}$/.test(d)) d = todayStr();
     openCard({ id: 'shared', text: text, date: d, ts: 0 }, true);
     setMode('keep');
-    return true;
+    return 'keep';
   }
 
   /* ═══════════ 이벤트 연결 ═══════════ */
@@ -1332,6 +1554,19 @@
     $('#linkBtn').addEventListener('click', shareOrCopy);
     $('#mineBtn').addEventListener('click', goWrite);
 
+    chipPrivate.addEventListener('click', function () {
+      S.blowMode = 'private';
+      paintBlowMode();
+    });
+    chipPublic.addEventListener('click', function () {
+      S.blowMode = 'public';
+      paintBlowMode();
+    });
+    shareBlowBtn.addEventListener('click', shareBlow);
+    newWriteBtn.addEventListener('click', goWrite);
+    replayBtn.addEventListener('click', playRecv);
+    joinBtn.addEventListener('click', goWrite);
+
     document.querySelectorAll('[data-close]').forEach(function (el) {
       el.addEventListener('click', function () { closeSheet(el.getAttribute('data-close')); });
     });
@@ -1349,6 +1584,7 @@
       rt = setTimeout(function () {
         resize();
         if (S.mode === 'keep' && S.current) fitCardText();
+        if (S.recv) fitRecvText();
       }, 120);
     });
     window.addEventListener('orientationchange', function () {
@@ -1437,8 +1673,8 @@
 
     S.modeSince = performance.now();
     var shared = readLink();
-    if (!shared) setMode('write');
-    else setMode('keep');
+    if (shared === 'keep') setMode('keep');
+    else setMode('write');
 
     requestAnimationFrame(function (t) { last = t; requestAnimationFrame(loop); });
   }

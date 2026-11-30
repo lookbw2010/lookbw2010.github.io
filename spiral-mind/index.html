@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070A16'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23F4C868'/%3E%3Cpath d='M32 6a26 26 0 0 1 24 16' stroke='%23FFE6AE' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 58A26 26 0 0 1 8 42' stroke='%23FFE6AE' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=2">
+<link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body class="mode-write">
 
@@ -65,7 +65,37 @@
       </form>
 
       <p class="guard"><span aria-hidden="true">🛡️</span> 내 마음은 안전하게 보호돼요</p>
+
+      <!-- 날려버리기 완료 바 — 공개·비공개 선택 후 공유 -->
+      <div id="blowDone" class="blow-done" hidden aria-live="polite">
+        <p class="bd-kicker">💨 고민이 블랙홀에 사라졌어요</p>
+        <p class="bd-sub">이제 어디에도 남지 않았어요. 보내볼까요?</p>
+        <div class="bd-choice" role="group" aria-label="공유 방식 선택">
+          <button type="button" id="chipPrivate" class="chip is-on" aria-pressed="true">🔒 글 비공개</button>
+          <button type="button" id="chipPublic" class="chip" aria-pressed="false">🔓 글 공개</button>
+        </div>
+        <p class="bd-hint" id="bdHint">글 내용은 링크에 담기지 않아요</p>
+        <div class="bd-actions">
+          <button type="button" id="shareBlowBtn" class="bd-btn share">🔗 공유하기</button>
+          <button type="button" id="newWriteBtn" class="bd-btn ghost">✍️ 새로 적기</button>
+        </div>
+      </div>
     </main>
+
+    <!-- 공유받은 날려버리기(?mode=blow) -->
+    <div id="blowRecv" class="blow-recv" hidden>
+      <div class="br-stage" id="brStage">
+        <p class="br-text" id="brText"></p>
+      </div>
+      <div class="br-actions">
+        <p class="br-foot" id="brFoot" aria-live="polite"></p>
+        <button type="button" id="replayBtn" class="br-replay">↻ 다시 보기</button>
+        <button type="button" id="joinBtn" class="pill primary br-join">
+          <span class="pl big">✨ 나도 날려버리기</span>
+          <span class="pl sub">각인하기</span>
+        </button>
+      </div>
+    </div>
   </section>
 
   <!-- ═══════════ 2. 각인 화면 (샴페인 골드 · 황금 카드) ═══════════ -->
@@ -162,6 +192,6 @@
 
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#070A16;color:#F4C868;font-size:18px;padding:24px;text-align:center">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
 
-<script src="./app.js?v=2"></script>
+<script src="./app.js?v=3"></script>
 </body>
 </html>
