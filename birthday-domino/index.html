@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23FBF3E7'/%3E%3Crect x='20' y='10' width='24' height='44' rx='7' fill='%23F6E7D4'/%3E%3Ccircle cx='32' cy='23' r='3.4' fill='%23F0876A'/%3E%3Ccircle cx='32' cy='41' r='3.4' fill='%23F0876A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="./styles.css?v=3">
+<link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
 <div class="loading" id="loading" aria-hidden="true"><span></span></div>
@@ -108,10 +108,16 @@
     </button>
   </div>
 
-  <label class="field" for="numInput">
-    <span class="label">숫자 <em>생일·기념일, 숫자와 점 (10자)</em></span>
-    <input id="numInput" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="10" placeholder="1973.11.06">
-  </label>
+  <div class="field">
+    <label class="label" for="numInput">숫자 <em>생일·기념일, 숫자와 점 (10자)</em></label>
+    <div class="inputRow">
+      <input id="numInput" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="10" placeholder="1973.11.06">
+      <div class="datePick" id="datePick">
+        <span class="dateIco" aria-hidden="true">📅</span>
+        <input class="dateNative" id="dateNative" type="date" min="1900-01-01" max="2099-12-31" aria-label="달력에서 날짜 고르기">
+      </div>
+    </div>
+  </div>
 
   <label class="field" for="msgInput">
     <span class="label">메시지 <em>최대 48자</em></span>
@@ -142,6 +148,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="./app.js?v=3"></script>
+<script type="module" src="./app.js?v=4"></script>
 </body>
 </html>

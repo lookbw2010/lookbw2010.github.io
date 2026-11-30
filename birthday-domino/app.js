@@ -1348,7 +1348,6 @@ function updateHintPos(t) {
   const v = new THREE.Vector3(tk.x + tk.w / 2 + 0.55, 0.15, 3.05);
   v.project(camera);
   const sx = (v.x * 0.5 + 0.5) * W;
-  const sy = (-v.y * 0.5 + 0.5) * H;
   const bob = Math.sin((t || nowS()) * 1.9) * 3.5;
   if (dom.ringWrap) {
     const rv = ringGroup.position.clone().project(camera);
@@ -1357,9 +1356,62 @@ function updateHintPos(t) {
     dom.ringWrap.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
     dom.ringWrap.style.opacity = (state.phase === 'stand' && ringGroup.visible) ? '1' : '0';
   }
-  const bx = clamp(sx - 6, 12, W - 118);
-  const by = clamp(sy + 30 + bob, 100, H - 220);
+  const size = hintSize();
+  const bounds = rowScreenBounds();
+  const ctaTop = dom.cta ? dom.cta.getBoundingClientRect().top : H - 92;
+  const limitBottom = Math.min(H - 10, ctaTop - 10);
+  const barBottom = dom.bar ? dom.bar.getBoundingClientRect().bottom : 56;
+  // 기본은 숫자 도미노 블록의 맨 아래(바닥선)보다 충분히 아래 책상 공간.
+  const below = (bounds ? bounds.bottom : 0) + HINT_GAP + bob;
+  const above = (bounds ? bounds.top : 0) - HINT_GAP - 8 - size.h;
+  let by = below;
+  let squeeze = false;
+  if (below + size.h > limitBottom) {
+    // 아래 공간이 부족한 아주 작은 화면: 위로 올리고, 그것도 안 되면 숫자를 가리지 않도록 숨긴다.
+    if (above > barBottom + 8) by = above;
+    else squeeze = true;
+  }
+  dom.hint.classList.toggle('squeeze', squeeze);
+  const bx = clamp(sx - 6, 12, Math.max(12, W - size.w - 12));
   dom.hint.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
+}
+
+const HINT_GAP = 24; // 블록 바닥선과 말풍선 윗변 사이 여백(px)
+let hintMetrics = { w: 0, h: 0, key: '' };
+
+function hintSize() {
+  const key = W + 'x' + H;
+  if (hintMetrics.key !== key) {
+    const w = dom.hint.offsetWidth, h = dom.hint.offsetHeight;
+    if (w && h) hintMetrics = { w, h, key };
+    else if (!hintMetrics.w) hintMetrics = { w: 104, h: 56, key: '' };
+  }
+  return hintMetrics;
+}
+
+// 화면 위 숫자 도미노 블록 전체의 화면 좌표 범위(위·아래). 블록은 y 0~높이, z 0~깊이에 놓인다.
+function rowScreenBounds() {
+  let minX = Infinity, maxX = -Infinity, maxH = 0, maxD = 0;
+  for (const tk of rowInfo.tokens) {
+    minX = Math.min(minX, tk.x);
+    maxX = Math.max(maxX, tk.x + tk.w);
+    maxH = Math.max(maxH, tk.height || DIGIT_H);
+    maxD = Math.max(maxD, tk.depth || DEPTH);
+  }
+  if (!isFinite(minX)) return null;
+  const v = new THREE.Vector3();
+  let top = Infinity, bottom = -Infinity;
+  const N = 12;
+  for (let i = 0; i <= N; i++) {
+    const x = minX + (maxX - minX) * (i / N);
+    for (const z of [-0.02, maxD + 0.02]) {
+      v.set(x, 0, z).project(camera);
+      bottom = Math.max(bottom, (-v.y * 0.5 + 0.5) * H);
+      v.set(x, maxH + 0.04, z).project(camera);
+      top = Math.min(top, (-v.y * 0.5 + 0.5) * H);
+    }
+  }
+  return { top, bottom };
 }
 
 function hintHide() { if (dom.hint) dom.hint.classList.add('gone'); }
@@ -1379,6 +1431,7 @@ function setHintVisible(v) {
    ══════════════════════════════════════════ */
 function initDom() {
   dom.loading = $('#loading');
+  dom.bar = $('.bar');
   dom.stage = $('#stage');
   dom.hint = $('#hint');
   dom.ringWrap = $('#ringWrap');
@@ -1388,6 +1441,8 @@ function initDom() {
   dom.sheet = $('#sheet');
   dom.scrim = $('#scrim');
   dom.numInput = $('#numInput');
+  dom.datePick = $('#datePick');
+  dom.dateNative = $('#dateNative');
   dom.msgInput = $('#msgInput');
   dom.applyBtn = $('#applyBtn');
   dom.copyBtn = $('#copyBtn');
@@ -1408,6 +1463,30 @@ function normalizeDigits(raw) {
   return d;
 }
 
+/* 날짜 칸(YYYY.MM.DD) ↔ 네이티브 달력(input[type=date]) 양방향 동기화 */
+function digitsToDateValue(raw) {
+  const m = /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(normalizeDigits(raw));
+  if (!m) return '';
+  const y = +m[1], mo = +m[2], da = +m[3];
+  if (y < 1900 || y > 2099) return '';
+  const dt = new Date(Date.UTC(y, mo - 1, da));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== da) return '';
+  return `${m[1]}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
+}
+
+function syncDateFromText() {
+  if (!dom.dateNative) return;
+  dom.dateNative.value = digitsToDateValue(dom.numInput.value);
+}
+
+function syncTextFromDate() {
+  if (!dom.dateNative) return;
+  const v = dom.dateNative.value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+  dom.numInput.value = v.replace(/-/g, '.');
+  dom.formError.hidden = true;
+}
+
 function sanitizeMessage(raw) {
   return (raw || '').replace(/[<>\u0000-\u001f\u007f]/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, 48);
 }
@@ -1415,6 +1494,7 @@ function sanitizeMessage(raw) {
 function openSheet() {
   if (dom.sheet.classList.contains('on')) return;
   dom.numInput.value = state.digits;
+  syncDateFromText();
   dom.msgInput.value = state.message;
   dom.formError.hidden = true;
   dom.sheet.hidden = false;
@@ -1491,6 +1571,7 @@ function applySettings() {
   const msg = sanitizeMessage(dom.msgInput.value) || DEFAULT_M;
   state.digits = digits;
   state.message = msg;
+  syncDateFromText();
 
   rebuildAll();
   updateUrl(true);
@@ -1546,7 +1627,19 @@ function bindUI() {
   dom.numInput.addEventListener('input', () => {
     const v = sanitizeDigits(dom.numInput.value);
     if (v !== dom.numInput.value) dom.numInput.value = v;
+    syncDateFromText();
   });
+
+  // 달력 버튼: 열기 전에 지금 입력된 날짜를 달력에 맞춰 두고(투명 input[type=date]가 그대로 열립니다),
+  // 달력에서 고른 날짜는 즉시 YYYY.MM.DD로 들어옵니다.
+  if (dom.datePick && dom.dateNative) {
+    dom.datePick.addEventListener('pointerdown', syncDateFromText, { passive: true });
+    dom.dateNative.addEventListener('input', syncTextFromDate);
+    dom.dateNative.addEventListener('change', syncTextFromDate);
+    dom.dateNative.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') syncTextFromDate();
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeSheet();
