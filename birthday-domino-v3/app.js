@@ -5,7 +5,7 @@ import * as THREE from './vendor/three.module.js';
    - V2 구조·디자인 그대로 + 아래 3가지 추가
      1) 기념일별 링크 버튼 문구 자동 맞춤 (직접 수정도 가능, 공유 파라미터 lt)
      2) 보내는 사람(선택) → 편지지 우측 하단 'From. 이름' (공유 파라미터 f)
-     3) 편지지가 펼쳐진 뒤 하단 바가 '✨ 나도 도미노 보내기' 바이럴 버튼으로 전환
+     3) 편지지가 펼쳐진 뒤 하단 바가 '✨ 나도 도미노 보내기' 바이럴 버튼으로 전환 (받은 사람만 · 만든 사람은 공유 버튼 유지)
      4) 모든 입력창에 X(지우기) 버튼
    - 생일 도미노(V1) 구조·디자인 그대로
    - 기념일 성격(생일·결혼·졸업·개업·기념일) 칩 → 기본 문구 + 편지지 상단 배지
@@ -1884,11 +1884,12 @@ async function shareOrCopy() {
   }
 }
 
-/* 하단 바 — 세운 직후엔 '🔗 만든 도미노 공유하기', 편지지가 펼쳐지면 '✨ 나도 도미노 보내기' */
+/* 하단 바 — 세운 직후엔 '🔗 만든 도미노 공유하기', 편지지가 펼쳐지면 받은 사람에게만 '✨ 나도 도미노 보내기'
+   만든 사람(justBuilt)은 테스트로 넘어뜨려 편지지가 펼쳐져도 공유 버튼을 그대로 유지한다 */
 function paintCta() {
   if (!dom.cta || !dom.ctaText) return;
-  const viral = state.phase === 'revealed';
-  const share = !viral && justBuilt;
+  const viral = state.phase === 'revealed' && !justBuilt;
+  const share = justBuilt;
   dom.cta.classList.toggle('viral', viral);
   dom.cta.classList.toggle('share', share);
   if (viral) dom.ctaText.textContent = '✨ 나도 도미노 보내기';
@@ -1993,7 +1994,7 @@ function bindUI() {
 
   dom.cta.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (state.phase === 'revealed') { openSheet({ reply: true }); return; }
+    if (state.phase === 'revealed' && !justBuilt) { openSheet({ reply: true }); return; }
     if (justBuilt) { shareOrCopy(); return; }
     openSheet();
   });
