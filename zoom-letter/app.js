@@ -830,6 +830,28 @@ dom.soundBtn.addEventListener('click', function () { setSound(!soundOn); });
 var pointers = new Map();
 var gesture = null;
 
+/* 화면을 꾹 누르면 연속 확대 — 220ms 동안 8px 넘게 움직이지 않으면 시작 */
+var HOLD_MS = 220, HOLD_MOVE = 8;
+var pressTimer = null;
+function cancelPress() {
+  if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+}
+function armPress(g) {
+  cancelPress();
+  pressTimer = setTimeout(function () {
+    pressTimer = null;
+    if (gesture !== g || pointers.size !== 1 || view.revealed || g.moved > HOLD_MOVE) return;
+    g.held = true;
+    view.holding = true;
+    canvas.classList.add('holding');
+  }, HOLD_MS);
+}
+function releaseHold() {
+  cancelPress();
+  view.holding = false;
+  canvas.classList.remove('holding');
+}
+
 function stepZoom(amount) {
   view.pt = clamp(view.pt + amount, 0, 1);
   if (view.pt > 0.995 && !view.revealed && view.p > 0.9) openLetter();
@@ -841,7 +863,7 @@ canvas.addEventListener('pointerdown', function (e) {
   if (e.isPrimary) { pointers.clear(); gesture = null; }
   try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  view.holding = false;
+  releaseHold();   /* 새 포인터가 들어오면 꾹 누르기 대기·상태를 먼저 정리 */
 
   if (pointers.size === 2) {
     var pts = Array.from(pointers.values());
@@ -851,7 +873,8 @@ canvas.addEventListener('pointerdown', function (e) {
       p0: view.pt
     };
   } else if (pointers.size === 1) {
-    gesture = { mode: 'drag', y: e.clientY, x: e.clientX, p0: view.pt, moved: 0, t0: Date.now() };
+    gesture = { mode: 'drag', y: e.clientY, x: e.clientX, p0: view.pt, moved: 0, t0: Date.now(), held: false };
+    armPress(gesture);
   }
 });
 
@@ -871,6 +894,18 @@ canvas.addEventListener('pointermove', function (e) {
     var dy = e.clientY - gesture.y;
     var dx = e.clientX - gesture.x;
     gesture.moved = Math.max(gesture.moved, Math.hypot(dx, dy));
+
+    /* 살짝이라도 위아래로 움직이면 꾹 누르기 대기를 접고 드래그로 넘긴다 */
+    if (gesture.moved > HOLD_MOVE) cancelPress();
+
+    /* 꾹 누르며 확대하던 중에 손을 움직이면 그 지점에서부터 드래그 확대로 이어 간다 */
+    if (view.holding) {
+      if (gesture.moved <= HOLD_MOVE) return;
+      view.holding = false;
+      canvas.classList.remove('holding');
+      gesture.x = e.clientX; gesture.y = e.clientY; gesture.p0 = view.pt;
+      return;
+    }
     view.pt = clamp(gesture.p0 - dy / (H * 0.75), 0, 1);
   }
 });
@@ -879,11 +914,14 @@ function endPointer(e) {
   if (!pointers.has(e.pointerId)) return;
   pointers.delete(e.pointerId);
   if (pointers.size === 0) {
-    if (gesture && gesture.mode === 'drag' && gesture.moved < 9 && Date.now() - gesture.t0 < 420) {
+    releaseHold();
+    /* 꾹 눌렀던 손은 짧은 탭으로 치지 않는다 */
+    if (gesture && gesture.mode === 'drag' && !gesture.held && gesture.moved < 9 && Date.now() - gesture.t0 < 420) {
       tap();
     }
     gesture = null;
   } else if (pointers.size === 1) {
+    releaseHold();
     var pts = Array.from(pointers.values());
     gesture = { mode: 'drag', y: pts[0].y, x: pts[0].x, p0: view.pt, moved: 99, t0: 0 };
   }
@@ -896,6 +934,9 @@ function tap() {
   if (view.p > 0.86) { openLetter(); return; }
   stepZoom(0.12);
 }
+
+/* 꾹 누를 때 iOS의 텍스트 선택·확대경 같은 팝업이 뜨지 않게 */
+canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
 canvas.addEventListener('wheel', function (e) {
   if (dom.sheet.classList.contains('on')) return;
@@ -1036,6 +1077,7 @@ function renderLetter() {
 
 function openLetter() {
   if (view.revealed) return;
+  releaseHold();
   view.revealed = true;
   view.pt = 1;
   view.flash = 1;
