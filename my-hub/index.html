@@ -297,6 +297,44 @@
   .copy.done{background:#E7F8EE;border-color:#A7E3C4;color:#047857}
   .copy:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
 
+  .more{
+    position:relative;z-index:3;flex:0 0 auto;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
+    min-height:40px;padding:8px 12px;border-radius:11px;
+    border:1.5px solid #D8DFEA;background:#F8FBFF;
+    font-family:inherit;font-size:14px;font-weight:800;color:#1D4ED8;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .more:active{transform:scale(.97)}
+  .more:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+
+  /* ── 상세 보기 모달 ── */
+  .hmod{position:fixed;inset:0;z-index:1100;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(15,23,42,.48);padding:0}
+  .hmod[hidden]{display:none}
+  .hmod-card{width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;
+    background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(15,23,42,.28)}
+  @media (min-width:720px){.hmod{align-items:center;padding:24px}.hmod-card{border-radius:20px;max-height:86vh}}
+  .hmod-head{display:flex;align-items:flex-start;gap:10px;padding:18px 18px 12px;
+    border-bottom:1px solid #EDF1F7;border-radius:20px 20px 0 0;background:#fff}
+  .hmod-head .hd{flex:1 1 auto;min-width:0}
+  .hmod-head .kk{margin:0 0 5px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#6B7A91}
+  .hmod-head h2{margin:0;font-size:21px;line-height:1.34;letter-spacing:-.02em;color:var(--ink);font-weight:800}
+  .hmod-x{flex:0 0 auto;width:44px;height:44px;border:1.5px solid #E3E9F1;border-radius:50%;
+    background:#F8FAFC;color:#475569;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer}
+  .hmod-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 18px calc(26px + env(safe-area-inset-bottom))}
+  .hsec{margin:0 0 20px}
+  .hsec:last-child{margin-bottom:0}
+  .hsec h3{margin:0 0 8px;font-size:13px;font-weight:900;letter-spacing:.08em;color:#6D28D9;text-transform:uppercase}
+  .hsec p{margin:0;font-size:17.5px;line-height:1.7;color:#2A3240}
+  .hsec ul{margin:0;padding-left:20px}
+  .hsec li{font-size:17.5px;line-height:1.7;color:#2A3240}
+  .hsec li+li{margin-top:6px}
+  .hsec .state{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+    background:#FFF7E8;border:1px solid #F5CE8C;color:#8A4B06;font-size:15px;font-weight:800}
+  .hsec .go{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:10px 16px;border-radius:12px;
+    background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);color:#fff;text-decoration:none;font-size:16px;font-weight:800}
+
   .empty{
     display:none;margin:26px 0;padding:26px 18px;text-align:center;
     border-radius:16px;border:1.5px dashed #D8E0EB;background:#fff;
@@ -562,8 +600,8 @@
         <span class="stat"><b>25</b> 페이지</span>
         <button type="button" class="stat live" data-dim="stage" data-value="active" aria-label="진행 중인 항목만 보기"><b>2</b>건 진행 중<span class="pip" aria-hidden="true"></span></button>
         <span class="stat"><b>3</b> 카테고리</span>
-        <a class="stat" href="../idea-gallery/" style="text-decoration:none;color:#1D4ED8;border-color:#BFDBFE;background:#EFF6FF;">🖼️ <b>시안 갤러리 31장</b> →</a>
-        <a class="stat" href="../idea-archive/" style="text-decoration:none;color:#92400E;border-color:#F5CE8C;background:#FFFBF2;">📝 <b>전체 아이디어 문서 58건</b> →</a>
+        <a class="stat" href="../idea-gallery/" style="text-decoration:none;color:#1D4ED8;border-color:#BFDBFE;background:#EFF6FF;">🖼️ <b>시안 갤러리 34장</b> →</a>
+        <a class="stat" href="../idea-archive/" style="text-decoration:none;color:#92400E;border-color:#F5CE8C;background:#FFFBF2;">📝 <b>전체 아이디어 문서 64건</b> →</a>
       </div>
 
       <div class="pwa-install" id="pwaInstall">
@@ -812,7 +850,7 @@
       <article class="card" data-cat="app" data-status="proto">
         <div class="badges"><span class="badge b-app">웹앱·신사업</span><span class="badge s-proto">시안·프로토타입</span></div>
         <h2>아이디어 시안 갤러리</h2>
-        <p>2026년 11월 27~29일 이미지 컷으로만 뽑아 둔 아이디어 31장. 원 궤적·감정 교차·CutChord·점·선·합체·생일·숫자·모래 나선·인사·안부·식사·기프티쇼 아홉 시리즈를 눌러 크게 봅니다.</p>
+        <p>2026년 11월 27~30일 이미지 컷으로만 뽑아 둔 아이디어 34장. 원 궤적·감정 교차·CutChord·점·선·합체·생일·숫자·나선·소용돌이·인사·안부·식사·기프티쇼 아홉 시리즈를 눌러 크게 보고, 상세 기획까지 읽습니다.</p>
         <div class="foot-row">
           <a class="open" href="../idea-gallery/" data-url="../idea-gallery/">열어보기 <span class="arrow">→</span></a>
           <button type="button" class="copy" aria-label="주소 복사">주소 복사</button>
@@ -821,7 +859,7 @@
       <article class="card" data-cat="app" data-status="archive">
         <div class="badges"><span class="badge b-app">웹앱·신사업</span><span class="badge s-archive">자료·아카이브</span></div>
         <h2>전체 아이디어 문서</h2>
-        <p>이미지 컷 없는 대화 속 아이디어까지 2026.11.18~11.29의 58건을 제목·한 줄 컨셉·출발점·상태로 정리한 문서형 아카이브. 검색·상태 필터·복사·.md 다운로드.</p>
+        <p>이미지 컷 없는 대화 속 아이디어까지 2026.11.18~11.30의 64건을 짧은 목록과 항목별 상세(컨셉·작동·구현 구조·실행 방안)로 정리한 문서형 아카이브. 검색·상태 필터·복사·.md 다운로드.</p>
         <div class="foot-row">
           <a class="open" href="../idea-archive/" data-url="../idea-archive/">열어보기 <span class="arrow">→</span></a>
           <button type="button" class="copy" aria-label="주소 복사">주소 복사</button>
@@ -877,7 +915,20 @@
       <a class="btn" href="https://www.pumss.co.kr/SP/10.do">품스로 이동 →</a>
     </div>
 
-    <p class="copyline">총 25개 페이지 · 카테고리 회사·제안 10 / 웹앱·신사업 11 / 게임·테스트 4 · 진행 중 2건 · 최종 정리 2026.11.29<br>© NCL PEOPLES · GitHub @lookbw2010</p>
+    <p class="copyline">총 25개 페이지 · 카테고리 회사·제안 10 / 웹앱·신사업 11 / 게임·테스트 4 · 진행 중 2건 · 최종 정리 2026.11.30<br>© NCL PEOPLES · GitHub @lookbw2010</p>
+  </div>
+
+  <div class="hmod" id="hmod" hidden role="dialog" aria-modal="true" aria-labelledby="hmodTitle">
+    <div class="hmod-card" role="document">
+      <div class="hmod-head">
+        <div class="hd">
+          <p class="kk" id="hmodKicker"></p>
+          <h2 id="hmodTitle"></h2>
+        </div>
+        <button type="button" class="hmod-x" id="hmodClose" aria-label="상세 보기 닫기">✕</button>
+      </div>
+      <div class="hmod-body" id="hmodBody"></div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -903,8 +954,10 @@
     </div>
   </div>
 
+  <script id="hubDetail" type="application/json">{"dblife-year-end-tax/":{"what":"DB생명 고객에게 설계사가 바로 보낼 수 있는 1분 연말정산 감각 테스트. 제안서에만 있던 내용을 실제 링크로 만든 것.","features":["7문항 선택 → 놓친 환급금·절세 포인트 요약","결과 화면에서 상담·자료 요청으로 연결","설계사가 문자·카톡으로 링크만 전달"],"stack":"단일 HTML(프론트 전용), 서버·DB 없음, GitHub Pages 배포. 응답은 저장하지 않음.","state":"사내·고객 적용 진행 중. 최근 문구·디자인 수정 반영.","todo":"응답 데이터가 필요하면 별도 폼·DB 연결 → 캠페인 리포트 → 다른 보험사 버전으로 복제."},"pumss-year-end-tax/":{"what":"품스 개인품에 붙여 고객에게 바로 보낼 수 있는 연말정산 테스트. 상단·결과 공유 링크가 각 설계사 개인품으로 돌아가게 만든 페이지.","features":["개인품별 링크 파라미터로 시작·끝 화면 연결","7문항 → 결과 요약 → 상담 연결","같은 파일을 여러 개인품에 재사용"],"stack":"단일 HTML, 로그인·DB 없이 제작. 최종 파일은 개발팀이 품스 서버에 업로드.","state":"개인품 적용 진행 중. 연결·배포 방식 조정 단계.","todo":"개인품별 링크 전수 확인 → 서버 업로드 → 반응 수치 확인 → 문항 개선."},"ncl-renewal/":{"what":"엔씨엘피플스 회사 홈페이지 리뉴얼 시안. 옛 슬라이드·텍스트 위주 사이트를 최신 구조로 다시 지은 것.","features":["6메뉴(COMPANY·PUMSS·SOLUTIONS·PORTFOLIO·NEWS·도입문의)","실제 포트폴리오 썸네일·파트너사 로고 반영","도입 문의 동선을 첫 화면에 배치"],"stack":"정적 HTML/CSS/JS, GitHub Pages. 반응형 확인 완료.","state":"1차 배포 후 사용자가 확인 중(\"잘했어. 확인해 볼게.\").","todo":"실제 도메인 이전 → CMS·문의 폼 연결 → 뉴스·포트폴리오 갱신 체계 → SEO."},"ncl-strategy/":{"what":"NCL 단기 수익화 전략 v2. 제작 대행에서 '라스트마일 영업 배포·전환 플랫폼'으로 넘어가는 90일 체질 전환안.","features":["3축: 전환 엔진 / 리드가 남는 캠페인 / 개인품 B2B2C 구독","매출 시뮬레이터와 90일 로드맵","A4 14장 PDF(`downloads/NCL_단기수익화_실행전략보고서.pdf`) 동봉"],"stack":"정적 대시보드 + PDF. 매출 수치는 모두 '제안 가정치, 부가세 별도·원가 차감 전'으로 표기.","state":"v2 배포 완료. v1은 사용자 지적으로 폐기.","todo":"고객사 1곳 파일럿 → 캠페인 1건 실제 매출 확인 → 가정치 보정."},"insure-daily/":{"what":"보험 전문 일간지 형식의 뉴스 사이트 시제품 '인슈어데일리'. 기존 보험 전문지와 겹치지 않는 이름으로 확정.","features":["7대 메뉴 + 3단 에디토리얼 히어로, 기사 24편","리더 뷰·다크모드·검색·구독 모달","전용 SVG 로고"],"stack":"정적 HTML + 기사 데이터, GitHub Pages.","state":"시안 라이브. 실제 운영 체계는 미정.","todo":"콘텐츠 공급 구조(기자·제휴) 확정 → 광고·스폰서십 지면 → 정식 오픈."},"db-life-demo/":{"what":"DB생명 '백년친구' 리뉴얼 제안용 인터랙티브 데모. 본사 자료를 전 직원·FP 개인 채널에 자동 탑재해 활용률·고객 클릭·상담 DB로 회수하는 라스트마일 배포 엔진.","features":["자료 배포 → 개인 채널 탑재 흐름 시연","고객 클릭·상담 DB 회수 구조","눌러 보는 인터랙티브 데모"],"stack":"정적 HTML/CSS/JS. 실제 연동은 품스 개인품 인프라가 전제.","state":"데모 라이브. 실제 파일럿 계약 전.","todo":"파일럿 범위 확정(4주) → 본사 심의 프로세스 반영 → 지표 정의."},"db-personal-pum/":{"what":"DB생명 백년프로필 개인품 목업. 본사 추천 콘텐츠는 심의 고정, 설계사 개인 영역은 직접 세팅하는 구조 시안.","features":["프로필·전자명함·유튜브·배너·링크 세팅","본사 자료 자동 공급·심의 고정","상담 DB·부수익 엔진 구조"],"stack":"정적 목업. 실제 서비스는 품스 개인품(`/SP/{번호}.do`) 구조 사용.","state":"목업 라이브, 4주 파일럿 데모로 제안.","todo":"개인품 실제 구조와 대조 → DB생명 협의 → 파일럿 적용."},"waffle-meeting/":{"what":"와플 가게 마케팅 브리프. 매장 QR 허브와 점주별 개인품 확장 모델을 정리한 11/24 미팅 참고 자료.","features":["매장 QR 허브 구조","점주별 개인품 확장 모델","링크인바이오 대비 차별점·실전 마케팅 4가지"],"stack":"정적 HTML 자료. 실행 시스템은 별도.","state":"자료 전달 완료. 미팅 후속 결정 대기.","todo":"미팅 결과 반영 → QR 허브 시범 매장 1곳 → 개인품 확장 견적."},"word-logos/":{"what":"보험·안심·동행을 뜻하는 영단어 20종을 SVG 패스로 직접 깎은 벡터 로고 카탈로그.","features":["20종 로고(COVER·SHIELD·SAFE … ALWAYS)","색상 변경·에코백·텀블러 인쇄 미리보기","SVG·PNG 다운로드"],"stack":"순수 SVG + CSS. AI 이미지 아님(인쇄 크기에서도 깨지지 않음). `work/word-logos-src/`에서 단어 추가 가능.","state":"라이브. 판촉물 사업과 연결 가능.","todo":"단어 추가 → 업종별 세트 → 인쇄·판촉물 주문 연결."},"pumss/":{"what":"내 개인품을 앱처럼 바로 여는 전용 화면. 새 개인품 만들기·로그인·품스 앱 연동이 필요할 때 공식 창으로 연결한다.","features":["PWA 설치(바탕화면 아이콘)","개인품 iframe 표시","공식 창에서 열기 우회 버튼"],"stack":"정적 래퍼 + manifest + service worker. 다른 도메인 iframe이라 세션 쿠키가 전달되지 않아 로그인·신규 생성은 공식 창으로 이동.","state":"운영 중. 아이폰 아이콘 캐시는 `?v=` 버스팅으로 해결.","todo":"전체 사용자용은 `pumss.co.kr` 도메인에 직접 적용하는 것이 정석 — 개발팀 협의 필요."},"orbit-card/":{"what":"'우리의 인연 궤적' — 이름이나 숫자 두 개로 두 사람의 황금 궤적을 그려 카드로 만드는 웹앱.","features":["이름·숫자 모두 입력 가능(해시로 고유 궤적)","바퀴 카운트·만남 섬광 연출","9:16 카드 저장·링크 공유"],"stack":"단일 HTML + Canvas 2D, 서버·DB 없음. 값은 URL 파라미터로만 전달.","state":"라이브. 만남 연출·카운트 문구 수정까지 반영.","todo":"카톡 공유 미리보기 이미지 → 기념일·테마 모드 → 이벤트용 버전."},"bignumber-world-v2/":{"what":"빅넘버월드 V2 '크로스오버 아레나'. 숫자 오타쿠 서비스를 게임 모드·덕후 팩으로 확장한 버전.","features":["오늘의 크로스오버·덕후 월드 8팩·3장 줄세우기·하트 3개 연승전","숫자 직관 유형 카드","B2B 제휴관·화이트라벨 URL(`?brand=`) 대응"],"stack":"정적 HTML + JSON 팩(`data/packs/*.json`), 모드 레지스트리·어댑터(static↔Sheets/REST). 팩 추가 시 코드 수정 0.","state":"라이브. 8팩 142문제 + 브랜드 11문제.","todo":"사용자 플레이 피드백 반영 → 구글 시트 어댑터 전환 → 실제 제휴 계약."},"bignumber-world/":{"what":"빅넘버월드 V1 '숫자 오타쿠 배틀'. 사칙연산·역사 연도·영화 기록·브랜드 수치를 섞어 가장 큰 값을 고르는 첫 버전.","features":["오늘의 큰 수 10문제·덕후 월드 5팩·60초 타임어택","신라면 가상 제휴관·고객사 표준 출제 시트","제휴 문의 접수(localStorage 데모)"],"stack":"정적 HTML + JSON. V2와 코드·데이터 분리.","state":"라이브. V2로 이어지기 전 기록으로 보존.","todo":"유지(변경 없음). 필요 시 V2로 통합 안내."},"kinlo/":{"what":"킨로(Kinlo) — 5060 글로벌 클린 SNS. 매일 사진 한 장과 정직한 한 줄을 남기는 서비스.","features":["한국어·English·日本語","3단 글자 크기","걷기·요리·가꾸기·쓰기 주제의 클린 피드"],"stack":"정적 프로토타입(HTML/CSS/JS), localStorage. 실제 서비스는 계정·스토리지·피드 DB 필요.","state":"1차 배포 후 순백+코발트 스위스 매거진 톤으로 리디자인.","todo":"계정·피드 서버 → 사진 업로드 최적화 → 초대 기반 성장."},"typopop/":{"what":"TypoPop — 문장 하나를 넣으면 핵심 단어가 살아 움직이는 1초 모션 타이포 카드.","features":["14종 모션(우산·크리스마스·해돋이·축하 등)","말로 입력·링크 공유","속도·이동 폭 템포 통일"],"stack":"정적 HTML + CSS/SVG 애니메이션. AI 백엔드 없음 → 미리 만든 단어만 변형된다는 한계.","state":"라이브. 모션 속도 2차 보정 완료.","todo":"단어 확장 → 브랜드 로고 변형 모션 → B2B 템플릿화."},"spin-letter/":{"what":"별빛 편지 — 화면을 돌려 각도를 맞추면 점 구름이 형상이 되고 비밀 메시지가 열리는 3D 편지.","features":["3D 점 구름 형상 5종","말로 입력·공유 URL(`?t=&m=`)","Web Audio 사운드"],"stack":"Three.js + 정적 배포. 메시지는 URL 파라미터로만 전달.","state":"라이브(v6까지 개선).","todo":"계절 모양 → 배경 음악 선택 → 이벤트용 템플릿."},"domino-letter/":{"what":"오늘의 한 줄 — 3D 글자 블록 탑이 무너지며 한 줄이 완성되는 편지.","features":["랜덤 셔플된 글자 블록 탑","누르면 물리로 무너져 한 줄 정렬","숨겨 둔 문구·편지 공개, 링크 공유"],"stack":"Three.js(WebGL) PBR 큐브·바닥 반사·파티클. 2D로 잘못 제작해 중단 후 3D로 재구축.","state":"라이브. 시안 대비 입체감·질감을 다시 맞춰 재배포.","todo":"문구 프리셋 확장 → 소리·진동 → 행사 대형 화면 모드."},"spin-flip/":{"what":"겉과 속 — 정면과 측면에서 다른 형상이 보이는 90도 착시 카드.","features":["정면 와인잔 → 90도 회전 시 문구","같은 파티클 엔진 재사용","두 얼굴 전환 연출"],"stack":"Three.js 점 구름. 정면 형상 일부가 납작해 보이는 보정 과제가 남음.","state":"라이브.","todo":"정면 좌표 보정 → 문구 커스텀 → 카드 저장."},"smart-wedding-card/":{"what":"혁신형 모바일 청첩장. 가상 신랑·신부로 만든 샘플(이도현 ♥ 한서윤, 12/12 더 채플 앳 청담).","features":["스토리·당일 퀵패스·큰 글씨 3모드","퀴즈·투표·RSVP·계좌 복사·방명록·감사장","BGM·`.ics` 일정 저장"],"stack":"단일 HTML + localStorage, Web Audio. 서버 없음.","state":"라이브(샘플).","todo":"실제 커플 입력 화면 → RSVP 저장 백엔드 → 사진 갤러리."},"idea-gallery/":{"what":"아이디어 시안 갤러리 — 이미지 컷으로만 뽑아 둔 시안을 시리즈별로 모아 크게 보는 페이지.","features":["시리즈 필터·라이트박스 확대·이전/다음·스와이프","시안별 상세 캡션(기획·작동·구현·다음 작업)","간편 비밀번호 잠금·noindex"],"stack":"정적 HTML + 이미지 자산(thumb/view 2단). 라이트박스는 순수 JS.","state":"34장으로 갱신(소용돌이 3장 추가).","todo":"새 시안이 나올 때마다 캡션과 함께 추가 → 프로젝트화되면 허브로 이동."},"idea-archive/":{"what":"전체 아이디어 문서 — 이미지가 없는 대화 속 아이디어까지 날짜별로 정리한 기록 아카이브.","features":["64건 목록 + 상태 필터·검색","항목 클릭 시 상세(컨셉·작동·구현·실행·수익화·비고·연결 이미지)","보이는 목록 복사·`.md` 다운로드"],"stack":"정적 HTML + JSON 데이터. 데이터는 스크립트로 md와 함께 생성해 화면과 문서가 어긋나지 않게 관리.","state":"64건으로 갱신(11-30 소용돌이 3·마라도 3 추가).","todo":"새 아이디어가 나올 때마다 상세까지 함께 기록 → 월 단위로 정리."},"big-number/":{"what":"오늘의 큰 수 찾기 — 흩어진 숫자 중 가장 큰 수를 찾는 시니어용 두뇌 게임.","features":["10문제·5단계","계산 없이 '찾기'만","큰 숫자·큰 터치 영역"],"stack":"정적 HTML + JS. 문제는 실행 시 생성, 서버 없음.","state":"라이브. 80세 사용자 피드백 반영.","todo":"난이도 조절 → 일일 갱신 → 가족용 묶음."},"same-picture/":{"what":"오늘의 같은 그림 찾기 — 같은 그림 두 장을 차례로 눌러 짝을 맞히는 기억력 게임.","features":["5단계(4→6→8→12→16장, 총 23쌍)","계산 없이 누구나","2~3분 플레이"],"stack":"정적 HTML + JS, 이미지 스프라이트.","state":"라이브. 1단계에서 5단계로 확장.","todo":"일일 갱신 → 소리·진동 → 가족 대결."},"spot-difference/":{"what":"오늘의 틀린 그림 찾기 — 위아래 두 그림에서 다른 곳을 찾는 관찰력 게임.","features":["5단계·18군데","봄날 거실부터 한강 소풍·한옥 찻상·전통시장·바닷가 등대까지","5분 플레이"],"stack":"정적 HTML + 이미지 두 장 + 좌표 데이터.","state":"라이브. 5단계로 확장.","todo":"테마 추가 → 힌트 → 일일 문제."},"year-end-tax/":{"what":"《13월의 월급, 나는 받을까 토할까?》 1분 연말정산 자가진단. 이후 품스·DB생명 전용 버전의 원형.","features":["7문항 선택 → 환급금·절세 포인트","공유·상담 연결","개인정보 입력 없음"],"stack":"단일 HTML, 서버·DB 없음.","state":"라이브. 허브 기본 버전으로 유지.","todo":"문항·문구 개선 → 12월 시즌 링크 운영 → 파생 버전 관리."}}</script>
   <script>
   (function () {
+    var HD = JSON.parse(document.getElementById('hubDetail').textContent);
     /* ── 필터(카테고리 × 진행 단계 교차) · 검색 ── */
     var grid = document.getElementById('grid');
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
@@ -1135,6 +1188,90 @@
         refreshSelection();
       });
       card.appendChild(btn);
+
+      /* 카드별 상세 보기 — 바로 열기 전에 프로젝트·기능·상태·남은 과제를 읽는다 */
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'more';
+      more.textContent = '상세 보기';
+      more.setAttribute('aria-label', titleOf(card) + ' 상세 보기');
+      more.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openDetail(card);
+      });
+      var foot = card.querySelector('.foot-row');
+      var cp = card.querySelector('.copy');
+      if (foot) foot.insertBefore(more, cp);
+    });
+
+    /* ── 상세 보기 모달 ── */
+    var hmod = document.getElementById('hmod');
+    var hmodBody = document.getElementById('hmodBody');
+    var hmodTitle = document.getElementById('hmodTitle');
+    var hmodKicker = document.getElementById('hmodKicker');
+    var hmodClose = document.getElementById('hmodClose');
+    var hLastFocus = null;
+
+    function mk(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function hsec(title, content) {
+      var w = mk('div', 'hsec');
+      w.appendChild(mk('h3', null, title));
+      w.appendChild(content);
+      return w;
+    }
+    function ulOf(v) {
+      var ul = mk('ul');
+      (Array.isArray(v) ? v : [v || '']).forEach(function (t) {
+        if (t) ul.appendChild(mk('li', null, t));
+      });
+      return ul;
+    }
+    function openDetail(card) {
+      var p = pathOf(card);
+      var d = HD[p];
+      hmodTitle.textContent = titleOf(card);
+      hmodKicker.textContent = catOf(card) + ' · ' + statusOf(card);
+      hmodBody.innerHTML = '';
+      if (!d) {
+        hmodBody.appendChild(hsec('안내', mk('p', null, '이 산출물의 상세 설명은 정리 중입니다.')));
+      } else {
+        hmodBody.appendChild(hsec('무슨 프로젝트인가', mk('p', null, d.what)));
+        hmodBody.appendChild(hsec('핵심 기능', ulOf(d.features)));
+        hmodBody.appendChild(hsec('구현 · 개발 구조', ulOf(d.stack)));
+        var st = mk('div');
+        st.appendChild(mk('span', 'state', d.state));
+        hmodBody.appendChild(hsec('현재 상태', st));
+        hmodBody.appendChild(hsec('남은 과제 · 다음 작업', ulOf(d.todo)));
+        var go = mk('a', 'go', '지금 열어 보기 →');
+        go.href = urlOf(card);
+        go.target = '_blank';
+        go.rel = 'noopener';
+        var box = mk('div');
+        box.appendChild(go);
+        hmodBody.appendChild(hsec('바로 열기', box));
+      }
+      hLastFocus = document.activeElement;
+      hmod.hidden = false;
+      document.body.style.overflow = 'hidden';
+      hmodBody.scrollTop = 0;
+      try { hmodClose.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function closeDetail() {
+      if (hmod.hidden) return;
+      hmod.hidden = true;
+      document.body.style.overflow = '';
+      if (hLastFocus && hLastFocus.focus) hLastFocus.focus({ preventScroll: true });
+    }
+    hmodClose.addEventListener('click', closeDetail);
+    hmod.addEventListener('click', function (e) { if (e.target === hmod) closeDetail(); });
+    document.addEventListener('keydown', function (e) {
+      if (!hmod.hidden && e.key === 'Escape') closeDetail();
     });
 
     /* 토스트 */
@@ -1422,6 +1559,13 @@
       shareText: function () { var cur = currentList(); return buildShareText(cur.list); },
       csv: function () { var cur = currentList(); return buildCsv(cur.list); },
       csvName: function () { return 'lookbw-산출물목록-' + todayStamp().compact + '.csv'; }
+    };
+    window.HubDetail = {
+      open: function (i) { openDetail(cards[i == null ? 0 : i]); },
+      close: closeDetail,
+      isOpen: function () { return !hmod.hidden; },
+      text: function () { return hmodBody.textContent; },
+      titles: function () { return cards.map(function (c) { return titleOf(c) + '|' + (HD[pathOf(c)] ? 'ok' : 'MISSING'); }); }
     };
     window.HubFilter = {
       set: function (dim, value) { setFilter(dim, value); },

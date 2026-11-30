@@ -9,11 +9,11 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FCFAF6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171A1F'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2' fill='none' stroke='%23E8C583' stroke-width='2'/%3E%3Ccircle cx='13' cy='15' r='2' fill='%23E8C583'/%3E%3Cpath d='M8 22l6-5 4 3 6-6' stroke='%23E8C583' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-<title>아이디어 시안 갤러리 | 2026.11.27~29 시안 31장</title>
-<meta name="description" content="2026년 11월 27~29일 이미지 시안으로만 뽑아 둔 게임·웹앱·서비스 아이디어 컷 31장. 생일·숫자 7, 모래 나선 2, 인사·안부 2, 식사·기프티쇼 3, 원 궤적 2, 감정 교차 3, CutChord 6, 점·선 3, 합체 3을 눌러 크게 봅니다.">
+<title>아이디어 시안 갤러리 | 2026.11.27~30 시안 34장</title>
+<meta name="description" content="2026년 11월 27~30일 이미지 시안으로만 뽑아 둔 게임·웹앱·서비스 아이디어 컷 34장. 카드를 누르면 크게 보기와 함께 핵심 기획·작동 방식·구현 구조·다음 작업이 함께 열립니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="아이디어 시안 갤러리 — 2026.11.27~29 시안 31장">
-<meta property="og:description" content="생일·숫자 7 · 모래 나선 2 · 인사·안부 2 · 식사·기프티쇼 3 · 원 궤적 2 · 감정 교차 3 · CutChord 6 · 점·선 3 · 합체 3. 카드를 누르면 원본 크기로 열립니다.">
+<meta property="og:title" content="아이디어 시안 갤러리 — 2026.11.27~30 시안 34장">
+<meta property="og:description" content="생일·숫자 7 · 나선·소용돌이 5 · 인사·안부 2 · 식사·기프티쇼 3 · 원 궤적 2 · 감정 교차 3 · CutChord 6 · 점·선 3 · 합체 3. 카드를 누르면 원본 크기와 상세 기획이 함께 열립니다.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
@@ -257,15 +257,24 @@
   .lb-nav:disabled{opacity:.28;cursor:default}
   .lb-nav:focus-visible,.lb-x:focus-visible{outline:3px solid #E6C583;outline-offset:2px}
   .lb-cap{
-    flex:0 0 auto;padding:14px 18px calc(18px + env(safe-area-inset-bottom));
+    flex:0 0 auto;max-height:52vh;overflow:auto;-webkit-overflow-scrolling:touch;
+    padding:14px 18px calc(18px + env(safe-area-inset-bottom));
     text-align:center;
   }
+  .lb-more{margin:13px auto 0;max-width:580px;text-align:left;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+  .lb-more .mrow{margin:0 0 11px}
+  .lb-more .mrow:last-child{margin-bottom:0}
+  .lb-more b{display:block;margin:0 0 3px;font-size:12.5px;font-weight:800;letter-spacing:.09em;color:#B9A57F;text-transform:uppercase}
+  .lb-more p{margin:0;font-size:16.5px;line-height:1.66;color:#DDE1E7}
+  .lb-more ol,.lb-more ul{margin:0;padding-left:19px}
+  .lb-more li{font-size:16.5px;line-height:1.66;color:#DDE1E7}
+  .lb-more li+li{margin-top:5px}
   .lb-cap .cno{
     margin:0 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.12em;
     color:#B9A57F;text-transform:uppercase;
   }
   .lb-cap h3{margin:0 0 5px;font-size:20px;line-height:1.4;font-weight:800;color:#FFFDF8;letter-spacing:-.02em}
-  .lb-cap p.d{margin:0 auto;max-width:560px;font-size:15px;line-height:1.6;color:#C3C7CF}
+  .lb-cap p.d{margin:0 auto;max-width:560px;font-size:16.5px;line-height:1.62;color:#CFD3DB}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -354,32 +363,32 @@
   <div class="topbar"><a class="back" href="../my-hub/"><span class="arw" aria-hidden="true">←</span> 산출물 허브로</a><button type="button" class="lockbtn" data-lock>🔒 잠금</button></div>
 
   <header>
-    <p class="kicker">Idea Gallery · 2026.11.27 — 11.29</p>
+    <p class="kicker">Idea Gallery · 2026.11.27 — 11.30</p>
     <h1>아이디어 <em>시안 갤러리</em></h1>
-    <p class="lead">2026년 11월 27~29일 <b>이미지 컷으로만</b> 뽑아 둔 게임·웹앱·서비스 아이디어 31장입니다. 만든 것과 접은 것을 함께 두었고, 카드나 이미지를 누르면 원본 크기로 열립니다. 대화 속 아이디어까지 정리한 목록은 <a href="../idea-archive/" style="color:#1D4ED8;font-weight:800;text-decoration:none">📝 전체 아이디어 문서 →</a></p>
+    <p class="lead">2026년 11월 27~30일 <b>이미지 컷으로만</b> 뽑아 둔 게임·웹앱·서비스 아이디어 34장입니다. 만든 것과 접은 것을 함께 두었고, 카드나 이미지를 누르면 원본 크기와 함께 <b>핵심 기획 · 작동 방식 · 구현 구조 · 다음 작업</b>이 열립니다. 대화 속 아이디어까지 정리한 목록은 <a href="../idea-archive/" style="color:#1D4ED8;font-weight:800;text-decoration:none">📝 전체 아이디어 문서 →</a></p>
     <div class="facts">
-      <span><i aria-hidden="true"></i>시안 <b>31</b>장</span>
+      <span><i aria-hidden="true"></i>시안 <b>34</b>장</span>
       <span><i aria-hidden="true"></i>시리즈 <b>9</b>개</span>
-      <span><i aria-hidden="true"></i>제작 <b>2026.11.27~29</b></span>
+      <span><i aria-hidden="true"></i>제작 <b>2026.11.27~30</b></span>
     </div>
   </header>
 
   <nav class="rail" aria-label="시리즈 필터">
     <div class="chips" role="group" aria-label="시리즈">
-      <button type="button" data-series="all" aria-pressed="true">전체 <span class="n">31</span></button>
+      <button type="button" data-series="all" aria-pressed="true">전체 <span class="n">34</span></button>
       <button type="button" data-series="pi" aria-pressed="false"><i class="cp" aria-hidden="true"></i>원 궤적 <span class="n">2</span></button>
       <button type="button" data-series="cinema" aria-pressed="false"><i class="cp" aria-hidden="true"></i>감정 교차 <span class="n">3</span></button>
       <button type="button" data-series="scene" aria-pressed="false"><i class="cp" aria-hidden="true"></i>CutChord <span class="n">6</span></button>
       <button type="button" data-series="dotmap" aria-pressed="false"><i class="cp" aria-hidden="true"></i>점·선 <span class="n">3</span></button>
       <button type="button" data-series="merge" aria-pressed="false"><i class="cp" aria-hidden="true"></i>합체 <span class="n">3</span></button>
       <button type="button" data-series="bday" aria-pressed="false"><i class="cp" aria-hidden="true"></i>생일·숫자 <span class="n">7</span></button>
-      <button type="button" data-series="spiral" aria-pressed="false"><i class="cp" aria-hidden="true"></i>모래 나선 <span class="n">2</span></button>
+      <button type="button" data-series="spiral" aria-pressed="false"><i class="cp" aria-hidden="true"></i>나선·소용돌이 <span class="n">5</span></button>
       <button type="button" data-series="hello" aria-pressed="false"><i class="cp" aria-hidden="true"></i>인사·안부 <span class="n">2</span></button>
       <button type="button" data-series="meal" aria-pressed="false"><i class="cp" aria-hidden="true"></i>식사·기프티쇼 <span class="n">3</span></button>
     </div>
   </nav>
 
-  <p class="result" id="result" aria-live="polite">전체 <b>31</b>장 <span class="hint">· 이미지를 누르면 크게 볼 수 있어요</span></p>
+  <p class="result" id="result" aria-live="polite">전체 <b>34</b>장 <span class="hint">· 이미지를 누르면 크게 볼 수 있어요</span></p>
 
   <main class="grid" id="grid">
 
@@ -482,7 +491,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">08</span><i class="sg spiral" aria-hidden="true"></i><span class="cat">모래 나선</span></div>
+        <div class="meta"><span class="no">08</span><i class="sg spiral" aria-hidden="true"></i><span class="cat">나선·소용돌이</span></div>
         <h2>고민 블랙홀 · 날려버리기</h2>
         <p>오늘의 실수와 후회를 적어 금빛 나선으로 빨아들이는 '날려버리기' 화면.</p>
         <div class="stamp"><span>2026.11.27 · 시안</span><button type="button" class="big" data-full="assets/view/spiral-trash-bright-1.jpg" data-title="고민 블랙홀 · 날려버리기" data-desc="오늘의 실수와 후회를 적어 금빛 나선으로 빨아들이는 '날려버리기' 화면." data-alt="고민 블랙홀 날려버리기 시안">크게 보기 →</button></div>
@@ -495,10 +504,49 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">09</span><i class="sg spiral" aria-hidden="true"></i><span class="cat">모래 나선</span></div>
+        <div class="meta"><span class="no">09</span><i class="sg spiral" aria-hidden="true"></i><span class="cat">나선·소용돌이</span></div>
         <h2>황금 각인 · 보관함</h2>
         <p>같은 입력을 반대로 돌려 '오늘 가족이랑 웃었던 점심 시간'을 황금 카드로 새기고, 이미지·링크·보관함에 남깁니다.</p>
         <div class="stamp"><span>2026.11.27 · 시안</span><button type="button" class="big" data-full="assets/view/spiral-keep-bright-2.jpg" data-title="황금 각인 · 보관함" data-desc="같은 입력을 반대로 돌려 '오늘 가족이랑 웃었던 점심 시간'을 황금 카드로 새기고, 이미지·링크·보관함에 남깁니다." data-alt="황금 각인 보관함 시안">크게 보기 →</button></div>
+      </div>
+    </article>
+
+    <article class="card" data-series="spiral">
+      <button type="button" class="shot" data-full="assets/view/spiral-idea-1-calendar.jpg" data-title="나의 소용돌이 달력" data-desc="1일부터 65일까지 나선 위에 하루씩 찍는 달력. 지나온 날이 대각선으로 이어져 숨어 있던 '황금 대각선'이 드러납니다." data-alt="1~65가 나선으로 놓인 달력에서 황금색으로 이어진 대각선 날짜들과 '오늘의 하루 찍기' 버튼 시안">
+        <img src="assets/thumb/spiral-idea-1-calendar.jpg" alt="1~65가 나선으로 놓인 달력에서 황금색으로 이어진 대각선 날짜들과 '오늘의 하루 찍기' 버튼" width="720" height="1080" loading="lazy" decoding="async">
+        <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
+      </button>
+      <div class="body">
+        <div class="meta"><span class="no">10</span><i class="sg spiral" aria-hidden="true"></i><span class="cat">나선·소용돌이</span></div>
+        <h2>나의 소용돌이 달력</h2>
+        <p>나선 위 65일 달력 — 하루를 찍으면 칸이 차고, 같은 대각선의 날들이 자동으로 이어집니다.</p>
+        <div class="stamp"><span>2026.11.30 · 시안</span><button type="button" class="big" data-full="assets/view/spiral-idea-1-calendar.jpg" data-title="나의 소용돌이 달력" data-desc="1일부터 65일까지 나선 위에 하루씩 찍는 달력. 지나온 날이 대각선으로 이어져 숨어 있던 '황금 대각선'이 드러납니다." data-alt="1~65가 나선으로 놓인 달력에서 황금색으로 이어진 대각선 날짜들과 '오늘의 하루 찍기' 버튼 시안">크게 보기 →</button></div>
+      </div>
+    </article>
+
+    <article class="card" data-series="spiral">
+      <button type="button" class="shot" data-full="assets/view/spiral-idea-2-bingo.jpg" data-title="나선 직관 빙고" data-desc="나선 순서로 흩어진 숫자 판에서 '다음 숫자'를 찾아 누르는 순간 판정 게임. 연승과 남은 시간이 함께 흐릅니다." data-alt="나선 순서로 배치된 1~65 숫자 판과 초록·파랑으로 표시된 정답 칸, 타이머와 연승 표시 시안">
+        <img src="assets/thumb/spiral-idea-2-bingo.jpg" alt="나선 순서로 배치된 1~65 숫자 판과 초록·파랑으로 표시된 정답 칸, 타이머와 연승 표시" width="720" height="1080" loading="lazy" decoding="async">
+        <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
+      </button>
+      <div class="body">
+        <div class="meta"><span class="no">11</span><i class="sg spiral" aria-hidden="true"></i><span class="cat">나선·소용돌이</span></div>
+        <h2>나선 직관 빙고</h2>
+        <p>나선 순서로 깔린 판에서 다음 숫자를 찾아 누르는 60초 직관 게임.</p>
+        <div class="stamp"><span>2026.11.30 · 시안</span><button type="button" class="big" data-full="assets/view/spiral-idea-2-bingo.jpg" data-title="나선 직관 빙고" data-desc="나선 순서로 흩어진 숫자 판에서 '다음 숫자'를 찾아 누르는 순간 판정 게임. 연승과 남은 시간이 함께 흐릅니다." data-alt="나선 순서로 배치된 1~65 숫자 판과 초록·파랑으로 표시된 정답 칸, 타이머와 연승 표시 시안">크게 보기 →</button></div>
+      </div>
+    </article>
+
+    <article class="card" data-series="spiral">
+      <button type="button" class="shot" data-full="assets/view/spiral-idea-3-match.jpg" data-title="우연의 대각선 매칭" data-desc="지금 접속한 사람들이 나선 판의 빈칸을 채우고, 같은 대각선에 놓인 5명이 자동으로 연결되는 우연 매칭." data-alt="사람 이름들이 채워진 나선 판에서 다섯 칸이 황금색으로 이어지고 '대각선 완성' 안내가 뜬 화면 시안">
+        <img src="assets/thumb/spiral-idea-3-match.jpg" alt="사람 이름들이 채워진 나선 판에서 다섯 칸이 황금색으로 이어지고 '대각선 완성' 안내가 뜬 화면" width="720" height="1599" loading="lazy" decoding="async">
+        <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
+      </button>
+      <div class="body">
+        <div class="meta"><span class="no">12</span><i class="sg spiral" aria-hidden="true"></i><span class="cat">나선·소용돌이</span></div>
+        <h2>우연의 대각선 매칭</h2>
+        <p>같은 대각선에 걸린 5명이 자동으로 연결되는 실시간 우연 매칭.</p>
+        <div class="stamp"><span>2026.11.30 · 시안</span><button type="button" class="big" data-full="assets/view/spiral-idea-3-match.jpg" data-title="우연의 대각선 매칭" data-desc="지금 접속한 사람들이 나선 판의 빈칸을 채우고, 같은 대각선에 놓인 5명이 자동으로 연결되는 우연 매칭." data-alt="사람 이름들이 채워진 나선 판에서 다섯 칸이 황금색으로 이어지고 '대각선 완성' 안내가 뜬 화면 시안">크게 보기 →</button></div>
       </div>
     </article>
 
@@ -509,7 +557,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">10</span><i class="sg hello" aria-hidden="true"></i><span class="cat">인사·안부</span></div>
+        <div class="meta"><span class="no">13</span><i class="sg hello" aria-hidden="true"></i><span class="cat">인사·안부</span></div>
         <h2>무한 줌인 편지</h2>
         <p>검은 화면의 점 하나를 끝없이 확대하다 보면 등불 정원 한가운데 'FOR YOU' 카드가 나옵니다.</p>
         <div class="stamp"><span>2026.11.27 · 시안</span><button type="button" class="big" data-full="assets/view/idea-2-zoom.jpg" data-title="무한 줌인 편지" data-desc="검은 화면의 점 하나를 끝없이 확대하다 보면 등불 정원 한가운데 'FOR YOU' 카드가 나옵니다." data-alt="무한 줌인 편지 시안">크게 보기 →</button></div>
@@ -522,7 +570,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">11</span><i class="sg hello" aria-hidden="true"></i><span class="cat">인사·안부</span></div>
+        <div class="meta"><span class="no">14</span><i class="sg hello" aria-hidden="true"></i><span class="cat">인사·안부</span></div>
         <h2>눕혀야 읽히는 착시 편지</h2>
         <p>세로 줄무늬만 보이다가 폰을 뒤로 눕히면 'MISS YOU'가 떠오르는 착시 안부 카드.</p>
         <div class="stamp"><span>2026.11.27 · 시안</span><button type="button" class="big" data-full="assets/view/idea-3-anamorph.jpg" data-title="눕혀야 읽히는 착시 편지" data-desc="세로 줄무늬만 보이다가 폰을 뒤로 눕히면 'MISS YOU'가 떠오르는 착시 안부 카드." data-alt="눕혀야 읽히는 착시 편지 시안">크게 보기 →</button></div>
@@ -536,7 +584,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">12</span><i class="sg meal" aria-hidden="true"></i><span class="cat">식사·기프티쇼</span></div>
+        <div class="meta"><span class="no">15</span><i class="sg meal" aria-hidden="true"></i><span class="cat">식사·기프티쇼</span></div>
         <h2>직접 끓여 여는 체험형 식사 초대장</h2>
         <p>불판 위 고기를 세 번 뒤집어야 약속 장소가 열리는 초대장. 다 익히면 '노릇하게 익혀서 약속 열기'.</p>
         <div class="stamp"><span>2026.11.27 · 시안</span><button type="button" class="big" data-full="assets/view/interactive-meal-invite-ui.jpg" data-title="직접 끓여 여는 체험형 식사 초대장" data-desc="불판 위 고기를 세 번 뒤집어야 약속 장소가 열리는 초대장. 다 익히면 '노릇하게 익혀서 약속 열기'." data-alt="체험형 식사 초대장 시안">크게 보기 →</button></div>
@@ -549,7 +597,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">13</span><i class="sg meal" aria-hidden="true"></i><span class="cat">식사·기프티쇼</span></div>
+        <div class="meta"><span class="no">16</span><i class="sg meal" aria-hidden="true"></i><span class="cat">식사·기프티쇼</span></div>
         <h2>초대장 지도 연동 2안 비교</h2>
         <p>지도 앱으로 넘기는 1안과 화면 안 미니 지도로 끝내는 2안을 나란히 놓고 비교한 컷.</p>
         <div class="stamp"><span>2026.11.27 · 시안</span><button type="button" class="big" data-full="assets/view/meal-invite-map-compare.jpg" data-title="초대장 지도 연동 2안 비교" data-desc="지도 앱으로 넘기는 1안과 화면 안 미니 지도로 끝내는 2안을 나란히 놓고 비교한 컷." data-alt="초대장 지도 연동 2안 비교 시안">크게 보기 →</button></div>
@@ -562,7 +610,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">14</span><i class="sg meal" aria-hidden="true"></i><span class="cat">식사·기프티쇼</span></div>
+        <div class="meta"><span class="no">17</span><i class="sg meal" aria-hidden="true"></i><span class="cat">식사·기프티쇼</span></div>
         <h2>기프티쇼 API 연계 체험형 쿠폰</h2>
         <p>알림톡 → 3단계 체험 → KT알파 기프티쇼 MMS 쿠폰 발송까지, 품스 결제 구조에 얹는 흐름도.</p>
         <div class="stamp"><span>2026.11.27 · 시안</span><button type="button" class="big" data-full="assets/view/giftishow-flow-overview.jpg" data-title="기프티쇼 API 연계 체험형 쿠폰" data-desc="알림톡 → 3단계 체험 → KT알파 기프티쇼 MMS 쿠폰 발송까지, 품스 결제 구조에 얹는 흐름도." data-alt="기프티쇼 API 연계 체험형 쿠폰 흐름도">크게 보기 →</button></div>
@@ -576,7 +624,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">15</span><i class="sg pi" aria-hidden="true"></i><span class="cat">원 궤적</span></div>
+        <div class="meta"><span class="no">18</span><i class="sg pi" aria-hidden="true"></i><span class="cat">원 궤적</span></div>
         <h2>0.1초 엇갈림 잡기 '3.14'</h2>
         <p>원 위를 도는 두 점이 가장 가까워지는 0.1초를 터치해 만나게 하는 원버튼 게임. 실패할수록 궤적이 쌓여 만다라가 된다.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/pi-idea-2-timing.jpg" data-title="0.1초 엇갈림 잡기 '3.14'" data-desc="원 위를 도는 두 점이 가장 가까워지는 0.1초를 터치해 만나게 하는 원버튼 게임. 실패할수록 궤적이 쌓여 만다라가 된다." data-alt="0.1초 엇갈림 잡기 '3.14' 시안">크게 보기 →</button></div>
@@ -589,7 +637,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">16</span><i class="sg pi" aria-hidden="true"></i><span class="cat">원 궤적</span></div>
+        <div class="meta"><span class="no">19</span><i class="sg pi" aria-hidden="true"></i><span class="cat">원 궤적</span></div>
         <h2>올해의 궤적 포스터</h2>
         <p>올해 스쳐 간 숫자와 기회가 겹겹이 쌓여 한 장의 기하학 아트 포스터로 완성되는 연말 결산.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/pi-idea-3-poster.jpg" data-title="올해의 궤적 포스터" data-desc="올해 스쳐 간 숫자와 기회가 겹겹이 쌓여 한 장의 기하학 아트 포스터로 완성되는 연말 결산." data-alt="올해의 궤적 포스터 시안">크게 보기 →</button></div>
@@ -603,7 +651,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">17</span><i class="sg cinema" aria-hidden="true"></i><span class="cat">감정 교차</span></div>
+        <div class="meta"><span class="no">20</span><i class="sg cinema" aria-hidden="true"></i><span class="cat">감정 교차</span></div>
         <h2>세월 시네마 — 같은 영화, 다른 세월</h2>
         <p>『다이하드 2』 타임라인 위에 20대의 감정과 지금의 감정이 겹쳐 흐르는 화면.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/cinema-idea-1-timeline.jpg" data-title="세월 시네마 — 같은 영화, 다른 세월" data-desc="『다이하드 2』 타임라인 위에 20대의 감정과 지금의 감정이 겹쳐 흐르는 화면." data-alt="세월 시네마 — 같은 영화, 다른 세월 시안">크게 보기 →</button></div>
@@ -616,7 +664,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">18</span><i class="sg cinema" aria-hidden="true"></i><span class="cat">감정 교차</span></div>
+        <div class="meta"><span class="no">21</span><i class="sg cinema" aria-hidden="true"></i><span class="cat">감정 교차</span></div>
         <h2>감정 주파수 엔진</h2>
         <p>오늘 내 한 줄을 넣으면 옛 영화의 명장면이 1분 시네마틱 답장으로 돌아온다.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/cinema-idea-2-frequency.jpg" data-title="감정 주파수 엔진" data-desc="오늘 내 한 줄을 넣으면 옛 영화의 명장면이 1분 시네마틱 답장으로 돌아온다." data-alt="감정 주파수 엔진 시안">크게 보기 →</button></div>
@@ -629,7 +677,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">19</span><i class="sg cinema" aria-hidden="true"></i><span class="cat">감정 교차</span></div>
+        <div class="meta"><span class="no">22</span><i class="sg cinema" aria-hidden="true"></i><span class="cat">감정 교차</span></div>
         <h2>인생 한 장면 거래소</h2>
         <p>1995년 나의 위로와 2026년 누군가의 오늘 장면을 1:1로 맞바꾸는 티켓.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/cinema-idea-3-exchange.jpg" data-title="인생 한 장면 거래소" data-desc="1995년 나의 위로와 2026년 누군가의 오늘 장면을 1:1로 맞바꾸는 티켓." data-alt="인생 한 장면 거래소 시안">크게 보기 →</button></div>
@@ -643,7 +691,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">20</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
+        <div class="meta"><span class="no">23</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
         <h2>연결 피드 — 같은 감정의 장면으로</h2>
         <p>1990년 영화 장면과 2026년 오늘의 노래가 같은 감정선 하나로 빛의 실처럼 이어지는 비대칭 피드.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/scene-sns-1-feed.jpg" data-title="연결 피드 — 같은 감정의 장면으로" data-desc="1990년 영화 장면과 2026년 오늘의 노래가 같은 감정선 하나로 빛의 실처럼 이어지는 비대칭 피드." data-alt="연결 피드 — 같은 감정의 장면으로 시안">크게 보기 →</button></div>
@@ -656,7 +704,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">21</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
+        <div class="meta"><span class="no">24</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
         <h2>인생 감정 지도 프로필</h2>
         <p>셀카 대신 1995→2008→2026 세월의 리본 위에 내가 사랑한 장면과 노래가 흐르는 프로필.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/scene-sns-2-profile.jpg" data-title="인생 감정 지도 프로필" data-desc="셀카 대신 1995→2008→2026 세월의 리본 위에 내가 사랑한 장면과 노래가 흐르는 프로필." data-alt="인생 감정 지도 프로필 시안">크게 보기 →</button></div>
@@ -669,7 +717,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">22</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
+        <div class="meta"><span class="no">25</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
         <h2>장면과 음악이 만나는 곳 — OST 카드</h2>
         <p>영화 스틸컷 뒤로 사운드트랙 LP판이 반쯤 나온 OST 카드와, 앨범 재킷·가사 한 소절의 음악 카드.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/scene-sns-3-ost.jpg" data-title="장면과 음악이 만나는 곳 — OST 카드" data-desc="영화 스틸컷 뒤로 사운드트랙 LP판이 반쯤 나온 OST 카드와, 앨범 재킷·가사 한 소절의 음악 카드." data-alt="장면과 음악이 만나는 곳 — OST 카드 시안">크게 보기 →</button></div>
@@ -682,7 +730,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">23</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
+        <div class="meta"><span class="no">26</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
         <h2>오늘의 질문 · 감정 태그 등록</h2>
         <p>오늘의 질문 하나에 감정 태그 1개만 눌러 10초 만에 올리는 등록 화면.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/scene-sns-4-post.jpg" data-title="오늘의 질문 · 감정 태그 등록" data-desc="오늘의 질문 하나에 감정 태그 1개만 눌러 10초 만에 올리는 등록 화면." data-alt="오늘의 질문 · 감정 태그 등록 시안">크게 보기 →</button></div>
@@ -695,7 +743,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">24</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
+        <div class="meta"><span class="no">27</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
         <h2>공명 결과 · 브랜드 스폰서</h2>
         <p>올리자마자 같은 감정 38명과 연결되고, CGV 심야 상영 스폰서가 자연스럽게 붙는 결과 화면.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/scene-sns-5-resonance.jpg" data-title="공명 결과 · 브랜드 스폰서" data-desc="올리자마자 같은 감정 38명과 연결되고, CGV 심야 상영 스폰서가 자연스럽게 붙는 결과 화면." data-alt="공명 결과 · 브랜드 스폰서 시안">크게 보기 →</button></div>
@@ -708,7 +756,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">25</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
+        <div class="meta"><span class="no">28</span><i class="sg scene" aria-hidden="true"></i><span class="cat">CutChord</span></div>
         <h2>CutChord — 나만의 해석 서재(Re-Cut)</h2>
         <p>같은 영화 장면 뒤에 세월별 해석이 책갈피처럼 쌓이고, 기본은 나만 보기로 잠긴 서재.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/cutchord-recut.jpg" data-title="CutChord — 나만의 해석 서재(Re-Cut)" data-desc="같은 영화 장면 뒤에 세월별 해석이 책갈피처럼 쌓이고, 기본은 나만 보기로 잠긴 서재." data-alt="CutChord — 나만의 해석 서재(Re-Cut) 시안">크게 보기 →</button></div>
@@ -722,7 +770,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">26</span><i class="sg dotmap" aria-hidden="true"></i><span class="cat">점·선</span></div>
+        <div class="meta"><span class="no">29</span><i class="sg dotmap" aria-hidden="true"></i><span class="cat">점·선</span></div>
         <h2>파동 지도</h2>
         <p>내가 던진 한 마디가 누구에게 건너가고 또 퍼지는지 점과 선의 우주로 실시간으로 보는 지도.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/dotmap-idea-1-ripple.jpg" data-title="파동 지도" data-desc="내가 던진 한 마디가 누구에게 건너가고 또 퍼지는지 점과 선의 우주로 실시간으로 보는 지도." data-alt="파동 지도 시안">크게 보기 →</button></div>
@@ -735,7 +783,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">27</span><i class="sg dotmap" aria-hidden="true"></i><span class="cat">점·선</span></div>
+        <div class="meta"><span class="no">30</span><i class="sg dotmap" aria-hidden="true"></i><span class="cat">점·선</span></div>
         <h2>그림 명함</h2>
         <p>글·사진 없이 내가 반응한 영화·음악·감정의 분포만으로 자동 생성되는 기하학 초상화.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/dotmap-idea-2-portrait.jpg" data-title="그림 명함" data-desc="글·사진 없이 내가 반응한 영화·음악·감정의 분포만으로 자동 생성되는 기하학 초상화." data-alt="그림 명함 시안">크게 보기 →</button></div>
@@ -748,7 +796,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">28</span><i class="sg dotmap" aria-hidden="true"></i><span class="cat">점·선</span></div>
+        <div class="meta"><span class="no">31</span><i class="sg dotmap" aria-hidden="true"></i><span class="cat">점·선</span></div>
         <h2>집단 별자리</h2>
         <p>전 세계가 하루 한 점씩 찍고 이어 그리는 거대한 공동 도화지. 타임랩스로 돌리면 한 폭의 작품이 된다.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/dotmap-idea-3-canvas.jpg" data-title="집단 별자리" data-desc="전 세계가 하루 한 점씩 찍고 이어 그리는 거대한 공동 도화지. 타임랩스로 돌리면 한 폭의 작품이 된다." data-alt="집단 별자리 시안">크게 보기 →</button></div>
@@ -762,7 +810,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">29</span><i class="sg merge" aria-hidden="true"></i><span class="cat">합체</span></div>
+        <div class="meta"><span class="no">32</span><i class="sg merge" aria-hidden="true"></i><span class="cat">합체</span></div>
         <h2>우리만의 심볼</h2>
         <p>두 키워드를 동그란 가이드선이 돌며 하나로 합쳐, 세상에 하나뿐인 심볼을 만든다.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/merge-idea-1-symbol.jpg" data-title="우리만의 심볼" data-desc="두 키워드를 동그란 가이드선이 돌며 하나로 합쳐, 세상에 하나뿐인 심볼을 만든다." data-alt="우리만의 심볼 시안">크게 보기 →</button></div>
@@ -775,7 +823,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">30</span><i class="sg merge" aria-hidden="true"></i><span class="cat">합체</span></div>
+        <div class="meta"><span class="no">33</span><i class="sg merge" aria-hidden="true"></i><span class="cat">합체</span></div>
         <h2>A+B 합체 챌린지</h2>
         <p>'야근+소주'처럼 엉뚱한 두 단어를 하나로 합치는 아이디어 배틀. 베스트 합체작이 탄생한다.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/merge-idea-2-battle.jpg" data-title="A+B 합체 챌린지" data-desc="'야근+소주'처럼 엉뚱한 두 단어를 하나로 합치는 아이디어 배틀. 베스트 합체작이 탄생한다." data-alt="A+B 합체 챌린지 시안">크게 보기 →</button></div>
@@ -788,7 +836,7 @@
         <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
       </button>
       <div class="body">
-        <div class="meta"><span class="no">31</span><i class="sg merge" aria-hidden="true"></i><span class="cat">합체</span></div>
+        <div class="meta"><span class="no">34</span><i class="sg merge" aria-hidden="true"></i><span class="cat">합체</span></div>
         <h2>3초 모션 스튜디오</h2>
         <p>두 사물이 한 선으로 녹아드는 과정을 3초 모션 영상으로 뽑아 릴스·쇼츠에 쓰는 스튜디오.</p>
         <div class="stamp"><span>2026.11.29 · 시안</span><button type="button" class="big" data-full="assets/view/merge-idea-3-motion.jpg" data-title="3초 모션 스튜디오" data-desc="두 사물이 한 선으로 녹아드는 과정을 3초 모션 영상으로 뽑아 릴스·쇼츠에 쓰는 스튜디오." data-alt="3초 모션 스튜디오 시안">크게 보기 →</button></div>
@@ -802,7 +850,7 @@
   </div>
 
   <footer>
-    <p class="foot-note">원 궤적 2 · 감정 교차 3 · CutChord 6 · 점·선 3 · 합체 3 · 생일·숫자 7 · 모래 나선 2 · 인사·안부 2 · 식사·기프티쇼 3 · 총 31장 · 제작 2026.11.27~29<br>© NCL PEOPLES · GitHub @lookbw2010</p>
+    <p class="foot-note">원 궤적 2 · 감정 교차 3 · CutChord 6 · 점·선 3 · 합체 3 · 생일·숫자 7 · 나선·소용돌이 5 · 인사·안부 2 · 식사·기프티쇼 3 · 총 34장 · 제작 2026.11.27~30<br>© NCL PEOPLES · GitHub @lookbw2010</p>
     <a class="foot-link" href="../my-hub/"><span aria-hidden="true">←</span> 산출물 허브로 돌아가기</a>
   </footer>
 </div>
@@ -824,17 +872,20 @@
     <p class="cno" id="lbNo">01 · 생일·숫자</p>
     <h3 id="lbTitle"></h3>
     <p class="d" id="lbDesc"></p>
+    <div class="lb-more" id="lbMore"></div>
   </div>
 </div>
 
+<script id="galleryDetail" type="application/json">{"bday-1-1-reverse-break.jpg":{"concept":"흩어진 당구공이 생년월일 자리로 모이며 이름과 축하 인사를 띄우는 생일 카드.","how":"공이 흩어진 화면에서 한 번 치면 공들이 계산된 좌표로 모여 날짜를 만든다.","stack":"Canvas 2D 물리 흉내(등속·감속)로 구현, 서버 없이 URL로 이름·날짜를 받는다.","mvp":"좌표 자동 계산 → 모바일 390px에서 글자 겹침 확인 → 카드 이미지 저장.","diff":"같은 '숫자 깨기' 계열 중 가장 단순해 2초 안에 반전이 보인다."},"bday-1-2-lucky-break.jpg":{"concept":"11·06 공을 포켓에 넣는 한 방으로 '오늘의 생일 행운 카드'가 열리는 미니 게임.","how":"조준선을 드래그해 세기를 정하고, 공이 포켓에 들어가면 행운 카드가 열린다.","stack":"정적 페이지 + Canvas, 세기·각도 계산은 스크립트. 실패 시 재시도 무제한.","mvp":"성공 판정 반경 튜닝 → 실패 3회 후 힌트 → 카드 공유.","diff":"게임 실력이 아니라 운으로 열리게 해서 누구나 성공 경험을 갖는다."},"bday-1-3-timemachine-break.jpg":{"concept":"태어난 연도 공을 깨면 그 해로 들어가 그해의 기록이 열리는 타임머신 브레이크.","how":"연도 공을 깨면 화면이 전환되어 그해의 사건·노래가 카드로 나온다.","stack":"연도별 데이터 JSON + 정적 페이지. 데이터는 사람이 검수해 넣는다.","mvp":"연도 10개 데이터 확보 → 전환 애니메이션 → 정치·민감 뉴스 제외 규칙 적용.","diff":"숫자를 '깨는' 동작과 '그해로 들어가는' 서사가 이어져 기억에 남는다."},"bday-1-3-timemachine-ymd.jpg":{"concept":"1973년 11월 6일 화요일 신문 지면. 그날의 사건과 노래로 채운 '오늘의 탄생에게'.","how":"생년월일을 넣으면 그날의 신문형 지면이 만들어진다.","stack":"신문 레이아웃은 HTML/CSS(인쇄 감도 고려), 내용은 미리 검수한 데이터.","mvp":"지면 템플릿 → 데이터 30일치 → 인쇄용 PDF 저장.","diff":"정보를 나열하지 않고 '그날의 신문'이라는 형식으로 감정을 만든다."},"bday-2-1-domino-chain.jpg":{"concept":"생년월일 도미노를 손끝으로 밀면 마지막 장이 '당신의 모든 날을 응원해요'로 넘어지는 카드.","how":"첫 장을 밀면 연쇄로 넘어지고 마지막 장에서 축하 문구가 열린다.","stack":"CSS 3D transform + 순차 타이밍. 서버 없음.","mvp":"연쇄 타이밍 튜닝(모바일 프레임 편차) → 문구 커스텀 → 링크 공유.","diff":"도미노 편지(라이브)의 원형이 된 시안 — 결국 3D 블록 탑으로 발전했다."},"bday-2-2-firework-reassemble.jpg":{"concept":"숫자가 폭죽처럼 흩어졌다가 다시 모여 '생일 축하해요!'가 되는 재조립 모션.","how":"한 번 터치하면 숫자 파티클이 흩어졌다가 글자 좌표로 모인다.","stack":"Canvas 파티클 + 목표 좌표 보간. 서버 없음.","mvp":"파티클 수 조절(저사양) → 사운드 → 이미지 저장.","diff":"흩어짐과 재조립만으로 축하의 감정을 만든다 — 기술 대비 효과가 크다."},"bday-2-3-sand-pinart.jpg":{"concept":"핀아트 판을 쓸어 올리면 모래가 생년월일을 새기고, 이어 태어난 지 며칠째인지 세어 준다.","how":"쓸어 올리는 제스처에 맞춰 모래 입자가 날짜 모양으로 남는다.","stack":"Canvas 입자 시뮬레이션, 날짜 계산은 JS Date.","mvp":"제스처 판정 → 입자 최적화 → 저장 이미지 해상도.","diff":"모래라는 물성 덕분에 '지워지는 기록'의 정서가 생긴다."},"spiral-trash-bright-1.jpg":{"concept":"오늘의 실수와 후회를 적어 금빛 나선으로 빨아들이는 '날려버리기'.","how":"한 줄을 적으면 글자가 나선을 따라 빨려 들어가 사라진다.","stack":"Canvas/SVG 애니메이션, 서버 저장 없음(복구 불가 명시).","mvp":"입력→흡입 애니메이션 완성 → 390px 프레임 확인 → 양방향(각인) 연결.","diff":"지우는 행위에 의식을 붙여 '정리했다'는 감각을 준다."},"spiral-keep-bright-2.jpg":{"concept":"같은 입력을 반대로 돌려 '황금 카드'로 새기고 보관하는 화면.","how":"나선이 반대로 돌며 글자가 카드에 각인되고, 이미지·링크·보관함에 남는다.","stack":"localStorage 보관함 + 캔버스 이미지 저장 + `?keep=` 링크.","mvp":"보관함 유지 확인 → 이미지 저장 → 연말 모음 카드.","diff":"버리기/간직하기를 방향만 바꿔 나눈 구조가 이 아이디어의 핵심."},"spiral-idea-1-calendar.jpg":{"concept":"나의 소용돌이 달력 — 1일~65일을 나선 위에 놓고, 하루씩 찍어 지나온 날이 대각선으로 이어지게 한다.","how":"오늘 칸을 찍으면 채워지고, 같은 대각선의 날들이 자동으로 선으로 이어진다.","stack":"정적 HTML+JS, 나선 좌표 계산 + localStorage. 서버 없음.","mvp":"5×5 판·오늘 찍기·대각선 연결 → 65일 가상 채우기 테스트 → 요약 카드.","diff":"날짜를 칸이 아니라 나선 위의 점으로 바꿔 시간이 쌓이는 모양을 보여 준다."},"spiral-idea-2-bingo.jpg":{"concept":"나선 직관 빙고 — 나선 순서로 흩어진 판에서 '다음 숫자'를 찾아 누르는 순간 판정 게임.","how":"제시된 다음 숫자를 제한 시간 안에 누르면 칸이 켜지고 선이 이어진다.","stack":"정적 페이지 + Canvas/SVG, 기록은 localStorage.","mvp":"5×5·60초·연승 → 무작위 100판 자동 검증 → 난이도 확장.","diff":"규칙 하나(나선 순서)로 판이 스스로 난이도를 만든다."},"spiral-idea-3-match.jpg":{"concept":"우연의 대각선 매칭 — 접속자들이 나선 판의 빈칸을 채우고 같은 대각선의 5명이 연결된다.","how":"빈칸을 배정받아 이름을 올리고, 대각선 5칸이 차면 대화방이 열린다.","stack":"실시간 DB(Firebase/Supabase) 필요 — 정적 페이지만으로는 불가. 무료 한도 내 '하루 1판'으로 시작.","mvp":"방 1개·정원 65명·대각선 판정 → 동시 접속 20명 부하 확인 → 방 확장.","diff":"프로필을 훑는 방식이 아니라 판 규칙이 만남을 만든다."},"idea-2-zoom.jpg":{"concept":"무한 줌인 편지 — 검은 화면의 점 하나를 끝없이 확대하면 등불 정원의 'FOR YOU' 카드가 나온다.","how":"점에서 시작해 단계별로 확대하면 층마다 다른 장면이 드러난다.","stack":"단계별 이미지 타일 + CSS transform. 서버 없음.","mvp":"4단계 줌 → 카드 문구 URL 전달 → 계절 테마.","diff":"스크롤 한 번으로 결말까지 가는 구조라 체류 시간이 길다."},"idea-3-anamorph.jpg":{"concept":"눕혀야 읽히는 착시 편지 — 세로 줄무늬만 보이다가 폰을 눕히면 'MISS YOU'가 떠오른다.","how":"화면을 뒤로 젖히면 원근 때문에 글자가 나타난다.","stack":"CSS 3D perspective. 기기 비율별 각도 보정 필요.","mvp":"각도 판정 → 아이폰·안드로이드 확인 → 사진 배경.","diff":"받는 사람이 몸을 움직여야 읽히는 '행동형 카드'."},"interactive-meal-invite-ui.jpg":{"concept":"직접 끓여 여는 체험형 식사 초대장 — 고기를 세 번 뒤집어야 약속 장소가 열린다.","how":"불판 위 고기를 세 번 뒤집으면 장소·시간이 열린다.","stack":"정적 페이지 + 드래그 애니메이션, 장소는 URL 파라미터.","mvp":"뒤집기 판정 → 장소 비노출 확인 → 음식 종류 확장.","diff":"약속을 알림이 아니라 체험으로 바꿔 초대 자체가 기억에 남는다."},"meal-invite-map-compare.jpg":{"concept":"초대장 지도 연동 2안 비교 — 지도 앱으로 넘기는 1안과 화면 안 미니 지도 2안.","how":"1안은 카카오맵·구글맵 딥링크, 2안은 지도 SDK 삽입.","stack":"1안은 키·비용 0, 2안은 지도 API 키와 사용량 관리가 필요.","mvp":"1안으로 출시 → 필요하면 2안 교체.","diff":"지도는 목적이 아니라 마지막 한 걸음이라 1안이 더 가볍고 정확하다."},"giftishow-flow-overview.jpg":{"concept":"기프티쇼 API 연계 체험형 쿠폰 — 알림톡 → 3단계 체험 → MMS 쿠폰 발송 흐름도.","how":"체험 완료 시 품스 서버가 KT알파 API를 호출해 쿠폰을 보낸다.","stack":"체험 화면은 정적 HTML(품스 서버 업로드), 발송은 서버→API. MMS 문구는 수정 불가.","mvp":"테스트 계정으로 1건 발송 → 중복 발송 차단 확인 → 리포트.","diff":"결제 앞단에 체험을 붙여 참여율을 만드는 B2B 구조."},"pi-idea-2-timing.jpg":{"concept":"0.1초 엇갈림 잡기 — 두 점이 가장 가까운 순간을 터치해 만나게 하는 원버튼 게임.","how":"터치 타이밍이 허용 오차 안이면 만남, 아니면 궤적이 쌓인다.","stack":"Canvas + 프레임 시간 기반 판정. 서버 없음.","mvp":"성공 창 경계 테스트 → 60fps 확인 → 만다라 저장.","diff":"실패가 벌점이 아니라 그림이 되어 계속하게 만든다."},"pi-idea-3-poster.jpg":{"concept":"올해의 궤적 포스터 — 스쳐 간 숫자와 기회가 겹겹이 쌓여 연말 아트 포스터가 된다.","how":"날짜·숫자를 궤적으로 변환해 겹쳐 그린다.","stack":"Canvas/SVG, 2~3배 해상도로 다시 그려 인쇄용 저장.","mvp":"연도 파라미터 → A3 비율 저장 → POD 연결.","diff":"매년 반복되는 연말 수요와 인쇄 판매로 이어진다."},"cinema-idea-1-timeline.jpg":{"concept":"세월 시네마 — 같은 영화의 타임라인 위에 20대의 감정과 지금의 감정이 겹쳐 흐른다.","how":"장면 타임코드마다 시청 연도별 감정을 겹쳐 선으로 보여 준다.","stack":"TMDB 등 공식 API(출처 표기) + 프론트 렌더링. 감정은 localStorage.","mvp":"영화 1편·장면 5개 → 정렬 검증 → 작품 검색.","diff":"'같은 장면의 다른 세월'이라는 축이 리뷰·평점 서비스와 겹치지 않는다."},"cinema-idea-2-frequency.jpg":{"concept":"감정 주파수 엔진 — 오늘 내 한 줄에 옛 영화의 명장면과 음악이 답장으로 돌아온다.","how":"한 줄 → 감정 태그 → 장면·음악 30초 시퀀스.","stack":"사용자 선택형 감정 태그로 AI 비용 0원, 공식 임베드만 사용.","mvp":"태그 8종·장면 3개 → 자동재생 정책 확인 → 답장 저장.","diff":"링크 하나로 위로를 보내는 목적이 분명해 공유 마찰이 낮다."},"cinema-idea-3-exchange.jpg":{"concept":"인생 한 장면 거래소 — 내 세월의 명장면과 다른 세대의 오늘 장면을 1:1로 교환한다.","how":"티켓 등록 → 태그 매칭 → 교환 → 보관함.","stack":"서버 필요(게시·매칭·상태). 이미지는 직접 촬영·제작만 허용.","mvp":"티켓 30장 → 동시 교환 트랜잭션 확인 → 세대 필터.","diff":"추억 공유가 아니라 '교환'이라 참여 이유가 분명하다."},"scene-sns-1-feed.jpg":{"concept":"연결 피드 — 같은 감정의 장면끼리 빛의 실로 이어지는 비대칭 피드.","how":"등록한 장면이 같은 감정선의 다른 장면과 자동으로 이어진다.","stack":"텍스트 좌표 DB + 스트리밍 임베드. 이미지 원본은 서버 저장 안 함.","mvp":"장면 등록·태그·피드 10개 → 모바일 흐름 확인 → 임베드 재생.","diff":"사진이 아닌 '작품과 감정'이 피드의 단위다."},"scene-sns-2-profile.jpg":{"concept":"인생 감정 지도 프로필 — 셀카 대신 세월의 리본 위에 장면과 노래가 흐른다.","how":"세월 축을 따라 내가 사랑한 장면·음악이 리본으로 이어진다.","stack":"SVG 리본 + 텍스트 데이터. 이미지 최소화로 로딩 부담이 적다.","mvp":"세월 3구간 → 리본 렌더링 → 공유 이미지.","diff":"프로필만 봐도 취향과 세월이 읽힌다."},"scene-sns-3-ost.jpg":{"concept":"장면과 음악이 만나는 곳 — 스틸컷 뒤로 LP판이 반쯤 나온 OST 카드.","how":"영화 장면과 사운드트랙을 한 카드에 겹쳐 보여 준다.","stack":"앨범 재킷은 공식 API 이미지, 재생은 공식 임베드.","mvp":"카드 레이아웃 → 음악 링크 → 플레이리스트 묶음.","diff":"영화와 음악을 분리하지 않고 한 카드에 담아 차별화했다."},"scene-sns-4-post.jpg":{"concept":"오늘의 질문 · 감정 태그 등록 — 10초 만에 올리는 등록 화면.","how":"질문 1개에 장면 1개, 감정 태그 1개만 고른다.","stack":"정적 폼 + 로컬 저장, 게시 시 서버 전송.","mvp":"등록 3탭 완성 → 이탈 지점 확인 → 사진 대신 검색으로 장면 선택.","diff":"입력을 10초로 줄여 올리는 부담을 없앴다."},"scene-sns-5-resonance.jpg":{"concept":"공명 결과 · 브랜드 스폰서 — 같은 감정 38명과 연결되고 극장 스폰서가 붙는 결과 화면.","how":"올리면 같은 감정의 사람 수와 연결 지점을 보여 준다.","stack":"집계 쿼리 + 스폰서 슬롯(정적 이미지·링크).","mvp":"집계 정확도 확인 → 스폰서 노출 위치 → 리포트.","diff":"광고가 아니라 공명 결과 안에 브랜드가 놓인다."},"cutchord-recut.jpg":{"concept":"나만의 해석 서재(Re-Cut) — 같은 장면 뒤에 세월별 해석이 책갈피처럼 쌓인다.","how":"장면 하나에 연도별 해석을 덧붙여 겹쳐 본다.","stack":"로컬 저장 + 기본 비공개. 서버는 선택.","mvp":"장면 1개·해석 3개 → 비공개 기본값 확인 → 공유 옵션.","diff":"한 줄 평이 아니라 '쌓이는 해석'이라는 점이 사용자가 원한 형태였다."},"dotmap-idea-1-ripple.jpg":{"concept":"파동 지도 — 내 한 마디가 누구에게 건너가고 퍼지는지 점·선의 우주로 본다.","how":"문장이 선을 타고 퍼지고, 받은 사람이 이어 던지면 물결이 번진다.","stack":"실시간 DB + 기기에서 그리는 Canvas. 다국어는 번역 API 무료 티어 + 캐싱.","mvp":"방 1개·3단 확산 → 동시 20명 확인 → 다국어.","diff":"인맥이 아니라 '말의 이동'을 보는 지도."},"dotmap-idea-2-portrait.jpg":{"concept":"그림 명함 — 반응 분포만으로 생성되는 기하학 초상화.","how":"취향·반응 데이터를 점 밀도로 바꿔 하나의 도형을 만든다.","stack":"Canvas, 결정론적 해시로 같은 입력=같은 그림.","mvp":"취향 20개 → 도형 생성 → 명함 레이아웃.","diff":"자기소개를 글이 아니라 모양으로 대신한다."},"dotmap-idea-3-canvas.jpg":{"concept":"집단 별자리 — 전 세계가 하루 한 점씩 찍어 이어 그리는 공동 도화지.","how":"하루 1점 제한, 가까운 점끼리 자동 연결, 하루 단위 타임랩스.","stack":"좌표 DB 필수, 렌더링은 프론트(클러스터링으로 부하 제어).","mvp":"1일 1점·1,000점 → 1만 점 성능 확인 → 지역 레이어.","diff":"참여 자체가 작품이 되는 공동 작업."},"merge-idea-1-symbol.jpg":{"concept":"우리만의 심볼 — 두 키워드를 동그란 가이드선으로 합쳐 하나뿐인 심볼을 만든다.","how":"키워드 두 개의 도형이 겹쳐지며 하나로 합쳐진다.","stack":"SVG 패스 합성(직접 계산), 인쇄 크기에서도 깨지지 않음.","mvp":"프리셋 10종 → 합성 애니메이션 → SVG 저장.","diff":"로고 제작 툴이 아니라 '관계의 표식'을 만드는 놀이."},"merge-idea-2-battle.jpg":{"concept":"A+B 합체 챌린지 — 엉뚱한 두 단어를 하나로 합치는 아이디어 배틀.","how":"오늘의 두 단어 → 제출 → 투표 → 베스트 합체작.","stack":"서버(게시·투표). 1차는 텍스트만으로 시작 가능.","mvp":"하루 1문제 → 중복 투표 차단 → 그림 제출.","diff":"정답이 없어 매일 새 콘텐츠가 생산된다."},"merge-idea-3-motion.jpg":{"concept":"3초 모션 스튜디오 — 두 사물이 한 선으로 녹아드는 3초 영상.","how":"전·후 사물을 고르면 획이 이어지는 3초 모션이 재생된다.","stack":"WebGL/Canvas + MediaRecorder. iOS 저장 포맷 제약 확인 필요.","mvp":"프리셋 5쌍 → 영상 저장 검증 → 내 사진 업로드.","diff":"3초·2요소로 제한해 누구나 30초 안에 결과를 얻는다."}}</script>
 <script>
 (function () {
+  var GD = JSON.parse(document.getElementById('galleryDetail').textContent);
   var grid = document.getElementById('grid');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chips button'));
   var result = document.getElementById('result');
   var empty = document.getElementById('empty');
-  var CAT = { pi: '원 궤적', cinema: '감정 교차', scene: 'CutChord', dotmap: '점·선', merge: '합체', bday: '생일·숫자', spiral: '모래 나선', hello: '인사·안부', meal: '식사·기프티쇼' };
+  var CAT = { pi: '원 궤적', cinema: '감정 교차', scene: 'CutChord', dotmap: '점·선', merge: '합체', bday: '생일·숫자', spiral: '나선·소용돌이', hello: '인사·안부', meal: '식사·기프티쇼' };
   var state = { series: 'all' };
 
   /* 칩 숫자는 실제 카드 수로 다시 계산해 화면과 데이터가 어긋나지 않게 한다 */
@@ -856,7 +907,7 @@
     });
     var n = visible().length;
     result.innerHTML = (state.series === 'all' ? '전체' : CAT[state.series]) +
-      ' <b>' + n + '</b>장 <span class="hint">· 이미지를 누르면 크게 볼 수 있어요</span>';
+      ' <b>' + n + '</b>장 <span class="hint">· 누르면 크게 보기와 상세가 함께 열려요</span>';
     empty.classList.toggle('show', n === 0);
   }
 
@@ -904,6 +955,7 @@
     lbNo.textContent = no + ' · ' + CAT[card.getAttribute('data-series')];
     lbTitle.textContent = btn.getAttribute('data-title') || '';
     lbDesc.textContent = btn.getAttribute('data-desc') || '';
+    paintDetail(btn.getAttribute('data-full') || '');
     lbCount.textContent = (idx + 1) + ' / ' + list.length;
     lbPrev.disabled = list.length < 2;
     lbNext.disabled = list.length < 2;
@@ -914,6 +966,39 @@
       var next = list[i].querySelector('.shot').getAttribute('data-full');
       if (next) { var im = new Image(); im.src = next; }
     });
+  }
+
+  var lbMore = document.getElementById('lbMore');
+  function paintDetail(full) {
+    lbMore.innerHTML = '';
+    var key = (full || '').split('/').pop();
+    var d = GD[key];
+    if (!d) {
+      lbMore.innerHTML = '<div class="mrow"><b>상세</b><p>이 시안의 상세 설명은 정리 중입니다.</p></div>';
+      return;
+    }
+    function row(label, html) {
+      var w = document.createElement('div');
+      w.className = 'mrow';
+      var b = document.createElement('b');
+      b.textContent = label;
+      w.appendChild(b);
+      var box = document.createElement('div');
+      box.innerHTML = html;
+      w.appendChild(box);
+      lbMore.appendChild(w);
+    }
+    function body(v) {
+      if (Array.isArray(v)) {
+        return '<ul>' + v.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+      }
+      return '<p>' + v + '</p>';
+    }
+    row('핵심 기획', body(d.concept));
+    row('작동 방식', body(d.how));
+    row('구현 구조', body(d.stack));
+    row('다음 작업', body(d.mvp));
+    row('차별화', body(d.diff));
   }
 
   function open(card) {
