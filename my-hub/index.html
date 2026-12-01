@@ -542,7 +542,7 @@
   }
 
   /* ── 간편 비밀번호 잠금 ── */
-  html.locked .wrap,html.locked .lb,html.locked .pwa-sheet,html.locked .copy-panel{display:none !important}
+  html.locked .wrap,html.locked .lb,html.locked .pwa-sheet,html.locked .copy-panel,html.locked .req{display:none !important}
   .gate{
     position:fixed;inset:0;z-index:3000;
     display:flex;align-items:center;justify-content:center;
@@ -600,6 +600,136 @@
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
   .topbar .back{margin-bottom:0}
   .topbar .brand{margin-bottom:0}
+
+  /* ══ 📩 요청함 (비공개 GitHub Issues 연동) ══ */
+  button.stat.req-btn{
+    background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);
+    border-color:#1D4ED8;color:#fff;
+    box-shadow:0 4px 12px rgba(29,78,216,.22);
+  }
+  button.stat.req-btn b{color:#fff;font-size:16px}
+  button.stat.req-btn:active{transform:scale(.97)}
+  @media (min-width:720px){button.stat.req-btn{margin-left:auto}}
+  button.stat.req-btn{
+    min-height:44px;
+  }
+  button.stat.req-btn .req-count{
+    align-self:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;
+    background:#fff;color:#1D4ED8;font-size:12.5px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  button.stat.req-btn .req-count[hidden]{display:none}
+
+  .req{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(15,23,42,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .req[hidden]{display:none}
+  .req-card{
+    width:100%;max-width:680px;max-height:94vh;display:flex;flex-direction:column;
+    background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(15,23,42,.22);
+  }
+  @media (min-width:720px){
+    .req{align-items:center;padding:24px}
+    .req-card{border-radius:22px;max-height:92vh;box-shadow:0 26px 64px rgba(15,23,42,.30)}
+    .rq-field textarea{min-height:118px}
+  }
+  .req-head{display:flex;align-items:flex-start;gap:10px;padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+  .req-head .rh{flex:1 1 auto;min-width:0}
+  .req-kicker{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.05em;color:#1D4ED8}
+  .req-head h2{margin:0 0 8px;font-size:22px;line-height:1.34;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .req-desc{margin:0;font-size:16px;line-height:1.6;color:var(--body)}
+  .req-x{
+    flex:0 0 auto;width:44px;height:44px;border:1.5px solid #E3E9F1;border-radius:50%;
+    background:#fff;cursor:pointer;font-family:inherit;font-size:17px;line-height:1;color:#55627A;
+  }
+  .req-x:active{transform:scale(.96)}
+  .req-x:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+  .req-tabs{display:flex;gap:8px;padding:12px 18px 0}
+  .req-tabs button{
+    flex:1 1 0;min-height:48px;border-radius:12px;cursor:pointer;font-family:inherit;
+    border:1.5px solid #DCE4EF;background:#F8FAFD;color:var(--body);
+    font-size:16px;font-weight:800;letter-spacing:-.01em;
+  }
+  .req-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(22,32,46,.18)}
+  .req-tabs button:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+  .req-panes{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 18px calc(28px + env(safe-area-inset-bottom))}
+  .req-pane[hidden]{display:none}
+
+  .rq-lead{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--body)}
+  .rq-lead b{color:var(--ink);font-weight:800}
+  .rq-lf{display:flex;flex-wrap:wrap;gap:7px;padding:0 0 2px;margin:0 0 2px}
+  .rq-lf::-webkit-scrollbar{display:none}
+  .rq-lf button{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 14px;
+    border-radius:999px;border:1.5px solid #DCE4EF;background:#fff;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:700;color:var(--body);white-space:nowrap;padding-left:13px;padding-right:13px;
+  }
+  .rq-lf button .n{font-size:13px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--slate-soft);color:var(--muted)}
+  .rq-lf button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .rq-lf button[aria-pressed="true"] .n{background:rgba(255,255,255,.2);color:#fff}
+  .rq-lf button:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+
+  .rq-item{margin:12px 0 0;padding:14px 15px;border:1.5px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 8px rgba(22,32,46,.04)}
+  .rq-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+  .rq-b{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .rq-b.done{background:var(--green-soft);color:#047857}
+  .rq-b.doing{background:var(--blue-soft);color:#1D4ED8}
+  .rq-b.recv{background:var(--amber-soft);color:#92400E}
+  .rq-b.cat{background:var(--slate-soft);color:#475569}
+  .rq-b.basis{background:#FDF2E9;color:#B45309;border:1px dashed #F0C89A}
+  .rq-date{margin-left:auto;font-size:13.5px;font-weight:700;color:#93A2B7}
+  .rq-item h3{margin:0 0 6px;font-size:17.5px;line-height:1.4;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+  .rq-item p{margin:0 0 8px;font-size:16px;line-height:1.6;color:var(--body)}
+  .rq-proj{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:800;color:#1D4ED8;text-decoration:none}
+  .rq-proj:hover{text-decoration:underline}
+  .rq-proj:focus-visible{outline:3px solid #93C5FD;outline-offset:2px;border-radius:8px}
+  .rq-empty{margin:16px 0 0;padding:18px 14px;border:1.5px dashed #DCE4EF;border-radius:16px;text-align:center;font-size:16px;line-height:1.6;color:var(--muted);background:#FAFCFF}
+  .rq-alt{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;font-size:16px;font-weight:800;color:#1D4ED8;text-decoration:none}
+  .rq-alt:hover{text-decoration:underline}
+
+  .rq-label{display:flex;align-items:center;gap:6px;margin:16px 0 7px;font-size:15px;font-weight:800;color:var(--ink)}
+  .rq-label.first{margin-top:0}
+  .rq-label .must{font-size:12.5px;font-weight:800;color:#B42318;background:#FEF3F2;border:1px solid #FDD6D2;border-radius:999px;padding:2px 8px}
+  .rq-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .rq-chip{
+    min-height:44px;padding:9px 14px;border-radius:999px;border:1.5px solid #DCE4EF;background:#fff;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:700;color:var(--body);
+  }
+  .rq-chip[aria-pressed="true"]{background:var(--blue-soft);border-color:#93C5FD;color:#1D4ED8}
+  .rq-chip:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+  .rq-select{
+    width:100%;min-height:52px;padding:11px 12px;border-radius:13px;border:1.5px solid #DCE4EF;background:#fff;
+    font-family:inherit;font-size:16px;font-weight:600;color:var(--ink);
+  }
+  .rq-select:focus{outline:none;border-color:#93C5FD;box-shadow:0 0 0 4px rgba(147,197,253,.28)}
+  .rq-field{position:relative}
+  .rq-field input,.rq-field textarea{
+    display:block;width:100%;padding:13px 48px 13px 14px;border-radius:13px;border:1.5px solid #DCE4EF;background:#fff;
+    font-family:inherit;font-size:16.5px;line-height:1.55;color:var(--ink);
+  }
+  .rq-field textarea{min-height:150px;resize:vertical}
+  .rq-field input::placeholder,.rq-field textarea::placeholder{font-size:15px;color:#93A2B7}
+  .rq-field input:focus,.rq-field textarea:focus{outline:none;border-color:#93C5FD;box-shadow:0 0 0 4px rgba(147,197,253,.28)}
+  .rq-clear{
+    position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;
+    border:1.5px solid #E3E9F1;background:#fff;color:#6B7A91;cursor:pointer;
+    font-family:inherit;font-size:14px;line-height:1;display:none;
+  }
+  .rq-clear.on{display:flex;align-items:center;justify-content:center}
+  .rq-clear:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+  .rq-err{min-height:20px;margin:10px 0 0;font-size:14.5px;font-weight:800;color:#B42318}
+  .rq-go{
+    width:100%;min-height:58px;margin-top:4px;border:0;border-radius:14px;cursor:pointer;
+    background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);color:#fff;
+    font-family:inherit;font-size:17px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 8px 20px rgba(29,78,216,.24);
+  }
+  .rq-go:active{transform:scale(.99)}
+  .rq-go:focus-visible{outline:3px solid #BFDBFE;outline-offset:2px}
+  .rq-fine{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .rq-fine b{color:var(--body)}
+  .rq-hint{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:14px;line-height:1.55;color:#1E3A8A}
+  .rq-hint[hidden]{display:none}
+  .rq-hint a{color:#1D4ED8;font-weight:800}
 </style>
 </head>
 <body>
@@ -630,6 +760,7 @@
         <span class="stat"><b>3</b> 카테고리</span>
         <a class="stat" href="../idea-gallery/" style="text-decoration:none;color:#1D4ED8;border-color:#BFDBFE;background:#EFF6FF;">🖼️ <b>시안 갤러리 34장</b> →</a>
         <a class="stat" href="../idea-archive/" style="text-decoration:none;color:#92400E;border-color:#F5CE8C;background:#FFFBF2;">📝 <b>전체 아이디어 문서 67건</b> →</a>
+        <button type="button" class="stat req-btn" id="reqOpen" aria-haspopup="dialog" aria-controls="req" aria-label="복근에게 요청함 열기 — 비공개 저장소에 요청 등록과 진행 현황"><span aria-hidden="true">📩</span><b>요청함</b><span class="req-count" id="reqCount" aria-hidden="true">2</span></button>
       </div>
 
       <div class="pwa-install" id="pwaInstall">
@@ -1012,6 +1143,71 @@
       <ol class="pwa-steps" id="pwaSteps"></ol>
       <button type="button" class="pwa-copy" id="pwaCopy" hidden>주소 복사하기</button>
       <p class="pwa-tip" id="pwaTip">설치하면 주소를 찾지 않아도 바탕화면 아이콘으로 바로 열 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="req" id="req" hidden role="dialog" aria-modal="true" aria-labelledby="reqTitle" aria-describedby="reqDesc">
+    <div class="req-card" role="document">
+      <div class="req-head">
+        <div class="rh">
+          <p class="req-kicker">🔒 비공개 저장소 · lookbw2010/instinct-test</p>
+          <h2 id="reqTitle">📩 복근에게 요청함</h2>
+          <p class="req-desc" id="reqDesc">🔒 비공개 저장소(instinct-test)에 안전하게 등록되며, 파일·이미지 첨부도 가능합니다. 채팅창에서 "요청함" 또는 "허브 요청"이라고 부르면 바로 가져와 처리합니다.</p>
+        </div>
+        <button type="button" class="req-x" id="reqClose" aria-label="요청함 닫기">✕</button>
+      </div>
+
+      <div class="req-tabs" role="tablist" aria-label="요청함 보기">
+        <button type="button" role="tab" id="reqTabList" aria-selected="true" aria-controls="reqPaneList">요청 리스트</button>
+        <button type="button" role="tab" id="reqTabNew" aria-selected="false" aria-controls="reqPaneNew">+ 새 요청 쓰기</button>
+      </div>
+
+      <div class="req-panes">
+        <section class="req-pane" id="reqPaneList" role="tabpanel" aria-labelledby="reqTabList">
+          <p class="rq-lead">새 요청은 <b>+ 새 요청 쓰기</b>에서 보내면 비공개 저장소에 <b>접수</b>로 등록되고, 복근이 처리하면서 이 목록의 진행 단계와 프로젝트 링크를 업데이트합니다. <b>현황 기준</b> 표시가 붙은 항목은 허브의 실제 진행 중 카드를 옮겨 둔 것입니다.</p>
+          <div class="rq-lf" id="reqFilters" role="group" aria-label="진행 단계 필터">
+            <button type="button" data-state="전체" aria-pressed="true">전체 <span class="n">2</span></button>
+            <button type="button" data-state="접수" aria-pressed="false">접수 <span class="n">0</span></button>
+            <button type="button" data-state="진행중" aria-pressed="false">진행중 <span class="n">2</span></button>
+            <button type="button" data-state="완료" aria-pressed="false">완료 <span class="n">0</span></button>
+          </div>
+          <div id="reqList"></div>
+          <a class="rq-alt" href="https://github.com/lookbw2010/instinct-test/issues" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📋</span> GitHub 비공개 요청함 전체 보기 →</a>
+        </section>
+
+        <section class="req-pane" id="reqPaneNew" role="tabpanel" aria-labelledby="reqTabNew" hidden>
+          <p class="rq-label first">카테고리</p>
+          <div class="rq-chips" id="rqCats" role="group" aria-label="카테고리 선택">
+            <button type="button" class="rq-chip" data-cat="company" aria-pressed="true">회사·제안</button>
+            <button type="button" class="rq-chip" data-cat="app" aria-pressed="false">웹앱·신사업</button>
+            <button type="button" class="rq-chip" data-cat="game" aria-pressed="false">게임·테스트</button>
+            <button type="button" class="rq-chip" data-cat="etc" aria-pressed="false">기타</button>
+          </div>
+
+          <p class="rq-label"><label for="rqProject">관련 프로젝트</label></p>
+          <select class="rq-select" id="rqProject">
+            <option value="">＋ 신규 프로젝트 / 일반</option>
+          </select>
+
+          <p class="rq-label"><label for="rqTitleInput">제목</label><span class="must">필수</span></p>
+          <div class="rq-field">
+            <input id="rqTitleInput" type="text" maxlength="120" autocomplete="off" placeholder="예: 허브 상단에 12월 이벤트 캘린더 카드 추가">
+            <button type="button" class="rq-clear" id="rqTitleClear" tabindex="-1" aria-label="제목 지우기">✕</button>
+          </div>
+
+          <p class="rq-label"><label for="rqBodyInput">요청 내용</label></p>
+          <div class="rq-field">
+            <textarea id="rqBodyInput" rows="6" maxlength="4000" placeholder="무엇을 만들어 달라는 건지, 언제까지 필요한지, 참고할 자료가 있으면 함께 적어 주세요."></textarea>
+            <button type="button" class="rq-clear" id="rqBodyClear" tabindex="-1" aria-label="요청 내용 지우기">✕</button>
+          </div>
+
+          <p class="rq-err" id="rqErr" role="alert" aria-live="polite"></p>
+          <button type="button" class="rq-go" id="rqGo"><span aria-hidden="true">🔒</span> 비공개 GitHub에서 등록·파일 첨부 →</button>
+          <p class="rq-fine">버튼을 누르면 GitHub 이슈 작성 화면이 새 창으로 열립니다. 거기서 <b>Create</b>를 눌러 등록을 마치면 되고, 같은 화면의 <b>Attach files</b>에 파일·이미지를 끌어다 놓거나 선택해 바로 첨부할 수 있어요.</p>
+          <p class="rq-hint" id="rqHint" hidden></p>
+          <a class="rq-alt" id="rqDirect" href="https://github.com/lookbw2010/instinct-test/issues" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📋</span> GitHub 비공개 요청함 전체 보기</a>
+        </section>
+      </div>
     </div>
   </div>
 
@@ -1668,6 +1864,320 @@
     };
   })();
   </script>
+
+<script>
+(function () {
+  /* ══ 📩 요청함 — 비공개 저장소(lookbw2010/instinct-test) Issues 연동 ══ */
+  var REPO = 'https://github.com/lookbw2010/instinct-test';
+  var CATS = {
+    company: { label: '회사·제안', gh: '회사·제안' },
+    app: { label: '웹앱·신사업', gh: '웹앱·신사업' },
+    game: { label: '게임·테스트', gh: '게임·테스트' },
+    etc: { label: '기타', gh: '' }
+  };
+  var STATE_CLS = { '접수': 'recv', '진행중': 'doing', '완료': 'done' };
+
+  /* 허브의 실제 "진행 중" 카드를 옮겨 둔 현황 기준 항목 — 지어낸 요청은 넣지 않는다. */
+  var REQUESTS = [
+    {
+      title: 'DB생명 백년친구 — 연말정산 감각 테스트 사내·고객 적용',
+      cat: 'company', state: '진행중', date: '2026.11.30',
+      project: 'DB생명 전용 연말정산 테스트', href: '../dblife-year-end-tax/', basis: true,
+      note: '허브의 "진행 중" 카드와 연결된 현황 항목입니다. 최신 문구·디자인 수정 반영 단계.'
+    },
+    {
+      title: '품스 개인품 연말정산 테스트 — 개인품별 링크 연결·배포 점검',
+      cat: 'company', state: '진행중', date: '2026.11.30',
+      project: '품스 개인품 전용 연말정산 테스트', href: '../pumss-year-end-tax/', basis: true,
+      note: '허브의 "진행 중" 카드와 연결된 현황 항목입니다. 개인품 연결·배포 방식 조정 단계.'
+    }
+  ];
+
+  var modal = document.getElementById('req');
+  var openBtn = document.getElementById('reqOpen');
+  var countEl = document.getElementById('reqCount');
+  var closeBtn = document.getElementById('reqClose');
+  var listEl = document.getElementById('reqList');
+  var filtersEl = document.getElementById('reqFilters');
+  var tabList = document.getElementById('reqTabList');
+  var tabNew = document.getElementById('reqTabNew');
+  var paneList = document.getElementById('reqPaneList');
+  var paneNew = document.getElementById('reqPaneNew');
+  var catWrap = document.getElementById('rqCats');
+  var sel = document.getElementById('rqProject');
+  var titleInput = document.getElementById('rqTitleInput');
+  var bodyInput = document.getElementById('rqBodyInput');
+  var titleClear = document.getElementById('rqTitleClear');
+  var bodyClear = document.getElementById('rqBodyClear');
+  var errEl = document.getElementById('rqErr');
+  var goBtn = document.getElementById('rqGo');
+  var hintEl = document.getElementById('rqHint');
+
+  var reqFilter = '전체';
+  var currentCat = 'company';
+  var currentTab = 'list';
+  var lastFocus = null;
+
+  /* ── 관련 프로젝트: 허브 카드에서 그대로 생성 ── */
+  (function fillProjects() {
+    var cards = document.querySelectorAll('#grid .card');
+    var frag = document.createDocumentFragment();
+    Array.prototype.forEach.call(cards, function (c) {
+      var h = c.querySelector('h2');
+      var a = c.querySelector('a.open');
+      if (!h || !a) return;
+      var o = document.createElement('option');
+      o.value = a.getAttribute('href');
+      o.textContent = h.textContent.replace(/\s+/g, ' ').trim();
+      frag.appendChild(o);
+    });
+    sel.appendChild(frag);
+  })();
+
+  /* ── 리스트 렌더 ── */
+  function makeBadge(text, cls) {
+    var s = document.createElement('span');
+    s.className = 'rq-b ' + cls;
+    s.textContent = text;
+    return s;
+  }
+  function countByState(st) {
+    if (st === '전체') return REQUESTS.length;
+    return REQUESTS.filter(function (r) { return r.state === st; }).length;
+  }
+  var EMPTY_MSG = {
+    '전체': '아직 등록된 요청이 없습니다.',
+    '접수': '접수된 새 요청이 없습니다. “+ 새 요청 쓰기”로 보내면 여기에 접수로 표시됩니다.',
+    '진행중': '지금 진행 중인 요청이 없습니다.',
+    '완료': '완료된 요청이 아직 없습니다.'
+  };
+  function syncFilterCounts() {
+    Array.prototype.forEach.call(filtersEl.querySelectorAll('button[data-state]'), function (b) {
+      var st = b.getAttribute('data-state');
+      var n = b.querySelector('.n');
+      if (n) n.textContent = countByState(st);
+      b.setAttribute('aria-pressed', String(st === reqFilter));
+    });
+  }
+  function renderList() {
+    syncFilterCounts();
+    listEl.textContent = '';
+    var shown = REQUESTS.filter(function (r) { return reqFilter === '전체' || r.state === reqFilter; });
+    if (!shown.length) {
+      var p = document.createElement('p');
+      p.className = 'rq-empty';
+      p.textContent = EMPTY_MSG[reqFilter] || '해당하는 요청이 없습니다.';
+      listEl.appendChild(p);
+      return;
+    }
+    shown.forEach(function (r) {
+      var item = document.createElement('article');
+      item.className = 'rq-item';
+      var meta = document.createElement('div');
+      meta.className = 'rq-meta';
+      meta.appendChild(makeBadge(r.state, STATE_CLS[r.state] || 'cat'));
+      meta.appendChild(makeBadge(CATS[r.cat].label, 'cat'));
+      if (r.basis) meta.appendChild(makeBadge('현황 기준', 'basis'));
+      var d = document.createElement('span');
+      d.className = 'rq-date';
+      d.textContent = '등록 ' + r.date;
+      meta.appendChild(d);
+      item.appendChild(meta);
+      var h = document.createElement('h3');
+      h.textContent = r.title;
+      item.appendChild(h);
+      if (r.note) {
+        var p2 = document.createElement('p');
+        p2.textContent = r.note;
+        item.appendChild(p2);
+      }
+      var a = document.createElement('a');
+      a.className = 'rq-proj';
+      a.href = r.href;
+      a.setAttribute('aria-label', r.project + ' 프로젝트 열기');
+      var ar = document.createElement('span');
+      ar.setAttribute('aria-hidden', 'true');
+      ar.textContent = '↗';
+      a.appendChild(ar);
+      a.appendChild(document.createTextNode(r.project));
+      item.appendChild(a);
+      listEl.appendChild(item);
+    });
+  }
+  function syncOpenCount() {
+    var n = REQUESTS.filter(function (r) { return r.state !== '완료'; }).length;
+    countEl.textContent = n;
+    countEl.hidden = n === 0;
+    openBtn.setAttribute('aria-label', '복근에게 요청함 열기 — 진행 ' + n + '건');
+  }
+
+  filtersEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-state]');
+    if (!b) return;
+    reqFilter = b.getAttribute('data-state');
+    renderList();
+  });
+
+  /* ── 탭 ── */
+  function showTab(name) {
+    currentTab = name === 'new' ? 'new' : 'list';
+    tabList.setAttribute('aria-selected', String(currentTab === 'list'));
+    tabNew.setAttribute('aria-selected', String(currentTab === 'new'));
+    paneList.hidden = currentTab !== 'list';
+    paneNew.hidden = currentTab !== 'new';
+    var scroller = modal.querySelector('.req-panes');
+    if (scroller) scroller.scrollTop = 0;
+    if (currentTab === 'new') {
+      setTimeout(function () { try { titleInput.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    }
+  }
+  tabList.addEventListener('click', function () { showTab('list'); });
+  tabNew.addEventListener('click', function () { showTab('new'); });
+
+  /* ── 카테고리 ── */
+  function syncCats() {
+    Array.prototype.forEach.call(catWrap.querySelectorAll('button[data-cat]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === currentCat));
+    });
+  }
+  catWrap.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cat]');
+    if (!b) return;
+    currentCat = b.getAttribute('data-cat');
+    syncCats();
+  });
+
+  /* ── X(초기화) 버튼 ── */
+  function wireClear(input, btn) {
+    function sync() { btn.classList.toggle('on', input.value.length > 0); }
+    input.addEventListener('input', sync);
+    btn.addEventListener('click', function () {
+      input.value = '';
+      sync();
+      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      errEl.textContent = '';
+    });
+    sync();
+  }
+  wireClear(titleInput, titleClear);
+  wireClear(bodyInput, bodyClear);
+
+  /* ── 이슈 URL 생성 ── */
+  function pad(n) { return ('0' + n).slice(-2); }
+  function todayStamp() {
+    var d = new Date();
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+  function absUrl(href) {
+    try { return new URL(href, location.href).href; } catch (e) { return href; }
+  }
+  function buildUrl() {
+    var cat = CATS[currentCat] || CATS.etc;
+    var title = titleInput.value.replace(/\s+/g, ' ').trim();
+    var desc = bodyInput.value.trim();
+    var opt = sel.options[sel.selectedIndex];
+    var proj = (opt && opt.value) ? opt.textContent.replace(/\s+/g, ' ').trim() + ' — ' + absUrl(opt.value) : '신규 프로젝트 / 일반';
+    var lines = [
+      '### 요청 내용',
+      desc || '(내용 없음)',
+      '',
+      '### 접수 정보',
+      '- 카테고리: ' + cat.label,
+      '- 관련 프로젝트: ' + proj,
+      '- 접수 경로: my-hub 📩 요청함 · ' + todayStamp(),
+      '',
+      '> 📎 파일·이미지는 이 이슈의 **Attach files**에 끌어다 놓거나 선택해 첨부해 주세요.'
+    ];
+    var labels = (cat.gh ? [cat.gh] : []).concat(['접수']);
+    return REPO + '/issues/new?title=' + encodeURIComponent('[' + cat.label + '] ' + title) +
+      '&body=' + encodeURIComponent(lines.join('\n')) +
+      '&labels=' + labels.map(encodeURIComponent).join(',');
+  }
+
+  goBtn.addEventListener('click', function () {
+    var t = titleInput.value.replace(/\s+/g, ' ').trim();
+    if (!t) {
+      errEl.textContent = '제목을 입력해 주세요. GitHub 이슈 제목으로 그대로 올라갑니다.';
+      try { titleInput.focus({ preventScroll: true }); } catch (e) { titleInput.focus(); }
+      return;
+    }
+    errEl.textContent = '';
+    var url = buildUrl();
+    window.open(url, '_blank', 'noopener');
+    hintEl.textContent = '';
+    hintEl.appendChild(document.createTextNode('새 창이 열렸습니다. GitHub에서 Create를 눌러 등록을 마쳐 주세요. 창이 열리지 않았다면 '));
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = '이 링크';
+    hintEl.appendChild(a);
+    hintEl.appendChild(document.createTextNode('를 눌러 주세요.'));
+    hintEl.hidden = false;
+  });
+
+  /* ── 열기 / 닫기 ── */
+  function openModal(tab) {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    showTab(tab || 'list');
+    if (!tab || tab === 'list') {
+      setTimeout(function () { try { tabList.focus({ preventScroll: true }); } catch (e) {} }, 40);
+    }
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  openBtn.addEventListener('click', function () { openModal('list'); });
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lock]'), function (b) {
+    b.addEventListener('click', closeModal);
+  });
+
+  renderList();
+  syncOpenCount();
+
+  window.HubRequests = {
+    open: openModal,
+    close: closeModal,
+    isOpen: function () { return !modal.hidden; },
+    tab: function (name) { showTab(name); },
+    currentTab: function () { return currentTab; },
+    setCat: function (k) { if (CATS[k]) { currentCat = k; syncCats(); } },
+    cat: function () { return currentCat; },
+    setProject: function (href) { sel.value = href == null ? '' : href; },
+    projectOptions: function () { return Array.prototype.map.call(sel.options, function (o) { return o.value + '|' + o.textContent; }); },
+    setTitle: function (v) { titleInput.value = v; titleInput.dispatchEvent(new Event('input', { bubbles: true })); },
+    setBody: function (v) { bodyInput.value = v; bodyInput.dispatchEvent(new Event('input', { bubbles: true })); },
+    title: function () { return titleInput.value; },
+    body: function () { return bodyInput.value; },
+    clearTitle: function () { titleClear.click(); return titleInput.value; },
+    clearBody: function () { bodyClear.click(); return bodyInput.value; },
+    clearVisible: function () { return { title: titleClear.classList.contains('on'), body: bodyClear.classList.contains('on') }; },
+    buildUrl: buildUrl,
+    error: function () { return errEl.textContent; },
+    hint: function () { return hintEl.hidden ? '' : hintEl.textContent; },
+    submit: function () { goBtn.click(); },
+    filter: function (st) { reqFilter = st; renderList(); },
+    currentFilter: function () { return reqFilter; },
+    items: function () { return REQUESTS.map(function (r) { return r.state + '|' + r.title; }); },
+    shown: function () { return listEl.querySelectorAll('.rq-item').length; },
+    shownTitles: function () { return Array.prototype.map.call(listEl.querySelectorAll('.rq-item h3'), function (h) { return h.textContent; }); },
+    projectLinks: function () { return Array.prototype.map.call(listEl.querySelectorAll('.rq-proj'), function (a) { return a.getAttribute('href') + '|' + a.href; }); },
+    repo: REPO
+  };
+})();
+</script>
 
 <script>
 (function () {
