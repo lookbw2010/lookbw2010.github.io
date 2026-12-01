@@ -678,7 +678,8 @@
   .rq-b.basis{background:#FDF2E9;color:#B45309;border:1px dashed #F0C89A}
   .rq-date{margin-left:auto;font-size:13.5px;font-weight:700;color:#93A2B7}
   .rq-item h3{margin:0 0 6px;font-size:17.5px;line-height:1.4;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
-  .rq-item p{margin:0 0 8px;font-size:16px;line-height:1.6;color:var(--body)}
+  .rq-item p{margin:0 0 8px;font-size:16px;line-height:1.6;color:var(--body);overflow-wrap:anywhere}
+  .rq-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
   .rq-proj{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:800;color:#1D4ED8;text-decoration:none}
   .rq-proj:hover{text-decoration:underline}
   .rq-proj:focus-visible{outline:3px solid #93C5FD;outline-offset:2px;border-radius:8px}
@@ -1166,8 +1167,8 @@
         <section class="req-pane" id="reqPaneList" role="tabpanel" aria-labelledby="reqTabList">
           <p class="rq-lead">새 요청은 <b>+ 새 요청 쓰기</b>에서 보내면 비공개 저장소에 <b>접수</b>로 등록되고, 복근이 처리하면서 이 목록의 진행 단계와 프로젝트 링크를 업데이트합니다. <b>현황 기준</b> 표시가 붙은 항목은 허브의 실제 진행 중 카드를 옮겨 둔 것입니다.</p>
           <div class="rq-lf" id="reqFilters" role="group" aria-label="진행 단계 필터">
-            <button type="button" data-state="전체" aria-pressed="true">전체 <span class="n">2</span></button>
-            <button type="button" data-state="접수" aria-pressed="false">접수 <span class="n">0</span></button>
+            <button type="button" data-state="전체" aria-pressed="true">전체 <span class="n">3</span></button>
+            <button type="button" data-state="접수" aria-pressed="false">접수 <span class="n">1</span></button>
             <button type="button" data-state="진행중" aria-pressed="false">진행중 <span class="n">2</span></button>
             <button type="button" data-state="완료" aria-pressed="false">완료 <span class="n">0</span></button>
           </div>
@@ -1880,6 +1881,15 @@
   /* 허브의 실제 "진행 중" 카드를 옮겨 둔 현황 기준 항목 — 지어낸 요청은 넣지 않는다. */
   var REQUESTS = [
     {
+      title: 'DB생명 모바일 컨텐츠 APP 제안서 고도화',
+      cat: 'company', state: '접수', date: '2026.12.01',
+      note: '오후 회의 후 고도화 대기 중 (김근호 차장 작업 연계, 개인품·게임·서비스 반영 예정). 첨부: 품스_DB생명_모바일컨텐츠APP_리뉴얼_제안서_20261119.pptx',
+      links: [
+        { label: '이슈 #1', href: REPO + '/issues/1', kind: 'issue' },
+        { label: '품스 에디터 참고', href: 'https://pum-embed.pages.dev/#/editor' }
+      ]
+    },
+    {
       title: 'DB생명 백년친구 — 연말정산 감각 테스트 사내·고객 적용',
       cat: 'company', state: '진행중', date: '2026.11.30',
       project: 'DB생명 전용 연말정산 테스트', href: '../dblife-year-end-tax/', basis: true,
@@ -1991,16 +2001,29 @@
         p2.textContent = r.note;
         item.appendChild(p2);
       }
-      var a = document.createElement('a');
-      a.className = 'rq-proj';
-      a.href = r.href;
-      a.setAttribute('aria-label', r.project + ' 프로젝트 열기');
-      var ar = document.createElement('span');
-      ar.setAttribute('aria-hidden', 'true');
-      ar.textContent = '↗';
-      a.appendChild(ar);
-      a.appendChild(document.createTextNode(r.project));
-      item.appendChild(a);
+      var links = (r.links && r.links.length) ? r.links
+        : (r.project && r.href ? [{ label: r.project, href: r.href }] : []);
+      if (links.length) {
+        var lw = document.createElement('div');
+        lw.className = 'rq-links';
+        links.forEach(function (l) {
+          var ext = /^https?:/i.test(l.href);
+          var a = document.createElement('a');
+          a.className = 'rq-proj';
+          a.href = l.href;
+          if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          a.setAttribute('aria-label', l.kind === 'issue'
+            ? l.label + ' — GitHub 이슈' + (ext ? ' (새 창)' : '')
+            : l.label + (ext ? ' — 새 창에서 열기' : ' 프로젝트 열기'));
+          var ar = document.createElement('span');
+          ar.setAttribute('aria-hidden', 'true');
+          ar.textContent = '↗';
+          a.appendChild(ar);
+          a.appendChild(document.createTextNode(l.label));
+          lw.appendChild(a);
+        });
+        item.appendChild(lw);
+      }
       listEl.appendChild(item);
     });
   }
