@@ -15,11 +15,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="산출물 허브">
-<title>산출물 허브 · 내 작업용 | GitHub 산출물 26개 한눈에</title>
-<meta name="description" content="회사 제안·전략 자료와 고객사 적용 중인 연말정산 테스트, 웹앱·신사업 시제품, 두뇌 게임까지. GitHub Pages에 올린 페이지 26개와 아이디어 문서를 카테고리와 진행 단계 두 축으로 나눠 바로 열어보는 통합 목차.">
+<title>산출물 허브 · 내 작업용 | GitHub 산출물 27개 한눈에</title>
+<meta name="description" content="회사 제안·전략 자료와 고객사 적용 중인 연말정산 테스트, 웹앱·신사업 시제품, 두뇌 게임까지. GitHub Pages에 올린 페이지 27개와 아이디어 문서를 카테고리와 진행 단계 두 축으로 나눠 바로 열어보는 통합 목차.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="산출물 허브(내 작업용) — GitHub 산출물 26개 한눈에">
-<meta property="og:description" content="카테고리 회사·제안 10 · 웹앱·신사업 12 · 게임·테스트 4 / 진행 단계 진행 중 2 · 운영 8 · 제안·데모 2 · 시안·프로토타입 9 · 자료·아카이브 5. 카드를 누르면 바로 열립니다.">
+<meta property="og:title" content="산출물 허브(내 작업용) — GitHub 산출물 27개 한눈에">
+<meta property="og:description" content="카테고리 회사·제안 9 · 웹앱·신사업 14 · 게임·테스트 4 / 진행 단계 진행 중 1 · 운영 10 · 제안·데모 2 · 시안·프로토타입 9 · 자료·아카이브 5. 카드를 누르면 바로 열립니다.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
@@ -393,6 +393,22 @@
   }
   .copyline{margin:20px 0 0;text-align:center;font-size:13px;color:#94A3B8;line-height:1.7}
 
+  /* ── 보류·취소 보관함 ── */
+  .filter-row.filter-row-arch{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 2px}
+  .filter-row-arch .filter-scroll{flex:1 1 auto}
+  .filter-label.arch{color:#7A8798}
+  .arch-toggle{border-style:dashed !important;color:#5A6675}
+  .arch-toggle[aria-pressed="true"]{background:#334155;border-color:#334155 !important;border-style:solid !important;color:#fff}
+  .arch-toggle[aria-pressed="true"] .n{color:#E2E8F0}
+  .archive-box{margin:26px 0 0;padding:18px 16px 6px;border:1px dashed #D6DDE7;border-radius:18px;background:#FAFBFD}
+  .archive-box[hidden]{display:none}
+  .archive-head h2{margin:0 0 4px;font-size:17px;font-weight:900;color:#475569;letter-spacing:-.01em}
+  .archive-head h2 .n{font-size:14px;font-weight:900;color:#64748B}
+  .archive-head p{margin:0 0 14px;font-size:14px;color:#8A93A0;line-height:1.6}
+  .archive-grid{opacity:.92}
+  .card-archived{border-style:dashed;border-color:#DDE3EC;background:#FCFCFD}
+  .card-archived h2{color:#4A5568}
+
   /* ── 설치 안내 시트 ── */
   .pwa-sheet{
     position:fixed;inset:0;z-index:1000;
@@ -754,14 +770,14 @@
     <header>
       <div class="topbar"><div class="brand"><span class="dot"></span>Lookbw · My Hub · 작업용</div><button type="button" class="lockbtn" data-lock>🔒 잠금</button></div>
       <h1>산출물 <em>한눈에</em></h1>
-      <p class="lead">회사 제안·전략 자료와 고객사에 붙인 연말정산 테스트, 웹앱·신사업 시제품, 두뇌 게임까지. GitHub에 올린 페이지 27개를 <b>카테고리</b>(무엇인지)와 <b>진행 단계</b>(어디까지 했는지) 두 줄로 나눠 모았습니다. 카드를 누르면 바로 열리고, 원하는 항목만 체크해 공유하거나 엑셀로 저장할 수 있습니다.</p>
+      <p class="lead">회사 제안·전략 자료와 고객사에 붙인 연말정산 테스트, 웹앱·신사업 시제품, 두뇌 게임까지. GitHub에 올린 페이지 <b id="pageCount">27</b>개를 <b>카테고리</b>(무엇인지)와 <b>진행 단계</b>(어디까지 했는지) 두 줄로 나눠 모았습니다. 카드를 누르면 바로 열리고, 원하는 항목만 체크해 공유하거나 엑셀로 저장할 수 있습니다.</p>
       <div class="stats">
-        <span class="stat"><b>27</b> 페이지</span>
+        <span class="stat"><b id="pageStat">27</b> 페이지</span>
         <button type="button" class="stat live" data-dim="stage" data-value="active" aria-label="진행 중인 항목만 보기"><b>2</b>건 진행 중<span class="pip" aria-hidden="true"></span></button>
         <span class="stat"><b>3</b> 카테고리</span>
-        <a class="stat" href="../idea-gallery/" style="text-decoration:none;color:#1D4ED8;border-color:#BFDBFE;background:#EFF6FF;">🖼️ <b>시안 갤러리 34장</b> →</a>
-        <a class="stat" href="../idea-archive/" style="text-decoration:none;color:#92400E;border-color:#F5CE8C;background:#FFFBF2;">📝 <b>전체 아이디어 문서 67건</b> →</a>
-        <button type="button" class="stat req-btn" id="reqOpen" aria-haspopup="dialog" aria-controls="req" aria-label="복근에게 요청함 열기 — 비공개 저장소에 요청 등록과 진행 현황"><span aria-hidden="true">📩</span><b>요청함</b><span class="req-count" id="reqCount" aria-hidden="true">4</span></button>
+        <a class="stat" href="../idea-gallery/" style="text-decoration:none;color:#1D4ED8;border-color:#BFDBFE;background:#EFF6FF;">🖼️ <b>시안 갤러리 40장</b> →</a>
+        <a class="stat" href="../idea-archive/" style="text-decoration:none;color:#92400E;border-color:#F5CE8C;background:#FFFBF2;">📝 <b>전체 아이디어 문서 72건</b> →</a>
+        <button type="button" class="stat req-btn" id="reqOpen" aria-haspopup="dialog" aria-controls="req" aria-label="복근에게 요청함 열기 — 비공개 저장소에 요청 등록과 진행 현황"><span aria-hidden="true">📩</span><b>요청함</b><span class="req-count" id="reqCount" aria-hidden="true">3</span></button>
       </div>
 
       <div class="pwa-install" id="pwaInstall">
@@ -781,9 +797,9 @@
           <span class="filter-label" id="lblCat"><i aria-hidden="true"></i>카테고리<span class="sub">무엇인지</span></span>
           <div class="filter-scroll">
             <div class="filters" role="group" aria-labelledby="lblCat">
-              <button type="button" data-dim="cat" data-value="all" aria-pressed="true">전체 <span class="n">28</span></button>
-              <button type="button" data-dim="cat" data-value="company" aria-pressed="false"><i class="dotc" aria-hidden="true"></i>회사·제안 <span class="n">10</span></button>
-              <button type="button" data-dim="cat" data-value="app" aria-pressed="false"><i class="dotc" aria-hidden="true"></i>웹앱·신사업 <span class="n">13</span></button>
+              <button type="button" data-dim="cat" data-value="all" aria-pressed="true">전체 <span class="n">27</span></button>
+              <button type="button" data-dim="cat" data-value="company" aria-pressed="false"><i class="dotc" aria-hidden="true"></i>회사·제안 <span class="n">9</span></button>
+              <button type="button" data-dim="cat" data-value="app" aria-pressed="false"><i class="dotc" aria-hidden="true"></i>웹앱·신사업 <span class="n">14</span></button>
               <button type="button" data-dim="cat" data-value="game" aria-pressed="false"><i class="dotc" aria-hidden="true"></i>게임·테스트 <span class="n">4</span></button>
             </div>
           </div>
@@ -792,12 +808,20 @@
           <span class="filter-label stage" id="lblStage"><i aria-hidden="true"></i>진행 단계<span class="sub">어디까지</span></span>
           <div class="filter-scroll">
             <div class="filters" role="group" aria-labelledby="lblStage">
-              <button type="button" data-dim="stage" data-value="all" aria-pressed="true">전체 <span class="n">28</span></button>
-              <button type="button" data-dim="stage" data-value="active" aria-pressed="false"><span class="pip-s" aria-hidden="true"></span>진행 중 <span class="n">2</span></button>
-              <button type="button" data-dim="stage" data-value="ok" aria-pressed="false">운영 <span class="n">9</span></button>
+              <button type="button" data-dim="stage" data-value="all" aria-pressed="true">전체 <span class="n">27</span></button>
+              <button type="button" data-dim="stage" data-value="active" aria-pressed="false"><span class="pip-s" aria-hidden="true"></span>진행 중 <span class="n">1</span></button>
+              <button type="button" data-dim="stage" data-value="ok" aria-pressed="false">운영 <span class="n">10</span></button>
               <button type="button" data-dim="stage" data-value="demo" aria-pressed="false">제안·데모 <span class="n">2</span></button>
               <button type="button" data-dim="stage" data-value="proto" aria-pressed="false">시안·프로토타입 <span class="n">9</span></button>
               <button type="button" data-dim="stage" data-value="archive" aria-pressed="false">자료·아카이브 <span class="n">5</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="filter-row filter-row-arch">
+          <span class="filter-label arch" id="lblArch"><i aria-hidden="true"></i>보관함</span>
+          <div class="filter-scroll">
+            <div class="filters" role="group" aria-labelledby="lblArch">
+              <button type="button" id="archToggle" class="arch-toggle" aria-pressed="false" aria-controls="archiveBox">📦 보류·취소 <span class="n">1</span></button>
             </div>
           </div>
         </div>
@@ -808,7 +832,7 @@
       </div>
       <div class="tools" role="group" aria-label="선택 도구">
         <div class="tool-row">
-          <span class="sel-count" id="selCount" aria-live="polite"><b>0</b>개 선택됨 <span class="sel-hint" id="selHint">· 선택 없으면 보이는 28개 전체</span></span>
+          <span class="sel-count" id="selCount" aria-live="polite"><b>0</b>개 선택됨 <span class="sel-hint" id="selHint">· 선택 없으면 보이는 27개 전체</span></span>
           <span class="tool-links">
             <button type="button" id="selAll">전체 선택</button>
             <button type="button" id="selNone" disabled>선택 해제</button>
@@ -821,25 +845,12 @@
       </div>
     </div>
 
-    <p class="result" id="result" aria-live="polite">전체 <b>28</b>개</p>
+    <p class="result" id="result" aria-live="polite">전체 <b>27</b>개</p>
 
     <main class="grid" id="grid">
 
       <!-- ═══ 회사·제안 (진행 중 2건 포함) ═══ -->
-      <article class="card" data-cat="company" data-status="active">
-        <div class="badges">
-          <span class="badge s-active"><span class="pip" aria-hidden="true"></span>진행 중</span>
-          <span class="badge b-company">회사·제안</span>
-          <span class="badge client">DB생명</span>
-        </div>
-        <h2>DB생명 전용 연말정산 테스트</h2>
-        <p>DB생명 고객에게 바로 보내는 1분 연말정산 감각 테스트. 7문항 선택만으로 고객이 놓친 환급금과 지금 챙길 절세 포인트를 확인합니다.</p>
-        <p class="live-note"><span aria-hidden="true">⚑</span>사내·고객 적용 진행 중 · 최신 수정 반영</p>
-        <div class="foot-row">
-          <a class="open" href="../dblife-year-end-tax/" data-url="../dblife-year-end-tax/">테스트 열기 <span class="arrow">→</span></a>
-          <button type="button" class="copy" aria-label="주소 복사">주소 복사</button>
-        </div>
-      </article>
+      <!-- DB생명 전용 연말정산 테스트는 2026.12.01 취소되어 아래 📦 보류·취소 보관함으로 옮겼다 (페이지·코드는 보존) -->
       <article class="card" data-cat="company" data-status="active">
         <div class="badges">
           <span class="badge s-active"><span class="pip" aria-hidden="true"></span>진행 중</span>
@@ -1043,7 +1054,7 @@
       <article class="card" data-cat="app" data-status="proto">
         <div class="badges"><span class="badge b-app">웹앱·신사업</span><span class="badge s-proto">시안·프로토타입</span></div>
         <h2>아이디어 시안 갤러리</h2>
-        <p>2026년 11월 27~30일 이미지 컷으로만 뽑아 둔 아이디어 34장. 원 궤적·감정 교차·CutChord·점·선·합체·생일·숫자·나선·소용돌이·인사·안부·식사·기프티쇼 아홉 시리즈를 눌러 크게 보고, 상세 기획까지 읽습니다.</p>
+        <p>2026년 11월 27일~12월 1일 이미지 컷으로만 뽑아 둔 아이디어 40장. 원 궤적·감정 교차·CutChord·점·선·합체·생일·숫자·나선·소용돌이·인사·안부·식사·기프티쇼·라이선스 연계·에이전시 토탈 열한 시리즈를 눌러 크게 보고, 상세 기획까지 읽습니다.</p>
         <div class="foot-row">
           <a class="open" href="../idea-gallery/" data-url="../idea-gallery/">열어보기 <span class="arrow">→</span></a>
           <button type="button" class="copy" aria-label="주소 복사">주소 복사</button>
@@ -1052,7 +1063,7 @@
       <article class="card" data-cat="app" data-status="archive">
         <div class="badges"><span class="badge b-app">웹앱·신사업</span><span class="badge s-archive">자료·아카이브</span></div>
         <h2>전체 아이디어 문서</h2>
-        <p>이미지 컷 없는 대화 속 아이디어까지 2026.11.18~11.30의 64건을 짧은 목록과 항목별 상세(컨셉·작동·구현 구조·실행 방안)로 정리한 문서형 아카이브. 검색·상태 필터·복사·.md 다운로드.</p>
+        <p>이미지 컷 없는 대화 속 아이디어까지 2026.11.18~12.1의 72건을 짧은 목록과 항목별 상세(컨셉·작동·구현 구조·실행 방안)로 정리한 문서형 아카이브. 검색·상태 필터·복사·.md 다운로드.</p>
         <div class="foot-row">
           <a class="open" href="../idea-archive/" data-url="../idea-archive/">열어보기 <span class="arrow">→</span></a>
           <button type="button" class="copy" aria-label="주소 복사">주소 복사</button>
@@ -1097,9 +1108,32 @@
 
     </main>
 
+    <section class="archive-box" id="archiveBox" hidden aria-label="보류·취소 항목">
+      <div class="archive-head">
+        <h2>📦 보류·취소 <span class="n" id="archCount">1</span></h2>
+        <p>접거나 취소한 항목은 지우지 않고 여기 보존합니다. 필요할 때만 펼쳐 보세요.</p>
+      </div>
+      <div class="grid archive-grid">
+        <article class="card card-archived" data-cat="company" data-archived="1">
+          <div class="badges">
+            <span class="badge s-arch">📦 보류·취소</span>
+            <span class="badge b-company">회사·제안</span>
+            <span class="badge client">DB생명</span>
+          </div>
+          <h2>DB생명 전용 연말정산 테스트</h2>
+          <p>DB생명 고객에게 바로 보내는 1분 연말정산 감각 테스트. 7문항 선택만으로 고객이 놓친 환급금과 지금 챙길 절세 포인트를 확인하는 페이지입니다.</p>
+          <p class="live-note"><span aria-hidden="true">📦</span>DB생명 담당자 미사용 결정 · 자산 보존 (파일·코드는 삭제하지 않음)</p>
+          <div class="foot-row">
+            <a class="open" href="../dblife-year-end-tax/" data-url="../dblife-year-end-tax/">보존 페이지 열기 <span class="arrow">→</span></a>
+            <button type="button" class="copy" aria-label="주소 복사">주소 복사</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <div class="empty" id="empty">
       <p>조건에 맞는 산출물이 없습니다.</p>
-      <button type="button" id="resetFilters">필터 초기화하고 24개 모두 보기</button>
+      <button type="button" id="resetFilters">필터 초기화하고 27개 모두 보기</button>
     </div>
 
     <div class="foot-card">
@@ -1108,7 +1142,7 @@
       <a class="btn" href="https://www.pumss.co.kr/SP/10.do">품스로 이동 →</a>
     </div>
 
-    <p class="copyline">총 28개 페이지 · 카테고리 회사·제안 10 / 웹앱·신사업 14 / 게임·테스트 4 · 운영 10 · 진행 중 2건 · 최종 정리 2026.11.30<br>© NCL PEOPLES · GitHub @lookbw2010</p>
+    <p class="copyline" id="copyline">총 27개 페이지 · 카테고리 회사·제안 9 / 웹앱·신사업 14 / 게임·테스트 4 · 운영 10 · 진행 중 1건 · 보류·취소 1 · 최종 정리 2026.12.01<br>© NCL PEOPLES · GitHub @lookbw2010</p>
   </div>
 
   <div class="hmod" id="hmod" hidden role="dialog" aria-modal="true" aria-labelledby="hmodTitle">
@@ -1169,8 +1203,8 @@
           <div class="rq-lf" id="reqFilters" role="group" aria-label="진행 단계 필터">
             <button type="button" data-state="전체" aria-pressed="true">전체 <span class="n">4</span></button>
             <button type="button" data-state="접수" aria-pressed="false">접수 <span class="n">1</span></button>
-            <button type="button" data-state="진행중" aria-pressed="false">진행중 <span class="n">3</span></button>
-            <button type="button" data-state="완료" aria-pressed="false">완료 <span class="n">0</span></button>
+            <button type="button" data-state="진행중" aria-pressed="false">진행중 <span class="n">2</span></button>
+            <button type="button" data-state="완료" aria-pressed="false">완료 <span class="n">1</span></button>
           </div>
           <div id="reqList"></div>
           <a class="rq-alt" href="https://github.com/lookbw2010/instinct-test/issues" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📋</span> GitHub 비공개 요청함 전체 보기 →</a>
@@ -1212,7 +1246,7 @@
     </div>
   </div>
 
-  <script id="hubDetail" type="application/json">{"birthday-domino/": {"what": "생일·기념일 숫자가 파스텔 3D 도미노 글자로 책상 위에 서고, 톡 밀면 차례로 넘어지며 편지가 나타나는 카드. 날짜와 메시지를 바꿔 링크 하나로 보낸다.", "features": ["생일·기념일 숫자(YYYY.MM.DD)가 색색의 3D 도미노 블록 글자로 책상 위에 서는 장면", "톡 밀면 도미노가 연쇄로 넘어지고 그 자리에 따뜻한 편지지가 나타남", "만들기 시트: 날짜 직접 입력 + 📅 달력 버튼(네이티브 날짜 선택기, 양방향 동기화)·메시지 48자", "'톡! 밀어보세요' 말풍선은 숫자 블록 바닥선 아래 책상 공간에만 놓여 숫자를 가리지 않음"], "stack": "Three.js(WebGL) 정적 페이지, 서버·DB 없음. GitHub Pages 배포(vendor에 three 포함). 날짜·메시지는 URL 파라미터(?d=&m=)로만 전달하고 저장하지 않음.", "state": "라이브. 11-30 만들기 시트에 달력 선택기(1900~2099) 추가, 말풍선 위치를 블록 바닥선 아래로 보정. 같은 날 확장 버전 '도미노 데이'(V2)가 나와 이 카드는 V2의 원형으로 보존 중. 11-30 저녁 '도미노 세우기' 직후 하단 바에서 바로 공유(1탭 복사·모바일 공유 시트)하는 개선을 V1·V2·V3 공통 적용.", "todo": ["받은 링크 → 톡 밀기 → 편지까지 아이폰 사파리·카톡 인앱 브라우저에서 끝까지 확인", "달력으로 고른 날짜가 아이폰 네이티브 휠에서도 즉시 반영되는지 실기기 확인", "다음: 문구 프리셋·축하 사운드 → 카톡 공유 미리보기 이미지 → 행사·기업용 버전"]}, "birthday-domino-v2/": {"what": "도미노 데이 (V2) — 생일 도미노를 기념일 전체로 넓힌 버전. 날짜 숫자를 넘어뜨려 편지를 열고, 완성된 편지지에서 청첩장·이벤트·블로그로 바로 넘어가는 링크까지 전한다.", "features": ["기념일 칩(🎂 생일 · 💍 결혼 · 🎓 졸업·입학 · 🎉 개업·오픈 · ✨ 기념일) — 고르면 어울리는 기본 문구와 편지지 상단 배지가 함께 바뀜", "만들기 시트에 '연결할 링크(선택)' 입력 — 이벤트 페이지·청첩장·블로그 주소(비워 두면 링크 버튼 없음)", "도미노가 모두 넘어지면 완성 편지지에 실제로 눌리는 링크 버튼(🔗 연결된 페이지 열기 → 도메인 표시)이 나타남", "V1의 3D 구조·크림 우드 책상 톤·파스텔 숫자 도미노·달력 선택기·사운드·'톡! 밀어보세요' 말풍선은 그대로 계승"], "stack": "Three.js(WebGL) 정적 페이지, 서버·DB 없음. 날짜·메시지·기념일·링크는 URL 파라미터(?d=&m=&c=&u=)로만 전달하고 저장하지 않음. 링크는 https:// 보정 후 http(s)만 허용하고 javascript:·data: 같은 스킴은 차단, target=_blank rel=noopener noreferrer로 연다.", "state": "라이브(11-30). V1(birthday-domino/)은 3D 구조 그대로 보존, 확장판은 birthday-domino-v2/. 11-30 저녁 세운 직후 하단 바 공유(1탭 복사·모바일 공유 시트)를 V1·V2·V3 공통 반영. my-hub 같은 카드에서 V1·V2를 골라 연다.", "todo": ["받은 링크 → 톡 밀기 → 편지지 링크 클릭까지 아이폰 사파리·카톡 인앱 브라우저에서 실기기 확인", "기념일 기본 문구·배지 색 확장(돌잔치·추모·시상식 등) 필요 여부 결정", "B2B/유료 모델: 기업 이벤트 페이지 연결·화이트라벨(브랜드 도미노·행사 QR) 버전 검토", "검증: 링크 없이도 편지지가 정상으로 열리고(링크 버튼 미표시) 공유 링크에 링크 주소(u)가 함께 담기는지 확인"]}, "birthday-domino-v3/": {"what": "도미노 데이 V3 — V2의 기념일 칩·링크 연결을 그대로 두고, 보내는 사람의 결까지 담은 최신판. 기념일에 맞는 링크 버튼 문구가 자동으로 맞춰지고, 편지지 우측 하단에 From. 서명이 들어가며, 편지지가 펼쳐진 뒤 하단 바가 '✨ 나도 도미노 보내기' 버튼으로 바뀝니다.", "features": ["기념일별 링크 버튼 문구 자동 맞춤 — 결혼은 '💍 모바일 청첩장 보기', 개업은 '🎉 오픈 행사·매장 보기', 졸업은 '🎓 축하·안내 페이지 보기' 등 7종. 원하면 '버튼 문구' 칸으로 직접 바꿀 수 있고, 비우면 자동 문구", "보내는 사람(선택) 입력 — 편지지 우측 하단에 'From. 보원' 형태로 서명. 비워 두면 표시하지 않음", "편지지가 펼쳐진 뒤 하단 바가 '✨ 나도 도미노 보내기' 바이럴 버튼으로 전환 — 시트의 보내는 사람·링크를 비우고 오늘 날짜·기본 문구로 새로 시작", "도미노를 세운 직후에는 하단 바가 '🔗 만든 도미노 공유하기'로 바뀌어 시트를 다시 열지 않고 1탭에 링크 복사(모바일은 공유 시트) — 새로고침하면 원래 만드는 바\n모든 입력창(숫자·메시지·보내는 사람·링크·버튼 문구)에 X(지우기) 버튼 — 글자가 있을 때만 나타나고 눌러도 포커스 유지", "'버튼 문구' 칸은 링크를 넣었을 때만 나타나 시트가 복잡해지지 않음 / V1·V2의 3D 구조·파스텔 도미노·달력 선택기·사운드는 그대로 계승"], "stack": "Three.js(WebGL) 정적 페이지, 서버·DB 없음. 날짜·메시지·기념일·링크·버튼 문구·보내는 사람은 URL 파라미터(?d=&m=&c=&u=&lt=&f=)로만 전달하고 저장하지 않음. V2의 c=school 링크는 c=grad로 자동 해석. javascript:·data: 스킴 차단, target=_blank rel=noopener noreferrer.", "state": "라이브(11-30). V1(birthday-domino/)·V2(birthday-domino-v2/)는 한 글자도 손대지 않고 그대로 보존, 최신판은 birthday-domino-v3/. my-hub 이 카드에서 V1·V2·V3를 골라 연다.", "todo": ["받은 링크 → 톡 밀기 → 링크 버튼 클릭까지 아이폰 사파리·카톡 인앱 브라우저에서 실기기 확인", "From. 서명 글꼴·크기 굵기 조합 추가(손글씨 톤) 필요 여부 결정", "바이럴 버튼을 누른 사람이 다시 보내는 흐름을 셀 수단(유입 추적) 검토 — 방문 통계는 사용자 보류", "검증: 390×844·1440×900에서 시트·X 버튼·자동 문구·From.·완료 CTA·공유 복원·콘솔 에러 0건 확인"]}, "dblife-year-end-tax/": {"what": "DB생명 고객에게 설계사가 바로 보낼 수 있는 1분 연말정산 감각 테스트. 제안서에만 있던 내용을 실제 링크로 만든 것.", "features": ["7문항 선택 → 놓친 환급금·절세 포인트 요약", "결과 화면에서 상담·자료 요청으로 연결", "설계사가 문자·카톡으로 링크만 전달"], "stack": "단일 HTML(프론트 전용), 서버·DB 없음, GitHub Pages 배포. 응답은 저장하지 않음.", "state": "사내·고객 적용 진행 중. 최근 문구·디자인 수정 반영.", "todo": ["응답 데이터가 필요하면 별도 폼·DB 연결 → 캠페인 리포트 → 다른 보험사 버전으로 복제.", "검증: 문자 링크로 열어 7문항 → 결과까지 카톡 인앱 브라우저에서 끝까지 동작하는지, 응답이 저장되지 않는지 확인."]}, "pumss-year-end-tax/": {"what": "품스 개인품에 붙여 고객에게 바로 보낼 수 있는 연말정산 테스트. 상단·결과 공유 링크가 각 설계사 개인품으로 돌아가게 만든 페이지.", "features": ["개인품별 링크 파라미터로 시작·끝 화면 연결", "7문항 → 결과 요약 → 상담 연결", "같은 파일을 여러 개인품에 재사용"], "stack": "단일 HTML, 로그인·DB 없이 제작. 최종 파일은 개발팀이 품스 서버에 업로드.", "state": "개인품 적용 진행 중. 연결·배포 방식 조정 단계.", "todo": ["개인품별 링크 전수 확인 → 서버 업로드 → 반응 수치 확인 → 문항 개선.", "검증: 개인품 링크 10개를 눌러 시작·결과 공유 링크가 각 개인품으로 정확히 돌아오는지 전수 확인."]}, "ncl-renewal/": {"what": "엔씨엘피플스 회사 홈페이지 리뉴얼 시안. 옛 슬라이드·텍스트 위주 사이트를 최신 구조로 다시 지은 것.", "features": ["6메뉴(COMPANY·PUMSS·SOLUTIONS·PORTFOLIO·NEWS·도입문의)", "실제 포트폴리오 썸네일·파트너사 로고 반영", "도입 문의 동선을 첫 화면에 배치"], "stack": "정적 HTML/CSS/JS, GitHub Pages. 반응형 확인 완료.", "state": "1차 배포 후 사용자가 확인 중(\"잘했어. 확인해 볼게.\").", "todo": ["실제 도메인 이전 → CMS·문의 폼 연결 → 뉴스·포트폴리오 갱신 체계 → SEO.", "검증: 390px·768px·1280px에서 메뉴·포트폴리오가 깨지지 않고, 도입 문의까지 2클릭 안에 닿는지 확인."]}, "ncl-strategy/": {"what": "NCL 단기 수익화 전략 v2. 제작 대행에서 '라스트마일 영업 배포·전환 플랫폼'으로 넘어가는 90일 체질 전환안.", "features": ["3축: 전환 엔진 / 리드가 남는 캠페인 / 개인품 B2B2C 구독", "매출 시뮬레이터와 90일 로드맵", "A4 14장 PDF(`downloads/NCL_단기수익화_실행전략보고서.pdf`) 동봉"], "stack": "정적 대시보드 + PDF. 매출 수치는 모두 '제안 가정치, 부가세 별도·원가 차감 전'으로 표기.", "state": "v2 배포 완료. v1은 사용자 지적으로 폐기.", "todo": ["고객사 1곳 파일럿 → 캠페인 1건 실제 매출 확인 → 가정치 보정.", "검증: 90일 로드맵 각 항목이 실제 인력·예산으로 가능한지 현장 기준으로 재확인."]}, "insure-daily/": {"what": "보험 전문 일간지 형식의 뉴스 사이트 시제품 '인슈어데일리'. 기존 보험 전문지와 겹치지 않는 이름으로 확정.", "features": ["7대 메뉴 + 3단 에디토리얼 히어로, 기사 24편", "리더 뷰·다크모드·검색·구독 모달", "전용 SVG 로고"], "stack": "정적 HTML + 기사 데이터, GitHub Pages.", "state": "시안 라이브. 실제 운영 체계는 미정.", "todo": ["콘텐츠 공급 구조(기자·제휴) 확정 → 광고·스폰서십 지면 → 정식 오픈.", "검증: 모바일에서 기사 가독성·다크모드 전환·검색이 모두 동작하는지 확인."]}, "db-life-demo/": {"what": "DB생명 '백년친구' 리뉴얼 제안용 인터랙티브 데모. 본사 자료를 전 직원·FP 개인 채널에 자동 탑재해 활용률·고객 클릭·상담 DB로 회수하는 라스트마일 배포 엔진.", "features": ["자료 배포 → 개인 채널 탑재 흐름 시연", "고객 클릭·상담 DB 회수 구조", "눌러 보는 인터랙티브 데모"], "stack": "정적 HTML/CSS/JS. 실제 연동은 품스 개인품 인프라가 전제.", "state": "데모 라이브. 실제 파일럿 계약 전.", "todo": ["파일럿 범위 확정(4주) → 본사 심의 프로세스 반영 → 지표 정의.", "검증: 자료 배포 → 개인 채널 탑재 → DB 회수까지 데모를 한 번 끝까지 눌러 끊기는 지점 확인."]}, "db-personal-pum/": {"what": "DB생명 백년프로필 개인품 목업. 본사 추천 콘텐츠는 심의 고정, 설계사 개인 영역은 직접 세팅하는 구조 시안.", "features": ["프로필·전자명함·유튜브·배너·링크 세팅", "본사 자료 자동 공급·심의 고정", "상담 DB·부수익 엔진 구조"], "stack": "정적 목업. 실제 서비스는 품스 개인품(`/SP/{번호}.do`) 구조 사용.", "state": "목업 라이브, 4주 파일럿 데모로 제안.", "todo": ["개인품 실제 구조와 대조 → DB생명 협의 → 파일럿 적용.", "검증: 실제 개인품 화면과 나란히 놓고 정보 구조·항목 순서의 차이를 확인."]}, "waffle-meeting/": {"what": "와플 가게 마케팅 브리프. 매장 QR 허브와 점주별 개인품 확장 모델을 정리한 11/24 미팅 참고 자료.", "features": ["매장 QR 허브 구조", "점주별 개인품 확장 모델", "링크인바이오 대비 차별점·실전 마케팅 4가지"], "stack": "정적 HTML 자료. 실행 시스템은 별도.", "state": "자료 전달 완료. 미팅 후속 결정 대기.", "todo": ["미팅 결과 반영 → QR 허브 시범 매장 1곳 → 개인품 확장 견적.", "검증: 점주 1명에게 QR 허브를 보여 주고 실제로 쓸지 반응을 확인."]}, "word-logos/": {"what": "보험·안심·동행을 뜻하는 영단어 20종을 SVG 패스로 직접 깎은 벡터 로고 카탈로그.", "features": ["20종 로고(COVER·SHIELD·SAFE … ALWAYS)", "색상 변경·에코백·텀블러 인쇄 미리보기", "SVG·PNG 다운로드"], "stack": "순수 SVG + CSS. AI 이미지 아님(인쇄 크기에서도 깨지지 않음). `work/word-logos-src/`에서 단어 추가 가능.", "state": "라이브. 판촉물 사업과 연결 가능.", "todo": ["단어 추가 → 업종별 세트 → 인쇄·판촉물 주문 연결.", "검증: SVG를 확대·인쇄 미리보기에서 확인하고 색을 바꿔도 형태가 유지되는지 확인."]}, "pumss/": {"what": "내 개인품을 앱처럼 바로 여는 전용 화면. 새 개인품 만들기·로그인·품스 앱 연동이 필요할 때 공식 창으로 연결한다.", "features": ["PWA 설치(바탕화면 아이콘)", "개인품 iframe 표시", "공식 창에서 열기 우회 버튼"], "stack": "정적 래퍼 + manifest + service worker. 다른 도메인 iframe이라 세션 쿠키가 전달되지 않아 로그인·신규 생성은 공식 창으로 이동.", "state": "운영 중. 아이폰 아이콘 캐시는 `?v=` 버스팅으로 해결.", "todo": ["전체 사용자용은 `pumss.co.kr` 도메인에 직접 적용하는 것이 정석 — 개발팀 협의 필요.", "검증: 아이폰·안드로이드에서 설치 후 로그인·새 개인품 진입이 되는지 확인."]}, "zoom-letter/": {"what": "무한 줌인 편지 — 순수한 검은 밤하늘의 작은 금빛 점 하나에서 시작해, 두 손가락으로 끝없이 확대하면 별빛 입자·터널 고리·토성과 행성을 지나 이끼와 꽃, 반딧불이·등불이 있는 비밀 정원 한가운데 'FOR YOU' 카드가 열리는 편지 웹앱.", "features": ["시작 화면은 검은 화면 한가운데 황금빛 점 하나 + 핀치 줌 안내 — 두 손가락 핀치, 한 손가락 위로 드래그, 하단 '확대해서 열기' 꾹 누르기(자동 연속 확대)·탭 단계 확대, PC는 마우스 휠·키보드 ↑/+/Enter까지", "Canvas 2D 다층 원근 렌더링 60fps — 별빛 입자·원형 터널 고리·행성 통과 → 이끼·코스모스/데이지·반딧불이·등불 정원 → FOR YOU 카드로 이어지는 연속 줌인", "우측 깊이 게이지(0~100%)·상단 처음으로 되감기·소리 토글(Web Audio 앰비언트 화음, 첫 터치에 켜짐)", "만들기 시트: 메시지(200자)·보내는 사람(선택)·연결 링크(선택)·버튼 문구(링크 넣을 때만) — 네 칸 모두 X 버튼, '편지 숨기기' 직후 하단 바가 '🔗 만든 편지 공유하기'로 바뀌어 1탭 복사(모바일은 공유 시트)", "받은 화면 완료 후 하단 바 '✨ 나도 편지 보내기' — 누르거나 ≡ 메뉴를 열면 원 발신자의 메시지·From.·링크·버튼 문구가 완전히 초기화된 빈 칸. 만든 사람은 끝까지 펼쳐 봐도 '🔗 만든 편지 공유하기' 유지 + ≡에는 내가 넣은 값 유지", "편지 도착 화면: ♥ 공감(정원 반딧불이가 황금빛으로 반짝), 🖼️ 이미지 저장(1080×1350 카드 PNG), 🔗 공유, 🌙 처음으로"], "stack": "단일 정적 페이지(HTML/CSS/JS) Canvas 2D. 정원은 1024px 오프스크린에 한 번 그려 확대해 쓰고, 별·터널 고리·행성은 위치·깊이만 계산해 매 프레임 그린다. 메시지·보내는 사람·링크·도착 시각은 URL 파라미터(?m=&f=&u=&lt=&t=)로만 전달하고 서버에 저장하지 않는다. javascript:·data: 스킴 차단.", "state": "라이브(11-30). /idea-gallery/에서 구현 완료로 이동, /idea-archive/·idea-archive-20261130.md 상태 갱신. 390×844·1440×900에서 핀치·드래그·휠·길게 누르기·카드 탭·시트·공유 링크·이미지 저장·가로 넘침 0·콘솔 에러 0건 확인.", "todo": ["아이폰 사파리·카톡 인앱 브라우저 실기기에서 핀치 줌과 공유 시트 확인", "저사양 안드로이드에서 프레임(60fps) 확인 → 입자 수 자동 조절", "계절 테마(봄·크리스마스)·행사용 문구 프리셋 → 기업 이벤트 버전 검토"], "files": ["zoom-letter/index.html", "zoom-letter/styles.css", "zoom-letter/app.js"]}, "orbit-card/": {"what": "'우리의 인연 궤적' — 이름이나 숫자 두 개로 두 사람의 황금 궤적을 그려 카드로 만드는 웹앱.", "features": ["이름·숫자 모두 입력 가능(해시로 고유 궤적)", "바퀴 카운트·만남 섬광 연출", "9:16 카드 저장·링크 공유"], "stack": "단일 HTML + Canvas 2D, 서버·DB 없음. 값은 URL 파라미터로만 전달.", "state": "라이브. 만남 연출·카운트 문구 수정까지 반영.", "todo": ["카톡 공유 미리보기 이미지 → 기념일·테마 모드 → 이벤트용 버전.", "검증: 이름/숫자 20쌍으로 만남·비만남 결과와 카드 저장이 의도대로 나오는지 확인."]}, "bignumber-world-v2/": {"what": "빅넘버월드 V2 '크로스오버 아레나'. 숫자 오타쿠 서비스를 게임 모드·덕후 팩으로 확장한 버전.", "features": ["오늘의 크로스오버·덕후 월드 8팩·3장 줄세우기·하트 3개 연승전", "숫자 직관 유형 카드", "B2B 제휴관·화이트라벨 URL(`?brand=`) 대응"], "stack": "정적 HTML + JSON 팩(`data/packs/*.json`), 모드 레지스트리·어댑터(static↔Sheets/REST). 팩 추가 시 코드 수정 0.", "state": "라이브. 8팩 142문제 + 브랜드 11문제.", "todo": ["사용자 플레이 피드백 반영 → 구글 시트 어댑터 전환 → 실제 제휴 계약.", "검증: 팩 JSON만 추가해 문제 수가 반영되는지, 화이트라벨 URL이 해당 브랜드만 보여 주는지 확인."]}, "bignumber-world/": {"what": "빅넘버월드 V1 '숫자 오타쿠 배틀'. 사칙연산·역사 연도·영화 기록·브랜드 수치를 섞어 가장 큰 값을 고르는 첫 버전.", "features": ["오늘의 큰 수 10문제·덕후 월드 5팩·60초 타임어택", "신라면 가상 제휴관·고객사 표준 출제 시트", "제휴 문의 접수(localStorage 데모)"], "stack": "정적 HTML + JSON. V2와 코드·데이터 분리.", "state": "라이브. V2로 이어지기 전 기록으로 보존.", "todo": ["유지(변경 없음). 필요 시 V2로 통합 안내.", "검증: V2와 데이터·모드가 섞이지 않도록 경로 분리가 유지되는지 확인."]}, "kinlo/": {"what": "킨로(Kinlo) — 5060 글로벌 클린 SNS. 매일 사진 한 장과 정직한 한 줄을 남기는 서비스.", "features": ["한국어·English·日本語", "3단 글자 크기", "걷기·요리·가꾸기·쓰기 주제의 클린 피드"], "stack": "정적 프로토타입(HTML/CSS/JS), localStorage. 실제 서비스는 계정·스토리지·피드 DB 필요.", "state": "1차 배포 후 순백+코발트 스위스 매거진 톤으로 리디자인.", "todo": ["계정·피드 서버 → 사진 업로드 최적화 → 초대 기반 성장.", "검증: 360px에서 3단 글자 크기와 3개 언어 전환이 모두 읽히는지 확인."]}, "typopop/": {"what": "TypoPop — 문장 하나를 넣으면 핵심 단어가 살아 움직이는 1초 모션 타이포 카드.", "features": ["14종 모션(우산·크리스마스·해돋이·축하 등)", "말로 입력·링크 공유", "속도·이동 폭 템포 통일"], "stack": "정적 HTML + CSS/SVG 애니메이션. AI 백엔드 없음 → 미리 만든 단어만 변형된다는 한계.", "state": "라이브. 모션 속도 2차 보정 완료.", "todo": ["단어 확장 → 브랜드 로고 변형 모션 → B2B 템플릿화.", "검증: 14종 모션이 모두 1초로 끝나고 모바일에서 입력창이 가려지지 않는지 확인."]}, "spin-letter/": {"what": "별빛 편지 — 화면을 돌려 각도를 맞추면 점 구름이 형상이 되고 비밀 메시지가 열리는 3D 편지.", "features": ["3D 점 구름 형상 5종", "말로 입력·공유 URL(`?t=&m=`)", "Web Audio 사운드"], "stack": "Three.js + 정적 배포. 메시지는 URL 파라미터로만 전달.", "state": "라이브(v6까지 개선).", "todo": ["계절 모양 → 배경 음악 선택 → 이벤트용 템플릿.", "검증: 각도 판정·공유 URL·음성 입력이 아이폰 사파리에서 동작하는지 확인."]}, "domino-letter/": {"what": "오늘의 한 줄 — 3D 글자 블록 탑이 무너지며 한 줄이 완성되는 편지.", "features": ["랜덤 셔플된 글자 블록 탑", "누르면 물리로 무너져 한 줄 정렬", "숨겨 둔 문구·편지 공개, 링크 공유"], "stack": "Three.js(WebGL) PBR 큐브·바닥 반사·파티클. 2D로 잘못 제작해 중단 후 3D로 재구축.", "state": "라이브. 시안 대비 입체감·질감을 다시 맞춰 재배포.", "todo": ["문구 프리셋 확장 → 소리·진동 → 행사 대형 화면 모드.", "검증: 390px에서 프레임 저하 없이 무너짐·정렬이 끝까지 재생되는지 확인."]}, "spin-flip/": {"what": "겉과 속 — 정면과 측면에서 다른 형상이 보이는 90도 착시 카드.", "features": ["정면 와인잔 → 90도 회전 시 문구", "같은 파티클 엔진 재사용", "두 얼굴 전환 연출"], "stack": "Three.js 점 구름. 정면 형상 일부가 납작해 보이는 보정 과제가 남음.", "state": "라이브.", "todo": ["정면 좌표 보정 → 문구 커스텀 → 카드 저장.", "검증: 90도에서 문구가 읽히고 중간 각도에서 깨져 보이지 않는지 확인."]}, "smart-wedding-card/": {"what": "혁신형 모바일 청첩장. 가상 신랑·신부로 만든 샘플(이도현 ♥ 한서윤, 12/12 더 채플 앳 청담).", "features": ["스토리·당일 퀵패스·큰 글씨 3모드", "퀴즈·투표·RSVP·계좌 복사·방명록·감사장", "BGM·`.ics` 일정 저장"], "stack": "단일 HTML + localStorage, Web Audio. 서버 없음.", "state": "라이브(샘플).", "todo": ["실제 커플 입력 화면 → RSVP 저장 백엔드 → 사진 갤러리.", "검증: 390×844에서 3모드·퀴즈·계좌 복사·RSVP가 모두 동작하는지 확인."]}, "idea-gallery/": {"what": "아이디어 시안 갤러리 — 이미지 컷으로만 뽑아 둔 시안을 시리즈별로 모아 크게 보는 페이지.", "features": ["시리즈 필터·라이트박스 확대·이전/다음·스와이프", "시안별 상세 캡션(기획·작동·구현·다음 작업)", "간편 비밀번호 잠금·noindex"], "stack": "정적 HTML + 이미지 자산(thumb/view 2단). 라이트박스는 순수 JS.", "state": "34장으로 갱신(소용돌이 3장 추가).", "todo": ["새 시안이 나올 때마다 캡션과 함께 추가 → 프로젝트화되면 허브로 이동.", "검증: 새 시안을 추가한 뒤 이미지 로딩·라이트박스·필터 숫자가 실제 카드 수와 맞는지 확인."]}, "idea-archive/": {"what": "전체 아이디어 문서 — 이미지가 없는 대화 속 아이디어까지 날짜별로 정리한 기록 아카이브.", "features": ["67건 목록 + 상태 필터·검색", "항목 클릭 시 상세(컨셉·작동·구현·실행·수익화·비고·연결 이미지)", "보이는 목록 복사·`.md` 다운로드"], "stack": "정적 HTML + JSON 데이터. 데이터는 스크립트로 md와 함께 생성해 화면과 문서가 어긋나지 않게 관리.", "state": "67건으로 갱신(11-30 소용돌이 3·마라도 3·도미노 데이 V3 추가).", "todo": ["새 아이디어가 나올 때마다 상세까지 함께 기록 → 월 단위로 정리.", "검증: 화면 목록 건수와 .md 건수가 일치하는지, 항목을 눌렀을 때 상세가 비지 않는지 확인."]}, "big-number/": {"what": "오늘의 큰 수 찾기 — 흩어진 숫자 중 가장 큰 수를 찾는 시니어용 두뇌 게임.", "features": ["10문제·5단계", "계산 없이 '찾기'만", "큰 숫자·큰 터치 영역"], "stack": "정적 HTML + JS. 문제는 실행 시 생성, 서버 없음.", "state": "라이브. 80세 사용자 피드백 반영.", "todo": ["난이도 조절 → 일일 갱신 → 가족용 묶음.", "검증: 80세 사용자 기준 숫자 크기·간격으로 10문제가 끊기지 않고 진행되는지 확인."]}, "same-picture/": {"what": "오늘의 같은 그림 찾기 — 같은 그림 두 장을 차례로 눌러 짝을 맞히는 기억력 게임.", "features": ["5단계(4→6→8→12→16장, 총 23쌍)", "계산 없이 누구나", "2~3분 플레이"], "stack": "정적 HTML + JS, 이미지 스프라이트.", "state": "라이브. 1단계에서 5단계로 확장.", "todo": ["일일 갱신 → 소리·진동 → 가족 대결.", "검증: 단계별 카드 수가 4→6→8→12→16으로 늘고 중복 터치가 막히는지 확인."]}, "spot-difference/": {"what": "오늘의 틀린 그림 찾기 — 위아래 두 그림에서 다른 곳을 찾는 관찰력 게임.", "features": ["5단계·18군데", "봄날 거실부터 한강 소풍·한옥 찻상·전통시장·바닷가 등대까지", "5분 플레이"], "stack": "정적 HTML + 이미지 두 장 + 좌표 데이터.", "state": "라이브. 5단계로 확장.", "todo": ["테마 추가 → 힌트 → 일일 문제.", "검증: 18군데의 터치 허용 반경이 손가락 크기에 맞는지 실제 플레이로 확인."]}, "year-end-tax/": {"what": "《13월의 월급, 나는 받을까 토할까?》 1분 연말정산 자가진단. 이후 품스·DB생명 전용 버전의 원형.", "features": ["7문항 선택 → 환급금·절세 포인트", "공유·상담 연결", "개인정보 입력 없음"], "stack": "단일 HTML, 서버·DB 없음.", "state": "라이브. 허브 기본 버전으로 유지.", "todo": ["문항·문구 개선 → 12월 시즌 링크 운영 → 파생 버전 관리.", "검증: 카톡 인앱 브라우저에서 7문항 → 결과까지 끊김 없이 동작하는지 확인."]}, "spiral-mind/": {"what": "고민 블랙홀 × 황금 각인 — 오늘의 후회는 금빛 은하 블랙홀에 빨려 보내고, 좋았던 순간은 황금 카드로 새겨 보관하는 양방향 마음 웹앱. 날린 글은 어디에도 남지 않고, 각인만 기기 보관함에 저장된다.", "features": ["밤하늘 화면: 금빛 은하 블랙홀(Canvas 2D 2팔 나선 입자 3,800여 개, 60fps) + '모든 후회는 바람이 되고 / 당신의 성장은 빛이 됩니다' 문구 + 반투명 유리 입력 카드(200자, 글자를 쓰면 X 버튼)", "'💨 날려버리기': 적은 글이 금빛 모래·별빛 입자로 부서져 나선을 그리며 블랙홀 중심으로 빨려 들어가 사라짐. 바람·소멸 소리(Web Audio, 토글)와 '모든 후회가 바람이 되어 사라졌어요' 안내. 서버·localStorage에 저장하지 않음", "'💎 황금 각인': 배경이 샴페인 골드로 바뀌며 아래에서 위로 황금 입자가 솟고, 'YYYY.MM.DD 각인됨' 황금 테두리 카드가 차임과 함께 완성. 자동으로 기기 보관함에 저장", "각인 직후 하단 3버튼 — 🖼️ 이미지 저장(1080×1920 9:16 카드 PNG, 아이폰은 길게 눌러 저장) · 🔗 링크 복사(클립보드) · 📦 보관함(다시 꺼내 보기·개별 삭제)", "받은 사람 화면(?k=문장&d=날짜): 밝은 황금 카드로 바로 열리고 내 보관함에는 저장되지 않음. '✨ 나도 각인하기'를 누르면 주소의 공유 파라미터까지 지운 빈 입력창으로 이동", "≡ 메뉴: 보관함·소리 켜기/끄기(설정 유지)·새로 쓰기, 보관함 배지(📦 N)와 상단 뒤로가기(<) — 돌아가면 입력창은 항상 깨끗함"], "stack": "단일 정적 페이지(HTML/CSS/JS) + Canvas 2D. 서버·DB 없음, GitHub Pages(`/spiral-mind/`). 적은 글은 URL·localStorage에 저장하지 않고, 각인만 localStorage(최대 200개)에 보관. 공유 링크는 `?k=문장&d=YYYY.MM.DD`로만 전달. 소리는 Web Audio(노이즈 스윕·차임)로 만들고 메뉴에서 끈다.", "state": "라이브(11-30). 시안 2장(고민 블랙홀·황금 각인)을 하나의 앱으로 통합. /idea-gallery/ 구현 완료 연결, /idea-archive/·md 상태 갱신. 390×844·360×640·1440×900에서 93개 항목 검수(날려버리기·각인·보관함·공유 링크 수신·X 버튼·PNG 저장·가로 넘침 0·콘솔 에러 0건).", "todo": ["아이폰 사파리·카톡 인앱 브라우저 실기기에서 해시·이미지 길게 눌러 저장 확인", "저사양 안드로이드 프레임 확인 → 입자 수 자동 조절", "다음: '올해의 각인' 모음 카드 → 인쇄(POD) 연결 → 하루 1회 정리 리마인드"], "files": ["spiral-mind/index.html", "spiral-mind/styles.css", "spiral-mind/app.js"]}}</script>
+  <script id="hubDetail" type="application/json">{"birthday-domino/": {"what": "생일·기념일 숫자가 파스텔 3D 도미노 글자로 책상 위에 서고, 톡 밀면 차례로 넘어지며 편지가 나타나는 카드. 날짜와 메시지를 바꿔 링크 하나로 보낸다.", "features": ["생일·기념일 숫자(YYYY.MM.DD)가 색색의 3D 도미노 블록 글자로 책상 위에 서는 장면", "톡 밀면 도미노가 연쇄로 넘어지고 그 자리에 따뜻한 편지지가 나타남", "만들기 시트: 날짜 직접 입력 + 📅 달력 버튼(네이티브 날짜 선택기, 양방향 동기화)·메시지 48자", "'톡! 밀어보세요' 말풍선은 숫자 블록 바닥선 아래 책상 공간에만 놓여 숫자를 가리지 않음"], "stack": "Three.js(WebGL) 정적 페이지, 서버·DB 없음. GitHub Pages 배포(vendor에 three 포함). 날짜·메시지는 URL 파라미터(?d=&m=)로만 전달하고 저장하지 않음.", "state": "라이브. 11-30 만들기 시트에 달력 선택기(1900~2099) 추가, 말풍선 위치를 블록 바닥선 아래로 보정. 같은 날 확장 버전 '도미노 데이'(V2)가 나와 이 카드는 V2의 원형으로 보존 중. 11-30 저녁 '도미노 세우기' 직후 하단 바에서 바로 공유(1탭 복사·모바일 공유 시트)하는 개선을 V1·V2·V3 공통 적용.", "todo": ["받은 링크 → 톡 밀기 → 편지까지 아이폰 사파리·카톡 인앱 브라우저에서 끝까지 확인", "달력으로 고른 날짜가 아이폰 네이티브 휠에서도 즉시 반영되는지 실기기 확인", "다음: 문구 프리셋·축하 사운드 → 카톡 공유 미리보기 이미지 → 행사·기업용 버전"]}, "birthday-domino-v2/": {"what": "도미노 데이 (V2) — 생일 도미노를 기념일 전체로 넓힌 버전. 날짜 숫자를 넘어뜨려 편지를 열고, 완성된 편지지에서 청첩장·이벤트·블로그로 바로 넘어가는 링크까지 전한다.", "features": ["기념일 칩(🎂 생일 · 💍 결혼 · 🎓 졸업·입학 · 🎉 개업·오픈 · ✨ 기념일) — 고르면 어울리는 기본 문구와 편지지 상단 배지가 함께 바뀜", "만들기 시트에 '연결할 링크(선택)' 입력 — 이벤트 페이지·청첩장·블로그 주소(비워 두면 링크 버튼 없음)", "도미노가 모두 넘어지면 완성 편지지에 실제로 눌리는 링크 버튼(🔗 연결된 페이지 열기 → 도메인 표시)이 나타남", "V1의 3D 구조·크림 우드 책상 톤·파스텔 숫자 도미노·달력 선택기·사운드·'톡! 밀어보세요' 말풍선은 그대로 계승"], "stack": "Three.js(WebGL) 정적 페이지, 서버·DB 없음. 날짜·메시지·기념일·링크는 URL 파라미터(?d=&m=&c=&u=)로만 전달하고 저장하지 않음. 링크는 https:// 보정 후 http(s)만 허용하고 javascript:·data: 같은 스킴은 차단, target=_blank rel=noopener noreferrer로 연다.", "state": "라이브(11-30). V1(birthday-domino/)은 3D 구조 그대로 보존, 확장판은 birthday-domino-v2/. 11-30 저녁 세운 직후 하단 바 공유(1탭 복사·모바일 공유 시트)를 V1·V2·V3 공통 반영. my-hub 같은 카드에서 V1·V2를 골라 연다.", "todo": ["받은 링크 → 톡 밀기 → 편지지 링크 클릭까지 아이폰 사파리·카톡 인앱 브라우저에서 실기기 확인", "기념일 기본 문구·배지 색 확장(돌잔치·추모·시상식 등) 필요 여부 결정", "B2B/유료 모델: 기업 이벤트 페이지 연결·화이트라벨(브랜드 도미노·행사 QR) 버전 검토", "검증: 링크 없이도 편지지가 정상으로 열리고(링크 버튼 미표시) 공유 링크에 링크 주소(u)가 함께 담기는지 확인"]}, "birthday-domino-v3/": {"what": "도미노 데이 V3 — V2의 기념일 칩·링크 연결을 그대로 두고, 보내는 사람의 결까지 담은 최신판. 기념일에 맞는 링크 버튼 문구가 자동으로 맞춰지고, 편지지 우측 하단에 From. 서명이 들어가며, 편지지가 펼쳐진 뒤 하단 바가 '✨ 나도 도미노 보내기' 버튼으로 바뀝니다.", "features": ["기념일별 링크 버튼 문구 자동 맞춤 — 결혼은 '💍 모바일 청첩장 보기', 개업은 '🎉 오픈 행사·매장 보기', 졸업은 '🎓 축하·안내 페이지 보기' 등 7종. 원하면 '버튼 문구' 칸으로 직접 바꿀 수 있고, 비우면 자동 문구", "보내는 사람(선택) 입력 — 편지지 우측 하단에 'From. 보원' 형태로 서명. 비워 두면 표시하지 않음", "편지지가 펼쳐진 뒤 하단 바가 '✨ 나도 도미노 보내기' 바이럴 버튼으로 전환 — 시트의 보내는 사람·링크를 비우고 오늘 날짜·기본 문구로 새로 시작", "도미노를 세운 직후에는 하단 바가 '🔗 만든 도미노 공유하기'로 바뀌어 시트를 다시 열지 않고 1탭에 링크 복사(모바일은 공유 시트) — 새로고침하면 원래 만드는 바\n모든 입력창(숫자·메시지·보내는 사람·링크·버튼 문구)에 X(지우기) 버튼 — 글자가 있을 때만 나타나고 눌러도 포커스 유지", "'버튼 문구' 칸은 링크를 넣었을 때만 나타나 시트가 복잡해지지 않음 / V1·V2의 3D 구조·파스텔 도미노·달력 선택기·사운드는 그대로 계승"], "stack": "Three.js(WebGL) 정적 페이지, 서버·DB 없음. 날짜·메시지·기념일·링크·버튼 문구·보내는 사람은 URL 파라미터(?d=&m=&c=&u=&lt=&f=)로만 전달하고 저장하지 않음. V2의 c=school 링크는 c=grad로 자동 해석. javascript:·data: 스킴 차단, target=_blank rel=noopener noreferrer.", "state": "라이브(11-30). V1(birthday-domino/)·V2(birthday-domino-v2/)는 한 글자도 손대지 않고 그대로 보존, 최신판은 birthday-domino-v3/. my-hub 이 카드에서 V1·V2·V3를 골라 연다.", "todo": ["받은 링크 → 톡 밀기 → 링크 버튼 클릭까지 아이폰 사파리·카톡 인앱 브라우저에서 실기기 확인", "From. 서명 글꼴·크기 굵기 조합 추가(손글씨 톤) 필요 여부 결정", "바이럴 버튼을 누른 사람이 다시 보내는 흐름을 셀 수단(유입 추적) 검토 — 방문 통계는 사용자 보류", "검증: 390×844·1440×900에서 시트·X 버튼·자동 문구·From.·완료 CTA·공유 복원·콘솔 에러 0건 확인"]}, "dblife-year-end-tax/": {"what": "DB생명 고객에게 설계사가 바로 보낼 수 있는 1분 연말정산 감각 테스트. 제안서에만 있던 내용을 실제 링크로 만든 것.", "features": ["7문항 선택 → 놓친 환급금·절세 포인트 요약", "결과 화면에서 상담·자료 요청으로 연결", "설계사가 문자·카톡으로 링크만 전달"], "stack": "단일 HTML(프론트 전용), 서버·DB 없음, GitHub Pages 배포. 응답은 저장하지 않음.", "state": "2026-12-01 취소·보류(DB생명 담당자 미사용 결정). 페이지·코드는 삭제하지 않고 my-hub 📦 보류·취소 보관함에 자산으로 보존.", "todo": ["응답 데이터가 필요하면 별도 폼·DB 연결 → 캠페인 리포트 → 다른 보험사 버전으로 복제.", "검증: 문자 링크로 열어 7문항 → 결과까지 카톡 인앱 브라우저에서 끝까지 동작하는지, 응답이 저장되지 않는지 확인."]}, "pumss-year-end-tax/": {"what": "품스 개인품에 붙여 고객에게 바로 보낼 수 있는 연말정산 테스트. 상단·결과 공유 링크가 각 설계사 개인품으로 돌아가게 만든 페이지.", "features": ["개인품별 링크 파라미터로 시작·끝 화면 연결", "7문항 → 결과 요약 → 상담 연결", "같은 파일을 여러 개인품에 재사용"], "stack": "단일 HTML, 로그인·DB 없이 제작. 최종 파일은 개발팀이 품스 서버에 업로드.", "state": "개인품 적용 진행 중. 연결·배포 방식 조정 단계.", "todo": ["개인품별 링크 전수 확인 → 서버 업로드 → 반응 수치 확인 → 문항 개선.", "검증: 개인품 링크 10개를 눌러 시작·결과 공유 링크가 각 개인품으로 정확히 돌아오는지 전수 확인."]}, "ncl-renewal/": {"what": "엔씨엘피플스 회사 홈페이지 리뉴얼 시안. 옛 슬라이드·텍스트 위주 사이트를 최신 구조로 다시 지은 것.", "features": ["6메뉴(COMPANY·PUMSS·SOLUTIONS·PORTFOLIO·NEWS·도입문의)", "실제 포트폴리오 썸네일·파트너사 로고 반영", "도입 문의 동선을 첫 화면에 배치"], "stack": "정적 HTML/CSS/JS, GitHub Pages. 반응형 확인 완료.", "state": "1차 배포 후 사용자가 확인 중(\"잘했어. 확인해 볼게.\").", "todo": ["실제 도메인 이전 → CMS·문의 폼 연결 → 뉴스·포트폴리오 갱신 체계 → SEO.", "검증: 390px·768px·1280px에서 메뉴·포트폴리오가 깨지지 않고, 도입 문의까지 2클릭 안에 닿는지 확인."]}, "ncl-strategy/": {"what": "NCL 단기 수익화 전략 v2. 제작 대행에서 '라스트마일 영업 배포·전환 플랫폼'으로 넘어가는 90일 체질 전환안.", "features": ["3축: 전환 엔진 / 리드가 남는 캠페인 / 개인품 B2B2C 구독", "매출 시뮬레이터와 90일 로드맵", "A4 14장 PDF(`downloads/NCL_단기수익화_실행전략보고서.pdf`) 동봉"], "stack": "정적 대시보드 + PDF. 매출 수치는 모두 '제안 가정치, 부가세 별도·원가 차감 전'으로 표기.", "state": "v2 배포 완료. v1은 사용자 지적으로 폐기.", "todo": ["고객사 1곳 파일럿 → 캠페인 1건 실제 매출 확인 → 가정치 보정.", "검증: 90일 로드맵 각 항목이 실제 인력·예산으로 가능한지 현장 기준으로 재확인."]}, "insure-daily/": {"what": "보험 전문 일간지 형식의 뉴스 사이트 시제품 '인슈어데일리'. 기존 보험 전문지와 겹치지 않는 이름으로 확정.", "features": ["7대 메뉴 + 3단 에디토리얼 히어로, 기사 24편", "리더 뷰·다크모드·검색·구독 모달", "전용 SVG 로고"], "stack": "정적 HTML + 기사 데이터, GitHub Pages.", "state": "시안 라이브. 실제 운영 체계는 미정.", "todo": ["콘텐츠 공급 구조(기자·제휴) 확정 → 광고·스폰서십 지면 → 정식 오픈.", "검증: 모바일에서 기사 가독성·다크모드 전환·검색이 모두 동작하는지 확인."]}, "db-life-demo/": {"what": "DB생명 '백년친구' 리뉴얼 제안용 인터랙티브 데모. 본사 자료를 전 직원·FP 개인 채널에 자동 탑재해 활용률·고객 클릭·상담 DB로 회수하는 라스트마일 배포 엔진.", "features": ["자료 배포 → 개인 채널 탑재 흐름 시연", "고객 클릭·상담 DB 회수 구조", "눌러 보는 인터랙티브 데모"], "stack": "정적 HTML/CSS/JS. 실제 연동은 품스 개인품 인프라가 전제.", "state": "데모 라이브. 실제 파일럿 계약 전.", "todo": ["파일럿 범위 확정(4주) → 본사 심의 프로세스 반영 → 지표 정의.", "검증: 자료 배포 → 개인 채널 탑재 → DB 회수까지 데모를 한 번 끝까지 눌러 끊기는 지점 확인."]}, "db-personal-pum/": {"what": "DB생명 백년프로필 개인품 목업. 본사 추천 콘텐츠는 심의 고정, 설계사 개인 영역은 직접 세팅하는 구조 시안.", "features": ["프로필·전자명함·유튜브·배너·링크 세팅", "본사 자료 자동 공급·심의 고정", "상담 DB·부수익 엔진 구조"], "stack": "정적 목업. 실제 서비스는 품스 개인품(`/SP/{번호}.do`) 구조 사용.", "state": "목업 라이브, 4주 파일럿 데모로 제안.", "todo": ["개인품 실제 구조와 대조 → DB생명 협의 → 파일럿 적용.", "검증: 실제 개인품 화면과 나란히 놓고 정보 구조·항목 순서의 차이를 확인."]}, "waffle-meeting/": {"what": "와플 가게 마케팅 브리프. 매장 QR 허브와 점주별 개인품 확장 모델을 정리한 11/24 미팅 참고 자료.", "features": ["매장 QR 허브 구조", "점주별 개인품 확장 모델", "링크인바이오 대비 차별점·실전 마케팅 4가지"], "stack": "정적 HTML 자료. 실행 시스템은 별도.", "state": "자료 전달 완료. 미팅 후속 결정 대기.", "todo": ["미팅 결과 반영 → QR 허브 시범 매장 1곳 → 개인품 확장 견적.", "검증: 점주 1명에게 QR 허브를 보여 주고 실제로 쓸지 반응을 확인."]}, "word-logos/": {"what": "보험·안심·동행을 뜻하는 영단어 20종을 SVG 패스로 직접 깎은 벡터 로고 카탈로그.", "features": ["20종 로고(COVER·SHIELD·SAFE … ALWAYS)", "색상 변경·에코백·텀블러 인쇄 미리보기", "SVG·PNG 다운로드"], "stack": "순수 SVG + CSS. AI 이미지 아님(인쇄 크기에서도 깨지지 않음). `work/word-logos-src/`에서 단어 추가 가능.", "state": "라이브. 판촉물 사업과 연결 가능.", "todo": ["단어 추가 → 업종별 세트 → 인쇄·판촉물 주문 연결.", "검증: SVG를 확대·인쇄 미리보기에서 확인하고 색을 바꿔도 형태가 유지되는지 확인."]}, "pumss/": {"what": "내 개인품을 앱처럼 바로 여는 전용 화면. 새 개인품 만들기·로그인·품스 앱 연동이 필요할 때 공식 창으로 연결한다.", "features": ["PWA 설치(바탕화면 아이콘)", "개인품 iframe 표시", "공식 창에서 열기 우회 버튼"], "stack": "정적 래퍼 + manifest + service worker. 다른 도메인 iframe이라 세션 쿠키가 전달되지 않아 로그인·신규 생성은 공식 창으로 이동.", "state": "운영 중. 아이폰 아이콘 캐시는 `?v=` 버스팅으로 해결.", "todo": ["전체 사용자용은 `pumss.co.kr` 도메인에 직접 적용하는 것이 정석 — 개발팀 협의 필요.", "검증: 아이폰·안드로이드에서 설치 후 로그인·새 개인품 진입이 되는지 확인."]}, "zoom-letter/": {"what": "무한 줌인 편지 — 순수한 검은 밤하늘의 작은 금빛 점 하나에서 시작해, 두 손가락으로 끝없이 확대하면 별빛 입자·터널 고리·토성과 행성을 지나 이끼와 꽃, 반딧불이·등불이 있는 비밀 정원 한가운데 'FOR YOU' 카드가 열리는 편지 웹앱.", "features": ["시작 화면은 검은 화면 한가운데 황금빛 점 하나 + 핀치 줌 안내 — 두 손가락 핀치, 한 손가락 위로 드래그, 하단 '확대해서 열기' 꾹 누르기(자동 연속 확대)·탭 단계 확대, PC는 마우스 휠·키보드 ↑/+/Enter까지", "Canvas 2D 다층 원근 렌더링 60fps — 별빛 입자·원형 터널 고리·행성 통과 → 이끼·코스모스/데이지·반딧불이·등불 정원 → FOR YOU 카드로 이어지는 연속 줌인", "우측 깊이 게이지(0~100%)·상단 처음으로 되감기·소리 토글(Web Audio 앰비언트 화음, 첫 터치에 켜짐)", "만들기 시트: 메시지(200자)·보내는 사람(선택)·연결 링크(선택)·버튼 문구(링크 넣을 때만) — 네 칸 모두 X 버튼, '편지 숨기기' 직후 하단 바가 '🔗 만든 편지 공유하기'로 바뀌어 1탭 복사(모바일은 공유 시트)", "받은 화면 완료 후 하단 바 '✨ 나도 편지 보내기' — 누르거나 ≡ 메뉴를 열면 원 발신자의 메시지·From.·링크·버튼 문구가 완전히 초기화된 빈 칸. 만든 사람은 끝까지 펼쳐 봐도 '🔗 만든 편지 공유하기' 유지 + ≡에는 내가 넣은 값 유지", "편지 도착 화면: ♥ 공감(정원 반딧불이가 황금빛으로 반짝), 🖼️ 이미지 저장(1080×1350 카드 PNG), 🔗 공유, 🌙 처음으로"], "stack": "단일 정적 페이지(HTML/CSS/JS) Canvas 2D. 정원은 1024px 오프스크린에 한 번 그려 확대해 쓰고, 별·터널 고리·행성은 위치·깊이만 계산해 매 프레임 그린다. 메시지·보내는 사람·링크·도착 시각은 URL 파라미터(?m=&f=&u=&lt=&t=)로만 전달하고 서버에 저장하지 않는다. javascript:·data: 스킴 차단.", "state": "라이브(11-30). /idea-gallery/에서 구현 완료로 이동, /idea-archive/·idea-archive-20261130.md 상태 갱신. 390×844·1440×900에서 핀치·드래그·휠·길게 누르기·카드 탭·시트·공유 링크·이미지 저장·가로 넘침 0·콘솔 에러 0건 확인.", "todo": ["아이폰 사파리·카톡 인앱 브라우저 실기기에서 핀치 줌과 공유 시트 확인", "저사양 안드로이드에서 프레임(60fps) 확인 → 입자 수 자동 조절", "계절 테마(봄·크리스마스)·행사용 문구 프리셋 → 기업 이벤트 버전 검토"], "files": ["zoom-letter/index.html", "zoom-letter/styles.css", "zoom-letter/app.js"]}, "orbit-card/": {"what": "'우리의 인연 궤적' — 이름이나 숫자 두 개로 두 사람의 황금 궤적을 그려 카드로 만드는 웹앱.", "features": ["이름·숫자 모두 입력 가능(해시로 고유 궤적)", "바퀴 카운트·만남 섬광 연출", "9:16 카드 저장·링크 공유"], "stack": "단일 HTML + Canvas 2D, 서버·DB 없음. 값은 URL 파라미터로만 전달.", "state": "라이브. 만남 연출·카운트 문구 수정까지 반영.", "todo": ["카톡 공유 미리보기 이미지 → 기념일·테마 모드 → 이벤트용 버전.", "검증: 이름/숫자 20쌍으로 만남·비만남 결과와 카드 저장이 의도대로 나오는지 확인."]}, "bignumber-world-v2/": {"what": "빅넘버월드 V2 '크로스오버 아레나'. 숫자 오타쿠 서비스를 게임 모드·덕후 팩으로 확장한 버전.", "features": ["오늘의 크로스오버·덕후 월드 8팩·3장 줄세우기·하트 3개 연승전", "숫자 직관 유형 카드", "B2B 제휴관·화이트라벨 URL(`?brand=`) 대응"], "stack": "정적 HTML + JSON 팩(`data/packs/*.json`), 모드 레지스트리·어댑터(static↔Sheets/REST). 팩 추가 시 코드 수정 0.", "state": "라이브. 8팩 142문제 + 브랜드 11문제.", "todo": ["사용자 플레이 피드백 반영 → 구글 시트 어댑터 전환 → 실제 제휴 계약.", "검증: 팩 JSON만 추가해 문제 수가 반영되는지, 화이트라벨 URL이 해당 브랜드만 보여 주는지 확인."]}, "bignumber-world/": {"what": "빅넘버월드 V1 '숫자 오타쿠 배틀'. 사칙연산·역사 연도·영화 기록·브랜드 수치를 섞어 가장 큰 값을 고르는 첫 버전.", "features": ["오늘의 큰 수 10문제·덕후 월드 5팩·60초 타임어택", "신라면 가상 제휴관·고객사 표준 출제 시트", "제휴 문의 접수(localStorage 데모)"], "stack": "정적 HTML + JSON. V2와 코드·데이터 분리.", "state": "라이브. V2로 이어지기 전 기록으로 보존.", "todo": ["유지(변경 없음). 필요 시 V2로 통합 안내.", "검증: V2와 데이터·모드가 섞이지 않도록 경로 분리가 유지되는지 확인."]}, "kinlo/": {"what": "킨로(Kinlo) — 5060 글로벌 클린 SNS. 매일 사진 한 장과 정직한 한 줄을 남기는 서비스.", "features": ["한국어·English·日本語", "3단 글자 크기", "걷기·요리·가꾸기·쓰기 주제의 클린 피드"], "stack": "정적 프로토타입(HTML/CSS/JS), localStorage. 실제 서비스는 계정·스토리지·피드 DB 필요.", "state": "1차 배포 후 순백+코발트 스위스 매거진 톤으로 리디자인.", "todo": ["계정·피드 서버 → 사진 업로드 최적화 → 초대 기반 성장.", "검증: 360px에서 3단 글자 크기와 3개 언어 전환이 모두 읽히는지 확인."]}, "typopop/": {"what": "TypoPop — 문장 하나를 넣으면 핵심 단어가 살아 움직이는 1초 모션 타이포 카드.", "features": ["14종 모션(우산·크리스마스·해돋이·축하 등)", "말로 입력·링크 공유", "속도·이동 폭 템포 통일"], "stack": "정적 HTML + CSS/SVG 애니메이션. AI 백엔드 없음 → 미리 만든 단어만 변형된다는 한계.", "state": "라이브. 모션 속도 2차 보정 완료.", "todo": ["단어 확장 → 브랜드 로고 변형 모션 → B2B 템플릿화.", "검증: 14종 모션이 모두 1초로 끝나고 모바일에서 입력창이 가려지지 않는지 확인."]}, "spin-letter/": {"what": "별빛 편지 — 화면을 돌려 각도를 맞추면 점 구름이 형상이 되고 비밀 메시지가 열리는 3D 편지.", "features": ["3D 점 구름 형상 5종", "말로 입력·공유 URL(`?t=&m=`)", "Web Audio 사운드"], "stack": "Three.js + 정적 배포. 메시지는 URL 파라미터로만 전달.", "state": "라이브(v6까지 개선).", "todo": ["계절 모양 → 배경 음악 선택 → 이벤트용 템플릿.", "검증: 각도 판정·공유 URL·음성 입력이 아이폰 사파리에서 동작하는지 확인."]}, "domino-letter/": {"what": "오늘의 한 줄 — 3D 글자 블록 탑이 무너지며 한 줄이 완성되는 편지.", "features": ["랜덤 셔플된 글자 블록 탑", "누르면 물리로 무너져 한 줄 정렬", "숨겨 둔 문구·편지 공개, 링크 공유"], "stack": "Three.js(WebGL) PBR 큐브·바닥 반사·파티클. 2D로 잘못 제작해 중단 후 3D로 재구축.", "state": "라이브. 시안 대비 입체감·질감을 다시 맞춰 재배포.", "todo": ["문구 프리셋 확장 → 소리·진동 → 행사 대형 화면 모드.", "검증: 390px에서 프레임 저하 없이 무너짐·정렬이 끝까지 재생되는지 확인."]}, "spin-flip/": {"what": "겉과 속 — 정면과 측면에서 다른 형상이 보이는 90도 착시 카드.", "features": ["정면 와인잔 → 90도 회전 시 문구", "같은 파티클 엔진 재사용", "두 얼굴 전환 연출"], "stack": "Three.js 점 구름. 정면 형상 일부가 납작해 보이는 보정 과제가 남음.", "state": "라이브.", "todo": ["정면 좌표 보정 → 문구 커스텀 → 카드 저장.", "검증: 90도에서 문구가 읽히고 중간 각도에서 깨져 보이지 않는지 확인."]}, "smart-wedding-card/": {"what": "혁신형 모바일 청첩장. 가상 신랑·신부로 만든 샘플(이도현 ♥ 한서윤, 12/12 더 채플 앳 청담).", "features": ["스토리·당일 퀵패스·큰 글씨 3모드", "퀴즈·투표·RSVP·계좌 복사·방명록·감사장", "BGM·`.ics` 일정 저장"], "stack": "단일 HTML + localStorage, Web Audio. 서버 없음.", "state": "라이브(샘플).", "todo": ["실제 커플 입력 화면 → RSVP 저장 백엔드 → 사진 갤러리.", "검증: 390×844에서 3모드·퀴즈·계좌 복사·RSVP가 모두 동작하는지 확인."]}, "idea-gallery/": {"what": "아이디어 시안 갤러리 — 이미지 컷으로만 뽑아 둔 시안을 시리즈별로 모아 크게 보는 페이지.", "features": ["시리즈 필터·라이트박스 확대·이전/다음·스와이프", "시안별 상세 캡션(기획·작동·구현·다음 작업)", "간편 비밀번호 잠금·noindex"], "stack": "정적 HTML + 이미지 자산(thumb/view 2단). 라이트박스는 순수 JS.", "state": "40장으로 갱신(11-30 인피니스 연계 4장 · 12-01 에이전시 토탈 서비스 2장 추가).", "todo": ["새 시안이 나올 때마다 캡션과 함께 추가 → 프로젝트화되면 허브로 이동.", "검증: 새 시안을 추가한 뒤 이미지 로딩·라이트박스·필터 숫자가 실제 카드 수와 맞는지 확인."]}, "idea-archive/": {"what": "전체 아이디어 문서 — 이미지가 없는 대화 속 아이디어까지 날짜별로 정리한 기록 아카이브.", "features": ["72건 목록 + 상태 필터·검색", "항목 클릭 시 상세(컨셉·작동·구현·실행·수익화·비고·연결 이미지)", "보이는 목록 복사·`.md` 다운로드"], "stack": "정적 HTML + JSON 데이터. 데이터는 스크립트로 md와 함께 생성해 화면과 문서가 어긋나지 않게 관리.", "state": "72건으로 갱신(11-30 인피니스 연계 4건 · 12-01 에이전시 토탈 서비스 1건 추가).", "todo": ["새 아이디어가 나올 때마다 상세까지 함께 기록 → 월 단위로 정리.", "검증: 화면 목록 건수와 .md 건수가 일치하는지, 항목을 눌렀을 때 상세가 비지 않는지 확인."]}, "big-number/": {"what": "오늘의 큰 수 찾기 — 흩어진 숫자 중 가장 큰 수를 찾는 시니어용 두뇌 게임.", "features": ["10문제·5단계", "계산 없이 '찾기'만", "큰 숫자·큰 터치 영역"], "stack": "정적 HTML + JS. 문제는 실행 시 생성, 서버 없음.", "state": "라이브. 80세 사용자 피드백 반영.", "todo": ["난이도 조절 → 일일 갱신 → 가족용 묶음.", "검증: 80세 사용자 기준 숫자 크기·간격으로 10문제가 끊기지 않고 진행되는지 확인."]}, "same-picture/": {"what": "오늘의 같은 그림 찾기 — 같은 그림 두 장을 차례로 눌러 짝을 맞히는 기억력 게임.", "features": ["5단계(4→6→8→12→16장, 총 23쌍)", "계산 없이 누구나", "2~3분 플레이"], "stack": "정적 HTML + JS, 이미지 스프라이트.", "state": "라이브. 1단계에서 5단계로 확장.", "todo": ["일일 갱신 → 소리·진동 → 가족 대결.", "검증: 단계별 카드 수가 4→6→8→12→16으로 늘고 중복 터치가 막히는지 확인."]}, "spot-difference/": {"what": "오늘의 틀린 그림 찾기 — 위아래 두 그림에서 다른 곳을 찾는 관찰력 게임.", "features": ["5단계·18군데", "봄날 거실부터 한강 소풍·한옥 찻상·전통시장·바닷가 등대까지", "5분 플레이"], "stack": "정적 HTML + 이미지 두 장 + 좌표 데이터.", "state": "라이브. 5단계로 확장.", "todo": ["테마 추가 → 힌트 → 일일 문제.", "검증: 18군데의 터치 허용 반경이 손가락 크기에 맞는지 실제 플레이로 확인."]}, "year-end-tax/": {"what": "《13월의 월급, 나는 받을까 토할까?》 1분 연말정산 자가진단. 이후 품스·DB생명 전용 버전의 원형.", "features": ["7문항 선택 → 환급금·절세 포인트", "공유·상담 연결", "개인정보 입력 없음"], "stack": "단일 HTML, 서버·DB 없음.", "state": "라이브. 허브 기본 버전으로 유지.", "todo": ["문항·문구 개선 → 12월 시즌 링크 운영 → 파생 버전 관리.", "검증: 카톡 인앱 브라우저에서 7문항 → 결과까지 끊김 없이 동작하는지 확인."]}, "spiral-mind/": {"what": "고민 블랙홀 × 황금 각인 — 오늘의 후회는 금빛 은하 블랙홀에 빨려 보내고, 좋았던 순간은 황금 카드로 새겨 보관하는 양방향 마음 웹앱. 날린 글은 어디에도 남지 않고, 각인만 기기 보관함에 저장된다.", "features": ["밤하늘 화면: 금빛 은하 블랙홀(Canvas 2D 2팔 나선 입자 3,800여 개, 60fps) + '모든 후회는 바람이 되고 / 당신의 성장은 빛이 됩니다' 문구 + 반투명 유리 입력 카드(200자, 글자를 쓰면 X 버튼)", "'💨 날려버리기': 적은 글이 금빛 모래·별빛 입자로 부서져 나선을 그리며 블랙홀 중심으로 빨려 들어가 사라짐. 바람·소멸 소리(Web Audio, 토글)와 '모든 후회가 바람이 되어 사라졌어요' 안내. 서버·localStorage에 저장하지 않음", "'💎 황금 각인': 배경이 샴페인 골드로 바뀌며 아래에서 위로 황금 입자가 솟고, 'YYYY.MM.DD 각인됨' 황금 테두리 카드가 차임과 함께 완성. 자동으로 기기 보관함에 저장", "각인 직후 하단 3버튼 — 🖼️ 이미지 저장(1080×1920 9:16 카드 PNG, 아이폰은 길게 눌러 저장) · 🔗 링크 복사(클립보드) · 📦 보관함(다시 꺼내 보기·개별 삭제)", "받은 사람 화면(?k=문장&d=날짜): 밝은 황금 카드로 바로 열리고 내 보관함에는 저장되지 않음. '✨ 나도 각인하기'를 누르면 주소의 공유 파라미터까지 지운 빈 입력창으로 이동", "≡ 메뉴: 보관함·소리 켜기/끄기(설정 유지)·새로 쓰기, 보관함 배지(📦 N)와 상단 뒤로가기(<) — 돌아가면 입력창은 항상 깨끗함"], "stack": "단일 정적 페이지(HTML/CSS/JS) + Canvas 2D. 서버·DB 없음, GitHub Pages(`/spiral-mind/`). 적은 글은 URL·localStorage에 저장하지 않고, 각인만 localStorage(최대 200개)에 보관. 공유 링크는 `?k=문장&d=YYYY.MM.DD`로만 전달. 소리는 Web Audio(노이즈 스윕·차임)로 만들고 메뉴에서 끈다.", "state": "라이브(11-30). 시안 2장(고민 블랙홀·황금 각인)을 하나의 앱으로 통합. /idea-gallery/ 구현 완료 연결, /idea-archive/·md 상태 갱신. 390×844·360×640·1440×900에서 93개 항목 검수(날려버리기·각인·보관함·공유 링크 수신·X 버튼·PNG 저장·가로 넘침 0·콘솔 에러 0건).", "todo": ["아이폰 사파리·카톡 인앱 브라우저 실기기에서 해시·이미지 길게 눌러 저장 확인", "저사양 안드로이드 프레임 확인 → 입자 수 자동 조절", "다음: '올해의 각인' 모음 카드 → 인쇄(POD) 연결 → 하루 1회 정리 리마인드"], "files": ["spiral-mind/index.html", "spiral-mind/styles.css", "spiral-mind/app.js"]}}</script>
   <script>
   (function () {
     var HD = JSON.parse(document.getElementById('hubDetail').textContent);
@@ -1245,6 +1279,19 @@
     if (statBtn) {
       var sb = statBtn.querySelector('b');
       if (sb) sb.textContent = counts.stage.active;
+    }
+
+    // 상단 소개글·페이지 배지·카피라인 숫자도 실제 카드 수에서 다시 계산한다 — 화면 어디에도 어긋난 숫자가 남지 않게.
+    var pageCountEl = document.getElementById('pageCount');
+    if (pageCountEl) pageCountEl.textContent = cards.length;
+    var pageStatEl = document.getElementById('pageStat');
+    if (pageStatEl) pageStatEl.textContent = cards.length;
+    var copylineEl = document.getElementById('copyline');
+    if (copylineEl) {
+      copylineEl.innerHTML = '총 ' + cards.length + '개 페이지 · 카테고리 회사·제안 ' + counts.cat.company +
+        ' / 웹앱·신사업 ' + counts.cat.app + ' / 게임·테스트 ' + counts.cat.game +
+        ' · 운영 ' + counts.stage.ok + ' · 진행 중 ' + counts.stage.active + '건 · 보류·취소 1 · 최종 정리 2026.12.01' +
+        '<br>© NCL PEOPLES · GitHub @lookbw2010';
     }
 
     function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ''); }
@@ -1299,12 +1346,27 @@
       apply();
     }
 
+    // 📦 보류·취소 보관함 토글 — 기본은 접힘, 눌렀을 때만 펼친다
+    var archBox = document.getElementById('archiveBox');
+    var archToggle = document.getElementById('archToggle');
+    if (archBox && archToggle) {
+      archToggle.addEventListener('click', function () {
+        var on = archToggle.getAttribute('aria-pressed') !== 'true';
+        archToggle.setAttribute('aria-pressed', String(on));
+        archBox.hidden = !on;
+        if (on) {
+          try { archBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+        }
+      });
+    }
+
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-dim]');
       if (!el) return;
       setFilter(el.getAttribute('data-dim'), el.getAttribute('data-value'));
     });
     var resetBtn = document.getElementById('resetFilters');
+    if (resetBtn) resetBtn.textContent = '필터 초기화하고 ' + cards.length + '개 모두 보기';
     if (resetBtn) resetBtn.addEventListener('click', function () {
       input.value = '';
       resetFilters();
@@ -1885,7 +1947,8 @@
       cat: 'company', state: '진행중', date: '2026.12.01',
       note: 'PC·모바일 시안 2컷 및 서비스명 후보(원탭 랩·모먼트 랩·플레이포켓·피클플레이) 전달 완료, 사용자 확정 대기 중',
       links: [
-        { label: '이슈 #3', href: REPO + '/issues/3', kind: 'issue' }
+        { label: '이슈 #3', href: REPO + '/issues/3', kind: 'issue' },
+        { label: '시안 갤러리', href: 'https://lookbw2010.github.io/idea-gallery/' }
       ]
     },
     {
@@ -1898,10 +1961,13 @@
       ]
     },
     {
-      title: 'DB생명 백년친구 — 연말정산 감각 테스트 사내·고객 적용',
-      cat: 'company', state: '진행중', date: '2026.11.30',
-      project: 'DB생명 전용 연말정산 테스트', href: '../dblife-year-end-tax/', basis: true,
-      note: '허브의 "진행 중" 카드와 연결된 현황 항목입니다. 최신 문구·디자인 수정 반영 단계.'
+      title: 'DB생명 전용 연말정산 테스트 취소',
+      cat: 'company', state: '완료', date: '2026.12.01',
+      note: 'DB생명 담당자 미사용 결정. 페이지(dblife-year-end-tax/)와 코드는 삭제하지 않고 허브의 📦 보류·취소 보관함에 자산으로 보존했습니다.',
+      links: [
+        { label: '이슈 #4', href: 'https://github.com/lookbw2010/instinct-test/issues/4', kind: 'issue' },
+        { label: '보존 페이지', href: '../dblife-year-end-tax/' }
+      ]
     },
     {
       title: '품스 개인품 연말정산 테스트 — 개인품별 링크 연결·배포 점검',
