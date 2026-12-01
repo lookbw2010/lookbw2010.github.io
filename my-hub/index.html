@@ -761,7 +761,7 @@
         <span class="stat"><b>3</b> 카테고리</span>
         <a class="stat" href="../idea-gallery/" style="text-decoration:none;color:#1D4ED8;border-color:#BFDBFE;background:#EFF6FF;">🖼️ <b>시안 갤러리 34장</b> →</a>
         <a class="stat" href="../idea-archive/" style="text-decoration:none;color:#92400E;border-color:#F5CE8C;background:#FFFBF2;">📝 <b>전체 아이디어 문서 67건</b> →</a>
-        <button type="button" class="stat req-btn" id="reqOpen" aria-haspopup="dialog" aria-controls="req" aria-label="복근에게 요청함 열기 — 비공개 저장소에 요청 등록과 진행 현황"><span aria-hidden="true">📩</span><b>요청함</b><span class="req-count" id="reqCount" aria-hidden="true">2</span></button>
+        <button type="button" class="stat req-btn" id="reqOpen" aria-haspopup="dialog" aria-controls="req" aria-label="복근에게 요청함 열기 — 비공개 저장소에 요청 등록과 진행 현황"><span aria-hidden="true">📩</span><b>요청함</b><span class="req-count" id="reqCount" aria-hidden="true">4</span></button>
       </div>
 
       <div class="pwa-install" id="pwaInstall">
@@ -1167,9 +1167,9 @@
         <section class="req-pane" id="reqPaneList" role="tabpanel" aria-labelledby="reqTabList">
           <p class="rq-lead">새 요청은 <b>+ 새 요청 쓰기</b>에서 보내면 비공개 저장소에 <b>접수</b>로 등록되고, 복근이 처리하면서 이 목록의 진행 단계와 프로젝트 링크를 업데이트합니다. <b>현황 기준</b> 표시가 붙은 항목은 허브의 실제 진행 중 카드를 옮겨 둔 것입니다.</p>
           <div class="rq-lf" id="reqFilters" role="group" aria-label="진행 단계 필터">
-            <button type="button" data-state="전체" aria-pressed="true">전체 <span class="n">3</span></button>
+            <button type="button" data-state="전체" aria-pressed="true">전체 <span class="n">4</span></button>
             <button type="button" data-state="접수" aria-pressed="false">접수 <span class="n">1</span></button>
-            <button type="button" data-state="진행중" aria-pressed="false">진행중 <span class="n">2</span></button>
+            <button type="button" data-state="진행중" aria-pressed="false">진행중 <span class="n">3</span></button>
             <button type="button" data-state="완료" aria-pressed="false">완료 <span class="n">0</span></button>
           </div>
           <div id="reqList"></div>
@@ -1880,6 +1880,14 @@
 
   /* 허브의 실제 "진행 중" 카드를 옮겨 둔 현황 기준 항목 — 지어낸 요청은 넣지 않는다. */
   var REQUESTS = [
+    {
+      title: '실 사이트 제작 및 운영 (에이전시 스타일 토탈 서비스)',
+      cat: 'company', state: '진행중', date: '2026.12.01',
+      note: 'PC·모바일 시안 2컷 및 서비스명 후보(원탭 랩·모먼트 랩·플레이포켓·피클플레이) 전달 완료, 사용자 확정 대기 중',
+      links: [
+        { label: '이슈 #3', href: REPO + '/issues/3', kind: 'issue' }
+      ]
+    },
     {
       title: 'DB생명 모바일 컨텐츠 APP 제안서 고도화',
       cat: 'company', state: '접수', date: '2026.12.01',
