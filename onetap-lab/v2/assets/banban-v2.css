@@ -109,7 +109,7 @@
 /* ── 가독성 상향: 카드 본문·모바일 본문을 16.5px 이상으로 ── */
 .card-body p{font-size:16.5px;line-height:1.62}
 .band p{font-size:17.5px}
-.pumss-card .desc{font-size:17px}
+.pumss-card .desc{font-size:17px;word-break:keep-all;line-height:1.7}
 .step p{font-size:15.5px}
 @media (max-width:768px){
   .hero .lead{font-size:17px;line-height:1.55}
