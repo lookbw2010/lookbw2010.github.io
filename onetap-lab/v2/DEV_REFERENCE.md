@@ -1,0 +1,648 @@
+# 반반(BANBAN) V2 — 개발팀 전달 문서
+
+> 대상: 사내 개발팀 · 목적: `banban.co.kr` 도메인 + Cloudflare Pages + KV/Supabase 위에 그대로 얹기
+> 현재 상태: **프론트·어드민 실동작 프로토타입** (정적 HTML/CSS/JS, 서버 없음, localStorage + BroadcastChannel 동기화)
+> 최종 갱신: 2026-12-02
+
+---
+
+## 1. 지금 무엇이 동작하나
+
+| 영역 | 프로토타입 구현 | 운영 전환 시 |
+|---|---|---|
+| 플레이 목록 | `localStorage['banban_v2_store']` | `GET /api/plays` (KV 또는 Supabase) |
+| 공개/고정/카테고리/제목 수정 | 어드민에서 자동 저장 + `BroadcastChannel`로 열린 프론트 즉시 반영 | `PUT /api/plays` + 선택적 WebSocket/SSE |
+| **노출 순서 조정** | 어드민 행의 `▲/▼` 또는 순서 번호 입력 → 즉시 저장·반영 | `PUT /api/plays/order` (배열 순서 일괄 저장) |
+| **스페셜(SPECIAL) 컬렉션** | 카테고리 `special`, 공개+고정 시 프론트 상단 골드 쇼케이스 | 동일 필드 |
+| 새 플레이 등록 | **[+ 새 플레이] 모달**(제목·슬러그·설명·카테고리·카드색·**실행 URL 필수**) · 행마다 URL 수정·삭제 · ZIP 업로드 | `POST /api/admin/upload` → R2/S3 저장 |
+| 통계 | `localStorage['banban_v2_stats']`에 이벤트 적재, 어드민 대시보드 집계 | `POST /api/track` → KV/ClickHouse/Supabase |
+| **어드민 로그인·권한(RBAC)** | 비밀번호 → 역할 매칭, `sessionStorage` 유지, 역할별 탭/버튼 제어 | Cloudflare Access(Zero Trust) 또는 Supabase Auth + 서버 role 검증 |
+| **관리자 계정 관리** | `localStorage['banban_v2_admins']` 목록 · 초대 모달 · 정지/삭제 | `GET/POST/PATCH/DELETE /api/admin/users` |
+| **배너·팝업 슬롯** | `store.promo` (기본 전부 OFF) — 켰을 때만 프론트 노출 | `GET /api/promo` (CDN 캐시 60s) |
+| **모바일 청첩장 빌더** | 브라우저 안에서 제작 → `#c=` 링크로 공유 (서버 0) | 그대로 유지 (서버 저장 불필요) |
+
+**한계(화면에도 표기됨)**: 저장과 실시간 반영은 *같은 브라우저*에서만 동작합니다. 다중 기기·영구 보관은 아래 API/DB 연결 후 동작합니다. 어드민 비밀번호 게이트도 프로토타입 수준(클라이언트 검사)이므로 **운영에서는 반드시 서버 인증으로 교체**해야 합니다(6장).
+
+---
+
+## 2. 디렉터리 구조
+
+```
+onetap-lab/v2/
+├─ index.html                 # 프론트(플레이 목록·스페셜 쇼케이스·소개·정책 모달·배너/팝업 슬롯)
+├─ admin.html                 # 어드민(로그인 게이트 · 플레이 · 패키지 · 스페셜 · 통계 · 배너·팝업 · 관리자 계정 · 설정)
+├─ sitemap.xml                # 13개 플레이 + 루트
+├─ robots.txt                 # admin·assets 제외
+├─ DEV_HANDOFF.md             # 이 문서
+├─ assets/
+│  ├─ banban-site.css         # 프론트 기본 디자인 시스템(크림/잉크/코랄)
+│  ├─ banban-v2.css           # 쇼케이스·공유·토스트·스페셜 골드·배너/팝업 추가 스타일
+│  ├─ banban-data.js          # 기본 플레이 17종(공개 13 + 스페셜 4 비공개) + promo 슬롯 기본값
+│  ├─ banban-app-core.js      # 프론트 렌더링·추적·팝업·공유·배너/팝업·실시간 동기화
+│  ├─ banban-app.css          # 13개 플레이 공통 안내 푸터·광고 슬롯·공통 토스트
+│  ├─ banban-app.js           # 공통 푸터 시트·광고 숨김·공유·팝업 링크 분기·플레이 열림 기록
+│  ├─ art/                    # 카드·스페셜 시안 이미지
+│  └─ thumbs/                 # OG 이미지용 썸네일
+└─ apps/
+   ├─ big-number/ … wedding-invite/   # 13개 플레이 (각 폴더 = 단일 도메인 경로)
+```
+
+### 2.1 각 플레이 폴더에 주입된 것
+- 고유 `<title>` · `<meta name="description">` · canonical · OG/Twitter 태그 · 파비콘
+- 하단 `플레이 방법(300~500자) + 활용 팁 + 미니 FAQ + 푸터(개인정보처리방침·이용약관)`
+- `?mode=pumss` 또는 `?ref=`/`utm_source=pumss`일 때 **광고 슬롯 자동 숨김** (`assets/banban-app.js`)
+- 반반 홈(`../../index.html`) 링크, `이 플레이 공유` 버튼
+- 전체 화면형 앱(도미노·무한 줌인·별빛·겉과 속·고민 블랙홀)은 오른쪽 `BANBAN` 탭 → 안내 시트로 열림
+
+---
+
+## 3. 도메인을 붙이면 주소가 자동으로 바뀌는 원리
+
+공유·캘린더·지도 링크는 **`location.href`가 아니라 스크립트 위치로 계산한 사이트 루트**를 기준으로 만듭니다.
+
+```js
+// assets/banban-app-core.js · assets/banban-app.js 공통
+var SELF = document.currentScript;                       // …/assets/banban-app.js
+var base = new URL('../', SELF.src);                     // …/  ← 사이트 루트
+var origin = window.BANBAN_SITE_ORIGIN || base.origin;   // 도메인 (기본: 지금 접속한 origin)
+var ROOT = origin + base.pathname;                       // 예: https://banban.co.kr/
+function siteUrl(rel){ return new URL(rel, ROOT).href; }
+```
+
+| 배포 위치 | 계산되는 루트 | 공유되는 주소 |
+|---|---|---|
+| 지금 (정적 호스팅) | `https://<host>/onetap-lab/v2/` | `…/onetap-lab/v2/apps/big-number/` |
+| 도메인 연결 후 | `https://banban.co.kr/` | `https://banban.co.kr/apps/big-number/` |
+
+- **코드 수정 없이 자동 반영**됩니다. 저장소 경로가 `/onetap-lab/v2/`든 `/`든 스크립트가 자기 위치를 읽어 루트를 구하기 때문입니다.
+- 도메인을 코드로 고정하고 싶으면 `banban-app.js`보다 먼저 한 줄:
+  `window.BANBAN_SITE_ORIGIN = 'https://banban.co.kr';`
+- 예외: `<link rel="canonical">`, `og:url`, `sitemap.xml`은 SEO용 **절대 주소**라 `https://banban.co.kr/…`로 고정되어 있습니다. 미리보기 도메인에서 검색 노출을 막으려면 배포 시 `robots.txt`의 `Disallow` 또는 `noindex` 메타를 사용하세요.
+
+---
+
+## 4. 공유 동작 사양 (PC / 모바일)
+
+| 환경 | 동작 | 안내 문구 |
+|---|---|---|
+| **PC·데스크톱** | `navigator.clipboard.writeText()` 원클릭 복사 (실패 시 `execCommand` 폴백) | “링크가 복사되었습니다! 친구나 단톡방에 공유해보세요.” |
+| **모바일(iOS/Android)** | `navigator.share()` OS 공유 시트 → 취소하면 복사로 폴백 | 시트 취소 시 위와 동일 |
+| 카드(목록) | 작은 `링크 복사` 버튼 하나만. 모바일 카드에서는 숨김 | — |
+| 플레이 내부 | 결과·완료 화면의 `공유` 버튼이 주 동선 | 앱별 문구 |
+
+- 판별: `BANBAN.mobile` = UA(iPhone/iPad/Android) 또는 `matchMedia('(pointer: coarse)')`.
+- **PC에서 OS 공유 창을 띄우지 않습니다.** 각 앱의 `navigator.share` 호출은 `BANBAN.mobile` 조건으로 감쌌습니다.
+- 공유 URL은 3장의 `siteUrl()` 기준이며, `p.cat === 'special'` 카드는 상세 페이지가 없으므로 사이트 루트를 공유합니다.
+
+### 4.1 PC 독립 팝업창(460×820) 안에서의 링크 분기
+`assets/banban-app.js`가 팝업(`window.opener` 존재 또는 `window.name`이 `banban_*`)을 감지해 푸터 링크를 가로챕니다.
+
+| 링크 | 팝업 안에서의 동작 |
+|---|---|
+| 반반 홈 | `window.opener.focus()` → `window.close()` (메인 창으로 복귀) |
+| 다른 플레이 보기(`#services`) | 메인 창을 해당 섹션으로 이동 후 팝업 닫기 |
+| 개인정보처리방침 · 이용약관 · 반반 소개 | `window.open(..., '_blank', 'noopener')` 새 탭(넓은 화면) |
+
+팝업이 아니면(휴대폰·직접 연 탭) 아무것도 가로채지 않습니다.
+
+---
+
+## 5. 데이터 모델
+
+```jsonc
+// Play
+{
+  "slug": "big-number",              // URL: /apps/{slug}/ (고유)
+  "title": "큰 수를 찾아라",
+  "sub": "1분 두뇌 게임",
+  "cat": "game",                     // game | letter | life | special
+  "desc": "카드/메타 설명",
+  "tags": [["두뇌","t-peach"], ["숫자","t-butter"]],
+  "cap": "카드 비주얼 캡션",
+  "url": "apps/big-number/",         // 실행 주소(필수) — 외부 https:// 도 가능. 없으면 카드가 열리지 않는다
+  "pkg": "demo-star-catch",          // (선택) 업로드 패키지 키
+  "thumb": "data:image/svg+xml;...", // (선택) 업로드 썸네일
+  "art": "<img ...> 또는 <span class=art ...>",
+  "tint": "#FDF3E7", "accent": "#CF6544", "cta1": "#FF8A5C", "cta2": "#F0526B",
+  "published": true,                  // 공개 ON/OFF
+  "pinned": false,                    // 상단 고정(Pin) — special은 공개+고정이면 쇼케이스
+  "order": 1,                         // 노출 순서(1부터). 어드민에서 재배열 시 1..N 재부여
+  "license": {                        // special 전용
+    "partner": "인피니스",
+    "status": "proposal",             // proposal | contracted | licensed | expired
+    "expires": "2027-06-30"
+  }
+}
+```
+
+> **카테고리 키 변경**: 구버전 `b2b` → **`special`**. 프론트(`banban-app-core.js`)와 어드민이 로드 시 `cat === 'b2b'`를 자동으로 `special`로 마이그레이션하므로 기존 localStorage 데이터도 그대로 동작합니다.
+
+```jsonc
+// Event (통계)
+{ "t":"view|play_click|app_view|share|filter|special_click",
+  "ts": 1764660000000,
+  "vid": "v_ab12cd34...",   // localStorage 방문자 ID (UV)
+  "src": "google|naver|kakao|pumss|ref:영업인ID|direct",
+  "slug": "big-number",
+  "path": "/",
+  "ref": "https://..." }
+```
+
+```jsonc
+// Admin (프로토타입: localStorage['banban_v2_admins'])
+{ "name":"콘텐츠 기획", "email":"editor@banban.co.kr",
+  "role":"editor",                    // super_admin | editor | viewer
+  "status":"active" }                 // active | paused | pending(초대 대기)
+```
+
+```jsonc
+// Promo 슬롯 (5.1 / 9장 참고)
+"promo": {
+  "ribbon": { "on": false, "text": "", "link": "", "bg": "#17161B", "color": "#FFF7EC", "target": "_self" },
+  "popup":  { "on": false, "title": "", "body": "", "image": "", "link": "", "target": "_self", "from": "", "to": "" }
+}
+```
+
+### 저장 키
+| 키 | 위치 | 내용 |
+|---|---|---|
+| `banban_v2_store` | localStorage | `{version, brand, updatedAt, plays[], promo{}}` |
+| `banban_v2_stats` | localStorage | `{v, createdAt, events[]}` (최근 3,000건) |
+| `banban_v2_vid` | localStorage | 익명 방문자 ID |
+| `banban_v2_pkgs` | IndexedDB | 업로드 패키지 `index.html` 문자열 |
+| `banban_v2_admins` | localStorage | 관리자 계정 목록(프로토타입) |
+| `banban_admin_session` | sessionStorage | `{role, at}` — 탭/창을 닫으면 사라짐 |
+| `banban_wedding_cfg_v1` | localStorage | 청첩장 빌더 값(사진 dataURL 포함) |
+| `banban_v2_sync` | BroadcastChannel | `{type:'store'|'stats'}` 변경 알림 |
+
+---
+
+## 6. 어드민 인증 · 권한(RBAC)
+
+### 6.1 프로토타입 동작 (지금 화면에서 확인 가능)
+
+- `admin.html`에 들어가면 어드민 UI는 **숨김 상태**로 시작하고 로그인 게이트만 표시됩니다.
+- 비밀번호 → 역할 매칭 → `sessionStorage['banban_admin_session']`에 `{role}` 저장 → 어드민 표시.
+- 틀리면 카드가 **흔들림(shake)** + 빨간 경고 토스트, 맞으면 역할 배지가 붙습니다.
+- 우상단 **역할 배지 · 권한 전환 드롭다운(슈퍼 세션 전용) · 로그아웃** 버튼.
+
+| 역할 | 테스트 비밀번호 | 진입 가능 탭 | 제한 |
+|---|---|---|---|
+| `super_admin` 슈퍼 관리자 | `ncl2026` | 플레이 · 패키지 · 스페셜 · 통계 · 배너·팝업 · 관리자 계정 · 설정 | 없음 |
+| `editor` 운영 관리자 | `editor2026` | 플레이 · 패키지 · 스페셜 · 통계 · 배너·팝업 · 관리자 계정(🔒) | 계정 관리 잠금, 설정 탭 숨김, **스페셜 상단 고정 불가** |
+| `viewer` 파트너 뷰어 | `partner2026` | 실시간 통계 | 편집 폼·순서 버튼·업로드·토글 숨김, 통계만 읽기 |
+
+> ⚠️ 이 비밀번호는 **배포용 데모 값**입니다. 운영 빌드에서는 반드시 제거하고 서버 인증으로 교체하세요(6.3). `admin.html`은 `noindex`이며 `robots.txt`에서도 제외됩니다.
+
+### 6.2 권한 매트릭스
+
+| 기능 | super_admin | editor | viewer |
+|---|---|---|---|
+| 플레이 제목·설명·카테고리 수정 | ✅ | ✅ | ✕ |
+| 공개 ON/OFF | ✅ | ✅ | ✕ |
+| 노출 순서(▲▼·번호) | ✅ | ✅ | ✕ |
+| 상단 고정(Pin) — 일반 | ✅ | ✅ | ✕ |
+| **상단 고정 — 스페셜** | ✅ | ✕ | ✕ |
+| 패키지 ZIP 등록 | ✅ | ✅ | ✕ |
+| 통계 조회 | ✅ | ✅ | ✅ (본인 `?ref=` 성과) |
+| 배너·팝업 노출 ON/OFF | ✅ | ✅ | ✕ |
+| 관리자 계정 초대·정지·삭제 | ✅ | 🔒 잠금 | ✕ |
+| 데이터 내보내기/초기화 | ✅ | 가져오기만 | ✕ |
+
+### 6.3 실서버 구현 방식 (권장)
+
+#### A안 — Cloudflare Access (Zero Trust, 사내 메일 기반)
+1. Zero Trust → **Access → Applications → Add an application (Self-hosted)**
+2. Application domain: `banban.co.kr/admin` (또는 `/admin.html`)
+3. Policy: `Emails ending in @ncl.co.kr` 허용 + 필요 시 `@pumss.co.kr` · **OTP(One-time PIN) 또는 Google Workspace SSO**
+4. Session duration 8h, `Require` 정책에 MFA
+5. Worker에서 **JWT 검증** 후 역할 부여:
+
+```js
+// Worker (예시)
+import { jwtVerify, createRemoteJWKSet } from 'jose';
+const JWKS = createRemoteJWKSet(new URL(`https://${TEAM}.cloudflareaccess.com/cdn-cgi/access/certs`));
+async function whoami(req) {
+  const token = req.headers.get('Cf-Access-Jwt-Assertion');
+  if (!token) return null;
+  const { payload } = await jwtVerify(token, JWKS, { audience: AUD_TAG });
+  const email = payload.email;                       // 인증된 사내 메일
+  const role = await KV.get(`role:${email}`);        // KV/D1의 역할 테이블
+  return { email, role: role || 'viewer' };          // 기본 최소 권한
+}
+```
+6. 모든 `/api/admin/*`는 `whoami()` → `role` 검사 후 처리. 프론트는 `/api/me`로 받은 role로 UI만 보조적으로 숨깁니다.
+
+#### B안 — Supabase Auth (User Metadata의 `role`)
+```sql
+-- 계정: Supabase Auth (사내 메일 초대)
+-- 역할: auth.users.raw_user_meta_data->>'role'  (super_admin | editor | viewer)
+create or replace function auth_role() returns text language sql stable as $$
+  select coalesce(auth.jwt() -> 'user_metadata' ->> 'role', 'viewer')
+$$;
+
+alter table plays enable row level security;
+create policy plays_public_read on plays for select using (published = true);
+create policy plays_editor_write on plays for all
+  using (auth_role() in ('super_admin','editor'))
+  with check (auth_role() in ('super_admin','editor'));
+create policy plays_super_only on plays for delete using (auth_role() = 'super_admin');
+
+-- 관리자 목록은 슈퍼만
+create policy admins_super_read on admin_users for select using (auth_role() = 'super_admin');
+```
+```js
+// 클라이언트
+const { data:{ session } } = await supabase.auth.getSession();
+const role = session?.user?.user_metadata?.role || 'viewer';
+applyRoleUI(role);                    // 화면 제어(보조)
+// 모든 쓰기는 RLS가 최종 판단 — 클라이언트 role을 신뢰하지 않는다
+```
+
+### 6.4 백엔드 토큰 인증 체크리스트
+- [ ] **모든** `/api/admin/*` 엔드포인트에서 토큰/JWT 검증 (프론트 숨김은 보조 수단일 뿐)
+- [ ] 클라이언트 코드에 비밀번호·서비스 키 **하드코딩 금지** (현 `ncl2026`은 데모 전용, 운영 빌드에서 삭제)
+- [ ] 역할은 서버가 내려주는 값만 신뢰 (`/api/me` → `{email, role}`), 요청 본문의 role 파라미터 무시
+- [ ] 엔드포인트별 역할 매트릭스(6.2) 코드로 강제 + 테스트 케이스
+- [ ] Access JWT: `aud`·`exp`·`iss` 검증, `Cf-Access-Jwt-Assertion` 없으면 401
+- [ ] 세션: 짧은 만료(15분~8h) + 역할 변경·퇴사 시 즉시 revoke (KV `role:` 키 삭제)
+- [ ] CSRF: 쿠키 세션이면 `SameSite=Strict` + `Origin` 검증, 또는 `Authorization: Bearer`만 사용
+- [ ] Rate limit: `/api/admin/*` 분당 60회, 로그인 실패 5회/10분 → 지연·잠금
+- [ ] 감사 로그: `{actor_email, role, action, target, before, after, ts}` 최소 1년 보관
+- [ ] 관리자 초대는 이메일 인증 전 `pending` 상태로만 저장, 첫 로그인 시 `active`
+- [ ] 2인 승인(선택): 스페셜 라이선스 계약·계정 삭제는 super 2인 승인
+- [ ] 백업: `plays`·`promo`·`admin_users` 일 1회 스냅샷 (R2)
+
+---
+
+## 7. API 명세 (권장)
+
+Base: `https://banban.co.kr/api` · 어드민 인증: Cloudflare Access JWT 또는 `Authorization: Bearer <token>`
+
+### 7.1 `GET /api/plays`
+공개 플레이 목록. `?all=1`은 어드민 토큰 필요.
+
+```json
+{ "ok": true, "updatedAt": "2026-12-02T06:00:00Z",
+  "plays": [ { "slug":"big-number", "title":"큰 수를 찾아라", "cat":"game",
+               "published":true, "pinned":false, "order":1 } ] }
+```
+- 캐시: `Cache-Control: public, max-age=60, stale-while-revalidate=300`
+- `cat === 'special'` 중 `published && pinned`만 프론트 상단 쇼케이스로 노출
+
+### 7.2 `PUT /api/plays` (editor 이상)
+단건/부분 수정. `slug` 기준 upsert.
+
+```json
+{ "slug":"life-edition", "published":true, "pinned":true,
+  "title":"LIFE 탄생일 에디션", "cat":"special",
+  "license": { "status":"contracted", "expires":"2027-06-30" } }
+```
+- `pinned`를 `special`에 대해 바꾸는 요청은 **super_admin만** 허용 (아니면 403)
+- 저장 후 KV `plays:index` 무효화 + (선택) `wss://banban.co.kr/live`로 `{"type":"store"}` 브로드캐스트
+
+### 7.3 `PUT /api/plays/order` (editor 이상)
+어드민 ▲▼·번호 입력이 호출. 배열 순서 그대로 `order = index + 1` 일괄 저장(트랜잭션).
+
+```json
+{ "order": ["typopop","same-picture","big-number","spot-difference"] }
+```
+응답 `{ "ok": true, "count": 17 }` · 실패 시 전체 롤백(부분 반영 금지)
+
+### 7.4 `POST /api/admin/upload` (editor 이상)
+`multipart/form-data` — `file`(zip), `slug`, `title`, `description`, `category`, `published`
+
+처리: ① ZIP 검증(≤20MB, `manifest.json` + `index.html` 필수, `../` 차단) → ② R2 `banban-plays/{slug}/` 업로드 → ③ 레코드 생성 → ④ 썸네일 1200×800 리사이즈
+
+### 7.5 `POST /api/track` (공개)
+```json
+{ "e":[ { "t":"view", "slug":null, "ts":1764660000000, "vid":"v_ab12", "src":"naver" } ] }
+```
+- `vid`는 1년 만료 익명 ID, IP 원본 저장 금지
+- 봇 필터 + 분당 60건 제한
+
+### 7.6 `GET /api/admin/stats` (viewer 이상)
+`?from=2026-11-26&to=2026-12-02&group=day|slug|src&ref=영업인ID`
+- viewer는 **본인 `ref`로 한정** 강제(서버에서 `ref`를 세션 값으로 덮어씀)
+
+### 7.7 관리자 계정 (super_admin 전용)
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| GET | `/api/admin/users` | 목록(이름·이메일·역할·상태) |
+| POST | `/api/admin/users` | `{name,email,role}` → `pending` 초대 메일 |
+| PATCH | `/api/admin/users/:id` | `{role}` 또는 `{status:'active'|'paused'}` |
+| DELETE | `/api/admin/users/:id` | 권한 회수(감사 로그 필수) |
+
+### 7.8 배너·팝업
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| GET | `/api/promo` | `{ribbon, popup, slots[]}` — `on:false`면 프론트는 아무것도 렌더하지 않음 |
+| PUT | `/api/promo` | editor 이상. `on`을 `true`로 바꿀 때 `text`/`title` 필수 검증 |
+
+### 7.9 영업인(ref) 어트리뷰션
+- 영업인 링크: `https://banban.co.kr/?ref=영업인ID`
+- 플레이 링크: `https://banban.co.kr/apps/big-number/?ref=영업인ID`
+- `ref` → `src = "ref:영업인ID"` 집계 → 어드민 유입 경로에 표시
+- `?mode=pumss`는 품스 개인품 임베드용: 광고 슬롯 자동 숨김 + `src=pumss`
+
+---
+
+## 8. 모바일 청첩장 빌더 (`apps/wedding-invite/`)
+
+서버 없이 100% 브라우저에서 제작·열람합니다. 입력값은 **전부 가상 기본값**이며 실제 인물 정보가 없습니다.
+
+### 8.1 흐름
+1. 진입 → **만들기 화면**: 두 사람 이름 / 예식 일시·장소 / 초대의 글 / 대표 사진(일러스트 3종 또는 업로드) / RSVP·계좌 토글
+2. `내 청첩장 완성하기` → 감성 모바일 청첩장 뷰로 즉시 전환(카운트다운·인사말·예식정보·갤러리·RSVP·계좌·방명록·큰 글씨·당일 퀵패스)
+3. 완성 뷰 하단 고정 바: **청첩장 링크 공유** / **수정하기**(만들기 화면으로 복귀, 값 유지)
+4. 링크를 받은 사람은 **받은 사람 모드**(수정 바 없음)로 같은 청첩장을 봅니다.
+
+### 8.2 링크 페이로드 (`#c=`)
+```
+https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
+```
+| 키 | 의미 | 키 | 의미 |
+|---|---|---|---|
+| `g` | 신랑 이름 | `b` | 신부 이름 |
+| `d` | 예식 날짜 `YYYY-MM-DD` | `t` | 시간 `HH:MM` |
+| `v` | 예식장 | `h` | 홀 |
+| `a` | 주소 | `m` | 모시는 글 |
+| `r` | RSVP 노출 0/1 | `ac` | 계좌 안내 노출 0/1 |
+| `gb`/`gn` | 신랑측 은행/계좌 | `bb`/`bn` | 신부측 은행/계좌 |
+| `ps` | 일러스트 프리셋(`garden`/`sunset`/`night`) | | |
+
+- 업로드 사진은 **URL에 담지 않습니다**(용량·개인정보). 사진은 `FileReader` → `canvas`로 최대 1100px·JPEG 0.82 축소 후 `localStorage['banban_wedding_cfg_v1']`에만 저장되고, 링크를 받은 사람에게는 선택한 일러스트가 보입니다.
+- 운영 확장 시: 사진은 R2/S3 업로드 후 `image_url`만 페이로드에 넣고, 계좌번호는 서버 저장 + 조회 토큰 방식 권장.
+
+### 8.3 프라이버시
+- 인물 사진·실명·연락처를 **수집하지 않습니다**(기본값은 가상 인물, 예시 계좌번호도 형식 예시).
+- RSVP·방명록은 `localStorage`에만 저장 → 실제 운영에는 알림톡/문자 연동 또는 서버 저장 필요.
+- `noindex` + 개인정보처리방침에 "브라우저 내 처리" 명시.
+
+---
+
+## 9. 배너 · 팝업 슬롯 스키마 (Banner & Promo Slot)
+
+프론트는 **기본값 OFF**라서 지금 화면에는 아무 배너·팝업도 뜨지 않습니다. 어드민 **[배너·팝업]** 탭에서 켰을 때만 노출됩니다.
+
+### 9.1 현재 구현 스키마
+```jsonc
+"promo": {
+  "version": 1,
+  "ribbon": {                    // 상단 띠배너
+    "on": false,
+    "text": "이번 주 새 플레이 3종이 열렸어요",
+    "link": "https://banban.co.kr/apps/",   // 선택
+    "bg": "#17161B",
+    "color": "#FFF7EC",
+    "target": "_self"            // _self | _blank
+  },
+  "popup": {                     // 이벤트 팝업(모달)
+    "on": false,
+    "title": "반반 오픈 기념 이벤트",
+    "body": "첫 방문 하객에게 선물을 드려요.",
+    "image": "https://cdn.banban.co.kr/event/2026-open.jpg",  // 선택
+    "link": "https://banban.co.kr/event",
+    "target": "_blank",
+    "from": "2026-12-01",        // 선택 · 비우면 상시
+    "to": "2026-12-31"
+  }
+}
+```
+- 닫으면 `sessionStorage`에 기억 → 같은 세션에서 다시 뜨지 않음(`banban_ribbon_off`, `banban_popup_off`).
+- 노출 판정: `on === true` **그리고** `from ≤ 오늘 ≤ to` **그리고** `text`/`title` 존재.
+- 프론트 렌더 위치: `index.html`의 `#bbRibbon`(본문 최상단), `#bbPromoPop`(모달 컨테이너). 둘 다 `hidden` 기본.
+
+### 9.2 미래 확장 — 화보·이벤트 슬롯 통합 스키마
+배너·팝업을 늘리지 않고 **슬롯 배열**로 일반화할 때의 권장 형태입니다(현재 미구현, 데이터만 호환되게 설계).
+
+```jsonc
+"promo": {
+  "version": 2,
+  "slots": [
+    {
+      "id": "slot_open_event",              // 고유 ID
+      "type": "ribbon",                     // ribbon | popup | feature(화보·배너형 카드)
+      "title": "반반 오픈 기념 이벤트",       // 관리용 이름 = 노출 제목
+      "body": "첫 방문 하객에게 선물을 드려요.",
+      "image_url": "https://cdn.banban.co.kr/event/open.jpg",   // 화보/팝업 이미지
+      "link": "https://banban.co.kr/event", // 클릭 이동
+      "target": "_blank",                   // _self | _blank
+      "active_period": { "start": "2026-12-01", "end": "2026-12-31" },
+      "active": false,                      // 노출 스위치 (기본 OFF)
+      "weight": 1,                          // 동시 노출 시 우선순위
+      "audience": "all",                    // all | new | returning | pumss | ref:영업인ID
+      "style": { "bg": "#17161B", "color": "#FFF7EC", "align": "center" }
+    }
+  ]
+}
+```
+- `type: 'feature'`가 화보 슬롯(리스트 상단 대형 카드)입니다. `image_url`+`link`+`active_period`만으로 렌더 가능하도록 설계되어, 프론트는 슬롯 배열을 **타입별 렌더러 하나씩** 붙이면 확장이 끝납니다.
+- `GET /api/promo`가 `active && 기간 내` 슬롯만 내려주고, 프론트는 `type`별로 렌더 → 운영 중 배너를 추가해도 프론트 배포가 필요 없습니다.
+- **현재 화면에는 어떤 슬롯도 켜지 않았습니다(전부 `false`).**
+
+---
+
+## 10. Cloudflare Pages 배포
+
+1. GitHub Pages 저장소 → Cloudflare Pages 프로젝트 연결
+2. Build command: 없음 / Output directory: `onetap-lab/v2`
+3. 커스텀 도메인: `banban.co.kr`, `www.banban.co.kr` → 301로 apex 통합
+4. 환경변수
+   - `ADMIN_TOKEN` / Cloudflare Access `AUD_TAG`·`TEAM`
+   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (서버 전용, 절대 클라이언트 노출 금지)
+   - `ADSENSE_CLIENT`, `GA4_ID`
+5. `_headers`
+```
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/apps/*
+  Cache-Control: public, max-age=3600
+```
+6. KV 바인딩: `BANBAN_KV` (plays, stats, ref, role, promo) · R2: `BANBAN_R2` (업로드 패키지·청첩장 사진)
+
+### Supabase 스키마(권장)
+```sql
+create table plays (
+  slug text primary key,
+  title text not null, sub text,
+  cat text not null check (cat in ('game','letter','life','special')),
+  description text, url text,
+  published boolean default false,
+  pinned boolean default false,
+  sort_order int default 50,
+  license jsonb,
+  updated_at timestamptz default now()
+);
+create table events (
+  id bigserial primary key, type text not null, slug text, vid text, src text, path text,
+  ts timestamptz default now()
+);
+create index events_ts on events(ts);
+create index events_src on events(src);
+
+create table admin_users (
+  id uuid primary key default gen_random_uuid(),
+  email text unique not null,
+  name text,
+  role text not null check (role in ('super_admin','editor','viewer')),
+  status text not null default 'pending' check (status in ('active','paused','pending')),
+  created_at timestamptz default now()
+);
+
+create table promo_slots (
+  id text primary key,
+  type text not null check (type in ('ribbon','popup','feature')),
+  title text, body text, image_url text, link text, target text default '_self',
+  active boolean default false,
+  active_start date, active_end date,
+  weight int default 1, audience text default 'all', style jsonb
+);
+alter table plays enable row level security;
+create policy "public read published" on plays for select using (published = true);
+```
+- 쓰기는 `service_role` 키를 가진 Worker에서만 수행(RLS 우회) · 역할 검사는 6.3
+- 영업인별 성과는 `events.src = 'ref:'||영업인ID`로 조회
+
+---
+
+## 11. 광고·분석·검색 등록 체크리스트
+
+### 애드센스
+- [ ] `banban.co.kr` 소유 확인 및 사이트 승인
+- [ ] `ads.txt` 배포
+- [ ] `#bbAd` 영역에 광고 단위 삽입(13개 앱 공통, 앱당 1슬롯)
+- [ ] 개인정보처리방침에 쿠키·제3자 광고 고지(반영됨)
+- [ ] `?mode=pumss`·`?ref=` 유입은 광고 숨김 유지
+
+### GA4
+- [ ] 속성 생성 → `G-XXXXXXXXXX`
+- [ ] 권장 이벤트: `play_open`(slug), `share`(slug, how), `special_click`, `banner_click`, `ref_visit`(ref_id)
+- [ ] `?ref=` → 사용자 속성 `referrer_partner` 전달
+
+### Search Console · 네이버 서치어드바이저
+- [ ] 도메인 속성/사이트 등록, `sitemap.xml`·`robots.txt` 제출
+- [ ] 색인 요청: `/`, 13개 `/apps/*/`
+- [ ] OG 이미지 1200×630 교체, 카카오 공유 캐시 초기화
+
+---
+
+## 12. 보안·개인정보
+
+- 업로드 ZIP: `../` 차단, 실행 파일 거부, HTML은 `sandbox` iframe 미리보기
+- 어드민: Cloudflare Access(사내 메일 OTP/SSO) + 서버 role 검증(6.3·6.4)
+- 통계: IP 원본 저장 금지, `vid`는 익명 난수, 90일 후 집계값만 보관
+- 편지·연말정산·청첩장 입력은 **서버로 전송하지 않음**(URL 파라미터/로컬 처리) — 현 구조 유지
+- 데모 비밀번호·시드 관리자 계정은 운영 배포 시 제거
+- CSP 예시
+```
+default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline';
+script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com;
+frame-ancestors 'self' https://pumss.co.kr https://*.pumss.co.kr;
+```
+
+---
+
+## 13. QA 체크리스트 (배포 전)
+
+### 화면·링크
+- [ ] 1440 / 390에서 `index.html`·`admin.html`·13개 앱: 콘솔 에러 0
+- [ ] 깨진 이미지 0(`naturalWidth > 0`), 404 응답 0, 빈 링크(`href=""`) 0
+- [ ] 모바일: 헤더 우측 여백(햄버거) ≥20px, 카테고리 알약 좌우 여백 20px, 카드 테두리 `1px #E8E3DA`
+- [ ] `20+` 문구 0건
+- [ ] 개인정보·가족·생일 패턴 grep 0건 (사내 QA 스크립트 `qa_privacy.py`의 패턴 목록 사용 — 실명·생년월일·가족 이름·개인 핸들)
+
+### 공유·팝업
+- [ ] PC 카드 클릭 → 460×820 팝업, 차단 시 토스트
+- [ ] 팝업 안 푸터 `반반 홈` → 메인 창 복귀 + 팝업 닫힘
+- [ ] 팝업 안 `개인정보처리방침` → 새 탭
+- [ ] PC 카드 `링크 복사` → 클립보드에 절대 URL, 토스트 문구
+- [ ] 모바일 공유 → OS 공유 시트
+
+### 어드민
+- [ ] `+ 새 플레이` → 모달에서 제목·슬러그·설명·카테고리·카드색·**실행 URL** 입력 → 등록 → 행에 URL 표시
+- [ ] 실행 URL 없이 제출하면 등록이 막히고 안내 문구 표시
+- [ ] 등록한 카드를 프론트에서 클릭 → **입력한 URL이 그대로 팝업**으로 열림
+- [ ] 행에서 URL 수정 → 프론트 카드 클릭 시 바뀐 URL로 열림
+- [ ] 행 `삭제` → 확인 후 목록·프론트에서 제거
+- [ ] 로그인 게이트: 오답 → 흔들림+경고, 정답 → 역할 진입
+- [ ] 세 역할에서 탭·버튼 노출/잠금이 6.2와 일치
+- [ ] 순서 ▲/▼·번호 입력 → 프론트 즉시 반영
+- [ ] 스페셜 공개+고정 → 프론트 상단 골드 쇼케이스
+- [ ] 관리자 초대/정지/삭제 → 목록·localStorage 반영, 새로고침 후 유지
+- [ ] 배너·팝업 기본 OFF → 프론트에 아무것도 없음 / ON → 띠·팝업 노출, 닫으면 세션 동안 재노출 없음
+- [ ] 로그아웃 → 게이트로 복귀
+
+### 청첩장
+- [ ] 폼 입력 → `완성하기` → 완성 뷰 전환(이름·일시·장소·인사말·사진 반영)
+- [ ] 링크 복사 → 새 탭에서 받은 사람 모드로 동일 내용
+- [ ] 수정하기 → 만들기 화면 복귀(값 유지)
+- [ ] RSVP·계좌 토글 OFF 시 해당 섹션 숨김
+- [ ] 가상 인물·연락처만 존재
+
+---
+
+## 14. 마이그레이션 순서 (프로토타입 → 운영)
+
+1. Cloudflare Pages 배포(도메인 연결, HTTPS)
+2. Worker + KV로 `GET /api/plays` 읽기 전용 연결 → 프론트 `loadStore()`를 fetch로 교체
+3. 어드민 저장을 `PUT /api/plays`·`PUT /api/plays/order`로 교체(localStorage는 오프라인 캐시)
+4. Cloudflare Access 적용 + `/api/me` 역할 연동 → **데모 비밀번호 제거**
+5. `/api/track` 연결 → localStorage 이벤트를 배치 전송으로 교체
+6. R2 + `/api/admin/upload` 연결
+7. `/api/promo` 연결 → 슬롯 배열(v2) 렌더러 추가
+8. AdSense·GA4·Search Console·네이버 등록
+9. `?ref=영업인ID` 링크 발급 + 영업인별 성과 대시보드
+
+---
+
+## 15. [로드맵] 반반 톡(BANBAN TALK) 다채널 공유 & 보안 아키텍처
+
+> 상태: 시안 및 아키텍처 설계 완료 (모션 영상: `idea-gallery/assets/banban-talk-flow.mp4`)  
+> 연동 시점: `banban.co.kr` 실서버(Supabase Realtime / Cloudflare Workers) 구축 시 2단계 기능 탑재
+
+### 15.1 공유 채널별 제어 구조
+1. **1:1 비공개 모드 (문자 SMS · 카톡 1:1 · 인스타 DM)**
+   - 방장 1명 + 손님 1명 전용 입장 (제3자 진입 시 "이미 연결된 방입니다" 안내 및 감상 전용 락).
+2. **1:N 개별 서랍 모드 (인스타 스토리 · 페이스북 피드)**
+   - 단일 링크로 다수가 유입되어도, 방장 화면에는 "친구 A", "친구 B" 개별 탭으로 분리되어 1:1 대화 유지 (인스타 '무엇이든 물어보세요' 형식 취합).
+3. **공개 단체 파티룸 모드**
+   - 모임·동아리용 다자간 동시 입장 및 공용 모션 발사.
+
+### 15.2 법적 리스크 0% 보안 장치
+- **파일·사진·동영상 업로드 원천 차단 (0%)**: 입력창에 파일 첨부 기능 배제. 음란물·불법 복제·악성코드 유포지 악용 위험 원천 제거.
+- **외부 URL 차단 (피싱 방지)**: 미승인 외부 링크 전송 차단.
+- **화이트리스트 링크 생태계**: `banban.co.kr/*`, `pumss.co.kr/*`, `vmpictures.com/*` 등 어드민 승인 도메인만 풍성한 대화형 카드로 렌더링.
+- **'+' 서랍 [반반 플레이 같이하기]**: 반반 내부 13개 플레이(도미노, 고민블랙홀, 1분 수어 등)를 1초 만에 대화방에 공유해 내부 순환 플라이휠 형성.
+- **비속어·유해어 필터링**: 실시간 마스킹(`***`) 및 전송 거부.
+- **`[🚨 신고 및 즉시 나가기]`**: 신고 누적 시 방 즉시 폭파 및 세션 차단.
+- **서버 무저장 (Zero-Data)**: 24시간 후 대화 자동 삭제(휘발성 비밀방), 개인정보보호법상 보관 리스크 배제.
+
+---
+
+## 16. [기획단 테스트용] Cloudflare + Supabase 무료 연동 5분 가이드
+
+> 전체 단계별 상세 화면 안내 및 복사 양식: [`SETUP_GUIDE.md`](./SETUP_GUIDE.md) · [`setup.html`](./setup.html)
+
+1. **Supabase 가입 (2분)**: GitHub `@lookbw2010` 로그인 → `banban` 프로젝트 생성 (`Northeast Asia (Seoul)`) → `Project URL` 및 `anon public` 키 확보
+2. **Cloudflare 가입 & Pages 연동 (3분)**: `lookbw2010@gmail.com` 가입 → `Workers & Pages` → `Connect to Git` → `lookbw2010.github.io` 연결 → `Save and Deploy`
+3. **카드 등록 0번**: 두 서비스 모두 무료 티어로 진행, 추가 크레딧 소모 0.
+4. **테스트 URL**: 배포 완료 시 `https://[프로젝트명].pages.dev/onetap-lab/v2/`에서 실시간 DB 및 ZIP 업로드 테스트 진행.
+
+### 16.1 어드민 엔진-데이터 분리 (투트랙 관리) 로드맵
+- **단일 이벤트·미니게임 (도미노·고민블랙홀 등)**: 기존대로 `[+ 새 플레이]`에서 **ZIP 업로드 / 슬러그 지정 URL**로 1회 등록.
+- **수시 업데이트형 플레이 (1분 수어·빅넘버월드 등)**: 엔진(Three.js 3D 손 모델 + MediaPipe 채점기)은 1회만 등록하고, 추가되는 단어·관절 각도 JSON·퀴즈 팩은 어드민 `[콘텐츠 데이터 관리]` 탭 → Supabase DB 테이블 행 추가로 ZIP 재업로드 없이 즉시 반영.
+- **1분 수어 모션 아키텍처**: `idea-gallery/assets/sign-language-flow.mp4` (카메라 없이 3D 감상 → 버튼 탭 시에만 카메라 ON → 21관절 채점 → 94% 인증 카드 공유, 초기 5~10개 대표 동작 후 무제한 확장).
+
+---
+
+## 17. 문의
+
+- 서비스·기획: 반반 BANBAN · pumss@pumss.co.kr
+- 스페셜·품스 연동: 품스(PUMSS) 제휴 창구
