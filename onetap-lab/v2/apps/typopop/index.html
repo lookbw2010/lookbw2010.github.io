@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#F2F3F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css?v=27">
+<title>TypoPop — 살아 움직이는 1초 카드 | 반반 BANBAN</title>
+<meta name="description" content="문장 하나를 넣으면 핵심 단어가 살아 움직이는 모션 타이포 카드. 우산·크리스마스·해돋이 등 14가지 1초 모션을 골라 링크로 보내세요.">
+<link rel="canonical" href="https://banban.co.kr/apps/typopop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="반반 BANBAN">
+<meta property="og:title" content="TypoPop — 살아 움직이는 1초 카드 | 반반 BANBAN">
+<meta property="og:description" content="문장 하나를 넣으면 핵심 단어가 살아 움직이는 모션 타이포 카드. 우산·크리스마스·해돋이 등 14가지 1초 모션을 골라 링크로 보내세요.">
+<meta property="og:url" content="https://banban.co.kr/apps/typopop/">
+<meta property="og:image" content="https://banban.co.kr/assets/thumbs/typopop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/banban-app.css">
+</head>
+<body>
+
+<div id="studio">
+  <header class="top">
+    <a class="brand" href="./" aria-label="TypoPop"><span>TypoPop</span><i class="brand-dot" aria-hidden="true"></i></a>
+    <div class="lang" id="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ko">KO</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="field" id="field">
+      <input id="input" type="text" maxlength="90" autocomplete="off" autocapitalize="none" spellcheck="false"
+             aria-label="문장 입력">
+      <div class="field-tools">
+        <button type="button" id="clear" class="clear" aria-label="지우기" title="지우기">×</button>
+        <button type="button" id="mic" class="mic" aria-label="말로 만들기" aria-pressed="false" title="말로 만들기">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4a3 3 0 0 0-3 3v4.1a3 3 0 0 0 6 0V7.4a3 3 0 0 0-3-3Z"></path><path d="M6.6 11.4a5.4 5.4 0 0 0 10.8 0"></path><path d="M12 16.8v3"></path></svg>
+          <span id="mic-text">말로 만들기</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hintrow">
+      <span id="detect" class="detect"><i class="live-dot"></i><span id="detect-text">문장을 쓰면 핵심 단어가 살아나요</span></span>
+      <button type="button" id="replay" class="replay">↻ 다시 재생</button>
+    </div>
+
+    <section class="stage" id="stage" data-theme="studio" aria-label="모션 무대">
+      <svg id="svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="모션 타이포 카드"></svg>
+    </section>
+
+    <div class="presets" id="presets" role="group" aria-label="프리셋"></div>
+
+    <div class="themes">
+      <span class="themes-label" id="themes-label">무대</span>
+      <div class="swatches" id="swatches" role="group" aria-label="무대 테마"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="copy"><span id="copy-text">링크 복사</span></button>
+      <button type="button" class="btn ghost" id="preview">받는 사람 화면</button>
+    </div>
+  </main>
+</div>
+
+<div id="shareview" hidden data-theme="studio">
+  <div class="sv-inner">
+    <div class="sv-stage" id="sv-stage"></div>
+    <div class="sv-foot">
+      <button type="button" class="sv-cta" id="sv-cta">나도 만들어 보기 <span aria-hidden="true">→</span></button>
+      <div class="sv-brand">TypoPop</div>
+    </div>
+  </div>
+  <button type="button" class="sv-close" id="sv-close" aria-label="닫기">✕</button>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="./scene.js?v=27"></script>
+<script src="./app.js?v=27"></script>
+
+<!-- ── 반반 공통: 광고 슬롯 + 플레이 안내 ── -->
+<div class="bb-ad" id="bbAd" aria-label="광고 영역">
+  <span class="bb-ad-tag">AD</span><span>광고 영역 · AdSense 승인 후 게재</span>
+</div>
+<section class="bb-foot" id="bbFoot" aria-label="반반 플레이 안내">
+  <div class="bb-in">
+    <p class="bb-kicker">BANBAN · 반반</p>
+    <h2>TypoPop</h2>
+    <p class="bb-sub">살아 움직이는 1초 카드 · 반반의 인터랙티브 플레이</p>
+    <h3><span class="bb-num">1</span>플레이 방법</h3>
+    <p class="bb-guide">문장 하나를 입력하면 핵심 단어를 골라 1초 동안 살아 움직이는 모션 타이포 카드로 만들어 줍니다. 비 오는 날 우산, 크리스마스 트리, 새해 해돋이, 축하 팡파레 등 14가지 모션 중 지금 마음에 맞는 것을 고르세요. 말로 입력해도 되고, 글자 크기와 색은 카드가 자동으로 맞춰 줍니다. 완성된 카드는 링크로 복사해 보내거나 이미지로 저장할 수 있습니다. 한 문장이면 충분하고, 길게 쓰지 않아도 됩니다. 모션을 고르면 미리보기가 바로 재생되고, 마음에 들면 문장과 모션을 바꿔 몇 번이고 다시 만들 수 있습니다. 카드 아래에는 반반의 다른 플레이로 가는 링크가 있습니다.</p>
+    <div class="bb-tips"><b>활용 팁</b> — '오늘 고마웠어', '생일 축하해', '수고했어'처럼 짧은 한마디에 가장 잘 어울립니다. 단톡방에 올리면 반응이 빠릅니다.</div>
+    <h3><span class="bb-num">2</span>자주 묻는 질문</h3>
+    <div class="bb-faq">
+      <details><summary>모션은 몇 가지인가요?</summary><div class="bb-a">우산·크리스마스·해돋이·팡파레 등 14가지입니다.</div></details>
+<details><summary>문장을 길게 써도 되나요?</summary><div class="bb-a">한 문장, 짧은 구절을 권장합니다. 길면 핵심 단어를 중심으로 자동 배치됩니다.</div></details>
+<details><summary>이미지로 저장할 수 있나요?</summary><div class="bb-a">네. 카드 화면에서 이미지로 저장하거나 링크로 공유할 수 있습니다.</div></details>
+    </div>
+    <div class="bb-links">
+      <a href="../../index.html">반반 홈</a>
+      <a class="bb-ghost" href="../../index.html#services">다른 플레이 보기</a>
+      <button type="button" class="bb-ghost" data-bb-share>이 플레이 공유</button>
+    </div>
+    <p class="bb-copy">© 2026 <b>BANBAN</b> · TypoPop — 설치 없이 링크로 여는 인터랙티브 플레이.<br>
+    <a href="../../index.html#privacy">개인정보처리방침</a> · <a href="../../index.html#terms">이용약관</a> · <a href="../../index.html#about">반반 소개</a> · 문의 pumss@pumss.co.kr</p>
+  </div>
+</section>
+<script src="../../assets/banban-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>반반 BANBAN — 어드민 (플레이 · B2B · 통계)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FAF8F4'/%3E%3Cpath d='M32 2a30 30 0 0 0 0 60z' fill='%2317161B'/%3E%3Ccircle cx='32' cy='32' r='30' fill='none' stroke='%2317161B' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#17161B; --body:#4C4F58; --muted:#8E9099; --line:#E8E3D8; --line2:#DBD4C5;
+    --bg:#F7F5F0; --paper:#FFFFFF; --coral:#EE6A4B; --mint:#2E8F6E; --gold:#B0813A; --violet:#7C63D8;
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all}
+  a{color:inherit}
+  button,input,select,textarea{font-family:inherit;font-size:16px}
+  button{cursor:pointer}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  .adm-head{
+    position:sticky;top:0;z-index:40;background:#17161B;color:#fff;
+    display:flex;align-items:center;gap:18px;padding:0 22px;height:66px;
+  }
+  .adm-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.03em;color:#fff;text-decoration:none}
+  .adm-brand .mk{width:24px;height:24px;border-radius:50%;border:2px solid #fff;overflow:hidden;display:inline-block;position:relative;flex:0 0 auto}
+  .adm-brand .mk::before{content:"";position:absolute;inset:0 50% 0 0;background:var(--coral)}
+  .adm-brand small{font-size:10.5px;font-weight:800;letter-spacing:.2em;color:#B9B2A6;margin-left:2px}
+  .adm-head .sp{flex:1 1 auto}
+  .live-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(122,211,174,.14);color:#7AD3AE;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+  .live-pill i{width:7px;height:7px;border-radius:50%;background:#7AD3AE;display:inline-block;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .adm-head a.open{font-size:14px;font-weight:800;color:#F3E2BC;text-decoration:none;border:1px solid rgba(243,226,188,.35);padding:8px 12px;border-radius:10px}
+
+  .limit-badge{
+    max-width:1280px;margin:16px auto 0;padding:13px 18px;border-radius:14px;
+    background:#FFF7E8;border:1px solid #EBD9B4;color:#7A5B20;
+    font-size:14px;font-weight:700;line-height:1.55;display:flex;gap:10px;align-items:flex-start;
+  }
+  .limit-badge b{display:block;font-size:14.5px;color:#5F4614;margin-bottom:2px}
+  .limit-badge .ic{font-size:18px;line-height:1.2}
+
+  .tabs{max-width:1280px;margin:14px auto 0;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap}
+  .tab{
+    appearance:none;border:1.5px solid var(--line2);background:#fff;color:#4C4F58;
+    min-height:46px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:800;letter-spacing:-.01em;
+  }
+  .tab[aria-selected="true"]{background:#17161B;border-color:#17161B;color:#fff;box-shadow:0 8px 18px rgba(23,22,27,.16)}
+  .tab .cnt{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;background:#F0ECE3;color:#6E685C;font-size:12px}
+  .tab[aria-selected="true"] .cnt{background:rgba(255,255,255,.16);color:#fff}
+
+  main{max-width:1280px;margin:0 auto;padding:18px 18px 90px}
+  section.panel[hidden]{display:none}
+  .panel-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 0 14px}
+  .panel-head h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.035em;color:var(--ink)}
+  .panel-head p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+  .panel-head .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line2);
+    background:#fff;color:var(--ink);font-size:15px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+  }
+  .btn:hover{border-color:#C7BFB0;background:#FFFDF8}
+  .btn.dark{background:#17161B;border-color:#17161B;color:#fff}
+  .btn.dark:hover{background:#000}
+  .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+  .btn.small{min-height:38px;padding:0 13px;font-size:13.5px;border-radius:10px}
+  .btn.danger{color:#A6433C;border-color:#E7C9C6}
+  .btn.danger:hover{background:#FBEFEE}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+  .chip{appearance:none;border:1.5px solid var(--line2);background:#fff;color:#4C4F58;min-height:38px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:800}
+  .chip[aria-pressed="true"]{background:#17161B;border-color:#17161B;color:#fff}
+  .search{margin-left:auto;min-height:40px;padding:0 14px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;min-width:200px}
+
+  .prow{
+    display:grid;grid-template-columns:64px minmax(0,1fr) 150px 92px 92px;
+    gap:14px;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin:0 0 10px;
+  }
+  .prow.off{background:#FBFAF6;border-style:dashed}
+  .prow .thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;background:#F2EEE5;display:grid;place-items:center;font-weight:900;color:#A89E8C;font-size:12px;flex:0 0 auto}
+  .prow .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .prow .main{min-width:0}
+  .prow .ttl{display:flex;align-items:center;gap:8px;margin:0 0 5px}
+  .prow .ttl input{flex:1 1 auto;min-width:0;font-size:16.5px;font-weight:800;color:var(--ink);border:1px solid transparent;background:transparent;border-radius:8px;padding:5px 8px;margin-left:-8px}
+  .prow .ttl input:hover{background:#FAF8F3;border-color:var(--line)}
+  .prow .ttl input:focus{background:#fff;border-color:#C7BFB0;outline:none}
+  .prow .slug{font-size:11.5px;font-weight:800;color:#A0A3AA;letter-spacing:.02em;white-space:nowrap;background:#F5F2EC;padding:3px 8px;border-radius:6px}
+  .prow textarea{
+    width:100%;min-height:52px;resize:vertical;border:1px solid transparent;background:transparent;
+    border-radius:8px;padding:5px 8px;margin-left:-8px;font-size:15px;line-height:1.55;color:#5D616A;
+  }
+  .prow textarea:hover{background:#FAF8F3;border-color:var(--line)}
+  .prow textarea:focus{background:#fff;border-color:#C7BFB0;outline:none}
+  .prow select{width:100%;min-height:40px;padding:0 8px;border:1.5px solid var(--line2);border-radius:9px;background:#fff;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .switch{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#8E9099}
+  .switch button{
+    width:52px;height:30px;border-radius:999px;border:0;background:#D9D3C7;position:relative;transition:background .16s;
+  }
+  .switch button::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .16s}
+  .switch button[aria-pressed="true"]{background:var(--mint)}
+  .switch button[aria-pressed="true"]::after{transform:translateX(22px)}
+  .switch.pin button[aria-pressed="true"]{background:var(--gold)}
+  .row-extra{grid-column:2 / -1;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding-top:2px}
+  .prow.b2b .row-extra{display:flex}
+  .row-extra label{font-size:12px;font-weight:800;color:var(--muted)}
+  .row-extra select,.row-extra input{min-height:36px;border:1.5px solid var(--line2);border-radius:8px;padding:0 8px;background:#fff;font-size:13px;font-weight:700;color:var(--ink)}
+  .lic{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#F1EDE4;color:#6E685C}
+  .lic.licensed{background:#E4F5EC;color:#2C7A58}.lic.contracted{background:#E7F0FB;color:#3B69A6}.lic.expired{background:#FBEAEA;color:#A6433C}
+
+  .card-block{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px}
+  .card-block h2{margin:0 0 6px;font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+  .card-block .desc{margin:0 0 16px;font-size:14px;color:#6E727B;line-height:1.65}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:block;margin:0 0 12px}
+  .field span{display:block;font-size:12.5px;font-weight:800;color:#6E727B;margin:0 0 6px;letter-spacing:.02em}
+  .field input,.field select,.field textarea{width:100%;min-height:46px;padding:0 12px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);font-size:15px}
+  .field textarea{min-height:84px;padding:10px 12px;line-height:1.6}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
+  .hint{font-size:12.5px;color:#9A968C;margin:6px 0 0;line-height:1.6}
+
+  .drop{
+    border:2px dashed #D6CDBC;border-radius:16px;background:#FCFAF6;padding:34px 18px;text-align:center;
+    transition:.15s;cursor:pointer;
+  }
+  .drop:hover,.drop.over{border-color:var(--coral);background:#FFF8F4}
+  .drop b{display:block;font-size:17px;color:var(--ink);margin:0 0 6px}
+  .drop span{font-size:14px;color:#8E9099}
+  .zip-result{margin:14px 0 0;padding:16px;border-radius:12px;background:#F3FAF6;border:1px solid #CDE7D9;font-size:14px;color:#2A5F49;line-height:1.7}
+  .zip-result.bad{background:#FDF0EF;border-color:#EBCFCC;color:#8E3B35}
+  .zip-result ul{margin:8px 0 0;padding-left:20px}
+  .zip-result code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px;font-size:12.5px}
+
+  .stat-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px}
+  .stat .k{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin:0 0 6px}
+  .stat .v{font-size:30px;font-weight:900;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+  .stat .s{font-size:11.5px;color:#A0A3AA;margin:6px 0 0;font-weight:700}
+  .stat.hot .v{color:var(--coral)}
+  .chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding:10px 4px 0;border-bottom:1px solid var(--line);margin:0 0 6px}
+  .bar-wrap{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+  .bar{width:100%;max-width:48px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#F79A78,#EE6A4B);min-height:3px;transition:height .3s}
+  .bar-lab{font-size:11px;font-weight:800;color:#A0A3AA}
+  .bar-val{font-size:11px;font-weight:800;color:#6E727B}
+  .two{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+  table.rank{width:100%;border-collapse:collapse}
+  table.rank th{font-size:11.5px;letter-spacing:.06em;color:var(--muted);text-align:left;padding:0 8px 8px;font-weight:800;border-bottom:1px solid var(--line)}
+  table.rank td{padding:10px 8px;border-bottom:1px solid #F4F1EA;font-size:14.5px;vertical-align:middle}
+  table.rank tr:last-child td{border-bottom:0}
+  table.rank .nm{font-weight:800;color:var(--ink)}
+  table.rank .barc{width:38%}
+  .minibar{height:8px;border-radius:999px;background:#F1EDE4;overflow:hidden}
+  .minibar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F3A985,#EE6A4B)}
+  .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink);white-space:nowrap}
+  .src-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F4F1EA;font-size:14px}
+  .src-row:last-child{border-bottom:0}
+  .src-row .nm{flex:1 1 auto;font-weight:700;color:#3C3F47}
+  .src-row .pct{font-weight:900;color:var(--ink)}
+  .src-row .mini{width:70px;height:7px;border-radius:999px;background:#F1EDE4;overflow:hidden}
+  .src-row .mini i{display:block;height:100%;background:#7C63D8}
+  .donut{width:150px;height:150px;border-radius:50%;margin:4px auto 10px;position:relative;display:grid;place-items:center}
+  .donut::after{content:"";position:absolute;inset:26px;border-radius:50%;background:#fff}
+  .donut b{position:relative;z-index:2;font-size:12px;color:var(--muted);font-weight:800;text-align:center;line-height:1.3}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:11.5px;font-weight:700;color:#6E727B}
+  .legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px}
+
+  .empty-note{padding:26px 18px;text-align:center;color:#9A968C;font-size:14.5px;font-weight:700;background:#fff;border:1.5px dashed var(--line2);border-radius:16px}
+
+  .save-state{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#17161B;color:#fff;font-size:13px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+  .save-state.on{opacity:1;transform:none}
+  .save-state .d{width:7px;height:7px;border-radius:50%;background:#7AD3AE}
+
+  .pkg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pkg-item{display:flex;gap:12px;align-items:center;background:#FAF8F3;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .pkg-item .t{width:44px;height:44px;border-radius:9px;background:#EFEAE0;display:grid;place-items:center;font-weight:900;color:#9A9284;overflow:hidden}
+  .pkg-item .t img{width:100%;height:100%;object-fit:cover}
+  .pkg-item .nm{font-weight:800;color:var(--ink);font-size:14.5px}
+  .pkg-item .sub{font-size:11.5px;color:#9A968C}
+  .pkg-item .sp{flex:1 1 auto;min-width:0}
+
+  .event-list{font-size:13px;color:#6E727B;line-height:1.9}
+  .event-list b{color:var(--ink)}
+  .event-list .ev{display:flex;gap:8px;border-bottom:1px dashed #EFEBE2;padding:5px 0}
+  .event-list .ev:last-child{border-bottom:0}
+  .event-list .ty{flex:0 0 92px;font-weight:800;color:#3C3F47}
+  .event-list .tm{flex:0 0 auto;color:#A0A3AA;font-variant-numeric:tabular-nums;margin-left:auto}
+
+  @media (max-width:1080px){
+    .stat-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .two{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .prow{grid-template-columns:56px minmax(0,1fr) 84px 84px;grid-template-areas:"t m p f" "x x x x"}
+    .prow .thumb{grid-area:t}.prow .main{grid-area:m}.prow .pub{grid-area:p}.prow .pin{grid-area:f}
+    .prow .cat{grid-column:2 / -1}
+    .row-extra{grid-area:x}
+    .grid2{grid-template-columns:1fr}
+    .pkg-list{grid-template-columns:1fr}
+    .adm-head .open{display:none}
+  }
+  @media (max-width:640px){
+    .adm-head{padding:0 14px;height:60px;gap:10px}
+    .adm-brand{font-size:17px}
+    .live-pill span{display:none}
+    main{padding:14px 12px 90px}
+    .tabs{padding:0 12px;gap:6px}
+    .tab{min-height:42px;padding:0 13px;font-size:14px}
+    .stat-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat .v{font-size:25px}
+    .limit-badge{margin:12px 12px 0;font-size:13px}
+    .prow{grid-template-columns:56px minmax(0,1fr) 84px 84px}
+    .prow .thumb{width:56px;height:56px}
+  }
+</style>
+</head>
+<body>
+
+<header class="adm-head">
+  <a class="adm-brand" href="index.html"><span class="mk" aria-hidden="true"></span>반반 <small>ADMIN</small></a>
+  <div class="sp"></div>
+  <span class="live-pill" id="livePill"><i aria-hidden="true"></i><span>로컬 실시간 연동</span></span>
+  <a class="open" href="index.html" target="_blank" rel="noopener">사이트 열기 ↗</a>
+</header>
+
+<div class="limit-badge">
+  <span class="ic" aria-hidden="true">⚠️</span>
+  <div><b>브라우저 로컬 실시간 연동 프로토타입</b>
+  저장은 이 브라우저의 localStorage에만 남고, 프론트와의 실시간 반영은 같은 브라우저의 열린 탭 사이에서만 동작합니다. 다중 기기·영구 DB는 Cloudflare KV / Supabase 연결 시 동작합니다. (개발팀 전달 문서: DEV_HANDOFF.md)</div>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="어드민 메뉴">
+  <button class="tab" role="tab" data-tab="plays" aria-selected="true">플레이 관리 <span class="cnt" id="cntPlays">17</span></button>
+  <button class="tab" role="tab" data-tab="pkg" aria-selected="false">패키지·신규 등록</button>
+  <button class="tab" role="tab" data-tab="b2b" aria-selected="false">B2B · 라이선스 <span class="cnt" id="cntB2b">4</span></button>
+  <button class="tab" role="tab" data-tab="stats" aria-selected="false">실시간 통계</button>
+  <button class="tab" role="tab" data-tab="settings" aria-selected="false">설정</button>
+</nav>
+
+<main>
+  <!-- ══════════ 플레이 관리 ══════════ -->
+  <section class="panel" id="panel-plays" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h1>플레이 관리</h1>
+        <p>공개 ON/OFF · 상단 고정(Pin) · 카테고리/제목/설명을 바꾸면 열린 프론트에 즉시 반영됩니다. 변경은 자동 저장됩니다.</p>
+      </div>
+      <div class="acts">
+        <button class="btn small" id="openFront">프론트 열기 ↗</button>
+        <button class="btn small dark" id="addPlayBtn">+ 새 플레이</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="chip" data-pfilter="all" aria-pressed="true">전체</button>
+      <button class="chip" data-pfilter="pub" aria-pressed="false">공개</button>
+      <button class="chip" data-pfilter="off" aria-pressed="false">비공개</button>
+      <button class="chip" data-pfilter="pinned" aria-pressed="false">상단 고정</button>
+      <input class="search" id="playSearch" type="search" placeholder="제목·슬러그 검색" aria-label="플레이 검색">
+    </div>
+    <div id="playRows"></div>
+    <p class="empty-note" id="playEmpty" hidden>조건에 맞는 플레이가 없습니다.</p>
+  </section>
+
+  <!-- ══════════ 패키지 · 신규 등록 ══════════ -->
+  <section class="panel" id="panel-pkg" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h1>패키지(ZIP) · 신규 플레이 등록</h1>
+        <p>ZIP 안의 <code>manifest.json</code> · <code>index.html</code> · 썸네일을 읽어 새 플레이로 등록합니다. 등록 후 공개로 바꾸면 프론트에 바로 나타납니다.</p>
+      </div>
+    </div>
+
+    <div class="card-block">
+      <h2>1. ZIP 업로드</h2>
+      <p class="desc">내장 경량 ZIP 파서가 압축을 풀어 파일 목록과 manifest를 확인합니다. 단일 HTML(자체 완결형) 패키지는 브라우저 저장소에서 그대로 미리보기까지 동작합니다.</p>
+      <label class="drop" id="dropZone" for="zipInput">
+        <b>여기에 .zip 파일을 끌어다 놓거나 눌러서 선택</b>
+        <span>manifest.json · index.html · thumb.svg/png 포함 · 최대 20MB</span>
+        <input id="zipInput" type="file" accept=".zip,application/zip" class="sr">
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" id="demoZipBtn">데모 ZIP 원클릭 생성 · 업로드 테스트</button>
+        <button class="btn" id="demoZipDownload">데모 ZIP 내려받기</button>
+      </div>
+      <div id="zipResult" hidden></div>
+    </div>
+
+    <div class="card-block" id="registerBox" hidden>
+      <h2>2. 등록 정보 확인</h2>
+      <p class="desc">manifest 값을 그대로 불러왔습니다. 필요한 값만 고쳐 등록하세요.</p>
+      <form id="regForm">
+        <div class="grid2">
+          <label class="field"><span>제목</span><input name="title" required maxlength="60"></label>
+          <label class="field"><span>슬러그 (URL 주소)</span><input name="slug" required pattern="[a-z0-9\-]+" maxlength="40"></label>
+        </div>
+        <label class="field"><span>한 줄 설명</span><input name="desc" maxlength="160"></label>
+        <div class="grid2">
+          <label class="field"><span>카테고리</span>
+            <select name="cat">
+              <option value="game">게임</option>
+              <option value="letter">편지·치유</option>
+              <option value="life">생활·유틸</option>
+              <option value="b2b">B2B 쇼케이스</option>
+            </select>
+          </label>
+          <label class="field"><span>공개 상태</span>
+            <select name="published">
+              <option value="1">공개</option>
+              <option value="0">비공개</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">패키지 미리보기는 등록 후 프론트 카드에서 바로 열립니다. (파일은 이 브라우저의 IndexedDB에 보관)</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn coral" type="submit">이 플레이 등록하기</button>
+          <button class="btn" type="button" id="regCancel">취소</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-block">
+      <h2>3. 수동 등록 (외부 URL)</h2>
+      <p class="desc">이미 배포된 플레이라면 주소를 직접 넣어 등록할 수 있습니다.</p>
+      <form id="manualForm">
+        <div class="grid2">
+          <label class="field"><span>제목</span><input name="title" required maxlength="60" placeholder="예: 숨은 그림 찾기"></label>
+          <label class="field"><span>슬러그</span><input name="slug" required pattern="[a-z0-9\-]+" maxlength="40" placeholder="hidden-picture"></label>
+        </div>
+        <label class="field"><span>설명</span><input name="desc" maxlength="160" placeholder="한 줄 소개"></label>
+        <div class="grid2">
+          <label class="field"><span>카테고리</span>
+            <select name="cat"><option value="game">게임</option><option value="letter">편지·치유</option><option value="life">생활·유틸</option><option value="b2b">B2B 쇼케이스</option></select>
+          </label>
+          <label class="field"><span>링크</span><input name="url" type="url" placeholder="https://banban.co.kr/apps/..."></label>
+        </div>
+        <button class="btn dark" type="submit">수동 등록</button>
+      </form>
+    </div>
+
+    <div class="card-block">
+      <h2>등록된 패키지</h2>
+      <p class="desc">이 브라우저에 보관된 업로드 패키지입니다.</p>
+      <div class="pkg-list" id="pkgList"></div>
+      <p class="empty-note" id="pkgEmpty">아직 업로드한 패키지가 없습니다. 위에서 데모 ZIP을 만들어 테스트해 보세요.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ B2B · 라이선스 ══════════ -->
+  <section class="panel" id="panel-b2b" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h1>B2B · 라이선스 관리</h1>
+        <p>B2B 모델은 <b>공개 ON + 상단 고정(Pin)</b>을 모두 켜야 프론트 최상단 쇼케이스에 나타납니다. 라이선스 상태와 만료일을 관리하세요.</p>
+      </div>
+    </div>
+    <div class="card-block" style="background:#FCFAF5">
+      <h2>쇼케이스 노출 규칙</h2>
+      <div class="grid2" style="margin-top:10px">
+        <div class="field" style="margin:0"><span>프론트 상단 쇼케이스</span><input value="공개 ON + 상단 고정 ON → 노출" readonly></div>
+        <div class="field" style="margin:0"><span>일반 그리드</span><input value="공개 ON + 고정 OFF → B2B 필터에 노출" readonly></div>
+      </div>
+    </div>
+    <div id="b2bRows"></div>
+  </section>
+
+  <!-- ══════════ 통계 ══════════ -->
+  <section class="panel" id="panel-stats" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h1>실시간 통계</h1>
+        <p>프론트 진입 · 플레이 클릭 · 공유 · 유입 경로를 같은 브라우저에서 실시간으로 모읍니다.</p>
+      </div>
+      <div class="acts">
+        <button class="btn small" id="statsRefresh">새로고침</button>
+        <button class="btn small danger" id="statsReset">통계 초기화</button>
+      </div>
+    </div>
+
+    <div class="stat-cards">
+      <div class="stat"><p class="k">PV · 페이지뷰</p><div class="v" id="mPV">0</div><p class="s">프론트 진입 합계</p></div>
+      <div class="stat"><p class="k">UV · 순 방문자</p><div class="v" id="mUV">0</div><p class="s">브라우저 기준 고유 방문</p></div>
+      <div class="stat"><p class="k">플레이 클릭</p><div class="v" id="mClick">0</div><p class="s">카드 → 열기</p></div>
+      <div class="stat"><p class="k">플레이 열림</p><div class="v" id="mOpen">0</div><p class="s">앱 페이지 실제 진입</p></div>
+      <div class="stat hot"><p class="k">공유</p><div class="v" id="mShare">0</div><p class="s">링크 복사 · 네이티브 공유</p></div>
+    </div>
+
+    <div class="card-block">
+      <h2>최근 7일 페이지뷰</h2>
+      <div class="chart" id="chart7"></div>
+      <p class="hint" id="chartNote">아직 기록이 없습니다. 프론트를 열면 여기에 쌓입니다.</p>
+    </div>
+
+    <div class="two">
+      <div class="card-block">
+        <h2>플레이별 인기 순위</h2>
+        <table class="rank">
+          <thead><tr><th>#</th><th>플레이</th><th class="barc">비중</th><th style="text-align:right">클릭</th><th style="text-align:right">열림</th></tr></thead>
+          <tbody id="rankBody"></tbody>
+        </table>
+        <p class="empty-note" id="rankEmpty">아직 플레이 클릭 기록이 없습니다.</p>
+      </div>
+      <div class="card-block">
+        <h2>유입 경로</h2>
+        <div class="donut" id="donut"><b>데이터 없음</b></div>
+        <div class="legend" id="legend"></div>
+        <div style="margin-top:14px" id="srcRows"></div>
+      </div>
+    </div>
+
+    <div class="card-block">
+      <h2>최근 이벤트</h2>
+      <div class="event-list" id="events"></div>
+      <p class="empty-note" id="eventsEmpty">아직 이벤트가 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 설정 ══════════ -->
+  <section class="panel" id="panel-settings" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div><h1>설정 · 데이터</h1><p>이 브라우저에 저장된 반반 V2 데이터를 관리합니다.</p></div>
+    </div>
+    <div class="card-block">
+      <h2>데이터 내보내기 · 가져오기</h2>
+      <p class="desc">플레이 설정을 JSON으로 백업하거나 다른 브라우저로 옮길 수 있습니다.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="exportBtn">JSON 내려받기</button>
+        <label class="btn" for="importFile">JSON 가져오기<input id="importFile" type="file" accept="application/json" class="sr"></label>
+        <button class="btn danger" id="resetStore">기본값으로 되돌리기</button>
+      </div>
+      <p class="hint" id="storeMeta"></p>
+    </div>
+    <div class="card-block">
+      <h2>연결 대상 (개발 참고)</h2>
+      <div class="grid2">
+        <div class="field"><span>프론트</span><input value="index.html · localStorage('banban_v2_store')" readonly></div>
+        <div class="field"><span>동기화 채널</span><input value="BroadcastChannel('banban_v2_sync')" readonly></div>
+        <div class="field"><span>통계 저장소</span><input value="localStorage('banban_v2_stats')" readonly></div>
+        <div class="field"><span>패키지 저장소</span><input value="IndexedDB('banban_v2_pkgs')" readonly></div>
+      </div>
+      <p class="hint">운영 전환 시 <code>/api/plays</code> · <code>/api/track</code> · <code>/api/admin/upload</code>로 교체하는 방법은 DEV_HANDOFF.md에 정리되어 있습니다.</p>
+    </div>
+  </section>
+</main>
+
+<div class="save-state" id="saveState"><span class="d"></span><span id="saveMsg">저장됨 · 프론트에 반영</span></div>
+
+<script src="assets/banban-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var STORE_KEY = 'banban_v2_store';
+  var STATS_KEY = 'banban_v2_stats';
+  var CH_NAME = 'banban_v2_sync';
+  var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', b2b: 'B2B 쇼케이스' };
+  var LIC = { proposal: '제안 시안', contracted: '계약 진행', licensed: '라이선스 완료', expired: '라이선스 만료' };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  /* ── 저장소 ── */
+  function defaults() {
+    var d = clone(window.BANBAN_DEFAULTS);
+    d.updatedAt = Date.now();
+    return d;
+  }
+  function loadStore() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
+    var st = null;
+    if (raw) { try { st = JSON.parse(raw); } catch (e) {} }
+    if (!st || !Array.isArray(st.plays) || !st.plays.length) {
+      st = defaults();
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+      return st;
+    }
+    var have = {};
+    st.plays.forEach(function (p) { have[p.slug] = true; });
+    var added = false;
+    window.BANBAN_DEFAULTS.plays.forEach(function (p) {
+      if (!have[p.slug]) { st.plays.push(clone(p)); added = true; }
+    });
+    if (added) saveStore(st);
+    return st;
+  }
+  var STORE = loadStore();
+  var saveTimer = null;
+  function saveStore(st) {
+    STORE.updatedAt = Date.now();
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
+    try {
+      var ch = new BroadcastChannel(CH_NAME);
+      ch.postMessage({ type: 'store', at: Date.now() });
+      ch.close();
+    } catch (e) {}
+    flashSave();
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveStore(STORE); }, 260);
+  }
+  var saveState = $('#saveState'), saveMsg = $('#saveMsg'), flashTimer = null;
+  function flashSave(msg) {
+    saveMsg.textContent = msg || '저장됨 · 프론트에 반영';
+    saveState.classList.add('on');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { saveState.classList.remove('on'); }, 1800);
+  }
+
+  /* ── 탭 ── */
+  function showTab(name) {
+    $$('.tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === name)); });
+    $$('.panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    if (name === 'stats') renderStats();
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  $$('.tab').forEach(function (t) { t.addEventListener('click', function () { showTab(t.dataset.tab); }); });
+  showTab((location.hash || '#plays').slice(1));
+
+  /* ── 상태 표시 ── */
+  function counts() {
+    var pub = STORE.plays.filter(function (p) { return p.published; }).length;
+    $('#cntPlays').textContent = STORE.plays.length;
+    $('#cntB2b').textContent = STORE.plays.filter(function (p) { return p.cat === 'b2b'; }).length;
+  }
+
+  /* ── 썸네일 ── */
+  function thumbHTML(p) {
+    var m = (p.art || '').match(/src="([^"]+)"/);
+    if (p.thumb) return '<img src="' + esc(p.thumb) + '" alt="">';
+    if (m) return '<img src="' + esc(m[1]) + '" alt="">';
+    return esc((p.title || '?').slice(0, 2));
+  }
+
+  /* ── 플레이 행 ── */
+  var PFILTER = 'all', PSEARCH = '';
+  function rowHTML(p) {
+    var b2b = p.cat === 'b2b';
+    var extra = '';
+    if (b2b) {
+      var l = p.license || {};
+      extra = '<div class="row-extra">' +
+        '<label>라이선스</label>' +
+        '<select data-f="license.status">' +
+          ['proposal', 'contracted', 'licensed', 'expired'].map(function (k) {
+            return '<option value="' + k + '"' + (l.status === k ? ' selected' : '') + '>' + LIC[k] + '</option>';
+          }).join('') +
+        '</select>' +
+        '<label>만료일</label>' +
+        '<input type="date" data-f="license.expires" value="' + esc(l.expires || '') + '">' +
+        '<label>파트너</label>' +
+        '<input type="text" data-f="license.partner" value="' + esc(l.partner || '') + '" placeholder="예: 인피니스" style="width:130px">' +
+        '<span class="lic ' + esc(l.status || '') + '">' + esc(LIC[l.status] || '제안') + '</span>' +
+      '</div>';
+    }
+    return '<div class="prow' + (p.published ? '' : ' off') + (b2b ? ' b2b' : '') + '" data-slug="' + esc(p.slug) + '">' +
+      '<div class="thumb">' + thumbHTML(p) + '</div>' +
+      '<div class="main">' +
+        '<div class="ttl"><input data-f="title" value="' + esc(p.title) + '" aria-label="제목"><span class="slug">' + esc(p.slug) + '</span></div>' +
+        '<textarea data-f="desc" aria-label="설명" rows="2">' + esc(p.desc) + '</textarea>' +
+      '</div>' +
+      '<div class="cat"><select data-f="cat"' + (b2b ? ' disabled' : '') + '>' +
+        ['game', 'letter', 'life', 'b2b'].map(function (k) {
+          return '<option value="' + k + '"' + (p.cat === k ? ' selected' : '') + '>' + CAT[k] + '</option>';
+        }).join('') + '</select></div>' +
+      '<div class="switch pub"><button type="button" data-toggle="published" aria-pressed="' + !!p.published + '" aria-label="공개"></button>공개</div>' +
+      '<div class="switch pin"><button type="button" data-toggle="pinned" aria-pressed="' + !!p.pinned + '" aria-label="상단 고정"></button>고정</div>' +
+      extra +
+    '</div>';
+  }
+
+  function renderPlays() {
+    var list = STORE.plays.slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    if (PFILTER === 'pub') list = list.filter(function (p) { return p.published; });
+    if (PFILTER === 'off') list = list.filter(function (p) { return !p.published; });
+    if (PFILTER === 'pinned') list = list.filter(function (p) { return p.pinned; });
+    if (PSEARCH) {
+      var q = PSEARCH.toLowerCase();
+      list = list.filter(function (p) { return (p.title + ' ' + p.slug).toLowerCase().indexOf(q) >= 0; });
+    }
+    $('#playRows').innerHTML = list.map(rowHTML).join('');
+    $('#playEmpty').hidden = list.length !== 0;
+    counts();
+  }
+
+  /* 행 이벤트: 입력 · 토글 */
+  document.addEventListener('input', function (e) {
+    var f = e.target.getAttribute && e.target.getAttribute('data-f');
+    if (!f) return;
+    var row = e.target.closest('.prow');
+    if (!row) return;
+    var p = findPlay(row.dataset.slug);
+    if (!p) return;
+    setDeep(p, f, e.target.value);
+    if (f === 'title' || f === 'cat') saveSoon();
+    else saveSoon();
+  });
+  document.addEventListener('change', function (e) {
+    var f = e.target.getAttribute && e.target.getAttribute('data-f');
+    if (!f) return;
+    var row = e.target.closest('.prow');
+    if (!row) return;
+    var p = findPlay(row.dataset.slug);
+    if (!p) return;
+    setDeep(p, f, e.target.value);
+    if (f === 'cat') renderPlays();
+    saveSoon();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-toggle]');
+    if (!t) return;
+    var row = t.closest('.prow');
+    if (!row) return;
+    var p = findPlay(row.dataset.slug);
+    if (!p) return;
+    var key = t.getAttribute('data-toggle');
+    p[key] = !p[key];
+    t.setAttribute('aria-pressed', String(p[key]));
+    row.classList.toggle('off', !p.published);
+    saveStore(STORE);
+    flashSave(key === 'pinned' ? (p.pinned ? '상단 고정 ON' : '상단 고정 OFF') : (p.published ? '공개 ON' : '비공개로 전환'));
+    if (p.cat === 'b2b') renderB2B();
+  });
+  function setDeep(o, path, v) {
+    var parts = path.split('.'), k = parts[0];
+    if (parts.length === 1) { o[k] = v; return; }
+    o[k] = o[k] || {};
+    o[k][parts[1]] = v;
+  }
+  function findPlay(slug) {
+    for (var i = 0; i < STORE.plays.length; i++) if (STORE.plays[i].slug === slug) return STORE.plays[i];
+    return null;
+  }
+  $$('.chip[data-pfilter]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      PFILTER = c.dataset.pfilter;
+      $$('.chip[data-pfilter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      renderPlays();
+    });
+  });
+  $('#playSearch').addEventListener('input', function (e) { PSEARCH = e.target.value.trim(); renderPlays(); });
+
+  /* ── B2B 탭 ── */
+  function renderB2B() {
+    var list = STORE.plays.filter(function (p) { return p.cat === 'b2b'; });
+    $('#b2bRows').innerHTML = list.map(rowHTML).join('') ||
+      '<p class="empty-note">B2B 모델이 없습니다. 플레이 관리에서 카테고리를 B2B로 바꾸거나 새로 등록하세요.</p>';
+    $('#cntB2b').textContent = list.length;
+  }
+
+  /* ── 새 플레이(빈 행) ── */
+  $('#addPlayBtn').addEventListener('click', function () {
+    var slug = 'new-play-' + Date.now().toString(36).slice(-4);
+    STORE.plays.push({
+      slug: slug, title: '새 플레이', sub: '', cat: 'game',
+      desc: '설명을 입력하세요.', tags: [['새 플레이', 't-mint']], cap: '새 플레이',
+      url: '', tint: '#FDF3E7', accent: '#CF6544', cta1: '#FF8A5C', cta2: '#F0526B',
+      art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#FFF6E4,#FCE8DF);font:900 26px/1 sans-serif;color:#CF6544">NEW</span>',
+      published: false, pinned: false, order: 50
+    });
+    saveStore(STORE); renderPlays();
+    var row = $('.prow[data-slug="' + slug + '"]');
+    if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.querySelector('input[data-f="title"]').focus(); }
+  });
+  $('#openFront').addEventListener('click', function () { window.open('index.html', '_blank', 'noopener'); });
+
+  /* ══════════ ZIP ══════════ */
+  var crcTable = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u8) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = crcTable[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function u16(n) { return [n & 255, (n >>> 8) & 255]; }
+  function u32(n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+  function makeZip(files) {
+    var enc = new TextEncoder();
+    var locals = [], centrals = [], offset = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = f.data, crc = crc32(data);
+      var lh = [].concat([0x50, 0x4b, 0x03, 0x04], u16(20), u16(0), u16(0), u16(0), u16(0), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      locals.push(new Uint8Array(lh), name, data);
+      var ch = [].concat([0x50, 0x4b, 0x01, 0x02], u16(20), u16(20), u16(0), u16(0), u16(0), u16(0), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
+      centrals.push(new Uint8Array(ch), name);
+      offset += 30 + name.length + data.length;
+    });
+    var cd = new Blob(centrals), cdSize = cd.size;
+    var eocd = [].concat([0x50, 0x4b, 0x05, 0x06], u16(0), u16(0), u16(files.length), u16(files.length), u32(cdSize), u32(offset), u16(0));
+    return new Blob(locals.concat([cd, new Uint8Array(eocd)]), { type: 'application/zip' });
+  }
+
+  function parseZip(buf) {
+    var dv = new DataView(buf), eocd = -1;
+    var min = Math.max(0, buf.byteLength - 65558);
+    for (var i = buf.byteLength - 22; i >= min; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('ZIP 형식이 아닙니다 (EOCD를 찾지 못했습니다).');
+    var count = dv.getUint16(eocd + 10, true);
+    var cdOff = dv.getUint32(eocd + 16, true);
+    var p = cdOff, out = [];
+    for (var n = 0; n < count; n++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true);
+      var csize = dv.getUint32(p + 20, true);
+      var usize = dv.getUint32(p + 24, true);
+      var nlen = dv.getUint16(p + 28, true);
+      var elen = dv.getUint16(p + 30, true);
+      var clen = dv.getUint16(p + 32, true);
+      var lho = dv.getUint32(p + 42, true);
+      var name = new TextDecoder('utf-8').decode(new Uint8Array(buf, p + 46, nlen));
+      out.push({ name: name, method: method, csize: csize, usize: usize, lho: lho });
+      p += 46 + nlen + elen + clen;
+    }
+    return out;
+  }
+  async function extractEntry(buf, e) {
+    var dv = new DataView(buf);
+    var nlen = dv.getUint16(e.lho + 26, true);
+    var elen = dv.getUint16(e.lho + 28, true);
+    var start = e.lho + 30 + nlen + elen;
+    var data = new Uint8Array(buf, start, e.csize);
+    if (e.method === 0) return data;
+    if (e.method === 8 && 'DecompressionStream' in window) {
+      var ds = new DecompressionStream('deflate-raw');
+      var stream = new Blob([data]).stream().pipeThrough(ds);
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    throw new Error(e.name + ' — 지원하지 않는 압축 방식(' + e.method + ')');
+  }
+
+  var LAST_PKG = null;
+
+  function showZipResult(html, bad) {
+    var box = $('#zipResult');
+    box.hidden = false;
+    box.className = 'zip-result' + (bad ? ' bad' : '');
+    box.innerHTML = html;
+  }
+
+  async function handleZip(file) {
+    if (!file) return;
+    if (file.size > 20 * 1024 * 1024) { showZipResult('20MB 이하 ZIP만 업로드할 수 있습니다.', true); return; }
+    try {
+      var buf = await file.arrayBuffer();
+      var entries = parseZip(buf);
+      var files = {};
+      var total = 0;
+      for (var i = 0; i < entries.length; i++) {
+        var e = entries[i];
+        if (e.name.endsWith('/')) continue;
+        var data = await extractEntry(buf, e);
+        files[e.name.replace(/^.*\//, '')] = data;
+        total += data.length;
+      }
+      var names = Object.keys(files);
+      var manRaw = files['manifest.json'];
+      if (!manRaw) throw new Error('manifest.json 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.');
+      var man = JSON.parse(new TextDecoder('utf-8').decode(manRaw));
+      var idx = files['index.html'];
+      if (!idx) throw new Error('index.html 이 없습니다.');
+      var thumbName = man.thumbnail || names.filter(function (n) { return /\.(svg|png|jpe?g|webp)$/i.test(n); })[0];
+      var thumb = thumbName && files[thumbName] ? URL.createObjectURL(new Blob([files[thumbName]], { type: 'image/' + (thumbName.split('.').pop().replace('jpg', 'jpeg')) })) : '';
+
+      LAST_PKG = {
+        slug: man.slug || ('pkg-' + Date.now().toString(36).slice(-5)),
+        title: man.title || '업로드 플레이',
+        desc: man.description || '',
+        cat: man.category || 'game',
+        sub: man.sub || '',
+        thumb: thumbName && files[thumbName] ? await toDataURL(files[thumbName], thumbName) : '',
+        html: new TextDecoder('utf-8').decode(idx),
+        manifest: man
+      };
+      showZipResult('<b>✅ 패키지 인식 완료</b><br>' +
+        '파일 ' + names.length + '개 · 압축 해제 ' + (total / 1024).toFixed(1) + 'KB<br>' +
+        'manifest: <code>' + esc(man.title || '-') + '</code> / <code>' + esc(man.slug || '-') + '</code> / <code>' + esc(man.category || '-') + '</code><br>' +
+        'index.html ' + (idx.length / 1024).toFixed(1) + 'KB' + (thumbName ? ' · 썸네일 <code>' + esc(thumbName) + '</code>' : ' · 썸네일 없음') +
+        '<ul>' + names.slice(0, 8).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + (names.length > 8 ? '<li>외 ' + (names.length - 8) + '개</li>' : '') + '</ul>');
+
+      var form = $('#regForm');
+      form.title.value = LAST_PKG.title;
+      form.slug.value = LAST_PKG.slug;
+      form.desc.value = LAST_PKG.desc;
+      form.cat.value = LAST_PKG.cat;
+      form.published.value = '1';
+      $('#registerBox').hidden = false;
+      $('#registerBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      showZipResult('<b>❌ 인식 실패</b><br>' + esc(err.message), true);
+    }
+  }
+  function toDataURL(u8, name) {
+    return new Promise(function (res) {
+      var type = /\.svg$/i.test(name) ? 'image/svg+xml' : ('image/' + name.split('.').pop().replace('jpg', 'jpeg'));
+      var fr = new FileReader();
+      fr.onload = function () { res(fr.result); };
+      fr.onerror = function () { res(''); };
+      fr.readAsDataURL(new Blob([u8], { type: type }));
+    });
+  }
+
+  var drop = $('#dropZone');
+  $('#zipInput').addEventListener('change', function (e) { handleZip(e.target.files[0]); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) handleZip(e.dataTransfer.files[0]); });
+
+  function demoFiles() {
+    var enc = new TextEncoder();
+    var thumbSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20204A"/><stop offset="1" stop-color="#5B3E86"/></linearGradient></defs><rect width="320" height="240" fill="url(#g)"/><g fill="#FFE9A8"><circle cx="60" cy="50" r="4"/><circle cx="250" cy="70" r="3"/><circle cx="180" cy="40" r="2.5"/><circle cx="90" cy="180" r="2"/><circle cx="270" cy="180" r="3.5"/></g><path d="M160 60l14 34 36 4-27 24 8 36-31-19-31 19 8-36-27-24 36-4z" fill="#FFD166"/><text x="160" y="215" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff">별똥별 잡기</text></svg>';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>별똥별 잡기 — 반반</title>' +
+      '<style>html,body{height:100%;margin:0}body{background:radial-gradient(circle at 50% 30%,#252550,#101024 70%);color:#fff;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;user-select:none}' +
+      'h1{font-size:24px;margin:0 0 6px}p{margin:0 0 18px;color:#B9B6D6;font-size:15px}' +
+      '.score{font-size:52px;font-weight:900;color:#FFD166;line-height:1}' +
+      '.star{position:absolute;font-size:38px;cursor:pointer;transition:transform .12s;filter:drop-shadow(0 0 12px rgba(255,209,102,.7))}' +
+      '.star:active{transform:scale(.8)}' +
+      'button{margin-top:22px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:#FFD166;color:#221C05;font-size:17px;font-weight:800;cursor:pointer}' +
+      '.time{font-size:14px;color:#9C99BD;margin-top:10px}</style></head><body>' +
+      '<h1>별똥별 잡기</h1><p>10초 동안 별을 최대한 많이 눌러 보세요.</p>' +
+      '<div class="score" id="s">0</div><div class="time" id="t">10.0초</div>' +
+      '<button id="b">시작하기</button>' +
+      '<script>(function(){var s=0,run=false,left=10,timer=null;var S=document.getElementById("s"),T=document.getElementById("t"),B=document.getElementById("b");' +
+      'function spawn(){var e=document.createElement("div");e.className="star";e.textContent="★";e.style.left=(8+Math.random()*78)+"%";e.style.top=(22+Math.random()*58)+"%";' +
+      'e.addEventListener("click",function(){if(!run)return;s++;S.textContent=s;e.remove();spawn();});document.body.appendChild(e);}' +
+      'B.addEventListener("click",function(){s=0;left=10;run=true;S.textContent=0;B.style.display="none";document.querySelectorAll(".star").forEach(function(x){x.remove()});spawn();' +
+      'timer=setInterval(function(){left-=0.1;T.textContent=left.toFixed(1)+"초";if(left<=0){clearInterval(timer);run=false;document.querySelectorAll(".star").forEach(function(x){x.remove()});T.textContent="끝! "+s+"개 잡았어요";B.textContent="다시 하기";B.style.display="";}},100);});})();<\/script>' +
+      '</body></html>';
+    var man = JSON.stringify({
+      slug: 'demo-star-catch', title: '별똥별 잡기', sub: '10초 순발력',
+      description: '10초 동안 화면에 나타나는 별을 최대한 많이 누르는 순발력 미니게임. 설치 없이 바로 플레이.',
+      category: 'game', entry: 'index.html', thumbnail: 'thumb.svg', version: '1.0.0'
+    }, null, 2);
+    return [
+      { name: 'manifest.json', data: enc.encode(man) },
+      { name: 'index.html', data: enc.encode(html) },
+      { name: 'thumb.svg', data: enc.encode(thumbSvg) }
+    ];
+  }
+  $('#demoZipBtn').addEventListener('click', async function () {
+    var blob = makeZip(demoFiles());
+    var file = new File([blob], 'demo-star-catch.zip', { type: 'application/zip' });
+    await handleZip(file);
+  });
+  $('#demoZipDownload').addEventListener('click', function () {
+    var blob = makeZip(demoFiles());
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'banban-demo-star-catch.zip';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  /* IndexedDB 패키지 저장 */
+  function idb() {
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open('banban_v2_pkgs', 1);
+      r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('files')) r.result.createObjectStore('files'); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function idbPut(key, val) {
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').put(val, key);
+        tx.oncomplete = function () { res(); };
+        tx.onerror = function () { rej(tx.error); };
+      });
+    });
+  }
+  function idbDel(key) {
+    return idb().then(function (db) {
+      return new Promise(function (res) {
+        var tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').delete(key);
+        tx.oncomplete = res; tx.onerror = res;
+      });
+    });
+  }
+  function idbAll() {
+    return idb().then(function (db) {
+      return new Promise(function (res) {
+        var tx = db.transaction('files', 'readonly');
+        var req = tx.objectStore('files').getAllKeys();
+        req.onsuccess = function () { res(req.result || []); };
+        req.onerror = function () { res([]); };
+      });
+    });
+  }
+
+  $('#regForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (!LAST_PKG) return;
+    var f = e.target;
+    var slug = f.slug.value.trim();
+    if (findPlay(slug)) { alert('이미 같은 슬러그가 있습니다: ' + slug); return; }
+    await idbPut(slug, LAST_PKG.html);
+    var art = LAST_PKG.thumb
+      ? '<img src="' + LAST_PKG.thumb + '" alt="' + esc(f.title.value) + ' 썸네일" loading="lazy">'
+      : '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#FFF6E4,#FCE8DF);font:900 26px/1 sans-serif;color:#CF6544">' + esc(f.title.value.slice(0, 2)) + '</span>';
+    STORE.plays.push({
+      slug: slug, title: f.title.value.trim(), sub: LAST_PKG.sub || '', cat: f.cat.value,
+      desc: f.desc.value.trim(), tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']],
+      cap: '새로 등록된 플레이', url: '', pkg: slug,
+      tint: '#FBF1E2', accent: '#B0813A', cta1: '#D9B36A', cta2: '#8F6A1B',
+      art: art, thumb: LAST_PKG.thumb, published: f.published.value === '1', pinned: false,
+      order: 40 + (STORE.plays.length % 20)
+    });
+    saveStore(STORE);
+    renderPlays(); renderB2B(); renderPkgs();
+    flashSave('패키지 등록 완료 · 프론트에 반영');
+    $('#registerBox').hidden = true;
+    LAST_PKG = null;
+    $('#zipResult').hidden = true;
+    showTab('plays');
+  });
+  $('#regCancel').addEventListener('click', function () { $('#registerBox').hidden = true; });
+
+  /* 수동 등록 */
+  $('#manualForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var slug = f.slug.value.trim();
+    if (findPlay(slug)) { alert('이미 같은 슬러그가 있습니다: ' + slug); return; }
+    STORE.plays.push({
+      slug: slug, title: f.title.value.trim(), sub: '', cat: f.cat.value,
+      desc: f.desc.value.trim() || '새로 등록된 플레이입니다.',
+      tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']], cap: '새로 등록된 플레이',
+      url: f.url.value.trim(), tint: '#EFF7F2', accent: '#2E8F6E', cta1: '#54B98F', cta2: '#1F7E60',
+      art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#EFF8F2,#DFF1E8);font:900 26px/1 sans-serif;color:#2E8F6E">NEW</span>',
+      published: true, pinned: false, order: 40 + (STORE.plays.length % 20)
+    });
+    saveStore(STORE); renderPlays(); renderB2B();
+    flashSave('수동 등록 완료');
+    f.reset();
+  });
+
+  /* 패키지 목록 */
+  async function renderPkgs() {
+    var keys = await idbAll();
+    var pkgPlays = STORE.plays.filter(function (p) { return p.pkg; });
+    $('#pkgEmpty').hidden = pkgPlays.length !== 0;
+    $('#pkgList').innerHTML = pkgPlays.map(function (p) {
+      return '<div class="pkg-item"><div class="t">' + thumbHTML(p) + '</div><div class="sp"><div class="nm">' + esc(p.title) + '</div><div class="sub">' + esc(p.slug) + ' · ' + (p.published ? '공개' : '비공개') + ' · IndexedDB</div></div>' +
+        '<button class="btn small danger" data-delpkg="' + esc(p.slug) + '">삭제</button></div>';
+    }).join('') || '';
+  }
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-delpkg]');
+    if (!b) return;
+    var slug = b.getAttribute('data-delpkg');
+    if (!confirm('이 패키지 플레이를 삭제할까요? 되돌릴 수 없습니다.')) return;
+    STORE.plays = STORE.plays.filter(function (p) { return p.slug !== slug; });
+    await idbDel(slug);
+    saveStore(STORE); renderPlays(); renderB2B(); renderPkgs();
+    flashSave('삭제됨');
+  });
+
+  /* ══════════ 통계 ══════════ */
+  function readStats() {
+    var st = { events: [] };
+    try {
+      var raw = localStorage.getItem(STATS_KEY);
+      if (raw) st = JSON.parse(raw);
+    } catch (e) {}
+    if (!st.events) st.events = [];
+    return st;
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+  }
+  function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+  function renderStats() {
+    var st = readStats(), ev = st.events || [];
+    var pv = ev.filter(function (e) { return e.t === 'view'; }).length;
+    var uvSet = {}, clicks = 0, opens = 0, shares = 0;
+    ev.forEach(function (e) {
+      if (e.vid) uvSet[e.vid] = 1;
+      if (e.t === 'play_click') clicks++;
+      if (e.t === 'app_view') opens++;
+      if (e.t === 'share') shares++;
+    });
+    $('#mPV').textContent = pv; $('#mUV').textContent = Object.keys(uvSet).length;
+    $('#mClick').textContent = clicks; $('#mOpen').textContent = opens; $('#mShare').textContent = shares;
+
+    /* 7일 차트 */
+    var days = [], map = {};
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+      var k = dayKey(d); map[k] = 0; days.push({ k: k, d: d });
+    }
+    ev.forEach(function (e) {
+      if (e.t !== 'view') return;
+      var k = dayKey(new Date(e.ts));
+      if (map[k] != null) map[k]++;
+    });
+    var max = Math.max.apply(null, days.map(function (x) { return map[x.k]; }).concat([1]));
+    $('#chart7').innerHTML = days.map(function (x) {
+      var v = map[x.k], h = Math.round((v / max) * 120);
+      return '<div class="bar-wrap"><span class="bar-val">' + (v || '') + '</span><div class="bar" style="height:' + Math.max(v ? 6 : 2, h) + 'px"></div><span class="bar-lab">' + (x.d.getMonth() + 1) + '/' + x.d.getDate() + '</span></div>';
+    }).join('');
+    $('#chartNote').textContent = pv ? ('최근 7일 합계 ' + pv + ' PV · 오늘 ' + map[dayKey(new Date())] + ' PV') : '아직 기록이 없습니다. 프론트를 열면 여기에 쌓입니다.';
+
+    /* 순위 */
+    var bySlug = {};
+    ev.forEach(function (e) {
+      if (e.t !== 'play_click' && e.t !== 'app_view') return;
+      var s = e.slug || '(기타)';
+      bySlug[s] = bySlug[s] || { click: 0, open: 0 };
+      if (e.t === 'play_click') bySlug[s].click++;
+      else bySlug[s].open++;
+    });
+    var rows = Object.keys(bySlug).map(function (s) {
+      var p = findPlay(s);
+      return { slug: s, title: p ? p.title : s, click: bySlug[s].click, open: bySlug[s].open, total: bySlug[s].click + bySlug[s].open };
+    }).sort(function (a, b) { return b.total - a.total; });
+    var top = rows.length ? rows[0].total : 1;
+    $('#rankBody').innerHTML = rows.slice(0, 10).map(function (r, i) {
+      return '<tr><td class="num" style="text-align:left;color:#A0A3AA">' + (i + 1) + '</td>' +
+        '<td><div class="nm">' + esc(r.title) + '</div><div style="font-size:11.5px;color:#A0A3AA">' + esc(r.slug) + '</div></td>' +
+        '<td class="barc"><div class="minibar"><i style="width:' + Math.round((r.total / top) * 100) + '%"></i></div></td>' +
+        '<td class="num">' + r.click + '</td><td class="num">' + r.open + '</td></tr>';
+    }).join('');
+    $('#rankEmpty').hidden = rows.length !== 0;
+
+    /* 유입 */
+    var src = {};
+    ev.forEach(function (e) {
+      if (e.t !== 'view') return;
+      var s = e.src || 'direct';
+      src[s] = (src[s] || 0) + 1;
+    });
+    var srcArr = Object.keys(src).map(function (k) { return { k: k, n: src[k] }; }).sort(function (a, b) { return b.n - a.n; });
+    var total = srcArr.reduce(function (a, b) { return a + b.n; }, 0);
+    var colors = ['#EE6A4B', '#7C63D8', '#2E8F6E', '#B0813A', '#3B69A6', '#C25E7E', '#8E9099'];
+    if (!total) {
+      $('#donut').style.background = '#F1EDE4';
+      $('#donut').innerHTML = '<b>데이터 없음</b>';
+      $('#legend').innerHTML = '';
+      $('#srcRows').innerHTML = '';
+    } else {
+      var acc = 0, stops = [];
+      srcArr.forEach(function (s, i) {
+        var from = (acc / total) * 360, to = ((acc + s.n) / total) * 360;
+        stops.push(colors[i % colors.length] + ' ' + from + 'deg ' + to + 'deg');
+        acc += s.n;
+      });
+      $('#donut').style.background = 'conic-gradient(' + stops.join(',') + ')';
+      $('#donut').innerHTML = '<b>유입 ' + total + '건</b>';
+      $('#legend').innerHTML = srcArr.slice(0, 6).map(function (s, i) {
+        return '<span><i style="background:' + colors[i % colors.length] + '"></i>' + esc(s.k) + ' ' + Math.round((s.n / total) * 100) + '%</span>';
+      }).join('');
+      $('#srcRows').innerHTML = srcArr.map(function (s) {
+        return '<div class="src-row"><span class="nm">' + esc(s.k) + '</span><span class="mini"><i style="width:' + Math.round((s.n / total) * 100) + '%"></i></span><span class="pct">' + s.n + '</span></div>';
+      }).join('');
+    }
+
+    /* 최근 이벤트 */
+    var names = { view: '진입', play_click: '클릭', app_view: '플레이 열림', share: '공유', filter: '필터', b2b_click: 'B2B' };
+    var last = ev.slice(-12).reverse();
+    $('#events').innerHTML = last.map(function (e) {
+      return '<div class="ev"><span class="ty">' + (names[e.t] || e.t) + '</span><span>' + esc(e.slug || e.path || '') + (e.src ? ' · ' + esc(e.src) : '') + '</span><span class="tm">' + fmtTime(e.ts) + '</span></div>';
+    }).join('');
+    $('#eventsEmpty').hidden = last.length !== 0;
+  }
+  $('#statsRefresh').addEventListener('click', renderStats);
+  $('#statsReset').addEventListener('click', function () {
+    if (!confirm('통계 기록을 모두 지울까요? 플레이 설정은 그대로입니다.')) return;
+    try { localStorage.removeItem(STATS_KEY); } catch (e) {}
+    renderStats(); flashSave('통계 초기화');
+  });
+  setInterval(function () {
+    if (!$('#panel-stats').hidden) renderStats();
+  }, 4000);
+  try {
+    var ch = new BroadcastChannel(CH_NAME);
+    ch.onmessage = function (e) {
+      if (!e.data) return;
+      if (e.data.type === 'stats' && !$('#panel-stats').hidden) renderStats();
+      if (e.data.type === 'store') {
+        var raw = localStorage.getItem(STORE_KEY);
+        if (raw) { try { STORE = JSON.parse(raw); } catch (err) {} }
+        renderPlays(); renderB2B(); renderPkgs();
+        flashSave('다른 탭의 변경을 반영');
+      }
+    };
+  } catch (e) {}
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORE_KEY) {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) { try { STORE = JSON.parse(raw); } catch (err) {} }
+      renderPlays(); renderB2B(); renderPkgs();
+    }
+    if (e.key === STATS_KEY && !$('#panel-stats').hidden) renderStats();
+  });
+
+  /* 설정 */
+  $('#exportBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(STORE, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'banban-v2-store.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $('#importFile').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var obj = JSON.parse(fr.result);
+        if (!obj.plays || !Array.isArray(obj.plays)) throw new Error('plays 배열이 없습니다');
+        STORE = obj; saveStore(STORE); renderPlays(); renderB2B(); renderPkgs();
+        flashSave('가져오기 완료');
+      } catch (err) { alert('가져오기 실패: ' + err.message); }
+    };
+    fr.readAsText(f); e.target.value = '';
+  });
+  $('#resetStore').addEventListener('click', function () {
+    if (!confirm('모든 플레이 설정을 기본값으로 되돌릴까요? 등록한 새 플레이는 사라집니다.')) return;
+    STORE = defaults(); saveStore(STORE); renderPlays(); renderB2B(); renderPkgs();
+    flashSave('기본값 복원');
+  });
+  function meta() {
+    var d = new Date(STORE.updatedAt || Date.now());
+    $('#storeMeta').textContent = '플레이 ' + STORE.plays.length + '개 · 마지막 저장 ' + d.toLocaleString('ko-KR');
+  }
+
+  /* 시작 */
+  renderPlays();
+  renderB2B();
+  renderPkgs();
+  meta();
+  setInterval(meta, 10000);
+})();
+</script>
+</body>
+</html>

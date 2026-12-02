@@ -1,0 +1,8 @@
+# 반반 BANBAN — robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /assets/
+
+# 검색엔진 사이트맵
+Sitemap: https://banban.co.kr/sitemap.xml

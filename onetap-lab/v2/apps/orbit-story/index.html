@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070d1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<title>우리의 인연 궤적 — 이름 두 개로 그리는 황금 궤적 | 반반 BANBAN</title>
+<meta name="description" content="이름이나 숫자 두 개를 넣으면 두 사람의 궤적이 황금빛 만다라로 피어납니다. 몇 번째 바퀴에서 만나는지 찾아주고, 카드로 저장해 보낼 수 있어요.">
+<link rel="canonical" href="https://banban.co.kr/apps/orbit-story/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="반반 BANBAN">
+<meta property="og:title" content="우리의 인연 궤적 — 이름 두 개로 그리는 황금 궤적 | 반반 BANBAN">
+<meta property="og:description" content="이름이나 숫자 두 개를 넣으면 두 사람의 궤적이 황금빛 만다라로 피어납니다. 몇 번째 바퀴에서 만나는지 찾아주고, 카드로 저장해 보낼 수 있어요.">
+<meta property="og:url" content="https://banban.co.kr/apps/orbit-story/">
+<meta property="og:image" content="https://banban.co.kr/assets/thumbs/orbit-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/banban-app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <a class="icon-btn back" href="../../index.html" aria-label="반반 홈으로 돌아가기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button type="button" class="icon-btn sound on" id="soundBtn" aria-pressed="true" aria-label="소리 끄기">
+      <svg class="spk-on" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8M18 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <svg class="spk-off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 9.5l4.5 5M20.5 9.5 16 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="brand">
+    <div class="brand-title">
+      <h1>우리의 인연 궤적</h1>
+      <svg class="swoosh" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gw" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f3d08a" stop-opacity="0"/>
+            <stop offset=".22" stop-color="#f3d08a" stop-opacity=".75"/>
+            <stop offset=".5" stop-color="#ffeec4" stop-opacity=".95"/>
+            <stop offset=".8" stop-color="#f3d08a" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#f3d08a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="160" cy="13" rx="155" ry="7.5" fill="none" stroke="url(#gw)" stroke-width="1.1"/>
+      </svg>
+      <span class="spark s1" aria-hidden="true"></span>
+      <span class="spark s2" aria-hidden="true"></span>
+      <span class="spark s3" aria-hidden="true"></span>
+    </div>
+    <p class="subtitle" id="caption" aria-live="polite">
+      <span class="pair" id="captionPair">05.21 &times; 08.17</span><span class="tail"><span id="captionTail">1 / 37번째 바퀴…</span></span>
+    </p>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <canvas id="sky" aria-label="두 사람의 궤적이 그려지는 화면"></canvas>
+  </main>
+
+  <form class="panel" id="form" autocomplete="off" novalidate>
+    <div class="field">
+      <span class="f-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 19.4c.7-3.4 3.4-5.3 6.6-5.3s5.9 1.9 6.6 5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span class="f-bar" aria-hidden="true"></span>
+      <input id="inA" type="text" inputmode="text" enterkeyhint="done" maxlength="16"
+             placeholder="내 이름 또는 숫자 (예: 지수, 1106)" aria-label="내 이름 또는 숫자"/>
+      <button type="button" class="clear" data-clear="inA" aria-label="내 입력 지우기">✕</button>
+    </div>
+
+    <div class="field">
+      <span class="f-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3.6l1.7 4.3 4.3 1.7-4.3 1.7L12 15.6l-1.7-4.3L6 9.6l4.3-1.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18.4 15.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="f-bar" aria-hidden="true"></span>
+      <input id="inB" type="text" inputmode="text" enterkeyhint="go" maxlength="16"
+             placeholder="상대 이름 또는 숫자 (예: 민호, 0314)" aria-label="상대 이름 또는 숫자"/>
+      <button type="button" class="clear" data-clear="inB" aria-label="상대 입력 지우기">✕</button>
+    </div>
+
+    <button type="submit" class="btn primary" id="drawBtn">
+      <span class="btn-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.2 6.2l2.8 2.8M15 15l2.8 2.8M17.8 6.2 15 9M9 15l-2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </span>
+      궤적 그리기
+    </button>
+
+    <button type="button" class="btn ghost" id="saveBtn">궤적 카드 저장하기</button>
+
+    <button type="button" class="btn link" id="copyBtn">이 궤적 링크 복사</button>
+  </form>
+
+  <p class="foot-note">몇 번째 바퀴에서 두 궤적이 마주 서는지 찾아, 그 순간을 카드로 담습니다.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+
+<!-- ── 반반 공통: 광고 슬롯 + 플레이 안내 ── -->
+<div class="bb-ad" id="bbAd" aria-label="광고 영역">
+  <span class="bb-ad-tag">AD</span><span>광고 영역 · AdSense 승인 후 게재</span>
+</div>
+<section class="bb-foot" id="bbFoot" aria-label="반반 플레이 안내">
+  <div class="bb-in">
+    <p class="bb-kicker">BANBAN · 반반</p>
+    <h2>우리의 인연 궤적</h2>
+    <p class="bb-sub">황금 궤적 카드 · 반반의 인터랙티브 플레이</p>
+    <h3><span class="bb-num">1</span>플레이 방법</h3>
+    <p class="bb-guide">이름 두 개를 넣으면 각각의 이름이 숫자로 바뀌어 두 사람만의 속도가 됩니다. 서로 다른 속도로 도는 두 궤적이 황금빛 선을 그리며 만다라를 만들고, 몇 번째 바퀴에서 두 점이 만나는지 알려 줍니다. 같은 이름 조합은 언제 넣어도 같은 결과가 나오고, 생일처럼 숫자 두 개를 직접 넣을 수도 있습니다. 완성된 궤적은 9:16 카드로 저장해 카카오톡·인스타그램에 올리거나 링크로 보낼 수 있습니다. 궤적은 천천히 회전하며 선을 그리므로 잠시 지켜보면 두 점이 만나는 순간을 눈으로 확인할 수 있습니다. 이름은 한글·영문 모두 넣을 수 있고, 결과는 몇 번째 바퀴에서 만나는지 숫자로도 알려 줍니다.</p>
+    <div class="bb-tips"><b>활용 팁</b> — 커플·부부·가족·친구 사이에 써 보세요. 결혼기념일이나 생일에 두 사람의 궤적 카드를 선물하면 특별한 기념이 됩니다.</div>
+    <h3><span class="bb-num">2</span>자주 묻는 질문</h3>
+    <div class="bb-faq">
+      <details><summary>이름 대신 숫자를 넣어도 되나요?</summary><div class="bb-a">네. 생일이나 기념일 숫자를 넣으면 같은 방식으로 궤적이 만들어집니다.</div></details>
+<details><summary>결과가 사람마다 다른가요?</summary><div class="bb-a">입력한 이름·숫자에 따라 달라지며, 같은 입력이면 항상 같은 결과가 나옵니다.</div></details>
+<details><summary>카드로 저장할 수 있나요?</summary><div class="bb-a">9:16 비율의 이미지로 저장해 SNS에 올리거나 링크로 공유할 수 있습니다.</div></details>
+    </div>
+    <div class="bb-links">
+      <a href="../../index.html">반반 홈</a>
+      <a class="bb-ghost" href="../../index.html#services">다른 플레이 보기</a>
+      <button type="button" class="bb-ghost" data-bb-share>이 플레이 공유</button>
+    </div>
+    <p class="bb-copy">© 2026 <b>BANBAN</b> · 우리의 인연 궤적 — 설치 없이 링크로 여는 인터랙티브 플레이.<br>
+    <a href="../../index.html#privacy">개인정보처리방침</a> · <a href="../../index.html#terms">이용약관</a> · <a href="../../index.html#about">반반 소개</a> · 문의 pumss@pumss.co.kr</p>
+  </div>
+</section>
+<script src="../../assets/banban-app.js"></script>
+</body>
+</html>

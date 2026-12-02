@@ -1,0 +1,102 @@
+/* 반반(BANBAN) V2 — 추가 스타일 (브랜드 로고 · B2B 쇼케이스 · 공유 · 토스트) */
+
+/* 로고 */
+.brand-mark.bb-logo{display:flex;align-items:center;gap:9px}
+.bb-logo-mark{display:inline-flex;line-height:1}
+.bb-logo-mark svg{display:block}
+
+.pill[hidden]{display:none!important}
+
+/* 카드 내 공유 */
+.card-foot{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.share-btn{
+  display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 11px;
+  border:1px solid #E8E3D9;border-radius:999px;background:#fff;color:#6E727B;
+  font:700 12px/1 inherit;cursor:pointer;letter-spacing:-.01em;
+}
+.share-btn:hover{color:#17161B;border-color:#D3CBBC}
+.share-btn svg{width:13px;height:13px}
+.lic-badge{
+  display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;background:#F1EDE4;color:#6E685C;
+}
+.lic-badge.licensed{background:#E4F5EC;color:#2C7A58}
+.lic-badge.contracted{background:#E7F0FB;color:#3B69A6}
+.lic-badge.expired{background:#FBEAEA;color:#A6433C}
+.lic-date{font-size:11.5px;color:#A0A3AA;font-weight:700;padding:5px 2px}
+
+/* B2B 상단 쇼케이스 */
+.showcase{
+  margin:18px 0 6px;
+  padding:34px 0 30px;
+  background:#17161B;
+  color:#F3EEE4;
+  border-radius:30px;
+}
+.showcase .wrap{padding:0 30px}
+.showcase[hidden]{display:none}
+.sc-eyebrow{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.22em;color:#E3BE74}
+.showcase h2{margin:0;font-size:clamp(23px,2.4vw,31px);line-height:1.3;font-weight:900;letter-spacing:-.03em;color:#fff}
+.showcase-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 22px}
+.sc-note{margin:0;max-width:420px;font-size:13.5px;line-height:1.65;color:#B9B2A6}
+.sc-note b{color:#F3E2BC}
+.sc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.showcase .card{background:#fff}
+.showcase .card-body h3{font-size:19px}
+.showcase .card-body p{font-size:14.5px}
+.showcase .card-foot{display:none}
+.showcase .m-badge.special.b2b{display:inline-flex}
+
+/* 토스트 */
+.bb-toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  z-index:1200;display:flex;align-items:center;gap:12px;
+  max-width:min(560px,calc(100vw - 32px));
+  padding:14px 16px;border-radius:15px;background:#17161B;color:#fff;
+  box-shadow:0 18px 40px rgba(0,0,0,.3);
+  font-size:15px;font-weight:700;line-height:1.45;
+}
+.bb-toast[hidden]{display:none}
+.bb-toast a{
+  flex:0 0 auto;padding:9px 14px;border-radius:10px;background:#EE6A4B;color:#fff;
+  text-decoration:none;font-size:14px;font-weight:800;white-space:nowrap;
+}
+.bb-toast button{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;font-size:12px;
+}
+
+@media (max-width:1180px){
+  .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .showcase{margin:14px 0 4px;padding:26px 0 24px;border-radius:24px}
+  .showcase .wrap{padding:0 18px}
+  .sc-grid{grid-template-columns:1fr;gap:14px}
+  .showcase .card{flex-direction:row-reverse}
+  .showcase .card-body{width:56%;flex:0 0 56%}
+  .showcase .card-body h3{font-size:22px}
+  .showcase .card-body p{font-size:14.5px}
+  .card-foot{display:none}
+  .bb-toast{left:16px;right:16px;bottom:16px;transform:none;max-width:none;font-size:14px}
+}
+
+/* ── 가독성 상향: 카드 본문·모바일 본문을 16.5px 이상으로 ── */
+.card-body p{font-size:16.5px;line-height:1.62}
+.band p{font-size:17.5px}
+.pumss-card .desc{font-size:17px}
+.step p{font-size:15.5px}
+@media (max-width:768px){
+  .hero .lead{font-size:17px;line-height:1.55}
+  .card-body p{font-size:16.5px;line-height:1.56}
+  .card-body h3{font-size:25px}
+  .m-badge{font-size:11.5px;padding:6px 11px}
+  .pill{font-size:15px;min-height:44px}
+  .m-cta{font-size:16.5px;min-height:48px}
+  .modal-body p,.modal-body li,details.faq .a p{font-size:17px;line-height:1.72}
+  .modal-body .note{font-size:15.5px}
+  .foot-links a,.foot-links button{font-size:15px}
+  .band p{font-size:16.5px}
+  .pumss-card .desc{font-size:16.5px}
+  .step p{font-size:15.5px}
+}

@@ -1,0 +1,132 @@
+/* 반반(BANBAN) — 13개 플레이 공통 하단 안내 · 광고 슬롯 · 반반 홈 링크
+   각 앱의 고유 디자인을 건드리지 않도록 bb- 접두사로만 작성했습니다. */
+
+.bb-ad{
+  max-width:720px;
+  margin:28px auto 0;
+  padding:14px 16px;
+  border:1px dashed #D9D2C4;
+  border-radius:14px;
+  background:#FCFAF6;
+  color:#9A9488;
+  font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+  letter-spacing:.02em;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.bb-ad .bb-ad-tag{
+  display:inline-block;padding:2px 7px;border-radius:5px;
+  background:#EFE9DD;color:#8A8172;font-size:10px;font-weight:800;letter-spacing:.12em;
+}
+.bb-ad[hidden]{display:none!important}
+
+.bb-foot{
+  position:relative;
+  z-index:5;
+  margin:0;
+  padding:44px 20px 34px;
+  background:#FAF8F4;
+  border-top:1px solid #EDE8DE;
+  color:#545861;
+  font:400 17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  word-break:keep-all;
+  text-align:left;
+  -webkit-text-size-adjust:100%;
+}
+.bb-foot *{box-sizing:border-box}
+.bb-foot .bb-in{max-width:760px;margin:0 auto}
+.bb-foot .bb-kicker{
+  margin:0 0 10px;font-size:11px;font-weight:900;letter-spacing:.22em;color:#B0813A;
+}
+.bb-foot h2{
+  margin:0 0 6px;font-size:25px;line-height:1.35;font-weight:900;letter-spacing:-.03em;color:#17161B;
+}
+.bb-foot .bb-sub{margin:0 0 22px;font-size:14.5px;color:#8E9099;font-weight:600}
+.bb-foot h3{
+  margin:26px 0 10px;font-size:18px;font-weight:900;color:#17161B;letter-spacing:-.02em;
+}
+.bb-foot h3 .bb-num{
+  display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;
+  border-radius:8px;background:#17161B;color:#fff;font-size:12.5px;vertical-align:2px;
+}
+.bb-foot p{margin:0 0 14px}
+.bb-foot .bb-guide{font-size:17px;line-height:1.85;color:#4C4F58}
+.bb-foot .bb-tips{
+  margin:0 0 6px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid #EDE8DE;
+  font-size:16px;line-height:1.8;
+}
+.bb-foot .bb-tips b{color:#17161B}
+.bb-foot .bb-faq{margin:0 0 10px;border:1px solid #EDE8DE;border-radius:12px;background:#fff;overflow:hidden}
+.bb-foot .bb-faq details{border-bottom:1px solid #F3EFE7}
+.bb-foot .bb-faq details:last-child{border-bottom:0}
+.bb-foot .bb-faq summary{
+  list-style:none;cursor:pointer;padding:14px 44px 14px 16px;position:relative;
+  font-size:16.5px;font-weight:800;color:#17161B;
+}
+.bb-foot .bb-faq summary::-webkit-details-marker{display:none}
+.bb-foot .bb-faq summary::after{
+  content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-size:20px;font-weight:700;color:#A0A3AA;
+}
+.bb-foot .bb-faq details[open] summary::after{content:"–"}
+.bb-foot .bb-faq .bb-a{padding:0 16px 15px;font-size:16px;line-height:1.8;color:#5D616A}
+.bb-foot .bb-links{
+  display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px;
+}
+.bb-foot .bb-links a,.bb-foot .bb-links button{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:44px;padding:0 16px;border-radius:11px;
+  background:#17161B;color:#fff;border:0;cursor:pointer;
+  font:800 14.5px/1 inherit;text-decoration:none;letter-spacing:-.01em;
+}
+.bb-foot .bb-links a.bb-ghost,.bb-foot .bb-links button.bb-ghost{
+  background:#fff;color:#17161B;border:1.5px solid #E2DBCC;
+}
+.bb-foot .bb-copy{
+  margin:0;padding-top:18px;border-top:1px solid #EDE8DE;
+  font-size:12.5px;line-height:1.7;color:#9A968C;
+}
+.bb-foot .bb-copy b{color:#6E6A61}
+
+/* 전체 화면형 앱(별빛 편지·겉과 속·무한 줌인·도미노·고민 블랙홀)에서는
+   하단 푸터가 화면 밖에 있으므로, 오른쪽 옆 탭으로 안내 시트를 연다. */
+.bb-tab{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);
+  z-index:70;display:none;
+  align-items:center;justify-content:center;
+  padding:14px 7px;border:0;border-radius:12px 0 0 12px;cursor:pointer;
+  background:#17161B;color:#fff;
+  font:800 11px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+  letter-spacing:.16em;writing-mode:vertical-rl;
+  box-shadow:0 6px 20px rgba(0,0,0,.28);
+}
+.bb-tab i{font-style:normal;color:#E9B45E;writing-mode:horizontal-tb;margin-bottom:5px;font-size:13px}
+.bb-sheet-mode .bb-tab{display:inline-flex}
+.bb-sheet-mode .bb-foot{display:none}
+.bb-sheet-mode.bb-open .bb-foot{
+  display:block;position:fixed;inset:0;z-index:90;
+  margin:0;overflow-y:auto;overscroll-behavior:contain;
+  background:#FAF8F4;border-top:0;
+  padding:66px 20px 40px;
+  -webkit-overflow-scrolling:touch;
+}
+.bb-sheet-close{
+  display:none;position:fixed;right:14px;top:14px;z-index:95;
+  width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:#17161B;color:#fff;font-size:17px;font-weight:800;line-height:1;
+  box-shadow:0 6px 18px rgba(0,0,0,.24);
+}
+.bb-sheet-mode.bb-open .bb-sheet-close{display:block}
+.bb-sheet-mode.bb-open{overflow:hidden}
+
+@media (max-width:480px){
+  .bb-foot{padding:36px 16px 30px;font-size:16.5px}
+  .bb-foot h2{font-size:22px}
+  .bb-foot .bb-guide{font-size:16.5px}
+}
+@media print{
+  .bb-ad,.bb-tab{display:none!important}
+}

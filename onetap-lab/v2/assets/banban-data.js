@@ -1,0 +1,178 @@
+/* 반반(BANBAN) V2 — 기본 플레이 데이터
+   프론트(index.html)와 어드민(admin.html)이 같은 기본값을 공유합니다. */
+(function () {
+  'use strict';
+
+  var IMG = function (file, alt, w, h) {
+    return '<img src="assets/art/' + file + '" alt="' + alt + '" width="' + (w || 760) + '" height="' + (h || 580) + '" loading="lazy" decoding="async">';
+  };
+
+  var PLAYS = [
+    {
+      slug: 'big-number', title: '큰 수를 찾아라', sub: '1분 두뇌 게임', cat: 'game',
+      desc: '화면에 흩어진 숫자 중 가장 큰 수를 찾는 10문제. 계산 없이 눈으로만 고르면 되고, 하루 1분이면 끝납니다.',
+      tags: [['두뇌', 't-peach'], ['숫자', 't-butter'], ['5060 추천', 't-mint']],
+      cap: '가장 큰 숫자를 찾아보세요', url: 'apps/big-number/',
+      tint: '#FDF3E7', accent: '#CF6544', cta1: '#FF8A5C', cta2: '#F0526B',
+      art: '<span class="art art-num" aria-hidden="true"><span class="num a">7</span><span class="num b">88</span><span class="num c">1,024</span><span class="num d">35</span><span class="num e">909</span><span class="num f">6</span><span class="pick"></span></span>',
+      published: true, pinned: false, order: 1
+    },
+    {
+      slug: 'same-picture', title: '같은 그림 찾기', sub: '기억력 5단계', cat: 'game',
+      desc: '같은 그림 두 장을 차례로 눌러 짝을 맞히는 5단계 기억력 게임. 4장에서 16장까지 조금씩 어려워집니다.',
+      tags: [['기억력', 't-mint'], ['가족 대결', 't-sky']],
+      cap: '짝이 맞는 그림을 눌러요', url: 'apps/same-picture/',
+      tint: '#EFF7F2', accent: '#2E8F6E', cta1: '#54B98F', cta2: '#1F7E60',
+      art: '<span class="art art-match" aria-hidden="true"><span class="mt m1">★</span><span class="mt m2">✿</span><span class="mt m3">●</span><span class="mt m4">★</span></span>',
+      published: true, pinned: false, order: 2
+    },
+    {
+      slug: 'spot-difference', title: '틀린 그림 찾기', sub: '관찰력 5단계', cat: 'game',
+      desc: '위아래 두 그림에서 다른 곳을 손끝으로 찾는 5단계 게임. 봄날 거실부터 한강 소풍, 전통시장, 바닷가 등대까지.',
+      tags: [['관찰력', 't-sky'], ['5분', 't-peach']],
+      cap: '다른 곳을 찾아보세요', url: 'apps/spot-difference/',
+      tint: '#F1F5FB', accent: '#4A73A8', cta1: '#6C9BD4', cta2: '#3D6394',
+      art: '<span class="art art-spot" aria-hidden="true"><span class="frame f1"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><rect width="200" height="120" fill="#FFF9EE"/><circle cx="152" cy="32" r="15" fill="#F7C97E"/><path d="M0 94c40-26 78-24 116 0s62 22 84 12v14H0z" fill="#C6E5CE"/><rect x="40" y="56" width="46" height="36" rx="4" fill="#F3B7A6"/><path d="M35 57l28-21 28 21z" fill="#E28E76"/><rect x="56" y="70" width="14" height="15" rx="2" fill="#FFF6E6"/><rect x="118" y="64" width="5" height="30" fill="#B08A5E"/><circle cx="121" cy="54" r="15" fill="#8FCB9E"/></svg></span><span class="frame f2"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><rect width="200" height="120" fill="#FFF9EE"/><circle cx="152" cy="32" r="15" fill="#F7C97E"/><path d="M0 94c40-26 78-24 116 0s62 22 84 12v14H0z" fill="#C6E5CE"/><rect x="40" y="56" width="46" height="36" rx="4" fill="#F3B7A6"/><path d="M35 57l28-21 28 21z" fill="#E28E76"/><rect x="49" y="70" width="12" height="15" rx="2" fill="#FFF6E6"/><rect x="67" y="70" width="12" height="15" rx="2" fill="#FFF6E6"/><rect x="118" y="64" width="5" height="30" fill="#B08A5E"/><circle cx="121" cy="54" r="15" fill="#8FCB9E"/></svg><span class="diff"></span></span></span>',
+      published: true, pinned: false, order: 3
+    },
+    {
+      slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
+      desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
+      tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],
+      cap: '톡 밀면 도미노가 넘어져요', url: 'apps/birthday-domino/',
+      tint: '#FDEFF2', accent: '#C25E7E', cta1: '#E88AA6', cta2: '#B94A6B',
+      art: IMG('domino.jpg', '파스텔 3D 도미노와 생일 케이크 — 도미노 데이 비주얼', 760, 583),
+      published: true, pinned: false, order: 4
+    },
+    {
+      slug: 'zoom-letter', title: '무한 줌인 편지', sub: '점 하나에서 열리는 편지', cat: 'letter',
+      desc: '밤하늘의 작은 금빛 점을 끝없이 확대하면 별빛 터널과 행성을 지나 등불 정원의 편지가 열립니다.',
+      tags: [['감성 편지', 't-lilac'], ['인터랙션', 't-sky']],
+      cap: '끝없이 확대해 보세요', url: 'apps/zoom-letter/',
+      tint: '#EFEDF7', accent: '#6F61B5', cta1: '#8E7BEF', cta2: '#5B49BE',
+      art: '<span class="art art-zoom" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring r4"></span><span class="st s1"></span><span class="st s2"></span><span class="st s3"></span><span class="st s4"></span><span class="st s5"></span><span class="dot"></span></span>',
+      published: true, pinned: false, order: 5
+    },
+    {
+      slug: 'big-word', title: '오늘의 한 줄', sub: '3D 글자 블록 탑', cat: 'letter',
+      desc: '알록달록한 글자 블록이 아슬아슬 쌓인 탑. 톡 누르면 와르르 무너져 한 줄로 정렬되고 숨어 있던 문구가 드러납니다.',
+      tags: [['안부', 't-butter'], ['3D', 't-lilac']],
+      cap: '블록을 누르면 문장이 돼요', url: 'apps/big-word/',
+      tint: '#F6F1E6', accent: '#A88243', cta1: '#D6AC63', cta2: '#966C22',
+      art: '<span class="art art-blocks" aria-hidden="true"><span class="bk b1">오</span><span class="bk b2">늘</span><span class="bk b3">도</span><span class="bk b4">고</span><span class="bk b5">마</span><span class="bk b6">워</span></span>',
+      published: true, pinned: false, order: 6
+    },
+    {
+      slug: 'star-letter', title: '별빛 편지', sub: '돌려야 열리는 3D 편지', cat: 'letter',
+      desc: '화면을 좌우로 돌려 각도를 맞추면 흩어진 별빛이 모여 형상이 되고, 숨겨 둔 비밀 메시지가 찰칵 열립니다.',
+      tags: [['감성 편지', 't-butter'], ['3D', 't-lilac'], ['비밀 메시지', 't-rose']],
+      cap: '화면을 돌려 별빛을 모아요', url: 'apps/star-letter/',
+      tint: '#FBF1E2', accent: '#B0813A', cta1: '#D9B36A', cta2: '#8F6A1B',
+      art: IMG('jar.jpg', '빛나는 유리병 속 편지 — 별빛 편지 비주얼', 760, 579),
+      published: true, pinned: false, order: 7
+    },
+    {
+      slug: 'orbit-story', title: '우리의 인연 궤적', sub: '', cat: 'letter',
+      desc: '이름이나 숫자 두 개를 넣으면 두 사람이 각자 속도로 도는 황금빛 궤적이 그려지고, 몇 번째 바퀴에서 만나는지 알려 줍니다.',
+      tags: [['커플·가족', 't-lilac'], ['기념일', 't-butter']],
+      cap: '두 이름을 넣어보세요', url: 'apps/orbit-story/',
+      tint: '#EEEFF7', accent: '#5A6398', cta1: '#8794D6', cta2: '#464F85',
+      art: '<span class="art art-orbit" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><linearGradient id="orbitGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCA0"/><stop offset="1" stop-color="#B98A3C"/></linearGradient></defs><g fill="none" stroke="url(#orbitGold)" stroke-width=".7" opacity=".85"><ellipse cx="100" cy="100" rx="79" ry="33" transform="rotate(14 100 100)"/><ellipse cx="100" cy="100" rx="79" ry="33" transform="rotate(38 100 100)"/><ellipse cx="100" cy="100" rx="79" ry="33" transform="rotate(62 100 100)"/><ellipse cx="100" cy="100" rx="79" ry="33" transform="rotate(86 100 100)"/><ellipse cx="100" cy="100" rx="79" ry="33" transform="rotate(110 100 100)"/><ellipse cx="100" cy="100" rx="79" ry="33" transform="rotate(134 100 100)"/><ellipse cx="100" cy="100" rx="79" ry="33" transform="rotate(158 100 100)"/></g><circle cx="44" cy="132" r="3.4" fill="#FFE7A8"/><circle cx="44" cy="132" r="7" fill="#FFE7A8" opacity=".22"/><circle cx="152" cy="72" r="4.2" fill="#fff"/><circle cx="152" cy="72" r="9" fill="#fff" opacity=".16"/><circle cx="100" cy="100" r="2" fill="#F6DCA0" opacity=".8"/><g fill="#F6DCA0" opacity=".75"><circle cx="36" cy="66" r="1.1"/><circle cx="168" cy="140" r="1.3"/><circle cx="120" cy="36" r="1"/><circle cx="72" cy="164" r="1.2"/><circle cx="158" cy="104" r=".9"/></g><path d="M100 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F3D79B" opacity=".9"/></svg></span>',
+      published: true, pinned: false, order: 8
+    },
+    {
+      slug: 'typopop', title: 'TypoPop', sub: '살아 움직이는 1초 카드', cat: 'letter',
+      desc: '문장 하나를 넣으면 핵심 단어가 1초 동안 살아 움직이는 모션 타이포 카드. 우산·크리스마스·해돋이 등 14가지 모션.',
+      tags: [['안부', 't-peach'], ['타이포', 't-sky'], ['공유', 't-mint']],
+      cap: '문장 하나면 충분해요', url: 'apps/typopop/',
+      tint: '#F4F4F1', accent: '#3C3C42', cta1: '#565560', cta2: '#232228',
+      art: '<span class="art art-typo" aria-hidden="true"><span class="w1">문장 하나로</span><span class="w2">POP<i>!</i></span><span class="line"></span><span class="chip">1초 모션</span></span>',
+      published: true, pinned: false, order: 9
+    },
+    {
+      slug: 'spin-flip', title: '겉과 속', sub: '90도 착시 카드', cat: 'letter',
+      desc: '정면에서는 멀쩡한 와인잔이, 화면을 90도 돌리는 순간 속마음 문구로 바뀌는 3D 별빛 착시 카드입니다.',
+      tags: [['착시', 't-lilac'], ['비밀 메시지', 't-rose']],
+      cap: '90도 돌려보세요', url: 'apps/spin-flip/',
+      tint: '#F0EEF8', accent: '#7A5FB8', cta1: '#A98BE6', cta2: '#6E4FBC',
+      art: '<span class="art art-anamorph" aria-hidden="true"><span class="ca"><b>겉</b><span>정면</span></span><span class="cb"><b>속마음</b></span><span class="deg">90°</span></span>',
+      published: true, pinned: false, order: 10
+    },
+    {
+      slug: 'spiral-mind', title: '고민 블랙홀', sub: '× 황금 각인', cat: 'letter',
+      desc: '오늘의 후회를 적어 금빛 블랙홀에 빨려 들어가 사라지게 하고, 좋았던 순간은 황금 카드로 새겨 남기는 마음 정리 앱.',
+      tags: [['마음 정리', 't-lilac'], ['기록', 't-butter']],
+      cap: '후회는 블랙홀로 보내요', url: 'apps/spiral-mind/',
+      tint: '#ECEAF5', accent: '#655C93', cta1: '#8C7BC4', cta2: '#4F4778',
+      art: IMG('blackhole.jpg', '금빛 은하 블랙홀 — 고민 블랙홀 비주얼', 760, 576),
+      published: true, pinned: false, order: 11
+    },
+    {
+      slug: 'tax-refund-1min', title: '1분 연말정산', sub: '13월의 월급', cat: 'life',
+      desc: '7문항만 고르면 내가 놓치고 있는 환급금과 지금 더 챙길 수 있는 절세 포인트를 알려 주는 자가진단. 개인정보 입력은 없습니다.',
+      tags: [['연말정산', 't-butter'], ['1분', 't-mint'], ['공유', 't-sky']],
+      cap: '7문항이면 끝나요', url: 'apps/tax-refund-1min/',
+      tint: '#FBF3E0', accent: '#A87C2E', cta1: '#D9B364', cta2: '#96701F',
+      art: '<span class="art art-tax" aria-hidden="true"><span class="receipt"><b>연말정산</b><span class="amt">+128,400<em>원</em></span><i></i><i></i><i></i></span><span class="stamp">환급?</span><span class="coin c1">₩</span><span class="coin c2">₩</span></span>',
+      published: true, pinned: false, order: 12
+    },
+    {
+      slug: 'wedding-invite', title: '모바일 청첩장', sub: 'RSVP·지도·계좌까지', cat: 'life',
+      desc: '참석 여부·계좌·지도·퀵패스까지 담은 청첩장 샘플. 큰 글씨 모드와 방명록, 일정 저장까지 한 화면에서 됩니다.',
+      tags: [['청첩장', 't-rose'], ['RSVP', 't-mint'], ['샘플', 't-butter']],
+      cap: '샘플 청첩장이에요', url: 'apps/wedding-invite/',
+      tint: '#FBF0EE', accent: '#B4705F', cta1: '#D79A8D', cta2: '#A85D4E',
+      art: '<span class="art art-wedding" aria-hidden="true"><span class="invite"><svg class="sprig sp1" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg><span class="eye">WEDDING INVITATION</span><span class="names">이도현<i>·</i>한서윤</span><span class="date">2027. 05. 20 SAT</span><span class="rsvp">참석 여부</span><svg class="sprig sp2" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg></span></span>',
+      published: true, pinned: false, order: 13
+    },
+
+    /* ── B2B 4종: 어드민 데이터에만 있고 기본은 비공개 ── */
+    {
+      slug: 'life-edition', title: 'LIFE 탄생일 에디션', sub: '태어난 날의 표지', cat: 'b2b',
+      desc: '태어난 날의 LIFE 표지·지면을 만들어 주는 생일 선물. 무료 디지털 카드로 퍼뜨리고 정품 액자 포스터로 이어집니다.',
+      tags: [['라이선스 IP', 't-butter'], ['POD 인쇄', 't-peach'], ['생일·환갑', 't-mint']],
+      cap: '이지은 님의 1994.05.12', url: '',
+      tint: '#F7F0E4', accent: '#8A6A2A', cta1: '#3F3A32', cta2: '#1B1916',
+      art: IMG('life.jpg', 'LIFE 탄생일 에디션 시안 — 가상 인물 이지은 님의 1994년 5월 12일 표지', 1000, 1000),
+      published: false, pinned: false, order: 90,
+      license: { partner: '인피니스', status: 'proposal', expires: '2027-06-30' }
+    },
+    {
+      slug: 'mancity', title: '맨시티 승리의 궤적', sub: '', cat: 'b2b',
+      desc: '최애 선수·입덕 연도·응원 한 줄이 구단의 시즌 기록과 만나 세상에 하나뿐인 궤적 포스터가 됩니다. 무료 배경화면 → 메탈 포스터.',
+      tags: [['스포츠 팬덤', 't-sky'], ['포스터', 't-lilac']],
+      cap: '라이선스 제안 시안', url: '',
+      tint: '#EEF4FA', accent: '#3E6FA3', cta1: '#3F3A32', cta2: '#1B1916',
+      art: IMG('mancity.jpg', '맨시티 승리의 궤적 시안 — 선수와 입덕 연도를 넣는 화면', 800, 800),
+      published: false, pinned: false, order: 91,
+      license: { partner: '인피니스', status: 'proposal', expires: '2027-06-30' }
+    },
+    {
+      slug: 'arsenal', title: '아스날 0.1초 골든 타임', sub: '', cat: 'b2b',
+      desc: '원 위 두 점이 겹치는 0.1초를 맞히는 경기 전 팬 챌린지. 실패해도 궤적이 만다라가 되고, 스폰서 지면과 VIP 투어 응모로 이어집니다.',
+      tags: [['경기일 챌린지', 't-peach'], ['스폰서', 't-butter']],
+      cap: '라이선스 제안 시안', url: '',
+      tint: '#FBEEEC', accent: '#A63B33', cta1: '#3F3A32', cta2: '#1B1916',
+      art: IMG('arsenal.jpg', '아스날 0.1초 골든 타임 시안 — 타이밍 게임과 만다라 결과 화면', 800, 800),
+      published: false, pinned: false, order: 92,
+      license: { partner: '인피니스', status: 'proposal', expires: '2027-06-30' }
+    },
+    {
+      slug: 'tottenham', title: '토트넘 시크릿 앵글', sub: '', cat: 'b2b',
+      desc: '정면에서는 네이비·화이트 줄무늬, 폰을 눕히면 응원 문구가 떠오르는 착시 팬 카드. 비밀 배경화면·스폰서 쿠폰으로 확장됩니다.',
+      tags: [['착시 카드', 't-lilac'], ['디지털 티켓', 't-mint']],
+      cap: '라이선스 제안 시안', url: '',
+      tint: '#EEF0F6', accent: '#39406B', cta1: '#3F3A32', cta2: '#1B1916',
+      art: IMG('tottenham.jpg', '토트넘 시크릿 앵글 시안 — 눕혀야 응원 문구가 드러나는 착시 카드', 800, 800),
+      published: false, pinned: false, order: 93,
+      license: { partner: '인피니스', status: 'proposal', expires: '2027-06-30' }
+    }
+  ];
+
+  window.BANBAN_DEFAULTS = {
+    version: 2,
+    brand: '반반 BANBAN',
+    updatedAt: 0,
+    plays: PLAYS
+  };
+})();
