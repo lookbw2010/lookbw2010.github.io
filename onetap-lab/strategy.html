@@ -125,6 +125,16 @@
     h3{break-after:avoid}
     .kpis,.cards,.priority,.flow{break-inside:avoid}
     .pr,.card,.fstep,.kpi,.road .item,.decide{break-inside:avoid}
+    /* 인쇄 폭(A4 약 184mm)에서는 다단을 유지해 빈 페이지가 생기지 않게 */
+    .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .priority{grid-template-columns:1fr 1fr;gap:8px}
+    .kv{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{padding:11px 12px}
+    .card p,.fstep span,.kpi span{font-size:8.6pt;line-height:1.5}
+    .card h3{font-size:10.5pt}
+    .kpi b{font-size:15pt}
     table{font-size:9.5pt}
     .verdict{background:#111318 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     a{color:inherit;text-decoration:none}
