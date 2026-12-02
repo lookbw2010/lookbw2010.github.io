@@ -626,7 +626,18 @@ frame-ancestors 'self' https://pumss.co.kr https://*.pumss.co.kr;
 
 ---
 
-## 16. 문의
+## 16. [기획단 테스트용] Cloudflare + Supabase 무료 연동 5분 가이드
+
+> 전체 단계별 상세 화면 안내 및 복사 양식: [`SETUP_GUIDE.md`](./SETUP_GUIDE.md)
+
+1. **Supabase 가입 (2분)**: GitHub `@lookbw2010` 로그인 → `banban` 프로젝트 생성 (`Northeast Asia (Seoul)`) → `Project URL` 및 `anon public` 키 확보
+2. **Cloudflare 가입 & Pages 연동 (3분)**: `lookbw2010@gmail.com` 가입 → `Workers & Pages` → `Connect to Git` → `lookbw2010.github.io` 연결 → `Save and Deploy`
+3. **카드 등록 0번**: 두 서비스 모두 무료 티어로 진행, 추가 크레딧 소모 0.
+4. **테스트 URL**: 배포 완료 시 `https://[프로젝트명].pages.dev/onetap-lab/v2/`에서 실시간 DB 및 ZIP 업로드 테스트 진행.
+
+---
+
+## 17. 문의
 
 - 서비스·기획: 반반 BANBAN · pumss@pumss.co.kr
 - 스페셜·품스 연동: 품스(PUMSS) 제휴 창구
