@@ -117,18 +117,18 @@
       published: true, pinned: false, order: 12
     },
     {
-      slug: 'wedding-invite', title: '모바일 청첩장', sub: 'RSVP·지도·계좌까지', cat: 'life',
-      desc: '참석 여부·계좌·지도·퀵패스까지 담은 청첩장 샘플. 큰 글씨 모드와 방명록, 일정 저장까지 한 화면에서 됩니다.',
-      tags: [['청첩장', 't-rose'], ['RSVP', 't-mint'], ['샘플', 't-butter']],
-      cap: '샘플 청첩장이에요', url: 'apps/wedding-invite/',
+      slug: 'wedding-invite', title: '모바일 청첩장', sub: '3분 완성', cat: 'life',
+      desc: '두 사람의 이름·예식 일시·장소와 사진을 넣으면 3분 만에 모바일 청첩장이 완성됩니다. 참석 여부·계좌·지도·일정 저장까지 한 링크로.',
+      tags: [['청첩장', 't-rose'], ['RSVP', 't-mint'], ['무료 제작', 't-butter']],
+      cap: '직접 만들어 보세요', url: 'apps/wedding-invite/',
       tint: '#FBF0EE', accent: '#B4705F', cta1: '#D79A8D', cta2: '#A85D4E',
-      art: '<span class="art art-wedding" aria-hidden="true"><span class="invite"><svg class="sprig sp1" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg><span class="eye">WEDDING INVITATION</span><span class="names">이도현<i>·</i>한서윤</span><span class="date">2027. 05. 20 SAT</span><span class="rsvp">참석 여부</span><svg class="sprig sp2" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg></span></span>',
+      art: '<span class="art art-wedding" aria-hidden="true"><span class="invite"><svg class="sprig sp1" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg><span class="eye">WEDDING INVITATION</span><span class="names">김서준<i>·</i>이지은</span><span class="date">2027. 05. 22 SAT</span><span class="rsvp">참석 여부</span><svg class="sprig sp2" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg></span></span>',
       published: true, pinned: false, order: 13
     },
 
-    /* ── B2B 4종: 어드민 데이터에만 있고 기본은 비공개 ── */
+    /* ── 스페셜(SPECIAL) 4종: 어드민 데이터에만 있고 기본은 비공개 ── */
     {
-      slug: 'life-edition', title: 'LIFE 탄생일 에디션', sub: '태어난 날의 표지', cat: 'b2b',
+      slug: 'life-edition', title: 'LIFE 탄생일 에디션', sub: '태어난 날의 표지', cat: 'special',
       desc: '태어난 날의 LIFE 표지·지면을 만들어 주는 생일 선물. 무료 디지털 카드로 퍼뜨리고 정품 액자 포스터로 이어집니다.',
       tags: [['라이선스 IP', 't-butter'], ['POD 인쇄', 't-peach'], ['생일·환갑', 't-mint']],
       cap: '이지은 님의 1994.05.12', url: '',
@@ -138,7 +138,7 @@
       license: { partner: '인피니스', status: 'proposal', expires: '2027-06-30' }
     },
     {
-      slug: 'mancity', title: '맨시티 승리의 궤적', sub: '', cat: 'b2b',
+      slug: 'mancity', title: '맨시티 승리의 궤적', sub: '', cat: 'special',
       desc: '최애 선수·입덕 연도·응원 한 줄이 구단의 시즌 기록과 만나 세상에 하나뿐인 궤적 포스터가 됩니다. 무료 배경화면 → 메탈 포스터.',
       tags: [['스포츠 팬덤', 't-sky'], ['포스터', 't-lilac']],
       cap: '라이선스 제안 시안', url: '',
@@ -148,7 +148,7 @@
       license: { partner: '인피니스', status: 'proposal', expires: '2027-06-30' }
     },
     {
-      slug: 'arsenal', title: '아스날 0.1초 골든 타임', sub: '', cat: 'b2b',
+      slug: 'arsenal', title: '아스날 0.1초 골든 타임', sub: '', cat: 'special',
       desc: '원 위 두 점이 겹치는 0.1초를 맞히는 경기 전 팬 챌린지. 실패해도 궤적이 만다라가 되고, 스폰서 지면과 VIP 투어 응모로 이어집니다.',
       tags: [['경기일 챌린지', 't-peach'], ['스폰서', 't-butter']],
       cap: '라이선스 제안 시안', url: '',
@@ -158,7 +158,7 @@
       license: { partner: '인피니스', status: 'proposal', expires: '2027-06-30' }
     },
     {
-      slug: 'tottenham', title: '토트넘 시크릿 앵글', sub: '', cat: 'b2b',
+      slug: 'tottenham', title: '토트넘 시크릿 앵글', sub: '', cat: 'special',
       desc: '정면에서는 네이비·화이트 줄무늬, 폰을 눕히면 응원 문구가 떠오르는 착시 팬 카드. 비밀 배경화면·스폰서 쿠폰으로 확장됩니다.',
       tags: [['착시 카드', 't-lilac'], ['디지털 티켓', 't-mint']],
       cap: '라이선스 제안 시안', url: '',
@@ -169,10 +169,20 @@
     }
   ];
 
+  /* 운영 확장용 슬롯 — 기본값은 전부 OFF라서 프론트에 아무것도 뜨지 않는다.
+     어드민 [배너·팝업] 탭에서 켜면 그때만 노출된다.
+     ribbon : 상단 띠배너 / popup : 이벤트 팝업 (기간·링크·이미지 포함) */
+  var PROMO = {
+    version: 1,
+    ribbon: { on: false, text: '', link: '', bg: '#17161B', color: '#FFF7EC', target: '_self' },
+    popup: { on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '' }
+  };
+
   window.BANBAN_DEFAULTS = {
     version: 2,
     brand: '반반 BANBAN',
     updatedAt: 0,
-    plays: PLAYS
+    plays: PLAYS,
+    promo: PROMO
   };
 })();

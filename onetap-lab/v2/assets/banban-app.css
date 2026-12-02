@@ -122,6 +122,20 @@
 .bb-sheet-mode.bb-open .bb-sheet-close{display:block}
 .bb-sheet-mode.bb-open{overflow:hidden}
 
+/* 공통 토스트 — 공유 링크 복사 안내 등 */
+.bb-note{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);z-index:9000;
+  max-width:min(560px,calc(100vw - 32px));
+  padding:14px 20px;border-radius:14px;
+  background:#17161B;color:#fff;
+  font:700 15.5px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+  letter-spacing:-.01em;text-align:center;
+  box-shadow:0 16px 40px rgba(23,22,27,.28);
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+}
+.bb-note.on{opacity:1;transform:translate(-50%,0)}
+
 @media (max-width:480px){
   .bb-foot{padding:36px 16px 30px;font-size:16.5px}
   .bb-foot h2{font-size:22px}

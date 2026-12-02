@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FAF8F4'/%3E%3Cpath d='M32 2a30 30 0 0 0 0 60z' fill='%23EE6A4B'/%3E%3Ccircle cx='32' cy='32' r='30' fill='none' stroke='%2317161B' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF8F5">
@@ -1219,7 +1220,7 @@
     for (var i=0;i<STAGES.length;i++){ spots += STAGES[i].diffs.length; total += (S.times[i] || 0); }
     var text = '오늘의 틀린 그림 찾기 — 5분이면 끝나는 두뇌 건강 게임. 나는 ' +
       fmtLong(total) + ' 만에 ' + spots + '군데를 다 찾았어요!';
-    if (navigator.share){
+    if (navigator.share && window.BANBAN && BANBAN.mobile){
       navigator.share({ title: '오늘의 틀린 그림 찾기', text: text, url: SHARE_URL })
         .catch(function(){});
       return;

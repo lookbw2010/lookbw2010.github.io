@@ -1,11 +1,28 @@
-/* 반반(BANBAN) V2 — 프론트엔드 코어 (렌더링 · 추적 · 팝업 · 실시간 동기화) */
+/* 반반(BANBAN) V2 — 프론트엔드 코어 (렌더링 · 추적 · 팝업 · 실시간 동기화)
+   · 공유: 모바일=OS 공유 시트 / PC=원클릭 링크 복사 + 토스트
+   · 주소: 이 파일 위치로 사이트 루트를 계산 → 도메인을 붙이면 자동으로 banban.co.kr 기준이 됨 */
 (function () {
   'use strict';
 
   var STORE_KEY = 'banban_v2_store';
   var STATS_KEY = 'banban_v2_stats';
   var CH_NAME = 'banban_v2_sync';
-  var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', b2b: 'B2B 쇼케이스' };
+  /* 내부 키는 'special'. 예전 'b2b' 값은 아래 migrate()에서 자동 변환한다. */
+  var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', special: '스페셜' };
+
+  /* ── 사이트 루트: assets/banban-app-core.js 기준 한 단계 위 ── */
+  var SELF = document.currentScript;
+  function siteRoot() {
+    var base;
+    try { base = new URL('../', SELF && SELF.src ? SELF.src : location.href); }
+    catch (e) { base = new URL('/', location.href); }
+    var origin = String(window.BANBAN_SITE_ORIGIN || '').replace(/\/+$/, '');
+    return (origin || base.origin) + base.pathname;
+  }
+  var ROOT = siteRoot();
+  function siteUrl(rel) { try { return new URL(rel || '', ROOT).href; } catch (e) { return ROOT; } }
+  var MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
   /* ── 유틸 ── */
   function esc(s) {
@@ -16,6 +33,12 @@
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
   /* ── 저장소 ── */
+  function migrate(store) {
+    var changed = false;
+    (store.plays || []).forEach(function (p) { if (p.cat === 'b2b') { p.cat = 'special'; changed = true; } });
+    if (changed) { store.updatedAt = Date.now(); saveStore(store, true); }
+    return store;
+  }
   function loadStore() {
     var raw = null;
     try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
@@ -27,6 +50,8 @@
       saveStore(store, true);
       return store;
     }
+    /* 배너·팝업 슬롯이 없는 예전 데이터에는 기본값(OFF)을 채운다 */
+    if (!store.promo) { store.promo = clone(window.BANBAN_DEFAULTS.promo); saveStore(store, true); }
     /* 새 기본 플레이가 추가된 경우 병합 */
     var have = {};
     store.plays.forEach(function (p) { have[p.slug] = true; });
@@ -35,7 +60,7 @@
       if (!have[p.slug]) { store.plays.push(clone(p)); added = true; }
     });
     if (added) { store.updatedAt = Date.now(); saveStore(store, true); }
-    return store;
+    return migrate(store);
   }
   function saveStore(store, quiet) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
@@ -100,42 +125,45 @@
   var ARROW = '<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
   var CAP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l14 8-6.2 2.2L9 21z"/></svg>';
   var MCTA = '바로 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H16"/></svg>';
+  var RIBBON = '<span class="special-ribbon">✦ SPECIAL</span>';
 
   function playCard(p) {
     var tags = (p.tags || []).map(function (t) {
       return '<span class="tag ' + esc(t[1]) + '">' + esc(t[0]) + '</span>';
     }).join('');
     var sub = p.sub ? '<span class="sub"> — ' + esc(p.sub) + '</span>' : '';
-    var isB2B = p.cat === 'b2b';
+    var isSpecial = p.cat === 'special';
     var href = p.url || '#';
-    var open = isB2B
-      ? 'data-b2b="' + esc(p.slug) + '"'
+    var open = isSpecial
+      ? 'data-special="' + esc(p.slug) + '"'
       : 'data-play="' + esc(p.slug) + '" data-url="' + esc(p.url) + '"';
-    var visualOpen = isB2B ? '<button type="button" class="visual" ' + open + ' aria-label="' + esc(p.title) + ' 안내 보기">' : '<a class="visual" href="' + esc(href) + '" ' + open + ' aria-label="' + esc(p.title) + ' 바로 열기">';
-    var visualClose = isB2B ? '</button>' : '</a>';
-    var titleOpen = isB2B ? '<button type="button" ' + open + '>' : '<a href="' + esc(href) + '" ' + open + '>';
-    var titleClose = isB2B ? '</button>' : '</a>';
+    var visualOpen = isSpecial ? '<button type="button" class="visual" ' + open + ' aria-label="' + esc(p.title) + ' 안내 보기">' : '<a class="visual" href="' + esc(href) + '" ' + open + ' aria-label="' + esc(p.title) + ' 바로 열기">';
+    var visualClose = isSpecial ? '</button>' : '</a>';
+    var titleOpen = isSpecial ? '<button type="button" ' + open + '>' : '<a href="' + esc(href) + '" ' + open + '>';
+    var titleClose = isSpecial ? '</button>' : '</a>';
     var lic = '';
-    if (isB2B && p.license) {
+    if (isSpecial && p.license) {
       var L = { proposal: '제안 시안', contracted: '계약 진행', licensed: '라이선스 완료', expired: '라이선스 만료' };
       lic = '<div class="mini"><span class="lic-badge ' + esc(p.license.status) + '">' + esc(L[p.license.status] || p.license.status) + '</span>' +
         (p.license.expires ? '<span class="lic-date">~' + esc(p.license.expires) + '</span>' : '') + '</div>';
     }
     return '' +
-      '<article class="card' + (isB2B ? ' card-b2b' : '') + '" data-cat="' + esc(p.cat) + '" data-slug="' + esc(p.slug) + '" style="' + styleVars(p) + '">' +
+      '<article class="card' + (isSpecial ? ' card-special' : '') + '" data-cat="' + esc(p.cat) + '" data-slug="' + esc(p.slug) + '" style="' + styleVars(p) + '">' +
+        (isSpecial ? RIBBON : '') +
         visualOpen +
           p.art + ARROW +
           '<span class="cap">' + CAP + esc(p.cap || '') + '</span>' +
         visualClose +
         '<div class="card-body">' +
-          '<span class="m-badge' + (isB2B ? ' special b2b' : '') + '">' + (isB2B ? 'B2B 쇼케이스' : (CAT[p.cat] || p.cat)) + '</span>' +
+          '<span class="m-badge' + (isSpecial ? ' special' : '') + '">' + (isSpecial ? '✦ SPECIAL' : (CAT[p.cat] || p.cat)) + '</span>' +
           '<h3>' + titleOpen + esc(p.title) + sub + titleClose + '</h3>' +
           '<p>' + esc(p.desc) + '</p>' +
           '<div class="tags">' + tags + '</div>' +
           lic +
-          '<div class="card-foot"><button type="button" class="share-btn" data-share="' + esc(p.slug) + '" aria-label="' + esc(p.title) + ' 링크 공유">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>공유</button></div>' +
-          (isB2B
+          '<div class="card-foot"><button type="button" class="share-btn" data-share="' + esc(p.slug) + '">' +
+            COPY + '링크 복사</button></div>' +
+          (isSpecial
             ? '<button type="button" class="m-cta" ' + open + '>안내 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'
             : '<a class="m-cta" href="' + esc(href) + '" ' + open + '>' + MCTA + '</a>') +
         '</div>' +
@@ -158,15 +186,15 @@
   var countNote = document.getElementById('countNote');
   var scWrap = document.getElementById('b2bShowcase');
   var scGrid = document.getElementById('scGrid');
-  var pillB2b = document.getElementById('pillB2b');
+  var pillSpecial = document.getElementById('pillSpecial');
 
   function render() {
     var pub = publishedList();
-    var publicPlays = sorted(pub.filter(function (p) { return p.cat !== 'b2b'; }));
-    var b2bPub = pub.filter(function (p) { return p.cat === 'b2b'; });
+    var publicPlays = sorted(pub.filter(function (p) { return p.cat !== 'special'; }));
+    var specialPub = pub.filter(function (p) { return p.cat === 'special'; });
 
-    /* 상단 B2B 쇼케이스: 공개 + 상단 고정만 */
-    var showcase = b2bPub.filter(function (p) { return p.pinned; });
+    /* 상단 스페셜 쇼케이스: 공개 + 상단 고정만 */
+    var showcase = specialPub.filter(function (p) { return p.pinned; });
     if (showcase.length) {
       scWrap.hidden = false;
       scGrid.innerHTML = showcase.map(playCard).join('');
@@ -176,10 +204,10 @@
     }
 
     /* 필터 pill */
-    if (pillB2b) pillB2b.hidden = b2bPub.length === 0;
+    if (pillSpecial) pillSpecial.hidden = specialPub.length === 0;
 
-    /* 그리드: 공개 플레이 + (B2B 중 고정되지 않은 것) */
-    var list = publicPlays.concat(b2bPub.filter(function (p) { return !p.pinned; }));
+    /* 그리드: 공개 플레이 + (스페셜 중 고정되지 않은 것) */
+    var list = publicPlays.concat(specialPub.filter(function (p) { return !p.pinned; }));
     if (FILTER !== 'all') list = list.filter(function (p) { return p.cat === FILTER; });
     list = sorted(list);
 
@@ -202,7 +230,71 @@
     });
   });
 
-  /* ── 클릭 위임: 플레이 열기 · B2B 안내 · 공유 ── */
+
+  /* ── 상단 띠배너 · 이벤트 팝업 (기본 OFF → 아무것도 뜨지 않는다) ── */
+  function inPeriod(p) {
+    if (!p) return false;
+    var now = Date.now();
+    if (p.from) { var f = new Date(p.from + 'T00:00:00').getTime(); if (!isNaN(f) && now < f) return false; }
+    if (p.to) { var t = new Date(p.to + 'T23:59:59').getTime(); if (!isNaN(t) && now > t) return false; }
+    return true;
+  }
+  function renderPromo() {
+    var promo = STORE.promo || {};
+    var rib = promo.ribbon || {};
+    var ribEl = document.getElementById('bbRibbon');
+    var seenRibbon = false;
+    try { seenRibbon = sessionStorage.getItem('banban_ribbon_off') === '1'; } catch (e) {}
+    if (ribEl) {
+      if (rib.on && rib.text && !seenRibbon) {
+        ribEl.hidden = false;
+        ribEl.style.background = rib.bg || '#17161B';
+        ribEl.style.color = rib.color || '#FFF7EC';
+        ribEl.innerHTML = '<span class="rb-in">' +
+          (rib.link ? '<a href="' + esc(rib.link) + '" target="' + (rib.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">' + esc(rib.text) + '</a>'
+                    : '<span>' + esc(rib.text) + '</span>') +
+          '<button type="button" class="rb-x" aria-label="배너 닫기">✕</button></span>';
+        ribEl.querySelector('.rb-x').addEventListener('click', function () {
+          ribEl.hidden = true;
+          try { sessionStorage.setItem('banban_ribbon_off', '1'); } catch (e) {}
+        });
+      } else {
+        ribEl.hidden = true;
+      }
+    }
+
+    var pop = promo.popup || {};
+    var popEl = document.getElementById('bbPromoPop');
+    var seenPop = false;
+    try { seenPop = sessionStorage.getItem('banban_popup_off') === '1'; } catch (e) {}
+    if (popEl) {
+      if (pop.on && pop.title && inPeriod(pop) && !seenPop) {
+        popEl.hidden = false;
+        popEl.innerHTML =
+          '<div class="pp-card" role="dialog" aria-modal="true" aria-labelledby="ppTitle">' +
+            '<button type="button" class="pp-x" aria-label="팝업 닫기">✕</button>' +
+            (pop.image ? '<img class="pp-img" src="' + esc(pop.image) + '" alt="">' : '') +
+            '<div class="pp-body"><h2 id="ppTitle">' + esc(pop.title) + '</h2>' +
+            (pop.body ? '<p>' + esc(pop.body).replace(/\n/g, '<br>') + '</p>' : '') +
+            (pop.link ? '<a class="btn btn-ink pp-cta" href="' + esc(pop.link) + '" target="' + (pop.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">자세히 보기</a>' : '') +
+            '</div>' +
+          '</div>';
+        document.body.style.overflow = 'hidden';
+        var shut = function () {
+          popEl.hidden = true;
+          document.body.style.overflow = '';
+          try { sessionStorage.setItem('banban_popup_off', '1'); } catch (e) {}
+        };
+        popEl.querySelector('.pp-x').addEventListener('click', shut);
+        popEl.addEventListener('click', function (e) { if (e.target === popEl) shut(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !popEl.hidden) shut(); });
+      } else {
+        popEl.hidden = true;
+      }
+    }
+  }
+
+  /* ── 클릭 위임: 플레이 열기 · 스페셜 안내 · 링크 복사 ── */
   document.addEventListener('click', function (e) {
     var share = e.target.closest('[data-share]');
     if (share) {
@@ -210,13 +302,12 @@
       sharePlay(share.getAttribute('data-share'));
       return;
     }
-    var b2b = e.target.closest('[data-b2b]');
-    if (b2b) {
+    var sp = e.target.closest('[data-special]');
+    if (sp) {
       e.preventDefault();
-      var slug = b2b.getAttribute('data-b2b');
-      track('b2b_click', { slug: slug });
-      var p = findPlay(slug);
-      openB2B(p);
+      var slug2 = sp.getAttribute('data-special');
+      track('special_click', { slug: slug2 });
+      openSpecial(findPlay(slug2));
       return;
     }
     var link = e.target.closest('[data-play]');
@@ -233,7 +324,7 @@
 
   function openPlay(slug, url) {
     if (!url) return;
-    var abs = new URL(url, location.href).href;
+    var abs = siteUrl(url);
     track('play_click', { slug: slug });
     if (window.innerWidth >= 768) {
       var w = window.open(abs, 'banban_' + slug, 'width=460,height=820,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes');
@@ -244,7 +335,7 @@
     }
   }
 
-  /* PC 팝업 차단 안내 */
+  /* 팝업 차단 안내 */
   var toast = document.getElementById('toast');
   var toastMsg = document.getElementById('toastMsg');
   var toastLink = document.getElementById('toastLink');
@@ -255,31 +346,51 @@
     toastMsg.textContent = '팝업이 차단되었습니다. 아래 버튼으로 열어 주세요.';
     toastLink.href = abs;
     toastLink.textContent = (p ? p.title : '플레이') + ' 바로 열기';
+    toastLink.style.display = '';
     toast.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.hidden = true; }, 12000);
   }
   if (toastX) toastX.addEventListener('click', function () { toast.hidden = true; });
 
-  /* 공유 */
+  /* ── 공유: PC는 원클릭 링크 복사 + 토스트, 모바일은 OS 공유 시트 ── */
   function sharePlay(slug) {
     var p = findPlay(slug);
     if (!p) return;
-    var url = new URL(p.url || 'index.html', location.href).href;
-    track('share', { slug: slug, how: navigator.share ? 'native' : 'copy' });
-    if (navigator.share) {
-      navigator.share({ title: '반반 · ' + p.title, text: p.desc, url: url }).catch(function () {});
+    var url = p.cat === 'special' ? siteUrl('index.html') : siteUrl(p.url || 'index.html');
+    shareLink(url, '반반 · ' + p.title, p.desc);
+    track('share', { slug: slug, how: (MOBILE && navigator.share) ? 'native' : 'copy' });
+  }
+  function shareLink(url, title, text) {
+    var doneMsg = '링크가 복사되었습니다! 친구나 단톡방에 공유해보세요.';
+    if (MOBILE && navigator.share) {
+      navigator.share({ title: title, text: text || '', url: url })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyLink(url, doneMsg);
+        });
       return;
     }
-    var done = function () { showMiniToast('링크를 복사했어요. 카톡·문자에 붙여 보세요.'); };
+    copyLink(url, doneMsg);
+  }
+  function copyLink(url, msg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, function () { showMiniToast(url); });
+      navigator.clipboard.writeText(url).then(function () { showMiniToast(msg); }, function () { legacyCopy(url, msg); });
     } else {
-      var ta = document.createElement('textarea');
-      ta.value = url; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { showMiniToast(url); }
-      document.body.removeChild(ta);
+      legacyCopy(url, msg);
     }
+  }
+  function legacyCopy(url, msg) {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showMiniToast(ok ? msg : '주소창의 주소를 복사해 주세요.');
   }
   function showMiniToast(msg) {
     toastMsg.textContent = msg;
@@ -288,7 +399,7 @@
     toastLink.style.display = 'none';
     toast.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.hidden = true; toastLink.style.display = ''; }, 3500);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
   }
 
   /* ── 모달 ── */
@@ -305,7 +416,7 @@
     privacy: { k: '정책', t: '개인정보처리방침' },
     terms: { k: '정책', t: '이용약관' },
     pumss: { k: 'PARTNERSHIP', t: '제휴 · 품스(PUMSS) 안내' },
-    b2b: { k: 'B2B', t: '기업·브랜드 맞춤 제작' },
+    b2b: { k: 'SPECIAL', t: '기업·브랜드 맞춤 제작' },
     quick: { k: '문의하기', t: '무엇을 도와드릴까요?' }
   };
   function openModal(key) {
@@ -353,13 +464,13 @@
     }, 60);
   });
 
-  /* B2B 상세 */
-  function openB2B(p) {
+  /* 스페셜 상세 */
+  function openSpecial(p) {
     if (!p) return;
     var L = { proposal: '제안 시안', contracted: '계약 진행', licensed: '라이선스 완료', expired: '라이선스 만료' };
     var lic = p.license || {};
     mTitle.textContent = p.title;
-    mKicker.textContent = 'B2B 쇼케이스 · ' + (lic.partner || '반반 제안');
+    mKicker.textContent = 'SPECIAL COLLECTION · ' + (lic.partner || '반반 제안');
     mBody.innerHTML =
       '<img class="big" src="' + esc((p.art.match(/src="([^"]+)"/) || [, ''])[1]) + '" alt="' + esc(p.title) + ' 시안">' +
       '<p class="ip-notice"><b>[제안용 시안]</b>해당 브랜드·구단 로고 및 아트워크의 상표권·저작권은 각 원저작권자에 있으며, 실제 상용 배포 시 정식 라이선스 계약 후 적용됩니다.</p>' +
@@ -369,7 +480,7 @@
         '<div><span>파트너</span><b>' + esc(lic.partner || '-') + '</b></div>' +
         '<div><span>만료일</span><b>' + esc(lic.expires || '-') + '</b></div>' +
       '</div>' +
-      '<h3>B2B로 붙이면</h3>' +
+      '<h3>스페셜 컬렉션으로 붙이면</h3>' +
       '<ul><li>브랜드 로고·컬러·문구만 얹어 <b>귀사 전용 플레이</b>로 제작합니다.</li>' +
       '<li>쿠폰·알림톡·신청 폼·통계까지 붙인 캠페인형으로 확장할 수 있습니다.</li>' +
       '<li>품스 개인품이 있으면 고객에게 바로 배포하고 반응을 확인할 수 있습니다.</li></ul>' +
@@ -410,6 +521,7 @@
   function reloadStore() {
     STORE = loadStore();
     render();
+    renderPromo();
   }
   try {
     var ch = new BroadcastChannel(CH_NAME);
@@ -431,6 +543,7 @@
 
   /* ── 시작 ── */
   render();
+  renderPromo();
   track('view', { path: location.pathname });
   openFromHash();
 })();

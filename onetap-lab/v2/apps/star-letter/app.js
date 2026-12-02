@@ -530,7 +530,7 @@
     var url = shareUrl();
     var msg = state.message;
     copyText(url).catch(function () { });
-    if (navigator.share) {
+    if (navigator.share && window.BANBAN && BANBAN.mobile) {   /* PC에서는 OS 공유창 대신 링크 복사 */
       navigator.share({ title: '별빛 편지', text: '"' + msg + '" — 돌려서 열어보세요', url: url })
         .then(function () { toast('링크를 보냈어요'); })
         .catch(function () { toast('링크를 복사했어요'); });

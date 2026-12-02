@@ -1572,7 +1572,7 @@
     });
 
     var shareBtn = $('#shareBtn');
-    if (navigator.share) {
+    if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {   /* 모바일에서만 공유 버튼 노출 */
       shareBtn.hidden = false;
       shareBtn.addEventListener('click', function () {
         Sfx.ensure();

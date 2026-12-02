@@ -1177,7 +1177,7 @@
     try { ok = document.execCommand('copy'); } catch (e) {}
     ta.remove();
     if (ok) { toast(msg); return; }
-    if (navigator.share) {
+    if (navigator.share && window.BANBAN && BANBAN.mobile) {   /* PC에서는 OS 공유창 대신 링크 복사 */
       navigator.share({ title: '고민 블랙홀 × 황금 각인', text: '고민은 날려버리고, 좋은 순간은 각인하기', url: url })
         .catch(function () { toast('복사가 안 되면 주소창의 링크를 복사해 주세요'); });
       return;

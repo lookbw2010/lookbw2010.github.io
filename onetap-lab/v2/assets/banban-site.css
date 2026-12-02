@@ -438,7 +438,12 @@
 
   @media (max-width:768px){
     .wrap{padding:0 18px}
-    .head-in{height:64px;padding-right:0}
+    /* 아이폰 우측 모서리에 햄버거(≡)가 붙지 않도록 — 세이프 에어리어까지 고려 */
+    .head-in{
+      height:64px;
+      padding-right:20px;
+      padding-right:max(20px, env(safe-area-inset-right));
+    }
     .brand-mark{font-size:22px}
     .brand-sub{font-size:9px;margin-top:6px}
     .fab{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;width:56px;min-height:56px;padding:0;border-radius:50%;justify-content:center;font-size:22px}
@@ -460,18 +465,31 @@
     .hero-mini svg{width:100%;height:auto}
 
     .filters{padding:6px 0 0}
-    .filter-in{padding:4px 0 2px;justify-content:flex-start}
+    /* 카테고리 알약 영역: 좌우 20px 여백 + 스크롤 안쪽 여백을 줘서
+       검정 활성 탭이 화면 모서리에 닿지 않게 한다 */
+    .filter-in{
+      padding:4px 20px 2px;
+      padding-right:max(20px, env(safe-area-inset-right));
+      padding-left:max(20px, env(safe-area-inset-left));
+      justify-content:flex-start;
+    }
     .count{display:none}
-    .pills{gap:8px;width:100%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent 100%)}
+    .pills{
+      gap:8px;width:100%;padding:2px 2px 4px;
+      scroll-padding-inline:20px;overscroll-behavior-x:contain;
+      -webkit-mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent 100%);
+      mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent 100%);
+    }
     .pill{min-height:42px;padding:0 16px;font-size:14px;border-width:1.4px}
 
     .grid{grid-template-columns:1fr;gap:16px;margin:16px 0 44px}
 
     /* 모바일 가로형 대형 카드 */
     .card{
-      flex-direction:row-reverse;padding:0;border-color:transparent;border-radius:24px;
+      flex-direction:row-reverse;padding:0;border-radius:24px;
+      border:1px solid #E8E3DA;
       background:var(--tint,#fff);
-      box-shadow:0 2px 4px rgba(23,22,27,.03), 0 12px 28px rgba(23,22,27,.07);
+      box-shadow:0 2px 8px rgba(0,0,0,.04), 0 12px 28px rgba(23,22,27,.05);
     }
     .card:hover{transform:none}
     .card-body{width:56%;flex:0 0 56%;padding:15px 12px 15px 18px}

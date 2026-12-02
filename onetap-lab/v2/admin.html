@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<title>반반 BANBAN — 어드민 (플레이 · B2B · 통계)</title>
+<title>반반 BANBAN — 어드민 (플레이 · 스페셜 · 통계)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FAF8F4'/%3E%3Cpath d='M32 2a30 30 0 0 0 0 60z' fill='%2317161B'/%3E%3Ccircle cx='32' cy='32' r='30' fill='none' stroke='%2317161B' stroke-width='3'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -77,7 +77,7 @@
   .search{margin-left:auto;min-height:40px;padding:0 14px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;min-width:200px}
 
   .prow{
-    display:grid;grid-template-columns:64px minmax(0,1fr) 150px 92px 92px;
+    display:grid;grid-template-columns:76px 64px minmax(0,1fr) 150px 92px 92px;
     gap:14px;align-items:center;
     background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin:0 0 10px;
   }
@@ -106,7 +106,7 @@
   .switch button[aria-pressed="true"]::after{transform:translateX(22px)}
   .switch.pin button[aria-pressed="true"]{background:var(--gold)}
   .row-extra{grid-column:2 / -1;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding-top:2px}
-  .prow.b2b .row-extra{display:flex}
+  .prow.special .row-extra{display:flex}
   .row-extra label{font-size:12px;font-weight:800;color:var(--muted)}
   .row-extra select,.row-extra input{min-height:36px;border:1.5px solid var(--line2);border-radius:8px;padding:0 8px;background:#fff;font-size:13px;font-weight:700;color:var(--ink)}
   .lic{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#F1EDE4;color:#6E685C}
@@ -203,27 +203,209 @@
     .adm-head .open{display:none}
   }
   @media (max-width:640px){
-    .adm-head{padding:0 14px;height:60px;gap:10px}
+    /* 헤더: 역할 배지·전환·로그아웃이 잘리지 않게 두 줄 허용 */
+    .adm-head{flex-wrap:wrap;height:auto;min-height:64px;padding:10px 14px;gap:8px}
+    .adm-head .sp{display:none}
+    .live-pill{display:none}
+    .adm-head a.open{display:none}
     .adm-brand{font-size:17px}
-    .live-pill span{display:none}
+    .role-chip{font-size:11.5px;padding:6px 10px}
+    .role-switch span{display:none}
+    .role-switch select{height:30px}
+    .logout{padding:7px 10px;font-size:12px}
     main{padding:14px 12px 90px}
     .tabs{padding:0 12px;gap:6px}
     .tab{min-height:42px;padding:0 13px;font-size:14px}
     .stat-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
     .stat .v{font-size:25px}
     .limit-badge{margin:12px 12px 0;font-size:13px}
-    .prow{grid-template-columns:56px minmax(0,1fr) 84px 84px}
-    .prow .thumb{width:56px;height:56px}
+    .prow{
+      grid-template-columns:54px minmax(0,1fr) 74px 74px;
+      grid-template-areas:"thumb main main main" "thumb cat cat cat" "ord ord pub pin";
+      gap:10px;padding:12px;
+    }
+    .prow > .thumb{grid-area:thumb;width:54px;height:54px}
+    .prow > .main{grid-area:main}
+    .prow > .cat{grid-area:cat}
+    .prow > .switch{grid-area:pub;flex-direction:row;gap:8px;justify-content:flex-start}
+    .prow > .switch.pin{grid-area:pin}
+    .prow > .ord{grid-area:ord;flex-direction:row;justify-content:flex-start;gap:6px}
+    .prow > .ord button{width:30px;height:28px}
+    .prow > .row-extra{grid-column:1 / -1}
   }
+
+  /* ═══════════ 로그인 게이트 ═══════════ */
+  .gate{
+    position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:22px;
+    background:radial-gradient(120% 80% at 50% 0%,#2C2934 0%,#17161B 58%,#0D0C10 100%);
+  }
+  .gate[hidden]{display:none}
+  .gate-card{
+    width:100%;max-width:404px;background:#fff;border-radius:22px;padding:28px 26px 22px;
+    box-shadow:0 44px 90px rgba(0,0,0,.5);text-align:left;
+  }
+  .gate-card.shake{animation:gateShake .44s cubic-bezier(.36,.07,.19,.97) both}
+  @keyframes gateShake{
+    10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
+    30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}
+  }
+  .gate-mark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;
+    background:#17161B;color:#F3E2BC;font-size:19px;margin:0 0 14px}
+  .gate-kicker{margin:0 0 6px;font-size:10.5px;font-weight:900;letter-spacing:.24em;color:#B0813A}
+  .gate-card h1{margin:0 0 8px;font-size:23px;font-weight:900;color:#17161B;letter-spacing:-.03em}
+  .gate-desc{margin:0 0 18px;font-size:14.5px;color:#6E727B;line-height:1.6}
+  .gate-field{display:block;margin:0 0 8px}
+  .gate-field input{
+    width:100%;height:50px;padding:0 14px;border:1.5px solid #DBD4C5;border-radius:12px;
+    font-size:16px;font-weight:700;color:#17161B;background:#FCFBF8;
+  }
+  .gate-field input:focus{outline:none;border-color:#17161B;background:#fff}
+  .gate-err{min-height:20px;margin:0 0 10px;font-size:13px;font-weight:800;color:#C0403A}
+  .gate-btn{width:100%;justify-content:center}
+  .gate-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:#9A968C}
+  .gate-note a{color:#6E727B;font-weight:800}
+  .gate-toast{
+    position:fixed;left:50%;top:26px;transform:translate(-50%,-14px);z-index:700;
+    padding:12px 18px;border-radius:12px;background:#C0403A;color:#fff;
+    font-size:14px;font-weight:800;box-shadow:0 16px 36px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:.2s ease;
+  }
+  .gate-toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ═══════════ 역할 배지 · 전환 ═══════════ */
+  .role-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+    background:rgba(243,226,188,.14);color:#F3E2BC;font-size:12.5px;font-weight:800;white-space:nowrap}
+  .role-chip i{width:6px;height:6px;border-radius:50%;background:#7AD3AE;display:inline-block}
+  .role-chip.editor{background:rgba(142,187,255,.14);color:#BBD6FF}
+  .role-chip.editor i{background:#8EBBFF}
+  .role-chip.viewer{background:rgba(227,190,116,.16);color:#F0D6A2}
+  .role-chip.viewer i{background:#E3BE74}
+  .role-switch{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#B9B2A6;white-space:nowrap}
+  .role-switch select{
+    height:32px;border-radius:9px;border:1px solid rgba(243,226,188,.3);
+    background:rgba(255,255,255,.08);color:#F3E2BC;font-size:12.5px;font-weight:800;padding:0 6px;
+  }
+  .role-switch select option{color:#17161B;background:#fff}
+  .logout{background:transparent;border:1px solid rgba(255,255,255,.24);color:#fff;
+    font-size:12.5px;font-weight:800;padding:8px 11px;border-radius:10px;white-space:nowrap}
+  .logout:hover{background:rgba(255,255,255,.1)}
+
+  /* ═══════════ 노출 순서 조정 ═══════════ */
+  .ord{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .ord button{
+    width:34px;height:22px;border:1px solid var(--line2);background:#fff;border-radius:6px;
+    font-size:9px;line-height:1;color:#6E727B;padding:0;display:grid;place-items:center;
+  }
+  .ord button:hover{background:#F5F2EC;color:#17161B;border-color:#C7BFB0}
+  .ord input{
+    width:42px;height:26px;text-align:center;border:1.5px solid var(--line2);border-radius:7px;
+    font-size:13px;font-weight:800;color:#17161B;padding:0;font-variant-numeric:tabular-nums;
+  }
+  .ord input:focus{outline:none;border-color:#17161B}
+
+  /* ═══════════ 권한별 화면 제어 ═══════════ */
+  html[data-role="viewer"] .tab:not([data-tab="stats"]){display:none}
+  html[data-role="viewer"] .ord,
+  html[data-role="viewer"] .prow .switch,
+  html[data-role="viewer"] .panel-head .acts{display:none}
+  /* 역할 전환은 슈퍼 관리자 세션에서만 (권한 상승 방지) */
+  html:not([data-role="super_admin"]) .role-switch{display:none}
+  html[data-role="editor"] .tab[data-tab="settings"]{display:none}
+  html[data-role="editor"] .prow.special .switch.pin{opacity:.4;pointer-events:none}
+  html[data-role="editor"] #resetStore{display:none}
+  .tab.locked{opacity:.55}
+  .tab.locked::after{content:" 🔒";font-size:11px}
+  .role-note{
+    display:none;margin:0 0 12px;padding:11px 14px;border-radius:11px;
+    background:#FFF7E8;border:1px solid #EBD9B4;color:#7A5B20;font-size:13px;font-weight:700;line-height:1.6;
+  }
+  html[data-role="viewer"] .role-note.viewer{display:block}
+  html[data-role="editor"] .role-note.editor{display:block}
+
+  /* ═══════════ 관리자 계정 ═══════════ */
+  .acc-table{width:100%;border-collapse:collapse}
+  .acc-table th{font-size:11.5px;letter-spacing:.05em;color:var(--muted);text-align:left;padding:0 10px 9px;font-weight:800;border-bottom:1px solid var(--line)}
+  .acc-table td{padding:12px 10px;border-bottom:1px solid #F4F1EA;font-size:14.5px;vertical-align:middle}
+  .acc-table tr:last-child td{border-bottom:0}
+  .acc-table .nm{font-weight:800;color:var(--ink)}
+  .acc-table .mail{font-size:12.5px;color:#8E9099}
+  .acc-role{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:#F1EDE4;color:#6E685C;white-space:nowrap}
+  .acc-role.super_admin{background:#F6EBD4;color:#8A6A2A}
+  .acc-role.editor{background:#E7F0FB;color:#3B69A6}
+  .acc-role.viewer{background:#EFEAFB;color:#6A53B6}
+  .acc-state{font-size:12px;font-weight:800;color:#2C7A58}
+  .acc-state.pending{color:#B0813A}
+  .acc-state.paused{color:#A6433C}
+  .acc-act{display:flex;gap:6px;justify-content:flex-end}
+  .acc-act button{min-height:32px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line2);background:#fff;font-size:12px;font-weight:800;color:#4C4F58}
+  .acc-act button:hover{background:#FAF8F3}
+  .acc-act button.danger{color:#A6433C;border-color:#E7C9C6}
+
+  /* ═══════════ 모달 ═══════════ */
+  .modal-back{position:fixed;inset:0;z-index:560;display:grid;place-items:center;padding:18px;background:rgba(23,22,27,.55)}
+  .modal-back[hidden]{display:none}
+  .modal-card{width:100%;max-width:452px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 40px 80px rgba(0,0,0,.4);max-height:92vh;overflow:auto}
+  .modal-card h2{margin:0 0 6px;font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+  .modal-card .desc{margin:0 0 16px;font-size:14px;color:#6E727B;line-height:1.6}
+  .modal-card .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+  .prow .ttl .del-btn{
+    flex:0 0 auto;margin-left:4px;min-height:28px;padding:0 9px;border-radius:8px;
+    border:1px solid #E7C9C6;background:#fff;color:#A6433C;font-size:11.5px;font-weight:800;
+  }
+  .prow .ttl .del-btn:hover{background:#FBEFEE}
+  .url-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+  .url-row .u-k{flex:0 0 auto;font-size:11px;font-weight:800;color:#9A968C;letter-spacing:.02em}
+  .url-row input{
+    flex:1 1 auto;min-width:0;min-height:34px;padding:0 10px;border:1.5px dashed #DCD2BF;
+    border-radius:9px;background:#FCFAF6;font-size:13px;font-weight:700;color:#17161B;
+  }
+  .url-row input:focus{outline:none;border-color:#17161B;background:#fff;border-style:solid}
+  .url-row input:invalid{border-color:#E7A6A0}
+  .color-row{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+  .sw-c{width:46px;height:32px;border-radius:9px;border:2px solid transparent;cursor:pointer}
+  .sw-c[aria-pressed="true"]{border-color:#17161B;box-shadow:0 0 0 3px rgba(23,22,27,.12)}
+
+  /* ═══════════ 배너·팝업 ═══════════ */
+  .tgl{min-height:36px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font-size:13px;font-weight:800;color:#4C4F58}
+  .tgl[aria-pressed="true"]{background:#17161B;border-color:#17161B;color:#fff}
+  .promo-preview{padding:12px 16px;border-radius:11px;border:1px dashed var(--line2);background:#FAF8F3;font-size:14px;font-weight:700;color:#6E727B;text-align:center}
 </style>
 </head>
 <body>
+
+<!-- ══════════ 사내 관리자 로그인 게이트 ══════════ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <form class="gate-card" id="gateForm" autocomplete="off" novalidate>
+    <span class="gate-mark" aria-hidden="true">◐</span>
+    <p class="gate-kicker">BANBAN · ADMIN</p>
+    <h1 id="gateTitle">사내 관리자 로그인</h1>
+    <p class="gate-desc">반반 운영 화면입니다. 사내 비밀번호를 입력하면 권한에 맞는 관리 화면이 열립니다.</p>
+    <label class="gate-field"><span class="sr">사내 비밀번호</span>
+      <input id="gatePw" type="password" placeholder="비밀번호" autocomplete="current-password" required>
+    </label>
+    <p class="gate-err" id="gateErr" role="alert"></p>
+    <button class="btn dark gate-btn" type="submit">로그인</button>
+    <p class="gate-note">새 탭·새 창에서는 다시 로그인해야 합니다. <a href="index.html">← 반반 사이트로</a></p>
+  </form>
+</div>
+<div class="gate-toast" id="gateToast" role="status" aria-live="assertive"></div>
+
+<div id="admRoot" hidden>
 
 <header class="adm-head">
   <a class="adm-brand" href="index.html"><span class="mk" aria-hidden="true"></span>반반 <small>ADMIN</small></a>
   <div class="sp"></div>
   <span class="live-pill" id="livePill"><i aria-hidden="true"></i><span>로컬 실시간 연동</span></span>
+  <span class="role-chip" id="roleChip"><i aria-hidden="true"></i><span id="roleChipText">슈퍼 관리자</span></span>
+  <label class="role-switch"><span>권한 테스트</span>
+    <select id="roleSwitch" aria-label="권한 역할 전환">
+      <option value="super_admin">슈퍼 관리자</option>
+      <option value="editor">운영 관리자</option>
+      <option value="viewer">파트너 뷰어</option>
+    </select>
+  </label>
   <a class="open" href="index.html" target="_blank" rel="noopener">사이트 열기 ↗</a>
+  <button type="button" class="logout" id="logoutBtn">로그아웃</button>
 </header>
 
 <div class="limit-badge">
@@ -235,18 +417,22 @@
 <nav class="tabs" role="tablist" aria-label="어드민 메뉴">
   <button class="tab" role="tab" data-tab="plays" aria-selected="true">플레이 관리 <span class="cnt" id="cntPlays">17</span></button>
   <button class="tab" role="tab" data-tab="pkg" aria-selected="false">패키지·신규 등록</button>
-  <button class="tab" role="tab" data-tab="b2b" aria-selected="false">B2B · 라이선스 <span class="cnt" id="cntB2b">4</span></button>
+  <button class="tab" role="tab" data-tab="special" aria-selected="false">스페셜 컬렉션 <span class="cnt" id="cntSpecial">4</span></button>
   <button class="tab" role="tab" data-tab="stats" aria-selected="false">실시간 통계</button>
+  <button class="tab" role="tab" data-tab="promo" aria-selected="false">배너·팝업</button>
+  <button class="tab" role="tab" data-tab="admins" aria-selected="false">관리자 계정</button>
   <button class="tab" role="tab" data-tab="settings" aria-selected="false">설정</button>
 </nav>
 
 <main>
   <!-- ══════════ 플레이 관리 ══════════ -->
   <section class="panel" id="panel-plays" role="tabpanel">
+    <p class="role-note viewer">파트너 뷰어 권한입니다. 플레이 편집과 순서 변경은 할 수 없고, 통계만 볼 수 있습니다.</p>
+    <p class="role-note editor">운영 관리자 권한입니다. 플레이·순서·스페셜·통계를 관리할 수 있고, 관리자 계정은 슈퍼 관리자만 다룰 수 있습니다.</p>
     <div class="panel-head">
       <div>
         <h1>플레이 관리</h1>
-        <p>공개 ON/OFF · 상단 고정(Pin) · 카테고리/제목/설명을 바꾸면 열린 프론트에 즉시 반영됩니다. 변경은 자동 저장됩니다.</p>
+        <p>공개 ON/OFF · 상단 고정(Pin) · 카테고리/제목/설명을 바꾸면 열린 프론트에 즉시 반영됩니다. <b>▲▼ 버튼이나 왼쪽 순서 번호</b>로 노출 순서를 바꿀 수 있습니다. 변경은 자동 저장됩니다.</p>
       </div>
       <div class="acts">
         <button class="btn small" id="openFront">프론트 열기 ↗</button>
@@ -303,7 +489,7 @@
               <option value="game">게임</option>
               <option value="letter">편지·치유</option>
               <option value="life">생활·유틸</option>
-              <option value="b2b">B2B 쇼케이스</option>
+              <option value="special">스페셜 컬렉션</option>
             </select>
           </label>
           <label class="field"><span>공개 상태</span>
@@ -332,7 +518,7 @@
         <label class="field"><span>설명</span><input name="desc" maxlength="160" placeholder="한 줄 소개"></label>
         <div class="grid2">
           <label class="field"><span>카테고리</span>
-            <select name="cat"><option value="game">게임</option><option value="letter">편지·치유</option><option value="life">생활·유틸</option><option value="b2b">B2B 쇼케이스</option></select>
+            <select name="cat"><option value="game">게임</option><option value="letter">편지·치유</option><option value="life">생활·유틸</option><option value="special">스페셜 컬렉션</option></select>
           </label>
           <label class="field"><span>링크</span><input name="url" type="url" placeholder="https://banban.co.kr/apps/..."></label>
         </div>
@@ -348,26 +534,29 @@
     </div>
   </section>
 
-  <!-- ══════════ B2B · 라이선스 ══════════ -->
-  <section class="panel" id="panel-b2b" role="tabpanel" hidden>
+  <!-- ══════════ 스페셜 컬렉션 · 라이선스 ══════════ -->
+  <section class="panel" id="panel-special" role="tabpanel" hidden>
+    <p class="role-note viewer">파트너 뷰어 권한입니다. 스페셜 컬렉션은 읽기 전용입니다.</p>
+    <p class="role-note editor">운영 관리자 권한입니다. 스페셜 노출·순서를 관리할 수 있습니다. <b>상단 고정</b>은 슈퍼 관리자만 켤 수 있습니다.</p>
     <div class="panel-head">
       <div>
-        <h1>B2B · 라이선스 관리</h1>
-        <p>B2B 모델은 <b>공개 ON + 상단 고정(Pin)</b>을 모두 켜야 프론트 최상단 쇼케이스에 나타납니다. 라이선스 상태와 만료일을 관리하세요.</p>
+        <h1>스페셜 컬렉션 · 라이선스</h1>
+        <p>스페셜 모델은 <b>공개 ON + 상단 고정(Pin)</b>을 모두 켜야 프론트 최상단 쇼케이스에 샴페인 골드 카드로 나타납니다. 라이선스 상태와 만료일을 관리하세요.</p>
       </div>
     </div>
     <div class="card-block" style="background:#FCFAF5">
       <h2>쇼케이스 노출 규칙</h2>
       <div class="grid2" style="margin-top:10px">
         <div class="field" style="margin:0"><span>프론트 상단 쇼케이스</span><input value="공개 ON + 상단 고정 ON → 노출" readonly></div>
-        <div class="field" style="margin:0"><span>일반 그리드</span><input value="공개 ON + 고정 OFF → B2B 필터에 노출" readonly></div>
+        <div class="field" style="margin:0"><span>일반 그리드</span><input value="공개 ON + 고정 OFF → '스페셜' 필터에 노출" readonly></div>
       </div>
     </div>
-    <div id="b2bRows"></div>
+    <div id="specialRows"></div>
   </section>
 
   <!-- ══════════ 통계 ══════════ -->
   <section class="panel" id="panel-stats" role="tabpanel" hidden>
+    <p class="role-note viewer">파트너 뷰어 권한입니다. 담당 링크(<code>?ref=</code>)로 들어온 성과를 모니터링하세요.</p>
     <div class="panel-head">
       <div>
         <h1>실시간 통계</h1>
@@ -417,6 +606,85 @@
     </div>
   </section>
 
+  <!-- ══════════ 배너 · 팝업 ══════════ -->
+  <section class="panel" id="panel-promo" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h1>배너 · 팝업 관리</h1>
+        <p>프로모션용 슬롯입니다. <b>기본값은 모두 OFF</b>라서 지금은 프론트에 아무것도 뜨지 않습니다. 켜면 프론트에 즉시 반영됩니다.</p>
+      </div>
+      <div class="acts"><button class="btn small" id="promoOpenFront" type="button">프론트 열기 ↗</button></div>
+    </div>
+
+    <p class="role-note editor">운영 관리자 권한입니다. 배너·팝업 문구와 노출을 관리할 수 있습니다.</p>
+
+    <div class="card-block">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <h2 style="margin:0">① 상단 띠배너</h2>
+        <span class="acc-state" id="ribbonState">OFF</span>
+        <button type="button" class="tgl" id="ribbonToggle" aria-pressed="false">노출 OFF</button>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>문구</span><input id="promoRibbonText" type="text" maxlength="60" placeholder="예: 이번 주 새 플레이 3종이 열렸어요"></label>
+        <label class="field"><span>링크 (선택)</span><input id="promoRibbonLink" type="text" maxlength="200" placeholder="https://... 또는 #services"></label>
+        <label class="field"><span>배경색</span><input id="promoRibbonBg" type="color" value="#17161B"></label>
+        <label class="field"><span>글자색</span><input id="promoRibbonColor" type="color" value="#FFF7EC"></label>
+      </div>
+      <p class="hint">미리보기</p>
+      <div class="promo-preview" id="ribbonPreview">띠배너 문구를 입력하면 여기에 보입니다.</div>
+    </div>
+
+    <div class="card-block">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <h2 style="margin:0">② 이벤트 팝업</h2>
+        <span class="acc-state" id="popupState">OFF</span>
+        <button type="button" class="tgl" id="popupToggle" aria-pressed="false">노출 OFF</button>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>제목</span><input id="promoPopTitle" type="text" maxlength="40" placeholder="예: 반반 오픈 기념 이벤트"></label>
+        <label class="field"><span>이미지 URL (선택)</span><input id="promoPopImage" type="text" maxlength="300" placeholder="https://.../event.jpg"></label>
+      </div>
+      <label class="field"><span>내용</span><textarea id="promoPopBody" rows="3" maxlength="200" placeholder="팝업에 보일 안내 문구"></textarea></label>
+      <div class="grid2">
+        <label class="field"><span>링크 (선택)</span><input id="promoPopLink" type="text" maxlength="200" placeholder="https://..."></label>
+        <label class="field"><span>링크 열기</span>
+          <select id="promoPopTarget"><option value="_self">같은 창</option><option value="_blank">새 탭</option></select>
+        </label>
+        <label class="field"><span>시작일 (선택)</span><input id="promoPopFrom" type="date"></label>
+        <label class="field"><span>종료일 (선택)</span><input id="promoPopTo" type="date"></label>
+      </div>
+      <p class="hint">기간을 비워 두면 노출을 켠 동안 계속 보입니다. 한 번 닫으면 그 세션에서는 다시 뜨지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 관리자 계정 ══════════ -->
+  <section class="panel" id="panel-admins" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h1>관리자 계정</h1>
+        <p>권한 등급과 상태를 관리합니다. <b>슈퍼 관리자</b>만 초대·정지·삭제할 수 있고, 변경은 이 브라우저(localStorage)에 저장됩니다.</p>
+      </div>
+      <div class="acts">
+        <button class="btn small dark" id="accAddBtn" type="button">+ 관리자 권한 부여/초대</button>
+      </div>
+    </div>
+    <div class="card-block" style="padding:18px 18px 8px">
+      <table class="acc-table">
+        <thead><tr><th>이름</th><th>이메일</th><th>권한</th><th>상태</th><th style="text-align:right">관리</th></tr></thead>
+        <tbody id="accBody"></tbody>
+      </table>
+    </div>
+    <div class="card-block" style="background:#FCFAF5">
+      <h2>권한 등급</h2>
+      <div class="grid2" style="margin-top:10px">
+        <div class="field" style="margin:0"><span>슈퍼 관리자 · super_admin</span><input value="전체 관리 · 관리자 계정 발급/회수" readonly></div>
+        <div class="field" style="margin:0"><span>운영 관리자 · editor</span><input value="플레이·순서·통계 (계정 관리 제외)" readonly></div>
+        <div class="field" style="margin:0"><span>파트너 뷰어 · viewer</span><input value="담당 링크(?ref=) 성과 모니터링만" readonly></div>
+        <div class="field" style="margin:0"><span>실서버 적용</span><input value="Cloudflare Access / Supabase Auth role" readonly></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════ 설정 ══════════ -->
   <section class="panel" id="panel-settings" role="tabpanel" hidden>
     <div class="panel-head">
@@ -446,6 +714,72 @@
 </main>
 
 <div class="save-state" id="saveState"><span class="d"></span><span id="saveMsg">저장됨 · 프론트에 반영</span></div>
+</div><!-- /#admRoot -->
+
+<!-- ══════════ 관리자 초대 모달 ══════════ -->
+<div class="modal-back" id="accModal" hidden role="dialog" aria-modal="true" aria-labelledby="accModalTitle">
+  <form class="modal-card" id="accForm" novalidate>
+    <h2 id="accModalTitle">관리자 권한 부여 / 초대</h2>
+    <p class="desc">이름과 이메일, 권한 등급을 입력하면 목록에 바로 추가되고 초대 메일 발송 대기 상태가 됩니다.</p>
+    <label class="field"><span>이름</span><input name="name" type="text" maxlength="30" placeholder="예: 홍길동" required></label>
+    <label class="field"><span>이메일</span><input name="email" type="email" maxlength="80" placeholder="name@banban.co.kr" required></label>
+    <label class="field"><span>권한 등급</span>
+      <select name="role">
+        <option value="super_admin">슈퍼 관리자 — 전체 관리</option>
+        <option value="editor" selected>운영 관리자 — 플레이·순서·통계</option>
+        <option value="viewer">파트너 뷰어 — 통계 열람</option>
+      </select>
+    </label>
+    <p class="hint" id="accErr" style="color:#C0403A;min-height:18px"></p>
+    <div class="foot">
+      <button class="btn" type="button" id="accCancel">취소</button>
+      <button class="btn dark" type="submit">초대 보내기</button>
+    </div>
+  </form>
+</div>
+
+<!-- ══════════ 새 플레이 등록 모달 ══════════ -->
+<div class="modal-back" id="playModal" hidden role="dialog" aria-modal="true" aria-labelledby="playModalTitle">
+  <form class="modal-card" id="playForm" novalidate>
+    <h2 id="playModalTitle">새 플레이 등록</h2>
+    <p class="desc">카드에 보일 정보와 <b>실제로 열릴 실행 주소</b>를 입력하세요. 등록 후 <b>공개</b>를 켜면 프론트에 나타납니다.</p>
+    <label class="field"><span>제목 *</span><input name="title" type="text" maxlength="40" placeholder="예: 숨은 그림 찾기" required></label>
+    <div class="grid2">
+      <label class="field"><span>슬러그(경로) *</span><input name="slug" type="text" maxlength="40" pattern="[a-z0-9\-]+" placeholder="hidden-picture" required></label>
+      <label class="field"><span>한 줄 부제 (선택)</span><input name="sub" type="text" maxlength="24" placeholder="예: 3분 관찰력 게임"></label>
+    </div>
+    <label class="field"><span>설명</span><input name="desc" type="text" maxlength="120" placeholder="카드에 보일 한 줄 소개"></label>
+    <div class="grid2">
+      <label class="field"><span>카테고리</span>
+        <select name="cat">
+          <option value="game">게임</option>
+          <option value="letter">편지·치유</option>
+          <option value="life">생활·유틸</option>
+          <option value="special">스페셜 컬렉션</option>
+        </select>
+      </label>
+      <label class="field"><span>카드 색상</span>
+        <span class="color-row">
+          <button type="button" class="sw-c" data-tint="peach" style="background:#FDF3E7" aria-label="피치"></button>
+          <button type="button" class="sw-c" data-tint="mint" style="background:#EFF7F2" aria-label="민트"></button>
+          <button type="button" class="sw-c" data-tint="sky" style="background:#F1F5FB" aria-label="스카이"></button>
+          <button type="button" class="sw-c" data-tint="lilac" style="background:#EFEDF7" aria-label="라일락"></button>
+          <button type="button" class="sw-c" data-tint="rose" style="background:#FDEFF2" aria-label="로즈"></button>
+          <button type="button" class="sw-c" data-tint="butter" style="background:#FBF3E0" aria-label="버터"></button>
+        </span>
+      </label>
+    </div>
+    <label class="field"><span>실행 주소(URL) *</span>
+      <input name="url" type="text" maxlength="200" placeholder="apps/my-game/ 또는 https://example.com/game/" required>
+    </label>
+    <p class="hint">같은 사이트 안의 플레이면 <code>apps/폴더명/</code>, 외부에 있으면 <code>https://…</code> 전체 주소를 넣으세요. 이 주소가 카드 클릭 시 그대로 열립니다.</p>
+    <p class="hint" id="pmErr" style="color:#C0403A;min-height:18px"></p>
+    <div class="foot">
+      <button class="btn" type="button" id="pmCancel">취소</button>
+      <button class="btn dark" type="submit">등록하기</button>
+    </div>
+  </form>
+</div>
 
 <script src="assets/banban-data.js"></script>
 <script>
@@ -454,7 +788,7 @@
   var STORE_KEY = 'banban_v2_store';
   var STATS_KEY = 'banban_v2_stats';
   var CH_NAME = 'banban_v2_sync';
-  var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', b2b: 'B2B 쇼케이스' };
+  var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', special: '스페셜 컬렉션' };
   var LIC = { proposal: '제안 시안', contracted: '계약 진행', licensed: '라이선스 완료', expired: '라이선스 만료' };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -464,6 +798,112 @@
     });
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  /* ══════════ 관리자 인증 · 권한(RBAC) ══════════
+     프로토타입: 비밀번호 → 역할 매칭 + sessionStorage 보관.
+     실서버에서는 아래 ROLES를 서버가 내려주는 role 클레임으로 대체한다. (DEV_HANDOFF.md 3장) */
+  var AUTH_KEY = 'banban_admin_session';
+  var ROLES = {
+    super_admin: { label: '슈퍼 관리자', pw: 'ncl2026', tabs: ['plays', 'pkg', 'special', 'stats', 'promo', 'admins', 'settings'] },
+    editor: { label: '운영 관리자', pw: 'editor2026', tabs: ['plays', 'pkg', 'special', 'stats', 'promo', 'admins'] },
+    viewer: { label: '파트너 뷰어', pw: 'partner2026', tabs: ['stats'] }
+  };
+  var ROLE = null;
+  var gate = $('#gate'), gateForm = $('#gateForm'), gatePw = $('#gatePw'),
+    gateErr = $('#gateErr'), gateCard = $('.gate-card'), gateToast = $('#gateToast'), gTimer = null;
+
+  function warn(msg) {
+    if (!gateToast) return;
+    gateToast.textContent = msg;
+    gateToast.classList.add('on');
+    clearTimeout(gTimer);
+    gTimer = setTimeout(function () { gateToast.classList.remove('on'); }, 2800);
+  }
+  function roleFromPw(pw) {
+    for (var k in ROLES) if (ROLES[k].pw === pw) return k;
+    return null;
+  }
+  function readSession() {
+    try {
+      var o = JSON.parse(sessionStorage.getItem(AUTH_KEY) || 'null');
+      return o && ROLES[o.role] ? o.role : null;
+    } catch (e) { return null; }
+  }
+  function writeSession(role) {
+    try { sessionStorage.setItem(AUTH_KEY, JSON.stringify({ role: role, at: Date.now() })); } catch (e) {}
+  }
+  function clearSession() { try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {} }
+
+  function applyRole(role) {
+    ROLE = role;
+    document.documentElement.setAttribute('data-role', role);
+    $('#roleChip').className = 'role-chip ' + role;
+    $('#roleChipText').textContent = ROLES[role].label;
+    $('#roleSwitch').value = role;
+    $$('.tab').forEach(function (t) {
+      var k = t.dataset.tab;
+      var locked = (k === 'admins' && role !== 'super_admin');
+      t.classList.toggle('locked', locked);
+      t.hidden = !locked && ROLES[role].tabs.indexOf(k) < 0;
+    });
+    renderPlays(); renderSpecial(); renderAdmins(); paintPromo();
+    var cur = document.querySelector('.tab[aria-selected="true"]');
+    var curKey = cur && cur.dataset.tab;
+    if (!curKey || ROLES[role].tabs.indexOf(curKey) < 0) showTab(ROLES[role].tabs[0]);
+    flashSave(ROLES[role].label + ' 화면');
+  }
+
+  function unlock(role) {
+    gate.hidden = true;
+    $('#admRoot').hidden = false;
+    applyRole(role);
+  }
+  function lock() {
+    clearSession();
+    ROLE = null;
+    document.documentElement.removeAttribute('data-role');
+    $('#admRoot').hidden = true;
+    gate.hidden = false;
+    gatePw.value = '';
+    gateErr.textContent = '';
+    try { gatePw.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  gateForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var role = roleFromPw(String(gatePw.value || '').trim());
+    if (!role) {
+      gateErr.textContent = '비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
+      gateCard.classList.remove('shake');
+      void gateCard.offsetWidth;               /* 같은 애니메이션을 다시 재생하려면 리플로우 강제 */
+      gateCard.classList.add('shake');
+      warn('로그인 실패 · 사내 비밀번호를 확인하세요');
+      gatePw.value = '';
+      gatePw.focus();
+      return;
+    }
+    gateErr.textContent = '';
+    writeSession(role);
+    unlock(role);
+  });
+  $('#logoutBtn').addEventListener('click', lock);
+  $('#roleSwitch').addEventListener('change', function () {
+    if (ROLE !== 'super_admin') { this.value = ROLE || 'super_admin'; flashSave('역할 전환은 슈퍼 관리자만 가능합니다'); return; }
+    var r = this.value;
+    writeSession(r);
+    gate.hidden = true;
+    $('#admRoot').hidden = false;
+    applyRole(r);
+  });
+
+  /* 잠긴 탭은 눌러도 열리지 않게 안내 (캡처 단계에서 먼저 막는다) */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.tab.locked');
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    flashSave('관리자 계정 관리는 슈퍼 관리자만 가능합니다');
+  }, true);
 
   /* ── 저장소 ── */
   function defaults() {
@@ -528,7 +968,7 @@
   function counts() {
     var pub = STORE.plays.filter(function (p) { return p.published; }).length;
     $('#cntPlays').textContent = STORE.plays.length;
-    $('#cntB2b').textContent = STORE.plays.filter(function (p) { return p.cat === 'b2b'; }).length;
+    $('#cntSpecial').textContent = STORE.plays.filter(function (p) { return p.cat === 'special'; }).length;
   }
 
   /* ── 썸네일 ── */
@@ -542,32 +982,43 @@
   /* ── 플레이 행 ── */
   var PFILTER = 'all', PSEARCH = '';
   function rowHTML(p) {
-    var b2b = p.cat === 'b2b';
+    var isSp = p.cat === 'special';
+    var canEdit = ROLE !== 'viewer';
+    var ro = canEdit ? '' : ' readonly';
     var extra = '';
-    if (b2b) {
+    if (isSp) {
       var l = p.license || {};
       extra = '<div class="row-extra">' +
         '<label>라이선스</label>' +
-        '<select data-f="license.status">' +
+        '<select data-f="license.status"' + (canEdit ? '' : ' disabled') + '>' +
           ['proposal', 'contracted', 'licensed', 'expired'].map(function (k) {
             return '<option value="' + k + '"' + (l.status === k ? ' selected' : '') + '>' + LIC[k] + '</option>';
           }).join('') +
         '</select>' +
         '<label>만료일</label>' +
-        '<input type="date" data-f="license.expires" value="' + esc(l.expires || '') + '">' +
+        '<input type="date" data-f="license.expires" value="' + esc(l.expires || '') + '"' + (canEdit ? '' : ' disabled') + '>' +
         '<label>파트너</label>' +
-        '<input type="text" data-f="license.partner" value="' + esc(l.partner || '') + '" placeholder="예: 인피니스" style="width:130px">' +
+        '<input type="text" data-f="license.partner" value="' + esc(l.partner || '') + '" placeholder="예: 인피니스" style="width:130px"' + (canEdit ? '' : ' disabled') + '>' +
         '<span class="lic ' + esc(l.status || '') + '">' + esc(LIC[l.status] || '제안') + '</span>' +
       '</div>';
     }
-    return '<div class="prow' + (p.published ? '' : ' off') + (b2b ? ' b2b' : '') + '" data-slug="' + esc(p.slug) + '">' +
+    return '<div class="prow' + (p.published ? '' : ' off') + (isSp ? ' special' : '') + '" data-slug="' + esc(p.slug) + '">' +
+      '<div class="ord">' +
+        '<button type="button" data-move="up" aria-label="' + esc(p.title) + ' 위로 이동" title="위로">▲</button>' +
+        '<input type="number" min="1" max="999" data-f="order" value="' + (p.order || 99) + '" aria-label="' + esc(p.title) + ' 노출 순서">' +
+        '<button type="button" data-move="down" aria-label="' + esc(p.title) + ' 아래로 이동" title="아래로">▼</button>' +
+      '</div>' +
       '<div class="thumb">' + thumbHTML(p) + '</div>' +
       '<div class="main">' +
-        '<div class="ttl"><input data-f="title" value="' + esc(p.title) + '" aria-label="제목"><span class="slug">' + esc(p.slug) + '</span></div>' +
-        '<textarea data-f="desc" aria-label="설명" rows="2">' + esc(p.desc) + '</textarea>' +
+        '<div class="ttl"><input data-f="title" value="' + esc(p.title) + '" aria-label="제목"' + ro + '><span class="slug">' + esc(p.slug) + '</span>' +
+          (canEdit ? '<button type="button" class="del-btn" data-delplay="' + esc(p.slug) + '" title="이 플레이 삭제">삭제</button>' : '') + '</div>' +
+        '<textarea data-f="desc" aria-label="설명" rows="2"' + ro + '>' + esc(p.desc) + '</textarea>' +
+        '<div class="url-row"><span class="u-k">실행 주소</span>' +
+          '<input data-f="url" value="' + esc(p.url || '') + '" aria-label="실행 주소" placeholder="apps/my-game/ 또는 https://..."' + (canEdit ? '' : ' readonly') + '>' +
+        '</div>' +
       '</div>' +
-      '<div class="cat"><select data-f="cat"' + (b2b ? ' disabled' : '') + '>' +
-        ['game', 'letter', 'life', 'b2b'].map(function (k) {
+      '<div class="cat"><select data-f="cat"' + (isSp || !canEdit ? ' disabled' : '') + '>' +
+        ['game', 'letter', 'life', 'special'].map(function (k) {
           return '<option value="' + k + '"' + (p.cat === k ? ' selected' : '') + '>' + CAT[k] + '</option>';
         }).join('') + '</select></div>' +
       '<div class="switch pub"><button type="button" data-toggle="published" aria-pressed="' + !!p.published + '" aria-label="공개"></button>공개</div>' +
@@ -609,6 +1060,7 @@
     if (!row) return;
     var p = findPlay(row.dataset.slug);
     if (!p) return;
+    if (f === 'order') { applyOrder(row.dataset.slug, e.target.value); return; }
     setDeep(p, f, e.target.value);
     if (f === 'cat') renderPlays();
     saveSoon();
@@ -621,12 +1073,17 @@
     var p = findPlay(row.dataset.slug);
     if (!p) return;
     var key = t.getAttribute('data-toggle');
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
+    if (key === 'pinned' && p.cat === 'special' && ROLE !== 'super_admin') {
+      flashSave('스페셜 상단 고정은 슈퍼 관리자만 켤 수 있습니다');
+      return;
+    }
     p[key] = !p[key];
     t.setAttribute('aria-pressed', String(p[key]));
     row.classList.toggle('off', !p.published);
     saveStore(STORE);
     flashSave(key === 'pinned' ? (p.pinned ? '상단 고정 ON' : '상단 고정 OFF') : (p.published ? '공개 ON' : '비공개로 전환'));
-    if (p.cat === 'b2b') renderB2B();
+    if (p.cat === 'special') renderSpecial();
   });
   function setDeep(o, path, v) {
     var parts = path.split('.'), k = parts[0];
@@ -638,6 +1095,46 @@
     for (var i = 0; i < STORE.plays.length; i++) if (STORE.plays[i].slug === slug) return STORE.plays[i];
     return null;
   }
+
+  /* ── 노출 순서 조정 ── */
+  function orderedAll() {
+    return STORE.plays.slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+  }
+  function renumber(list) { list.forEach(function (p, i) { p.order = i + 1; }); }
+  function movePlay(slug, dir) {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 순서를 바꿀 수 없습니다'); return; }
+    var list = orderedAll(), i = -1;
+    for (var k = 0; k < list.length; k++) if (list[k].slug === slug) i = k;
+    if (i < 0) return;
+    var j = dir === 'up' ? i - 1 : i + 1;
+    if (j < 0 || j >= list.length) { flashSave('이미 맨 ' + (dir === 'up' ? '위' : '아래') + '입니다'); return; }
+    var t = list[i]; list[i] = list[j]; list[j] = t;
+    renumber(list);
+    saveStore(STORE);
+    renderPlays(); renderSpecial();
+    flashSave('노출 순서 ' + (j + 1) + '번으로 이동 · 프론트에 반영');
+  }
+  function applyOrder(slug, val) {
+    if (ROLE === 'viewer') return;
+    var n = parseInt(val, 10);
+    if (isNaN(n)) { renderPlays(); return; }
+    var list = orderedAll().filter(function (p) { return p.slug !== slug; });
+    n = Math.max(1, Math.min(list.length + 1, n));
+    var me = findPlay(slug);
+    list.splice(n - 1, 0, me);
+    renumber(list);
+    saveStore(STORE);
+    renderPlays(); renderSpecial();
+    flashSave('노출 순서 ' + n + '번으로 이동 · 프론트에 반영');
+  }
+  document.addEventListener('click', function (e) {
+    var mv = e.target.closest && e.target.closest('[data-move]');
+    if (!mv) return;
+    var row = mv.closest('.prow');
+    if (!row) return;
+    e.preventDefault();
+    movePlay(row.dataset.slug, mv.getAttribute('data-move'));
+  });
   $$('.chip[data-pfilter]').forEach(function (c) {
     c.addEventListener('click', function () {
       PFILTER = c.dataset.pfilter;
@@ -647,27 +1144,92 @@
   });
   $('#playSearch').addEventListener('input', function (e) { PSEARCH = e.target.value.trim(); renderPlays(); });
 
-  /* ── B2B 탭 ── */
-  function renderB2B() {
-    var list = STORE.plays.filter(function (p) { return p.cat === 'b2b'; });
-    $('#b2bRows').innerHTML = list.map(rowHTML).join('') ||
-      '<p class="empty-note">B2B 모델이 없습니다. 플레이 관리에서 카테고리를 B2B로 바꾸거나 새로 등록하세요.</p>';
-    $('#cntB2b').textContent = list.length;
+  /* ── 스페셜 컬렉션 탭 ── */
+  function renderSpecial() {
+    var list = STORE.plays.filter(function (p) { return p.cat === 'special'; })
+      .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    $('#specialRows').innerHTML = list.map(rowHTML).join('') ||
+      '<p class="empty-note">스페셜 모델이 없습니다. 플레이 관리에서 카테고리를 스페셜로 바꾸거나 새로 등록하세요.</p>';
+    $('#cntSpecial').textContent = list.length;
   }
 
-  /* ── 새 플레이(빈 행) ── */
-  $('#addPlayBtn').addEventListener('click', function () {
-    var slug = 'new-play-' + Date.now().toString(36).slice(-4);
-    STORE.plays.push({
-      slug: slug, title: '새 플레이', sub: '', cat: 'game',
-      desc: '설명을 입력하세요.', tags: [['새 플레이', 't-mint']], cap: '새 플레이',
-      url: '', tint: '#FDF3E7', accent: '#CF6544', cta1: '#FF8A5C', cta2: '#F0526B',
-      art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#FFF6E4,#FCE8DF);font:900 26px/1 sans-serif;color:#CF6544">NEW</span>',
-      published: false, pinned: false, order: 50
+  /* ══════════ 새 플레이 등록 모달 ══════════ */
+  var TINTS = [
+    { id: 'peach', tint: '#FDF3E7', accent: '#CF6544', cta1: '#FF8A5C', cta2: '#F0526B' },
+    { id: 'mint', tint: '#EFF7F2', accent: '#2E8F6E', cta1: '#54B98F', cta2: '#1F7E60' },
+    { id: 'sky', tint: '#F1F5FB', accent: '#4A73A8', cta1: '#6C9BD4', cta2: '#3D6394' },
+    { id: 'lilac', tint: '#EFEDF7', accent: '#6F61B5', cta1: '#8E7BEF', cta2: '#5B49BE' },
+    { id: 'rose', tint: '#FDEFF2', accent: '#C25E7E', cta1: '#E88AA6', cta2: '#B94A6B' },
+    { id: 'butter', tint: '#FBF3E0', accent: '#A87C2E', cta1: '#D9B364', cta2: '#96701F' }
+  ];
+  var NEWTINT = TINTS[0];
+  var playModal = $('#playModal'), playForm = $('#playForm');
+  function paintSwatches() {
+    $$('.sw-c').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.tint === NEWTINT.id));
     });
-    saveStore(STORE); renderPlays();
-    var row = $('.prow[data-slug="' + slug + '"]');
-    if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.querySelector('input[data-f="title"]').focus(); }
+  }
+  function openPlayModal() {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 플레이를 등록할 수 없습니다'); return; }
+    playForm.reset();
+    $('#pmErr').textContent = '';
+    playForm.elements.slug.value = 'play-' + Date.now().toString(36).slice(-5);
+    NEWTINT = TINTS[0]; paintSwatches();
+    playModal.hidden = false;
+    try { playForm.elements.title.focus(); } catch (e) {}
+  }
+  function closePlayModal() { playModal.hidden = true; }
+  $('#addPlayBtn').addEventListener('click', openPlayModal);
+  $('#pmCancel').addEventListener('click', closePlayModal);
+  playModal.addEventListener('click', function (e) { if (e.target === playModal) closePlayModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !playModal.hidden) closePlayModal(); });
+  $$('.sw-c').forEach(function (b) {
+    b.addEventListener('click', function () {
+      NEWTINT = TINTS.filter(function (t) { return t.id === b.dataset.tint; })[0] || TINTS[0];
+      paintSwatches();
+    });
+  });
+  playForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = playForm.elements;
+    var title = f.title.value.trim(), slug = f.slug.value.trim(), url = f.url.value.trim();
+    var err = $('#pmErr');
+    if (title.length < 1) { err.textContent = '제목을 입력하세요.'; f.title.focus(); return; }
+    if (!/^[a-z0-9\-]+$/.test(slug)) { err.textContent = '슬러그는 영문 소문자·숫자·하이픈만 됩니다.'; f.slug.focus(); return; }
+    if (findPlay(slug)) { err.textContent = '이미 같은 슬러그가 있습니다: ' + slug; f.slug.focus(); return; }
+    if (!url) { err.textContent = '실행 주소를 입력해야 카드가 실제로 열립니다. 예) apps/my-game/'; f.url.focus(); return; }
+    if (!/^(https?:\/\/|\/|\.\/|[a-zA-Z0-9])/.test(url)) { err.textContent = '주소 형식을 확인하세요.'; f.url.focus(); return; }
+    var maxOrder = STORE.plays.reduce(function (m, p) { return Math.max(m, p.order || 0); }, 0);
+    STORE.plays.push({
+      slug: slug, title: title, sub: f.sub.value.trim(), cat: f.cat.value,
+      desc: f.desc.value.trim() || '새로 등록된 플레이입니다.',
+      tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']],
+      cap: title, url: url,
+      tint: NEWTINT.tint, accent: NEWTINT.accent, cta1: NEWTINT.cta1, cta2: NEWTINT.cta2,
+      art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,' + NEWTINT.tint + ',' + NEWTINT.accent + '22);font:900 30px/1 sans-serif;color:' + NEWTINT.accent + '">NEW</span>',
+      published: false, pinned: false, order: maxOrder + 1
+    });
+    saveStore(STORE);
+    renderPlays(); renderSpecial();
+    closePlayModal();
+    flashSave('플레이 등록 완료 · 공개로 바꾸면 프론트에 나타납니다');
+    var row = $('#playRows .prow[data-slug="' + slug + '"]');
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* 행 삭제 */
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest && e.target.closest('[data-delplay]');
+    if (!d) return;
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 삭제할 수 없습니다'); return; }
+    var slug = d.getAttribute('data-delplay');
+    var p = findPlay(slug);
+    if (!p) return;
+    if (!confirm('"' + p.title + '" 플레이를 목록에서 삭제할까요? 되돌릴 수 없습니다.')) return;
+    STORE.plays = STORE.plays.filter(function (x) { return x.slug !== slug; });
+    saveStore(STORE);
+    renderPlays(); renderSpecial();
+    flashSave('플레이 삭제됨');
   });
   $('#openFront').addEventListener('click', function () { window.open('index.html', '_blank', 'noopener'); });
 
@@ -917,13 +1479,13 @@
     STORE.plays.push({
       slug: slug, title: f.title.value.trim(), sub: LAST_PKG.sub || '', cat: f.cat.value,
       desc: f.desc.value.trim(), tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']],
-      cap: '새로 등록된 플레이', url: '', pkg: slug,
+      cap: '새로 등록된 플레이', url: 'apps/' + slug + '/', pkg: slug,
       tint: '#FBF1E2', accent: '#B0813A', cta1: '#D9B36A', cta2: '#8F6A1B',
       art: art, thumb: LAST_PKG.thumb, published: f.published.value === '1', pinned: false,
       order: 40 + (STORE.plays.length % 20)
     });
     saveStore(STORE);
-    renderPlays(); renderB2B(); renderPkgs();
+    renderPlays(); renderSpecial(); renderPkgs();
     flashSave('패키지 등록 완료 · 프론트에 반영');
     $('#registerBox').hidden = true;
     LAST_PKG = null;
@@ -946,7 +1508,7 @@
       art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#EFF8F2,#DFF1E8);font:900 26px/1 sans-serif;color:#2E8F6E">NEW</span>',
       published: true, pinned: false, order: 40 + (STORE.plays.length % 20)
     });
-    saveStore(STORE); renderPlays(); renderB2B();
+    saveStore(STORE); renderPlays(); renderSpecial();
     flashSave('수동 등록 완료');
     f.reset();
   });
@@ -968,8 +1530,185 @@
     if (!confirm('이 패키지 플레이를 삭제할까요? 되돌릴 수 없습니다.')) return;
     STORE.plays = STORE.plays.filter(function (p) { return p.slug !== slug; });
     await idbDel(slug);
-    saveStore(STORE); renderPlays(); renderB2B(); renderPkgs();
+    saveStore(STORE); renderPlays(); renderSpecial(); renderPkgs();
     flashSave('삭제됨');
+  });
+
+
+  /* ══════════ 배너 · 팝업 슬롯 ══════════ */
+  var PDEF = (window.BANBAN_DEFAULTS && window.BANBAN_DEFAULTS.promo) || {
+    ribbon: { on: false, text: '', link: '', bg: '#17161B', color: '#FFF7EC', target: '_self' },
+    popup: { on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '' }
+  };
+  function promo() {
+    if (!STORE.promo) STORE.promo = clone(PDEF);
+    if (!STORE.promo.ribbon) STORE.promo.ribbon = clone(PDEF.ribbon);
+    if (!STORE.promo.popup) STORE.promo.popup = clone(PDEF.popup);
+    return STORE.promo;
+  }
+  function paintPromo() {
+    var pr = promo(), r = pr.ribbon, o = pr.popup;
+    $('#promoRibbonText').value = r.text || '';
+    $('#promoRibbonLink').value = r.link || '';
+    $('#promoRibbonBg').value = r.bg || '#17161B';
+    $('#promoRibbonColor').value = r.color || '#FFF7EC';
+    $('#ribbonToggle').setAttribute('aria-pressed', String(!!r.on));
+    $('#ribbonToggle').textContent = r.on ? '노출 ON' : '노출 OFF';
+    $('#ribbonState').textContent = r.on ? 'ON' : 'OFF';
+    $('#ribbonState').style.color = r.on ? '#2C7A58' : '#8E9099';
+    var prev = $('#ribbonPreview');
+    prev.style.background = r.bg || '#17161B';
+    prev.style.color = r.color || '#FFF7EC';
+    prev.style.borderStyle = 'solid';
+    prev.textContent = r.text || '띠배너 문구를 입력하면 여기에 보입니다.';
+
+    $('#promoPopTitle').value = o.title || '';
+    $('#promoPopBody').value = o.body || '';
+    $('#promoPopImage').value = o.image || '';
+    $('#promoPopLink').value = o.link || '';
+    $('#promoPopTarget').value = o.target || '_self';
+    $('#promoPopFrom').value = o.from || '';
+    $('#promoPopTo').value = o.to || '';
+    $('#popupToggle').setAttribute('aria-pressed', String(!!o.on));
+    $('#popupToggle').textContent = o.on ? '노출 ON' : '노출 OFF';
+    $('#popupState').textContent = o.on ? 'ON' : 'OFF';
+    $('#popupState').style.color = o.on ? '#2C7A58' : '#8E9099';
+  }
+  var PROMO_BIND = [
+    ['#promoRibbonText', 'ribbon', 'text'], ['#promoRibbonLink', 'ribbon', 'link'],
+    ['#promoRibbonBg', 'ribbon', 'bg'], ['#promoRibbonColor', 'ribbon', 'color'],
+    ['#promoPopTitle', 'popup', 'title'], ['#promoPopBody', 'popup', 'body'],
+    ['#promoPopImage', 'popup', 'image'], ['#promoPopLink', 'popup', 'link'],
+    ['#promoPopTarget', 'popup', 'target'], ['#promoPopFrom', 'popup', 'from'], ['#promoPopTo', 'popup', 'to']
+  ];
+  PROMO_BIND.forEach(function (b) {
+    var el = $(b[0]);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      if (ROLE === 'viewer') return;
+      promo()[b[1]][b[2]] = el.value;
+      if (b[0] === '#promoRibbonText' || b[0] === '#promoRibbonBg' || b[0] === '#promoRibbonColor') paintPromo();
+      saveSoon();
+    });
+    el.addEventListener('change', function () {
+      if (ROLE === 'viewer') return;
+      promo()[b[1]][b[2]] = el.value;
+      paintPromo();
+      saveSoon();
+    });
+  });
+  function promoGuard() {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); paintPromo(); return false; }
+    return true;
+  }
+  $('#ribbonToggle').addEventListener('click', function () {
+    if (!promoGuard()) return;
+    var r = promo().ribbon;
+    if (!r.on && !String(r.text || '').trim()) { flashSave('띠배너 문구를 먼저 입력하세요'); $('#promoRibbonText').focus(); return; }
+    r.on = !r.on;
+    saveStore(STORE); paintPromo();
+    flashSave(r.on ? '상단 띠배너 노출 ON · 프론트에 반영' : '상단 띠배너 OFF');
+  });
+  $('#popupToggle').addEventListener('click', function () {
+    if (!promoGuard()) return;
+    var o = promo().popup;
+    if (!o.on && !String(o.title || '').trim()) { flashSave('팝업 제목을 먼저 입력하세요'); $('#promoPopTitle').focus(); return; }
+    o.on = !o.on;
+    saveStore(STORE); paintPromo();
+    flashSave(o.on ? '이벤트 팝업 노출 ON · 프론트에 반영' : '이벤트 팝업 OFF');
+  });
+  $('#promoOpenFront').addEventListener('click', function () { window.open('index.html', '_blank', 'noopener'); });
+
+  /* ══════════ 관리자 계정 관리 ══════════ */
+  var ADMINS_KEY = 'banban_v2_admins';
+  function seedAdmins() {
+    return [
+      { name: '반반 운영팀', email: 'ops@banban.co.kr', role: 'super_admin', status: 'active' },
+      { name: '콘텐츠 기획', email: 'editor@banban.co.kr', role: 'editor', status: 'active' },
+      { name: '제휴 파트너', email: 'partner@banban.co.kr', role: 'viewer', status: 'pending' }
+    ];
+  }
+  function loadAdmins() {
+    try {
+      var raw = localStorage.getItem(ADMINS_KEY);
+      if (raw) { var a = JSON.parse(raw); if (Array.isArray(a) && a.length) return a; }
+    } catch (e) {}
+    var seed = seedAdmins();
+    try { localStorage.setItem(ADMINS_KEY, JSON.stringify(seed)); } catch (e) {}
+    return seed;
+  }
+  var ADMINS = loadAdmins();
+  function saveAdmins() { try { localStorage.setItem(ADMINS_KEY, JSON.stringify(ADMINS)); } catch (e) {} }
+
+  function renderAdmins() {
+    var body = $('#accBody');
+    if (!body) return;
+    body.innerHTML = ADMINS.map(function (a, i) {
+      var st = a.status === 'active' ? '활성' : (a.status === 'paused' ? '정지' : '초대 대기');
+      return '<tr data-i="' + i + '">' +
+        '<td><span class="nm">' + esc(a.name) + '</span></td>' +
+        '<td><span class="mail">' + esc(a.email) + '</span></td>' +
+        '<td><span class="acc-role ' + esc(a.role) + '">' + esc(ROLES[a.role] ? ROLES[a.role].label : a.role) + '</span></td>' +
+        '<td><span class="acc-state ' + esc(a.status) + '">' + st + '</span></td>' +
+        '<td><div class="acc-act">' +
+          '<button type="button" data-acc-toggle="' + i + '">' + (a.status === 'paused' ? '해제' : '정지') + '</button>' +
+          '<button type="button" class="danger" data-acc-del="' + i + '">삭제</button>' +
+        '</div></td></tr>';
+    }).join('');
+  }
+
+  var accModal = $('#accModal'), accForm = $('#accForm'), accErr = $('#accErr');
+  function openAccModal() {
+    if (ROLE !== 'super_admin') { flashSave('관리자 초대는 슈퍼 관리자만 가능합니다'); return; }
+    accErr.textContent = '';
+    accForm.reset();
+    accForm.elements.role.value = 'editor';
+    accModal.hidden = false;
+    try { accForm.elements.name.focus(); } catch (e) {}
+  }
+  function closeAccModal() { accModal.hidden = true; }
+  $('#accAddBtn').addEventListener('click', openAccModal);
+  $('#accCancel').addEventListener('click', closeAccModal);
+  accModal.addEventListener('click', function (e) { if (e.target === accModal) closeAccModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !accModal.hidden) closeAccModal(); });
+
+  accForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (ROLE !== 'super_admin') { accErr.textContent = '슈퍼 관리자만 초대할 수 있습니다.'; return; }
+    var name = accForm.elements.name.value.trim(), email = accForm.elements.email.value.trim(), role = accForm.elements.role.value;
+    if (name.length < 2) { accErr.textContent = '이름을 2자 이상 적어 주세요.'; accForm.elements.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { accErr.textContent = '이메일 형식을 확인해 주세요.'; accForm.elements.email.focus(); return; }
+    if (ADMINS.some(function (a) { return a.email.toLowerCase() === email.toLowerCase(); })) {
+      accErr.textContent = '이미 등록된 이메일입니다.'; accForm.elements.email.focus(); return;
+    }
+    ADMINS.push({ name: name, email: email, role: role, status: 'pending' });
+    saveAdmins();
+    renderAdmins();
+    closeAccModal();
+    flashSave(name + ' 님을 ' + ROLES[role].label + '(으)로 초대');
+  });
+
+  document.addEventListener('click', function (e) {
+    var del = e.target.closest && e.target.closest('[data-acc-del]');
+    if (del) {
+      if (ROLE !== 'super_admin') { flashSave('삭제는 슈퍼 관리자만 가능합니다'); return; }
+      var i = parseInt(del.getAttribute('data-acc-del'), 10);
+      var a = ADMINS[i];
+      if (!a) return;
+      if (!confirm(a.name + ' 님의 관리자 권한을 삭제할까요?')) return;
+      ADMINS.splice(i, 1);
+      saveAdmins(); renderAdmins(); flashSave('관리자 권한 삭제');
+      return;
+    }
+    var tg = e.target.closest && e.target.closest('[data-acc-toggle]');
+    if (tg) {
+      if (ROLE !== 'super_admin') { flashSave('상태 변경은 슈퍼 관리자만 가능합니다'); return; }
+      var j = parseInt(tg.getAttribute('data-acc-toggle'), 10);
+      var b = ADMINS[j];
+      if (!b) return;
+      b.status = b.status === 'paused' ? 'active' : 'paused';
+      saveAdmins(); renderAdmins(); flashSave(b.status === 'paused' ? '계정 정지' : '계정 활성화');
+    }
   });
 
   /* ══════════ 통계 ══════════ */
@@ -1074,7 +1813,7 @@
     }
 
     /* 최근 이벤트 */
-    var names = { view: '진입', play_click: '클릭', app_view: '플레이 열림', share: '공유', filter: '필터', b2b_click: 'B2B' };
+    var names = { view: '진입', play_click: '클릭', app_view: '플레이 열림', share: '공유', filter: '필터', special_click: '스페셜' };
     var last = ev.slice(-12).reverse();
     $('#events').innerHTML = last.map(function (e) {
       return '<div class="ev"><span class="ty">' + (names[e.t] || e.t) + '</span><span>' + esc(e.slug || e.path || '') + (e.src ? ' · ' + esc(e.src) : '') + '</span><span class="tm">' + fmtTime(e.ts) + '</span></div>';
@@ -1098,7 +1837,7 @@
       if (e.data.type === 'store') {
         var raw = localStorage.getItem(STORE_KEY);
         if (raw) { try { STORE = JSON.parse(raw); } catch (err) {} }
-        renderPlays(); renderB2B(); renderPkgs();
+        renderPlays(); renderSpecial(); renderPkgs();
         flashSave('다른 탭의 변경을 반영');
       }
     };
@@ -1107,7 +1846,7 @@
     if (e.key === STORE_KEY) {
       var raw = localStorage.getItem(STORE_KEY);
       if (raw) { try { STORE = JSON.parse(raw); } catch (err) {} }
-      renderPlays(); renderB2B(); renderPkgs();
+      renderPlays(); renderSpecial(); renderPkgs();
     }
     if (e.key === STATS_KEY && !$('#panel-stats').hidden) renderStats();
   });
@@ -1127,7 +1866,7 @@
       try {
         var obj = JSON.parse(fr.result);
         if (!obj.plays || !Array.isArray(obj.plays)) throw new Error('plays 배열이 없습니다');
-        STORE = obj; saveStore(STORE); renderPlays(); renderB2B(); renderPkgs();
+        STORE = obj; saveStore(STORE); renderPlays(); renderSpecial(); renderPkgs();
         flashSave('가져오기 완료');
       } catch (err) { alert('가져오기 실패: ' + err.message); }
     };
@@ -1135,7 +1874,7 @@
   });
   $('#resetStore').addEventListener('click', function () {
     if (!confirm('모든 플레이 설정을 기본값으로 되돌릴까요? 등록한 새 플레이는 사라집니다.')) return;
-    STORE = defaults(); saveStore(STORE); renderPlays(); renderB2B(); renderPkgs();
+    STORE = defaults(); saveStore(STORE); renderPlays(); renderSpecial(); renderPkgs();
     flashSave('기본값 복원');
   });
   function meta() {
@@ -1145,10 +1884,20 @@
 
   /* 시작 */
   renderPlays();
-  renderB2B();
+  renderSpecial();
+  renderAdmins();
+  paintPromo();
   renderPkgs();
   meta();
   setInterval(meta, 10000);
+
+  (function boot() {
+    var saved = readSession();
+    if (saved) { unlock(saved); return; }
+    $('#admRoot').hidden = true;
+    gate.hidden = false;
+    try { gatePw.focus({ preventScroll: true }); } catch (e) {}
+  })();
 })();
 </script>
 </body>

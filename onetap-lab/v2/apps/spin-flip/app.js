@@ -438,7 +438,7 @@
     applyDraft();
     var url = shareUrl();
     copyText(url).catch(function () { });
-    if (navigator.share) {
+    if (navigator.share && window.BANBAN && BANBAN.mobile) {   /* PC에서는 OS 공유창 대신 링크 복사 */
       navigator.share({ title: '겉과 속', text: '90도 돌리면 속마음이 나옵니다', url: url })
         .then(function () { toast('링크를 보냈어요'); })
         .catch(function () { toast('링크를 복사했어요'); });
