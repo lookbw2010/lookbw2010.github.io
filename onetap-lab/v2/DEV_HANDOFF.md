@@ -628,12 +628,17 @@ frame-ancestors 'self' https://pumss.co.kr https://*.pumss.co.kr;
 
 ## 16. [기획단 테스트용] Cloudflare + Supabase 무료 연동 5분 가이드
 
-> 전체 단계별 상세 화면 안내 및 복사 양식: [`SETUP_GUIDE.md`](./SETUP_GUIDE.md)
+> 전체 단계별 상세 화면 안내 및 복사 양식: [`SETUP_GUIDE.md`](./SETUP_GUIDE.md) · [`setup.html`](./setup.html)
 
 1. **Supabase 가입 (2분)**: GitHub `@lookbw2010` 로그인 → `banban` 프로젝트 생성 (`Northeast Asia (Seoul)`) → `Project URL` 및 `anon public` 키 확보
 2. **Cloudflare 가입 & Pages 연동 (3분)**: `lookbw2010@gmail.com` 가입 → `Workers & Pages` → `Connect to Git` → `lookbw2010.github.io` 연결 → `Save and Deploy`
 3. **카드 등록 0번**: 두 서비스 모두 무료 티어로 진행, 추가 크레딧 소모 0.
 4. **테스트 URL**: 배포 완료 시 `https://[프로젝트명].pages.dev/onetap-lab/v2/`에서 실시간 DB 및 ZIP 업로드 테스트 진행.
+
+### 16.1 어드민 엔진-데이터 분리 (투트랙 관리) 로드맵
+- **단일 이벤트·미니게임 (도미노·고민블랙홀 등)**: 기존대로 `[+ 새 플레이]`에서 **ZIP 업로드 / 슬러그 지정 URL**로 1회 등록.
+- **수시 업데이트형 플레이 (1분 수어·빅넘버월드 등)**: 엔진(Three.js 3D 손 모델 + MediaPipe 채점기)은 1회만 등록하고, 추가되는 단어·관절 각도 JSON·퀴즈 팩은 어드민 `[콘텐츠 데이터 관리]` 탭 → Supabase DB 테이블 행 추가로 ZIP 재업로드 없이 즉시 반영.
+- **1분 수어 모션 아키텍처**: `idea-gallery/assets/sign-language-flow.mp4` (카메라 없이 3D 감상 → 버튼 탭 시에만 카메라 ON → 21관절 채점 → 94% 인증 카드 공유, 초기 5~10개 대표 동작 후 무제한 확장).
 
 ---
 
