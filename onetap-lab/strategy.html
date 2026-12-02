@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>원탭 랩 전략·로드맵 요약 — 2026.12.02 대표님 회의용</title>
+<style>
+  :root{
+    --ink:#111318; --body:#414A57; --muted:#7C8595; --line:#E7E2D8; --paper:#FFFFFF;
+    --bg:#F6F3EC; --brand:#0E7C5A; --brand-soft:#E9F6F0; --coral:#D8451F; --coral-soft:#FDEDE8;
+    --gold:#A9761A; --gold-soft:#FBF1DC; --violet:#5B45C9; --violet-soft:#EEEAFF;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--body);
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+    font-size:16.5px;line-height:1.68;word-break:keep-all;-webkit-text-size-adjust:100%;
+  }
+  .page{max-width:900px;margin:0 auto;background:var(--paper);padding:44px 48px 56px;border-radius:0}
+  @media (max-width:760px){.page{padding:26px 20px 40px}}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:26px}
+  .brandmark{display:flex;align-items:baseline;gap:9px}
+  .brandmark b{font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+  .brandmark span{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .meta{text-align:right;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .meta b{color:var(--ink);font-weight:800}
+  h1{margin:0 0 10px;font-size:clamp(28px,4vw,40px);line-height:1.22;letter-spacing:-.04em;font-weight:900;color:var(--ink)}
+  .sub{margin:0 0 26px;font-size:17px;color:var(--body)}
+  .sub b{color:var(--ink)}
+
+  .verdict{
+    padding:22px 24px;border-radius:16px;background:var(--ink);color:#fff;margin:0 0 26px;
+  }
+  .verdict .lb{margin:0 0 8px;font-size:12.5px;font-weight:900;letter-spacing:.14em;color:#9FE3C6;text-transform:uppercase}
+  .verdict p{margin:0;font-size:20px;line-height:1.55;font-weight:800;letter-spacing:-.02em;color:#fff}
+  .verdict p em{font-style:normal;color:#FFD37A}
+
+  .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 34px}
+  @media (min-width:680px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#FDFCF9}
+  .kpi b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+  .kpi span{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.45}
+
+  h2{display:flex;align-items:center;gap:10px;margin:38px 0 14px;font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+  h2 .no{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;font-size:14px;font-weight:900;
+  }
+  h3{margin:22px 0 8px;font-size:17px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+  p{margin:0 0 12px}
+  ul{margin:0 0 14px;padding-left:20px}
+  li{margin:0 0 7px;line-height:1.66}
+  li b,p b{color:var(--ink);font-weight:800}
+  .small{font-size:14px;color:var(--muted);line-height:1.6}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 18px}
+  @media (min-width:700px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:#FDFCF9}
+  .card .tag{display:inline-block;margin:0 0 8px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.04em}
+  .card h3{margin:0 0 6px;font-size:16.5px}
+  .card p{margin:0;font-size:14.5px;line-height:1.6;color:var(--body)}
+  .t-brand{background:var(--brand-soft);color:var(--brand)}
+  .t-coral{background:var(--coral-soft);color:var(--coral)}
+  .t-gold{background:var(--gold-soft);color:var(--gold)}
+  .t-violet{background:var(--violet-soft);color:var(--violet)}
+
+  .flow{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 18px}
+  @media (min-width:700px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .fstep{position:relative;border:1px solid #CFE7DC;background:#F7FCF9;border-radius:14px;padding:14px 15px}
+  .fstep .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12.5px;font-weight:900;margin:0 0 8px}
+  .fstep b{display:block;font-size:15px;color:var(--ink);margin:0 0 4px}
+  .fstep span{font-size:13.5px;color:var(--body);line-height:1.5}
+
+  table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14.5px}
+  th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+  th{background:#FAF8F3;font-weight:900;color:var(--ink);font-size:13.5px;letter-spacing:.02em}
+  td b{color:var(--ink)}
+  .c{text-align:center}
+  .good{color:var(--brand);font-weight:900}
+  .bad{color:#9AA1AD}
+  .warn{color:var(--coral);font-weight:800}
+
+  .priority{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 20px}
+  @media (min-width:700px){.priority{grid-template-columns:1fr 1fr}}
+  .pr{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+  .pr.first{border-color:#F2C6B6;background:linear-gradient(180deg,#FFF8F5,#FFFFFF)}
+  .pr .rank{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--coral)}
+  .pr.second .rank{color:var(--brand)}
+  .pr h3{margin:0 0 8px;font-size:18px}
+  .pr ul{margin:0;padding-left:19px}
+  .pr li{font-size:14.5px}
+
+  .road{position:relative;margin:0 0 20px;padding-left:20px;border-left:2px solid #E5E0D5}
+  .road .item{position:relative;margin:0 0 16px}
+  .road .item::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+  .road .when{font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--brand);margin:0 0 3px}
+  .road .what{font-size:15.5px;font-weight:800;color:var(--ink);margin:0 0 3px}
+  .road .how{font-size:14px;color:var(--body);margin:0}
+
+  .decide{border:1px solid #F0D9A8;background:#FFFBF1;border-radius:16px;padding:20px 22px;margin:22px 0 0}
+  .decide h3{margin:0 0 10px;font-size:17px}
+  .decide ol{margin:0;padding-left:20px}
+  .decide li{font-size:15px;margin:0 0 8px}
+  .decide li b{color:var(--ink)}
+
+  .foot{margin:38px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+
+  .tools{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;gap:8px}
+  .tools button,.tools a{
+    min-height:50px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2,#DCD7CC);
+    background:var(--ink);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;box-shadow:0 8px 20px rgba(17,19,24,.22);
+  }
+  .tools a{background:#fff;color:var(--ink)}
+
+  @media print{
+    @page{size:A4;margin:14mm 13mm}
+    body{background:#fff;font-size:10.5pt;line-height:1.55}
+    .page{max-width:none;padding:0;border-radius:0}
+    .tools{display:none}
+    h2{break-after:avoid;margin:16pt 0 6pt;font-size:14pt}
+    h3{break-after:avoid}
+    .kpis,.cards,.priority,.flow{break-inside:avoid}
+    .pr,.card,.fstep,.kpi,.road .item,.decide{break-inside:avoid}
+    table{font-size:9.5pt}
+    .verdict{background:#111318 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="top">
+    <div class="brandmark"><b>ONETAP LAB</b><span>strategy brief</span></div>
+    <div class="meta">
+      <b>대표님 회의용 요약</b><br>
+      2026. 12. 02 (수) · 3분 요약<br>
+      엔씨엘피플스 · 복근
+    </div>
+  </div>
+
+  <h1>원탭 랩 — 콘텐츠로 증명하고, 품스로 수주한다</h1>
+  <p class="sub">무료 놀이·감성 콘텐츠 <b>20종</b>을 한 곳에 모은 실서비스(<b>lookbw2010.github.io/onetap-lab/</b>)를 공개했습니다. 이 사이트의 목적은 트래픽 자체가 아니라 <b>품스·개인품 영업의 쇼룸</b>입니다.</p>
+
+  <div class="verdict">
+    <p class="lb">한 줄 결론</p>
+    <p>돈을 쓰지 않고 만드는 <em>무료 콘텐츠 공장</em>을 먼저 세우고, 그 위에 <em>품스·개인품</em>을 얹어 수주한다. 1순위는 <em>김근호 차장님 개인품 리뉴얼</em>, 2순위가 이 허브의 안정화다.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>20종</b><span>공개 콘텐츠 (게임 4 · 편지·치유 8 · 생활·유틸 4 · B2B 4)</span></div>
+    <div class="kpi"><b>0원</b><span>호스팅·서버 비용 (정적 배포)</span></div>
+    <div class="kpi"><b>0.99초</b><span>개인품 개발서버 로딩 (기존 7.95초)</span></div>
+    <div class="kpi"><b>2단계</b><span>무료(B2C) → 유료(B2B·연동)</span></div>
+  </div>
+
+  <h2><span class="no">1</span>왜 이 허브를 만드는가 (핵심 포지셔닝)</h2>
+  <p>보험사가 단순 디지털 자료를 직접 만들기 시작한 상황에서, 우리가 팔 수 있는 것은 <b>‘자료’가 아니라 ‘작동하는 경험’</b>입니다. 원탭 랩은 그 경험을 누구나 무료로 써 보게 하고, 마지막 한 걸음에서 품스로 넘깁니다.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="tag t-brand">증명</span>
+      <h3>역량을 말이 아니라 화면으로</h3>
+      <p>3D 편지·게임·테스트 20종을 설치 없이 1초에 보여 줍니다. 제안서의 ‘저희는 이런 것도 합니다’를 고객이 직접 눌러 확인합니다.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-coral">유입</span>
+      <h3>무료로 트래픽을 만든다</h3>
+      <p>생일·기념일·연말정산처럼 검색 수요가 있는 콘텐츠로 유입을 만들고, 링크 공유로 확산시킵니다. 광고비는 쓰지 않습니다.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-gold">수주</span>
+      <h3>마지막은 품스·개인품</h3>
+      <p>모든 화면 하단이 품스로 연결됩니다. “우리 회사·설계사에게 도입하려면?”이 최종 질문이고, 그 답이 수주입니다.</p>
+    </div>
+  </div>
+
+  <h2><span class="no">2</span>추진 우선순위 &amp; 로드맵</h2>
+  <div class="priority">
+    <div class="pr first">
+      <p class="rank">1순위 · 먼저</p>
+      <h3>김근호 차장님 개인품 리뉴얼 완성 → 현장 적용</h3>
+      <ul>
+        <li>이미 만든 개인품 시안(백년프로필형)과 연말정산 모듈을 <b>실제 개인품에 붙이는 것</b>까지 마무리.</li>
+        <li>속도 문제는 개발서버에서 <b>7.95초 → 0.99초</b>까지 확인. 운영 서버 반영이 남은 일.</li>
+        <li>목표: 설계사 1명이 자기 개인품에서 고객에게 콘텐츠를 보내는 <b>실사용 1건</b>을 만든다.</li>
+      </ul>
+    </div>
+    <div class="pr second">
+      <p class="rank">2순위 · 다음</p>
+      <h3>원탭 랩 안정화 + B2B 쇼케이스 확장</h3>
+      <ul>
+        <li>서버·로그인 없이 유지(현 구조) → 유입·공유 지표 확인.</li>
+        <li>B2B 4종(LIFE·맨시티·아스날·토트넘)을 실제 제안서에 붙일 수 있는 형태로 정리.</li>
+        <li>콘텐츠는 <b>월 1~2종</b>만 추가. 양보다 ‘눌러 보고 싶은 것’.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="road">
+    <div class="item">
+      <p class="when">1~2주 (12월 1~2주)</p>
+      <p class="what">개인품 리뉴얼 마감 · 운영 서버 반영</p>
+      <p class="how">개발팀과 반영 일정 확정, 연말정산 모듈을 개인품에 연결, 실제 고객 1명 발송 테스트.</p>
+    </div>
+    <div class="item">
+      <p class="when">3~4주 (12월 3~4주)</p>
+      <p class="what">원탭 랩 지표 확인 · 연말 시즌 캠페인</p>
+      <p class="how">연말정산·새해·크리스마스 콘텐츠로 유입 확인, 보험사·GA 1곳 무료 파일럿 제안.</p>
+    </div>
+    <div class="item">
+      <p class="when">5~8주 (1월)</p>
+      <p class="what">B2B 첫 유료 1건 · 라이선스 제안 착수</p>
+      <p class="how">브랜드 스킨 제작 1건 수주, 인피니스에 LIFE·구단 시안 제안서 발송.</p>
+    </div>
+    <div class="item">
+      <p class="when">9~12주 (2월)</p>
+      <p class="what">캠페인형(쿠폰·알림톡) 상품화</p>
+      <p class="how">기프티쇼·알림톡 연동 범위 확정 후 ‘체험 → 쿠폰’ 패키지로 정식 판매.</p>
+    </div>
+  </div>
+
+  <h2><span class="no">3</span>B2B 모델 · 개인품 · 품스 연동 구조</h2>
+  <p>핵심은 <b>허브(B2C 쇼룸) → Powered by PUMSS 유입 → 개인품 미니 모듈 임베드 → 기업 맞춤 커스텀 수주</b>의 네 단계입니다. 각 단계는 이미 만들어진 자산을 재사용하므로 추가 제작비가 거의 들지 않습니다.</p>
+  <div class="flow">
+    <div class="fstep"><span class="n">1</span><b>원탭 랩 (무료)</b><span>누구나 링크로 체험. 회원가입·설치 없음.</span></div>
+    <div class="fstep"><span class="n">2</span><b>품스 유입</b><span>모든 화면 하단에서 품스·개인품으로 이동.</span></div>
+    <div class="fstep"><span class="n">3</span><b>개인품 임베드</b><span>설계사가 자기 개인품에 붙여 고객 카톡 발송.</span></div>
+    <div class="fstep"><span class="n">4</span><b>기업 커스텀</b><span>로고·쿠폰·DB·통계를 얹어 캠페인 수주.</span></div>
+  </div>
+  <p class="small">첫 사례로 <b>품스 개인품 전용 연말정산</b>이 이미 개인품에 붙어 있습니다. 결과 공유 링크가 각자의 개인품으로 돌아가므로, 고객이 다시 방문할 이유가 생깁니다.</p>
+
+  <h2><span class="no">4</span>무료 → 유료화 차별점</h2>
+  <table>
+    <thead>
+      <tr><th style="width:16%">구분</th><th>B2C (개인 이용자)</th><th>B2B (회사·보험사·GA·브랜드)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>가격</b></td><td class="good">전부 무료</td><td>브랜드 스킨 제작비 + 캠페인 운영비</td></tr>
+      <tr><td><b>가치</b></td><td>재미·감동·편의</td><td><b>회수</b> — 참여 수, 쿠폰 사용, 고객 DB, 캠페인 리포트</td></tr>
+      <tr><td><b>차별점</b></td><td>설치·로그인 없이 1초, 서버비 0원</td><td>로고·쿠폰·알림톡·통계를 붙인 <b>품스 연동판</b></td></tr>
+      <tr><td><b>유료 전환 지점</b></td><td>선택적 소액 커스텀(사진·문구 저장)만 검토</td><td>화이트라벨·다중 캠페인·DB 연동에서 구독/견적</td></tr>
+      <tr><td><b>원칙</b></td><td class="bad">무료는 계속 무료 (신뢰 자산)</td><td class="warn">무료 파일럿 1회 후 과금 (가격 고착 방지)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">무료 사용자를 줄 세워 돈을 받는 구조가 아니라, <b>무료로 증명한 뒤 기업 쪽에서 회수하는 구조</b>입니다. 광고·구독으로 B2C에 과금하지 않습니다.</p>
+
+  <h2><span class="no">5</span>제휴·제안 방안</h2>
+
+  <h3>① 인피니스(해외 라이선스 IP) 연계</h3>
+  <ul>
+    <li><b>대상 IP</b> — LIFE(매거진), 맨체스터 시티, 아스날, 토트넘. 시안 4종 제작 완료(제안 단계).</li>
+    <li><b>구조</b> — 디지털은 무료로 퍼뜨리고, <b>인쇄물(POD)</b> 주문에서만 매출을 만듭니다. 재고가 없고, 주문만큼만 찍어 로열티를 배분합니다.</li>
+    <li><b>인피니스에 주는 것</b> — 우리가 만든 팬 접점과 판매 데이터. 라이선스사는 추가 비용 없이 새 매출 채널을 얻습니다.</li>
+    <li><b>주의</b> — 로고·기록 사용 범위, 2차 가공 허용, 수익 배분율을 계약서에 명시해야 합니다(계약 전 배포 금지).</li>
+  </ul>
+
+  <h3>② 보험사·GA 캠페인 패키지</h3>
+  <table>
+    <thead><tr><th style="width:22%">패키지</th><th>내용</th><th style="width:26%">적용 예</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. 브랜드 스킨</b></td><td>기존 콘텐츠 1~2종에 로고·컬러·문구만 교체</td><td>고객 감사 카드, 창립기념 이벤트</td></tr>
+      <tr><td><b>B. 캠페인형</b></td><td>A + 기프티쇼 쿠폰·알림톡 발송·참여 리포트</td><td>연말정산 체험 → 커피 쿠폰</td></tr>
+      <tr><td><b>C. 개인품 연동</b></td><td>B + 설계사 개인품별 링크·DB 회수</td><td>지점·GA 단위 영업 지원</td></tr>
+    </tbody>
+  </table>
+
+  <h3>③ 일반 기업·매장</h3>
+  <ul>
+    <li>오픈·기념일·시즌 이벤트를 <b>도미노 데이·TypoPop·청첩장형</b>으로 제작.</li>
+    <li>매장 QR → 체험 → 쿠폰 구조로 방문·재방문을 만듭니다(와플 매장 브리프에서 검증한 모델).</li>
+  </ul>
+
+  <h2><span class="no">6</span>개발 · 보안 장치 (실서비스화 · 품스 연동)</h2>
+  <p>지금은 정적 페이지라 서버비가 0원입니다. 아래 장치를 붙이는 순서대로 <b>개인품 · B2B 캠페인 단위</b>로 확장됩니다. 1·2번은 정적 상태에서도 바로 적용할 수 있고, 3번부터 서버·DB가 필요합니다.</p>
+
+  <h3>① 단일 임베드 / SDK 구조 (iframe · 위젯 파라미터)</h3>
+  <ul>
+    <li>품스(<b>pumss.co.kr</b>)와 개인품(<b>/SP/{번호}.do</b>) 안에 콘텐츠를 그대로 꽂는 경량 임베드. 설계사 ID·고객사 코드만 넘깁니다.<br>
+      <span class="small"><code>https://lookbw2010.github.io/onetap-lab/embed.html?sp={개인품번호}&amp;co={고객사코드}&amp;cd={캠페인ID}&amp;utm_source=pumss</code></span></li>
+    <li>위젯 1줄 삽입 방식도 제공 — <span class="small"><code>&lt;script src=".../onetap-embed.js" data-sp="10" data-co="NCL01"&gt;&lt;/script&gt;</code></span> → iframe 자동 생성, postMessage로 높이 자동 조정.</li>
+    <li>결과 공유 링크가 <b>?sp=</b> 값을 이어받아 그 설계사 개인품으로 돌아오게 만듭니다(현재 연말정산 모듈과 같은 방식).</li>
+    <li>iframe으로 격리해 품스 페이지 CSS·스크립트와 섞이지 않게 합니다.</li>
+  </ul>
+
+  <h3>② 유입 · 전환 추적 (UTM + 이벤트 로그)</h3>
+  <ul>
+    <li>모든 유입 링크에 <b>utm_source=pumss / utm_medium=personal·b2b / utm_campaign=캠페인ID / utm_content=콘텐츠ID</b>를 붙입니다.</li>
+    <li>기록할 이벤트는 4개 — <b>open</b>(시작) · <b>complete</b>(결과 도달) · <b>share</b>(링크·이미지 저장) · <b>pumss_click</b>(‘Powered by PUMSS’ 배너 클릭).</li>
+    <li>핵심 지표: <b>품스 전환율 = pumss_click ÷ complete</b>. 개인품·설계사·콘텐츠별로 나눠 봅니다.</li>
+    <li>1차는 GA4·Plausible + <code>navigator.sendBeacon</code>(서버 없이), 2차는 Supabase 테이블로 이관합니다.</li>
+  </ul>
+
+  <h3>③ 서버 · DB · 간편인증 분리 (Cloudflare Pages + Supabase)</h3>
+  <ul>
+    <li><b>Cloudflare Pages</b> — 정적 자산·엣지 캐시·커스텀 도메인(<code>onetap.pumss.co.kr</code> 등)과 CSP 헤더를 담당합니다.</li>
+    <li><b>Supabase</b> — Auth(카카오·네이버 OAuth 또는 PASS 간편인증 연계) · Postgres · Storage. 실제 회원 로그인·기록 저장·B2B 리드 수집을 처리합니다.</li>
+    <li>저장 항목은 최소로 — 익명 이벤트 로그, 동의한 리드(연락처), 캠페인·참여 토큰. <b>무료 체험은 지금처럼 브라우저 안에서만 처리</b>하고 서버에 저장하지 않습니다.</li>
+  </ul>
+
+  <h3>④ 보안 · 저작권 장치</h3>
+  <ul>
+    <li><b>무단 도용·임베드 차단</b> — 허가된 도메인(<code>pumss.co.kr</code>, <code>ncl.co.kr</code> 등) 외 외부 사이트의 iframe 임베드·스크래핑을 차단합니다. <b>CSP <code>frame-ancestors</code> 지시자 + 도메인 화이트리스트</b>, 구형 브라우저용 <code>X-Frame-Options</code> 폴백을 함께 씁니다.</li>
+    <li><b>데이터 격리 · 최소 수집</b> — Supabase 도입 시 <b>Row Level Security(RLS)</b>로 B2B 고객사·설계사별 데이터를 분리하고, 전 구간 <b>HTTPS</b>로 전송합니다.</li>
+    <li><b>어뷰징·스팸 방지</b> — 이벤트·쿠폰의 중복 참여와 매크로를 막기 위해 <b>1회용 참여 토큰</b>을 검증하고, 설계사ID+고객 해시로 중복을 차단하며 요청 빈도를 제한합니다.</li>
+    <li><b>워터마크</b> — 시안 이미지와 B2B 결과물에 반복 워터마크·메타데이터를 넣어 무단 사용을 억제합니다.</li>
+    <li><b>라이선스 만료 스위치</b> — 콘텐츠에 서명 토큰(exp)을 붙여, 계약 기간이 끝나면 결과 화면·공유 링크가 자동으로 비활성화됩니다(“이 콘텐츠의 라이선스 기간이 종료되었습니다”).</li>
+  </ul>
+
+  <table>
+    <thead><tr><th style="width:26%">항목</th><th>지금 (GitHub Pages 정적)</th><th>연동 후 (Cloudflare Pages + Supabase)</th></tr></thead>
+    <tbody>
+      <tr><td><b>로그인·기록</b></td><td class="bad">불가 (기기 저장만)</td><td class="good">카카오·네이버·PASS 간편인증, 기록 저장</td></tr>
+      <tr><td><b>B2B 리드·통계</b></td><td class="bad">불가</td><td class="good">설계사·고객사별 리드와 캠페인 리포트</td></tr>
+      <tr><td><b>임베드 제어</b></td><td>도메인 제한·CSP부터 적용 가능</td><td>캠페인·도메인별 토큰 발급·회수</td></tr>
+      <tr><td><b>비용</b></td><td class="good">0원</td><td>트래픽 구간별 소액(무료 티어 내에서 시작)</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="no">7</span>회의에서 정할 것</h2>
+  <div class="decide">
+    <h3>세 가지만 결정해 주시면 바로 실행합니다</h3>
+    <ol>
+      <li><b>원탭 랩 공개 범위</b> — 지금처럼 GitHub 도메인으로 공개 유지 / 별도 도메인 연결 / 사내·제안용으로만 제한. <span class="small">(현재는 검색 노출을 막지 않은 공개 상태)</span></li>
+      <li><b>개인품 리뉴얼 일정</b> — 운영 서버 반영 목표 주와, 첫 실사용 대상(설계사·지점) 1곳.</li>
+      <li><b>B2B 파일럿 대상</b> — 무료 파일럿을 DB생명에 먼저 줄지, 다른 보험사·GA에 줄지. 가격 기준(제작비 범위)도 함께.</li>
+    </ol>
+  </div>
+
+  <h2><span class="no">8</span>부록 — 숫자 근거</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:34%">콘텐츠 구성</th><td>게임 4(큰 수·같은 그림·틀린 그림·빅넘버월드) · 편지·치유 8 · 생활·유틸 4 · B2B 쇼케이스 4 = <b>20종</b>. 화면에 표시되는 숫자는 카드 수에서 자동 계산됩니다.</td></tr>
+      <tr><th>비용 구조</th><td>정적 페이지(GitHub Pages) + 서버·DB·로그인 없음 → 트래픽이 늘어도 <b>서버비 0원</b>. 사진·문구는 서버에 저장하지 않아 개인정보 부담도 없습니다.</td></tr>
+      <tr><th>개인품 속도</th><td>기존 7.95초 → 개발서버 <b>0.99초</b>(유튜브 지연 로딩 적용). 운영 서버 반영은 개발팀 작업.</td></tr>
+      <tr><th>KPI 제안</th><td>① 콘텐츠 체험 수 ② 공유(링크 복사·이미지 저장) 수 ③ 품스 유입 수 ④ 개인품 발송 건수 ⑤ B2B 문의 수</td></tr>
+      <tr><th>한계</th><td>정적 페이지만으로는 실시간 랭킹·다중 접속·DB 회수가 불가 → 그 지점부터 품스 서버·서버리스 연동이 필요합니다.</td></tr>
+      <tr><th>저작권 · IP</th><td><b>© NCL PEOPLES LTD. (엔씨엘피플스) / PUMSS(품스)</b>. 콘텐츠·코드·이미지의 무단 복제·상업적 재배포 금지. B2B 쇼케이스(LIFE·맨체스터 시티·아스날·토트넘)의 브랜드·구단 로고 및 아트워크는 각 원저작권자의 상표·저작물이며, 실제 상용 배포 시 ㈜인피니스 정식 라이선스 계약 후 적용됩니다.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">
+    엔씨엘피플스(NCL PEOPLES) · 원탭 랩(OneTap Lab) · 2026.12.02 작성<br>
+    사이트: lookbw2010.github.io/onetap-lab/ &nbsp;·&nbsp; 품스: pumss.co.kr &nbsp;·&nbsp; 문의: lookbw@ncl.co.kr<br>
+    <b>© 2026 NCL PEOPLES LTD. (엔씨엘피플스) / PUMSS(품스). All rights reserved.</b> 콘텐츠·코드·이미지의 무단 복제·상업적 재배포를 금지합니다. B2B 쇼케이스의 브랜드·구단 로고 및 아트워크는 각 원저작권자의 상표·저작물이며, 실제 상용 배포 시 ㈜인피니스 정식 라이선스 계약 후 적용됩니다.
+  </div>
+</main>
+
+<div class="tools">
+  <a href="./" aria-label="원탭 랩으로 돌아가기">← 원탭 랩</a>
+  <button type="button" onclick="window.print()">🖨 인쇄 · PDF 저장</button>
+</div>
+</body>
+</html>
