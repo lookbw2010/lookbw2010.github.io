@@ -144,3 +144,21 @@
 @media print{
   .bb-ad,.bb-tab{display:none!important}
 }
+
+/* ── 비공개 미리보기 안내 바 (?preview=1) ── */
+.bb-preview-bar{
+  position:fixed;left:0;right:0;top:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:9px 14px;background:#17161B;color:#FFE9A8;
+  font:800 13px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+  letter-spacing:-.01em;text-align:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+}
+.bb-preview-bar .pb-lock{font-size:13px}
+.bb-preview-bar em{font-style:normal;color:#C9C2B4;font-weight:700}
+@media (max-width:640px){
+  .bb-preview-bar{font-size:11.5px;padding:8px 10px}
+  .bb-preview-bar em{display:none}
+}
+html.bb-preview-on body{padding-top:34px}
+html.bb-preview-on.bb-sheet-mode body{padding-top:34px}

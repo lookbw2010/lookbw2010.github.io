@@ -14,4 +14,7 @@
   <url><loc>https://banban.co.kr/apps/spiral-mind/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://banban.co.kr/apps/tax-refund-1min/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://banban.co.kr/apps/wedding-invite/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://banban.co.kr/terms.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://banban.co.kr/privacy.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://banban.co.kr/faq.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

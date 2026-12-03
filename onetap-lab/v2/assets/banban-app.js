@@ -1,6 +1,7 @@
-/* 반반(BANBAN) — 13개 플레이 공통 스크립트
+/* 반반(BANBAN) — 플레이 공통 스크립트
    ① 광고 슬롯 제어 ② 유입 기록 ③ 공유(모바일=공유 시트 / PC=원클릭 링크 복사)
-   ④ PC 독립 팝업창 안에서 푸터 링크 분기(메인 창으로 / 새 탭으로)
+   ④ PC 독립 팝업창 안에서 푸터 링크 분기(부모 메인 창으로 / 일반 새 탭으로)
+   ⑤ 비공개 미리보기(?preview=1) 안내 바
    의존성 없음. 각 플레이는 이 파일 하나만 불러오면 공통 동작이 붙습니다. */
 (function () {
   'use strict';
@@ -19,6 +20,7 @@
     return (origin || base.origin) + base.pathname;
   }
   var ROOT = siteRoot();
+  var ROOT_PATH = (function () { try { return new URL(ROOT).pathname; } catch (e) { return '/'; } })();
   function abs(rel) { try { return new URL(rel || '', ROOT).href; } catch (e) { return ROOT; } }
 
   var MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
@@ -118,17 +120,26 @@
   });
 
   /* ── 5) PC 독립 팝업창 안에서의 링크 분기 ──
-     팝업 안에서 메인 홈이 열려 갇히는 문제를 없앤다.
-       · 반반 홈        → 메인 창(window.opener)으로 포커스 후 팝업 닫기
-       · 섹션 이동(#services 등) → 메인 창을 그 위치로 이동하고 팝업 닫기
-       · 정책/소개(#privacy·#terms·#about·#guide·#faq) → 새 탭에서 넓게 열기
-     팝업이 아니면(휴대폰·직접 연 탭) 아무것도 가로채지 않는다. */
-  var POLICY_HASH = { '#privacy': 1, '#terms': 1, '#about': 1, '#guide': 1, '#faq': 1 };
-
-  function isHomeLink(url) {
+     Edge는 팝업 안에서 window.open(..., '_blank')을 다시 팝업으로 띄우는 경우가 있다.
+     그래서 팝업에서는
+       · 반반 사이트 안의 링크(홈 · 섹션 · 약관/개인정보/FAQ) → 부모 메인 창(window.opener)을
+         그 주소로 이동 + 포커스하고 팝업은 닫는다.
+       · 부모 창에 접근할 수 없을 때 → 팝업 옵션 없이 일반 새 탭(anchor target=_blank)으로 연다.
+     팝업이 아니면(휴대폰 · 직접 연 탭) 아무것도 가로채지 않는다. */
+  function isSiteLink(url) {
     if (url.origin !== location.origin) return false;
-    var p = url.pathname.replace(/\/+$/, '/');
-    return /\/index\.html$/.test(p) || p === ROOT.replace(/\/+$/, '/') || p === '/';
+    var p = url.pathname;
+    return p.indexOf(ROOT_PATH) === 0 || p === '/' || /^\/(index|terms|privacy|faq)\.html$/.test(p);
+  }
+  function openAsTab(url) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 0);
   }
 
   if (IN_POPUP) {
@@ -136,31 +147,39 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       var href = a.getAttribute('href') || '';
-      if (!href || href.charAt(0) === '#' || a.target === '_blank') return;
+      if (!href || href.charAt(0) === '#' || a.target === '_blank' || a.hasAttribute('download')) return;
       var url;
-      try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
-      if (!isHomeLink(url)) return;
-      // 반반 사이트의 홈/정책 페이지로 나가는 링크만 가로챈다.
+      try { url = new URL(href, location.href); } catch (err) { return; }
+      if (!isSiteLink(url)) return;
       e.preventDefault();
 
-      if (POLICY_HASH[url.hash]) {                     // 정책·소개 → 새 탭(넓은 화면)
-        var w = window.open(url.href, '_blank', 'noopener');
-        if (!w) location.href = url.href;
-        return;
-      }
-      if (window.opener) {                             // 홈·섹션 → 메인 창으로
+      if (window.opener && !window.opener.closed) {
         try {
-          if (url.hash && url.hash !== '#top') window.opener.location.href = url.href;
+          window.opener.location.href = url.href;
           window.opener.focus();
-        } catch (err) { }
-        setTimeout(function () { try { window.close(); } catch (err) { } }, 40);
-        return;
+          setTimeout(function () { try { window.close(); } catch (err) { } }, 30);
+          return;
+        } catch (err) { /* 부모 창 접근 불가 → 아래 새 탭 */ }
       }
-      window.open(url.href, '_blank', 'noopener');      // 팝업이 아니면 새 탭
+      openAsTab(url.href);
     });
   }
 
-  /* ── 6) 전체 화면형 앱은 오른쪽 '반반' 탭 → 안내 시트 ── */
+  /* ── 6) 비공개 미리보기 안내 바 ── */
+  if (qs.get('preview')) {
+    var metaRobots = document.createElement('meta');
+    metaRobots.name = 'robots';
+    metaRobots.content = 'noindex,nofollow';
+    document.head.appendChild(metaRobots);
+    var bar = document.createElement('div');
+    bar.className = 'bb-preview-bar';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span class="pb-lock" aria-hidden="true">🔒</span><span>비공개 미리보기 모드 <em>— 일반 방문자에게는 노출되지 않습니다</em></span>';
+    (document.body || document.documentElement).insertBefore(bar, (document.body || document.documentElement).firstChild);
+    document.documentElement.classList.add('bb-preview-on');
+  }
+
+  /* ── 7) 전체 화면형 앱은 오른쪽 '반반' 탭 → 안내 시트 ── */
   var isSheet = document.documentElement.getAttribute('data-bb-sheet') === '1' ||
     document.body.getAttribute('data-bb-sheet') === '1';
   var foot = document.getElementById('bbFoot');
@@ -195,8 +214,33 @@
     });
   }
 
-  /* ── 7) 반반 통계에 '플레이 열림' 기록 (같은 브라우저의 어드민 대시보드에 표시) ── */
-  if (SLUG) {
+  /* ── 8) iOS 사파리: body가 스크롤을 막고 있는데 내용이 화면보다 길면 세로 스크롤을 허용한다.
+     (전체 화면형 플레이에서 아래쪽 버튼·결과가 잘려 '스크롤이 멈춘' 것처럼 보이는 문제 방지) ── */
+  function allowVerticalScrollIfClipped() {
+    try {
+      var cs = getComputedStyle(document.body);
+      var de = document.documentElement;
+      if (cs.overflowY !== 'hidden') return;
+      if (de.scrollHeight <= window.innerHeight + 8) return;
+      de.style.overflowY = 'auto';
+      de.style.webkitOverflowScrolling = 'touch';
+      document.body.style.overflowY = 'auto';
+      document.body.style.overscrollBehaviorY = 'none';
+    } catch (e) {}
+  }
+  setTimeout(allowVerticalScrollIfClipped, 350);
+  window.addEventListener('load', function () { setTimeout(allowVerticalScrollIfClipped, 80); });
+
+  /* ── 9) iOS 사파리: 스크롤 잠금이 남아 있으면 풀어 준다 (bfcache 복귀 대비) ── */
+  var unlock = function () {
+    document.documentElement.classList.remove('bb-scroll-lock');
+    if (document.body && document.body.style.top) document.body.style.top = '';
+  };
+  window.addEventListener('pageshow', unlock);
+  window.addEventListener('pagehide', unlock);
+
+  /* ── 10) 반반 통계에 '플레이 열림' 기록 (같은 브라우저의 어드민 대시보드에 표시) ── */
+  if (SLUG && !qs.get('preview')) {
     try {
       var KEY = 'banban_v2_stats';
       var raw = localStorage.getItem(KEY);

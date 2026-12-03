@@ -1,0 +1,1684 @@
+/* 반반(BANBAN) V2 — 어드민 동작 (플레이 · 롤백 · 배너/팝업 · 약관/FAQ · 통계 · Supabase)
+   · 저장: localStorage 즉시 + Supabase banban_kv (테이블/네트워크 문제 시 로컬만)
+   · 개인정보는 저장하지 않는다. 청첩장은 URL 해시(#c=)만 사용.
+   · 상용 배포(banban.co.kr)는 회사 기존 서버·DB 기준 — 이 파일의 저장소 연결만 교체하면 화면은 그대로. */
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'banban_v2_store';
+  var STATS_KEY = 'banban_v2_stats';
+  var SNAP_KEY = 'banban_v2_snapshots';
+  var LEGAL_KEY = 'banban_legal_v1';
+  var CH_NAME = 'banban_v2_sync';
+  var PAGE = 12;
+  var SB = window.BANBAN_SB;
+  var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', special: '스페셜 컬렉션' };
+  var LIC = { proposal: '제안 시안', contracted: '계약 진행', licensed: '라이선스 완료', expired: '라이선스 만료' };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nowId() { return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+  /* ══════════ 관리자 인증 · 권한(RBAC) ══════════ */
+  var AUTH_KEY = 'banban_admin_session';
+  var ROLES = {
+    super_admin: { label: '슈퍼 관리자', pw: 'ncl2026', tabs: ['plays', 'pkg', 'special', 'stats', 'legal', 'promo', 'admins', 'settings'] },
+    editor: { label: '운영 관리자', pw: 'editor2026', tabs: ['plays', 'pkg', 'special', 'stats', 'legal', 'promo'] },
+    viewer: { label: '파트너 뷰어', pw: 'partner2026', tabs: ['stats'] }
+  };
+  var ROLE = null;
+  var gate = $('#gate'), gateForm = $('#gateForm'), gatePw = $('#gatePw'),
+    gateErr = $('#gateErr'), gateCard = $('.gate-card'), gateToast = $('#gateToast'), gTimer = null;
+
+  function warn(msg) {
+    if (!gateToast) return;
+    gateToast.textContent = msg;
+    gateToast.classList.add('on');
+    clearTimeout(gTimer);
+    gTimer = setTimeout(function () { gateToast.classList.remove('on'); }, 2800);
+  }
+  function roleFromPw(pw) {
+    for (var k in ROLES) if (ROLES[k].pw === pw) return k;
+    return null;
+  }
+  function readSession() {
+    try {
+      var o = JSON.parse(sessionStorage.getItem(AUTH_KEY) || 'null');
+      return o && ROLES[o.role] ? o.role : null;
+    } catch (e) { return null; }
+  }
+  function writeSession(role) {
+    try { sessionStorage.setItem(AUTH_KEY, JSON.stringify({ role: role, at: Date.now() })); } catch (e) {}
+  }
+  function clearSession() { try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {} }
+
+  function applyRole(role) {
+    ROLE = role;
+    document.documentElement.setAttribute('data-role', role);
+    $('#roleChip').className = 'role-chip ' + role;
+    $('#roleChipText').textContent = ROLES[role].label;
+    $('#roleSwitch').value = role;
+    $$('.tab').forEach(function (t) {
+      var k = t.dataset.tab;
+      var locked = (k === 'admins' && role !== 'super_admin');
+      t.classList.toggle('locked', locked);
+      t.hidden = !locked && ROLES[role].tabs.indexOf(k) < 0;
+    });
+    renderAll();
+    var cur = document.querySelector('.tab[aria-selected="true"]');
+    var curKey = cur && cur.dataset.tab;
+    if (!curKey || ROLES[role].tabs.indexOf(curKey) < 0) showTab(ROLES[role].tabs[0]);
+    flashSave(ROLES[role].label + ' 화면');
+  }
+
+  function unlock(role) {
+    gate.hidden = true;
+    $('#admRoot').hidden = false;
+    applyRole(role);
+  }
+  function lock() {
+    clearSession();
+    ROLE = null;
+    document.documentElement.removeAttribute('data-role');
+    $('#admRoot').hidden = true;
+    gate.hidden = false;
+    gatePw.value = '';
+    gateErr.textContent = '';
+    try { gatePw.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  gateForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var role = roleFromPw(String(gatePw.value || '').trim());
+    if (!role) {
+      gateErr.textContent = '비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
+      gateCard.classList.remove('shake');
+      void gateCard.offsetWidth;
+      gateCard.classList.add('shake');
+      warn('로그인 실패 · 사내 비밀번호를 확인하세요');
+      gatePw.value = '';
+      gatePw.focus();
+      return;
+    }
+    gateErr.textContent = '';
+    writeSession(role);
+    unlock(role);
+  });
+  $('#logoutBtn').addEventListener('click', lock);
+  $('#roleSwitch').addEventListener('change', function () {
+    if (ROLE !== 'super_admin') { this.value = ROLE || 'super_admin'; flashSave('역할 전환은 슈퍼 관리자만 가능합니다'); return; }
+    var r = this.value;
+    writeSession(r);
+    gate.hidden = true;
+    $('#admRoot').hidden = false;
+    applyRole(r);
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.tab.locked');
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    flashSave('관리자 계정 관리는 슈퍼 관리자만 가능합니다');
+  }, true);
+
+  /* ══════════ 저장소 ══════════ */
+  function defaultsStore() {
+    var d = clone(window.BANBAN_DEFAULTS);
+    d.updatedAt = Date.now();
+    return d;
+  }
+  function loadStore() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
+    var st = null;
+    if (raw) { try { st = JSON.parse(raw); } catch (e) {} }
+    if (!st || !Array.isArray(st.plays) || !st.plays.length) {
+      st = clone(window.BANBAN_DEFAULTS);
+      st.updatedAt = 0;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+      return st;
+    }
+    if (!st.promo) st.promo = clone(window.BANBAN_DEFAULTS.promo);
+    var have = {};
+    st.plays.forEach(function (p) { have[p.slug] = true; });
+    var added = false;
+    window.BANBAN_DEFAULTS.plays.forEach(function (p) {
+      if (!have[p.slug]) { st.plays.push(clone(p)); added = true; }
+    });
+    if (added) try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+    return st;
+  }
+  var STORE = loadStore();
+  var saveTimer = null;
+  function broadcast(type) {
+    try {
+      var ch = new BroadcastChannel(CH_NAME);
+      ch.postMessage({ type: type, at: Date.now() });
+      ch.close();
+    } catch (e) {}
+  }
+  function commit(msg, opts) {
+    STORE.updatedAt = Date.now();
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
+    broadcast('store');
+    if (SB && !(opts && opts.localOnly)) SB.push('store:v2', STORE);
+    flashSave(msg || '저장됨 · 프론트에 반영');
+  }
+  function saveStore(st) {
+    if (st && st !== STORE) STORE = st;
+    commit();
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { commit(); }, 320);
+  }
+  var saveState = $('#saveState'), saveMsg = $('#saveMsg'), flashTimer = null;
+  function flashSave(msg) {
+    saveMsg.textContent = msg || '저장됨 · 프론트에 반영';
+    saveState.classList.add('on');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { saveState.classList.remove('on'); }, 2000);
+  }
+
+  /* ══════════ 변경 기록(스냅샷) ══════════ */
+  function readSnaps() {
+    try {
+      var a = JSON.parse(localStorage.getItem(SNAP_KEY) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function writeSnaps(a) {
+    try { localStorage.setItem(SNAP_KEY, JSON.stringify(a.slice(0, 10))); } catch (e) {}
+    if (SB) SB.push('history:v1', { items: a.slice(0, 10), updatedAt: Date.now() });
+    renderSnaps();
+  }
+  var lastSnapAt = 0;
+  function snapshot(label, force) {
+    var now = Date.now();
+    if (!force && now - lastSnapAt < 1200) return;
+    lastSnapAt = now;
+    var snaps = readSnaps();
+    var snap = {
+      id: nowId(), at: now, label: label || '변경',
+      plays: clone(STORE.plays), promo: clone(STORE.promo || {})
+    };
+    /* 업로드 이미지(dataURL)가 많으면 저장소 한도를 넘지 않도록 이미지 없는 사본으로 보관 */
+    try {
+      if (JSON.stringify(snap).length > 1200000) {
+        snap.plays = snap.plays.map(function (p) {
+          if (p.thumb && String(p.thumb).indexOf('data:') === 0) { var c = clone(p); delete c.thumb; return c; }
+          return p;
+        });
+        snap.note = '이미지 제외';
+      }
+    } catch (e) {}
+    snaps.unshift(snap);
+    writeSnaps(snaps);
+  }
+  function fmtWhen(ts) {
+    var d = new Date(ts), p = function (n) { return ('0' + n).slice(-2); };
+    var diff = Math.round((Date.now() - ts) / 60000);
+    var rel = diff < 1 ? '방금' : (diff < 60 ? diff + '분 전' : (diff < 1440 ? Math.round(diff / 60) + '시간 전' : Math.round(diff / 1440) + '일 전'));
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' · ' + rel;
+  }
+  function renderSnaps() {
+    var box = $('#snapList');
+    if (!box) return;
+    var snaps = readSnaps();
+    box.innerHTML = snaps.map(function (s) {
+      return '<div class="ver-item">' +
+        '<span class="v-when">' + fmtWhen(s.at) + '</span>' +
+        '<span class="v-lab">' + esc(s.label || '변경') + '</span>' +
+        '<span class="v-cnt">플레이 ' + (s.plays || []).length + '개</span>' +
+        '<button type="button" data-restore-all="' + esc(s.id) + '">이 버전으로 롤백</button>' +
+        '</div>';
+    }).join('');
+    $('#snapEmpty').hidden = snaps.length !== 0;
+  }
+  function restoreAll(id) {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 되돌릴 수 없습니다'); return; }
+    var snap = readSnaps().filter(function (s) { return s.id === id; })[0];
+    if (!snap) return;
+    if (!confirm('이 버전(' + fmtWhen(snap.at) + ' · ' + (snap.label || '변경') + ')으로 모든 플레이와 배너를 되돌릴까요?')) return;
+    snapshot('롤백 전 상태', true);
+    STORE.plays = clone(snap.plays || []);
+    if (snap.promo) STORE.promo = clone(snap.promo);
+    commit('이전 버전으로 롤백했습니다');
+    renderAll();
+  }
+
+  /* ══════════ 탭 ══════════ */
+  function showTab(name) {
+    $$('.tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === name)); });
+    $$('.panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    if (name === 'stats') renderStats();
+    if (name === 'legal') renderLegal(true);
+    if (name === 'promo') paintPromo();
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  $$('.tab').forEach(function (t) { t.addEventListener('click', function () { showTab(t.dataset.tab); }); });
+
+  /* ══════════ 공통 렌더 ══════════ */
+  function findPlay(slug) {
+    for (var i = 0; i < STORE.plays.length; i++) if (STORE.plays[i].slug === slug) return STORE.plays[i];
+    return null;
+  }
+  function counts() {
+    $('#cntPlays').textContent = STORE.plays.length;
+    $('#cntSpecial').textContent = STORE.plays.filter(function (p) { return p.cat === 'special'; }).length;
+  }
+  function thumbHTML(p) {
+    var m = (p.art || '').match(/src="([^"]+)"/);
+    var src = p.thumb || (m ? m[1] : '');
+    if (src) return '<img src="' + esc(src) + '" alt="">';
+    return esc((p.title || '?').slice(0, 2));
+  }
+  function renderAll() {
+    renderPlays(); renderSpecial(); renderAdmins(); paintPromo(); renderLegal(false); renderSnaps(); meta();
+  }
+
+  /* ══════════ 플레이 목록 ══════════ */
+  var PFILTER = 'all', PSEARCH = '', PSHOWN = PAGE;
+
+  function orderedAll() {
+    return STORE.plays.slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+  }
+  function renumber(list) { list.forEach(function (p, i) { p.order = i + 1; }); }
+
+  function rowHTML(p) {
+    var isSp = p.cat === 'special';
+    var canEdit = ROLE !== 'viewer';
+    var lic = '';
+    if (isSp) {
+      var l = p.license || {};
+      lic = '<span class="mini-badge special">' + esc(LIC[l.status] || '제안') + '</span>' +
+        (l.expires ? ' <span class="p-meta" style="display:inline">~' + esc(l.expires) + '</span>' : '');
+    }
+    var badges = '<span class="mini-badge' + (p.published ? '' : ' off') + '">' + (p.published ? '공개' : '비공개') + '</span>' +
+      (p.pinned ? '<span class="mini-badge pin">상단 고정</span>' : '') +
+      (isSp ? '<span class="mini-badge special">스페셜</span>' : '');
+    return '<div class="prow' + (p.published ? '' : ' off') + (isSp ? ' special' : '') + '" data-slug="' + esc(p.slug) + '">' +
+      '<div class="ord">' +
+        '<button type="button" data-move="up" aria-label="위로 이동" title="위로">▲</button>' +
+        '<input type="number" min="1" max="999" data-f="order" value="' + (p.order || 99) + '" aria-label="노출 순서">' +
+        '<button type="button" data-move="down" aria-label="아래로 이동" title="아래로">▼</button>' +
+      '</div>' +
+      '<div class="thumb">' + thumbHTML(p) + '</div>' +
+      '<div class="main">' +
+        '<div class="ttl" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 4px">' +
+          '<span class="p-title">' + esc(p.title) + '</span>' + badges +
+        '</div>' +
+        '<p class="p-desc">' + esc(p.desc || '') + '</p>' +
+        '<div class="p-meta">' +
+          '<span>고유 주소명 <code>' + esc(p.slug) + '</code></span>' +
+          '<span>실행 주소 <code>' + esc(p.url || '미지정') + '</code></span>' +
+          (isSp ? '<span>라이선스 ' + lic + '</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="switch pub"><button type="button" data-toggle="published" aria-pressed="' + !!p.published + '" aria-label="공개"></button>공개</div>' +
+      '<div class="switch pin"><button type="button" data-toggle="pinned" aria-pressed="' + !!p.pinned + '" aria-label="상단 고정"></button>고정</div>' +
+      '<div class="acts">' +
+        (canEdit ? '<button type="button" data-edit="' + esc(p.slug) + '">수정</button>' : '') +
+        '<button type="button" data-preview="' + esc(p.slug) + '">새 창 미리보기 ↗</button>' +
+        '<button type="button" data-copy="' + esc(p.slug) + '">미리보기 주소 복사</button>' +
+        (canEdit ? '<button type="button" data-rollback="' + esc(p.slug) + '">복구/롤백</button>' : '') +
+        (canEdit ? '<button type="button" class="danger" data-delplay="' + esc(p.slug) + '">삭제</button>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  function filteredPlays() {
+    var list = orderedAll();
+    if (PFILTER === 'pub') list = list.filter(function (p) { return p.published; });
+    if (PFILTER === 'off') list = list.filter(function (p) { return !p.published; });
+    if (PFILTER === 'pinned') list = list.filter(function (p) { return p.pinned; });
+    if (PSEARCH) {
+      var q = PSEARCH.toLowerCase();
+      list = list.filter(function (p) { return (p.title + ' ' + p.slug + ' ' + (p.url || '')).toLowerCase().indexOf(q) >= 0; });
+    }
+    return list;
+  }
+  function renderPlays() {
+    var list = filteredPlays();
+    var view = list.slice(0, PSHOWN);
+    $('#playRows').innerHTML = view.map(rowHTML).join('');
+    $('#playEmpty').hidden = list.length !== 0;
+    var more = $('#playMore');
+    var left = list.length - view.length;
+    more.hidden = left <= 0;
+    more.textContent = '더보기 (' + left + '개)';
+    counts();
+  }
+  $('#playMore').addEventListener('click', function () { PSHOWN += PAGE; renderPlays(); });
+  $$('.chip[data-pfilter]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      PFILTER = c.dataset.pfilter;
+      PSHOWN = PAGE;
+      $$('.chip[data-pfilter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      renderPlays();
+    });
+  });
+  $('#playSearch').addEventListener('input', function (e) { PSEARCH = e.target.value.trim(); PSHOWN = PAGE; renderPlays(); });
+
+  /* 행 이벤트: 순서 · 공개/고정 · 수정 · 미리보기 · 복사 · 롤백 · 삭제 */
+  document.addEventListener('input', function (e) {
+    var f = e.target.getAttribute && e.target.getAttribute('data-f');
+    if (f !== 'order') return;
+    var row = e.target.closest('.prow');
+    if (!row) return;
+    /* 숫자 입력은 change에서 처리 */
+  });
+  document.addEventListener('change', function (e) {
+    var f = e.target.getAttribute && e.target.getAttribute('data-f');
+    if (f !== 'order') return;
+    var row = e.target.closest('.prow');
+    if (!row) return;
+    applyOrder(row.dataset.slug, e.target.value);
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-toggle]');
+    if (!t) return;
+    var row = t.closest('.prow');
+    if (!row) return;
+    var p = findPlay(row.dataset.slug);
+    if (!p) return;
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
+    var key = t.getAttribute('data-toggle');
+    if (key === 'pinned' && p.cat === 'special' && ROLE !== 'super_admin') {
+      flashSave('스페셜 상단 고정은 슈퍼 관리자만 켤 수 있습니다');
+      return;
+    }
+    snapshot((key === 'pinned' ? '상단 고정 ' : '공개 상태 ') + (p[key] ? 'OFF' : 'ON') + ' · ' + p.title);
+    p[key] = !p[key];
+    t.setAttribute('aria-pressed', String(p[key]));
+    row.classList.toggle('off', !p.published);
+    commit(key === 'pinned' ? (p.pinned ? '상단 고정 ON' : '상단 고정 OFF') : (p.published ? '공개 ON' : '비공개로 전환'));
+    if (p.cat === 'special') renderSpecial();
+  });
+
+  function movePlay(slug, dir) {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 순서를 바꿀 수 없습니다'); return; }
+    var list = orderedAll(), i = -1;
+    for (var k = 0; k < list.length; k++) if (list[k].slug === slug) i = k;
+    if (i < 0) return;
+    var j = dir === 'up' ? i - 1 : i + 1;
+    if (j < 0 || j >= list.length) { flashSave('이미 맨 ' + (dir === 'up' ? '위' : '아래') + '입니다'); return; }
+    snapshot('노출 순서 변경 · ' + (dir === 'up' ? '위로' : '아래로'));
+    var t = list[i]; list[i] = list[j]; list[j] = t;
+    renumber(list);
+    commit('노출 순서 ' + (j + 1) + '번으로 이동 · 프론트에 반영');
+    renderPlays(); renderSpecial();
+  }
+  function applyOrder(slug, val) {
+    if (ROLE === 'viewer') return;
+    var n = parseInt(val, 10);
+    if (isNaN(n)) { renderPlays(); return; }
+    var list = orderedAll().filter(function (p) { return p.slug !== slug; });
+    n = Math.max(1, Math.min(list.length + 1, n));
+    var me = findPlay(slug);
+    if (!me) return;
+    snapshot('노출 순서 변경 · ' + me.title);
+    list.splice(n - 1, 0, me);
+    renumber(list);
+    commit('노출 순서 ' + n + '번으로 이동 · 프론트에 반영');
+    renderPlays(); renderSpecial();
+  }
+  document.addEventListener('click', function (e) {
+    var mv = e.target.closest && e.target.closest('[data-move]');
+    if (!mv) return;
+    var row = mv.closest('.prow');
+    if (!row) return;
+    e.preventDefault();
+    movePlay(row.dataset.slug, mv.getAttribute('data-move'));
+  });
+
+  /* 미리보기 주소 */
+  function playPreviewUrl(p) {
+    var u;
+    try { u = new URL(p.url || ('apps/' + p.slug + '/'), location.href); }
+    catch (err) { return location.href; }
+    u.searchParams.set('preview', '1');
+    return u.href;
+  }
+  function listPreviewUrl(slug) {
+    try { return new URL('index.html?preview=' + encodeURIComponent(slug), location.href).href; }
+    catch (e) { return 'index.html?preview=' + encodeURIComponent(slug); }
+  }
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flashSave(msg || '복사되었습니다'); }, function () { legacyCopy(text, msg); });
+    } else legacyCopy(text, msg);
+  }
+  function legacyCopy(text, msg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    flashSave(ok ? (msg || '복사되었습니다') : '복사하지 못했습니다. 주소를 직접 선택해 주세요');
+  }
+  document.addEventListener('click', function (e) {
+    var ed = e.target.closest && e.target.closest('[data-edit]');
+    if (ed) { openEdit(ed.getAttribute('data-edit')); return; }
+    var pv = e.target.closest && e.target.closest('[data-preview]');
+    if (pv) {
+      var p = findPlay(pv.getAttribute('data-preview'));
+      if (!p) return;
+      window.open(playPreviewUrl(p), '_blank', 'noopener');
+      flashSave('미리보기 창을 열었습니다 · 상단에 비공개 안내 바가 표시됩니다');
+      return;
+    }
+    var cp = e.target.closest && e.target.closest('[data-copy]');
+    if (cp) {
+      var p2 = findPlay(cp.getAttribute('data-copy'));
+      if (!p2) return;
+      copyText(playPreviewUrl(p2), '미리보기 주소를 복사했습니다 · 기획단에 붙여넣어 공유하세요');
+    }
+  });
+
+  /* ══════════ 플레이 수정/등록 모달 ══════════ */
+  var TINTS = [
+    { id: 'peach', tint: '#FDF3E7', accent: '#CF6544', cta1: '#FF8A5C', cta2: '#F0526B' },
+    { id: 'mint', tint: '#EFF7F2', accent: '#2E8F6E', cta1: '#54B98F', cta2: '#1F7E60' },
+    { id: 'sky', tint: '#F1F5FB', accent: '#4A73A8', cta1: '#6C9BD4', cta2: '#3D6394' },
+    { id: 'lilac', tint: '#EFEDF7', accent: '#6F61B5', cta1: '#8E7BEF', cta2: '#5B49BE' },
+    { id: 'rose', tint: '#FDEFF2', accent: '#C25E7E', cta1: '#E88AA6', cta2: '#B94A6B' },
+    { id: 'butter', tint: '#FBF3E0', accent: '#A87C2E', cta1: '#D9B364', cta2: '#96701F' }
+  ];
+  var NEWTINT = TINTS[0];
+  var EDIT_SLUG = null, EDIT_THUMB = '', EDIT_TINT = TINTS[0];
+  var playModal = $('#playModal'), playForm = $('#playForm');
+
+  function tintByColors(p) {
+    for (var i = 0; i < TINTS.length; i++) if (TINTS[i].tint === p.tint) return TINTS[i];
+    return TINTS[0];
+  }
+  function paintSwatches() {
+    $$('.sw-c').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tint === (EDIT_SLUG ? EDIT_TINT.id : NEWTINT.id))); });
+  }
+  function paintSlugPrev() {
+    var v = (playForm.elements.slug.value || '').trim() || 'my-play';
+    $('#slugPrev').textContent = '…/apps/' + v;
+  }
+  function paintThumbPrev() {
+    var box = $('#playThumbPrev');
+    if (!EDIT_THUMB) { box.innerHTML = '<span class="tp-empty">기본 그림</span>'; return; }
+    box.innerHTML = '<img src="' + esc(EDIT_THUMB) + '" alt="썸네일 미리보기">';
+  }
+  function openCreate() {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 플레이를 등록할 수 없습니다'); return; }
+    EDIT_SLUG = null; NEWTINT = TINTS[0]; EDIT_THUMB = '';
+    playForm.reset();
+    playForm.elements.slug.value = 'play-' + Date.now().toString(36).slice(-5);
+    playForm.elements.order.value = '';
+    $('#playModalTitle').textContent = '새 플레이 등록';
+    $('#playModalDesc').innerHTML = '카드에 보일 정보와 <b>실제로 열릴 실행 파일 주소</b>를 입력하세요. 아래 두 버튼으로 <b>비공개 저장</b>과 <b>저장 후 공개</b>를 나눠 누를 수 있습니다.';
+    $('#licBox').hidden = true;
+    $('#pmExtra').hidden = true;
+    $('#pmErr').textContent = '';
+    paintSwatches(); paintSlugPrev(); paintThumbPrev();
+    playModal.hidden = false;
+    try { playForm.elements.title.focus(); } catch (e) {}
+  }
+  function openEdit(slug) {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 수정할 수 없습니다'); return; }
+    var p = findPlay(slug);
+    if (!p) return;
+    EDIT_SLUG = slug;
+    EDIT_THUMB = p.thumb || '';
+    EDIT_TINT = tintByColors(p);
+    playForm.reset();
+    var f = playForm.elements;
+    f.title.value = p.title || '';
+    f.slug.value = p.slug || '';
+    f.sub.value = p.sub || '';
+    f.desc.value = p.desc || '';
+    f.cat.value = p.cat || 'game';
+    f.url.value = p.url || '';
+    f.thumb.value = /^data:/.test(p.thumb || '') ? '' : (p.thumb || '');
+    f.order.value = p.order || '';
+    var lic = p.license || {};
+    f.licStatus.value = lic.status || 'proposal';
+    f.licExpires.value = lic.expires || '';
+    f.licPartner.value = lic.partner || '';
+    $('#licBox').hidden = p.cat !== 'special';
+    $('#playModalTitle').textContent = '플레이 수정 · ' + p.title;
+    $('#playModalDesc').innerHTML = '저장하면 이 플레이의 카드·주소·썸네일이 바뀝니다. <b>[임시저장(비공개)]</b>은 공개하지 않고 저장만 하고, <b>[저장 후 공개]</b>는 바로 공개합니다.';
+    $('#pmExtra').hidden = false;
+    $('#pmErr').textContent = '';
+    paintSwatches(); paintSlugPrev(); paintThumbPrev();
+    playModal.hidden = false;
+    try { f.title.focus(); } catch (e) {}
+  }
+  function closePlayModal() { playModal.hidden = true; }
+  $('#addPlayBtn').addEventListener('click', openCreate);
+  $('#pmCancel').addEventListener('click', closePlayModal);
+  playModal.addEventListener('click', function (e) { if (e.target === playModal) closePlayModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !playModal.hidden) closePlayModal(); });
+  $$('.sw-c').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = TINTS.filter(function (x) { return x.id === b.dataset.tint; })[0] || TINTS[0];
+      if (EDIT_SLUG) EDIT_TINT = t; else NEWTINT = t;
+      paintSwatches();
+    });
+  });
+  playForm.elements.slug.addEventListener('input', paintSlugPrev);
+  playForm.elements.cat.addEventListener('change', function () { $('#licBox').hidden = this.value !== 'special'; });
+  playForm.elements.thumb.addEventListener('input', function () {
+    if (this.value.trim()) { EDIT_THUMB = this.value.trim(); paintThumbPrev(); }
+  });
+  $('#playThumbFile').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { flashSave('이미지 파일만 올릴 수 있습니다'); return; }
+    if (file.size > 3 * 1024 * 1024) { flashSave('3MB 이하 이미지만 올릴 수 있습니다'); return; }
+    if (file.size > 500 * 1024) flashSave('500KB 이하를 권장합니다 · 지금 ' + Math.round(file.size / 1024) + 'KB');
+    var fr = new FileReader();
+    fr.onload = function () { EDIT_THUMB = String(fr.result || ''); paintThumbPrev(); };
+    fr.readAsDataURL(file);
+  });
+  $('#playThumbClear').addEventListener('click', function () {
+    EDIT_THUMB = ''; playForm.elements.thumb.value = ''; paintThumbPrev();
+  });
+
+  /* 미리보기 (저장 전 입력값 기준) */
+  function currentPreviewTarget() {
+    var f = playForm.elements;
+    var slug = (f.slug.value || '').trim() || 'preview';
+    var url = (f.url.value || '').trim() || ('apps/' + slug + '/');
+    try {
+      var u = new URL(url, location.href);
+      u.searchParams.set('preview', '1');
+      return u.href;
+    } catch (e) { return location.href; }
+  }
+  $('#pmPreview').addEventListener('click', function () {
+    window.open(currentPreviewTarget(), '_blank', 'noopener');
+    flashSave('미리보기 창을 열었습니다');
+  });
+  $('#pmCopy').addEventListener('click', function () {
+    copyText(currentPreviewTarget(), '미리보기 주소를 복사했습니다');
+  });
+  $('#pmListPreview').addEventListener('click', function () {
+    var slug = (playForm.elements.slug.value || '').trim();
+    window.open(listPreviewUrl(slug), '_blank', 'noopener');
+  });
+
+  function submitPlay(mode) {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 저장할 수 없습니다'); return; }
+    var f = playForm.elements;
+    var title = f.title.value.trim();
+    var slug = f.slug.value.trim().toLowerCase();
+    var url = f.url.value.trim();
+    var err = $('#pmErr');
+    if (title.length < 1) { err.textContent = '제목을 입력하세요.'; f.title.focus(); return; }
+    if (!/^[a-z0-9\-]+$/.test(slug)) { err.textContent = '고유 주소명은 영문 소문자·숫자·하이픈만 됩니다. 예) spin-60'; f.slug.focus(); return; }
+    var dup = findPlay(slug);
+    if (dup && slug !== EDIT_SLUG) { err.textContent = '이미 같은 고유 주소명이 있습니다: ' + slug; f.slug.focus(); return; }
+    if (!url) { err.textContent = '실행 파일 주소를 입력해야 카드가 실제로 열립니다. 예) apps/my-game/'; f.url.focus(); return; }
+    if (!/^(https?:\/\/|\/|\.\/|[a-zA-Z0-9])/.test(url)) { err.textContent = '실행 주소 형식을 확인하세요.'; f.url.focus(); return; }
+
+    var cat = f.cat.value;
+    var tint = EDIT_SLUG ? EDIT_TINT : NEWTINT;
+    var published = mode === 'publish';
+    snapshot(EDIT_SLUG ? '플레이 수정 · ' + title : '플레이 추가 · ' + title);
+
+    if (EDIT_SLUG) {
+      var p = findPlay(EDIT_SLUG);
+      var oldSlug = p.slug;
+      p.title = title;
+      p.sub = f.sub.value.trim();
+      p.desc = f.desc.value.trim() || p.desc || '새로 등록된 플레이입니다.';
+      p.cat = cat;
+      if (slug !== oldSlug) {
+        p.slug = slug;
+        if (String(p.url || '') === 'apps/' + oldSlug + '/') p.url = 'apps/' + slug + '/';
+      }
+      p.url = url;
+      p.thumb = EDIT_THUMB || '';
+      p.published = published;
+      p.tint = tint.tint; p.accent = tint.accent; p.cta1 = tint.cta1; p.cta2 = tint.cta2;
+      if (cat === 'special') {
+        p.license = {
+          status: f.licStatus.value || 'proposal',
+          expires: f.licExpires.value || '',
+          partner: f.licPartner.value.trim() || '반반 제안'
+        };
+      }
+      if (f.order.value) {
+        var n = parseInt(f.order.value, 10);
+        if (!isNaN(n)) {
+          var list = orderedAll().filter(function (x) { return x.slug !== p.slug; });
+          n = Math.max(1, Math.min(list.length + 1, n));
+          list.splice(n - 1, 0, p);
+          renumber(list);
+        }
+      }
+      commit((published ? '공개 저장' : '임시저장(비공개)') + ' · ' + title);
+    } else {
+      var maxOrder = STORE.plays.reduce(function (m, x) { return Math.max(m, x.order || 0); }, 0);
+      STORE.plays.forEach(function (x) { x.order = (x.order || 0) + 1; });
+      var np = {
+        slug: slug, title: title, sub: f.sub.value.trim(), cat: cat,
+        desc: f.desc.value.trim() || '새로 등록된 플레이입니다.',
+        tags: [[CAT[cat], 't-mint'], ['NEW', 't-peach']],
+        cap: title, url: url, thumb: EDIT_THUMB || '',
+        tint: tint.tint, accent: tint.accent, cta1: tint.cta1, cta2: tint.cta2,
+        art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,' + tint.tint + ',' + tint.accent + '22);font:900 30px/1 sans-serif;color:' + tint.accent + '">NEW</span>',
+        published: published, pinned: false, order: 1
+      };
+      if (cat === 'special') {
+        np.license = {
+          status: f.licStatus.value || 'proposal',
+          expires: f.licExpires.value || '',
+          partner: f.licPartner.value.trim() || '반반 제안'
+        };
+      }
+      STORE.plays.push(np);
+      renumber(orderedAll());
+      commit((published ? '새 플레이 등록 · 공개' : '새 플레이 등록 · 임시저장') + ' · ' + title);
+    }
+    renderPlays(); renderSpecial();
+    closePlayModal();
+    var row = $('#playRows .prow[data-slug="' + slug + '"]');
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('#pmSaveDraft').addEventListener('click', function () { submitPlay('draft'); });
+  $('#pmSavePublish').addEventListener('click', function () { submitPlay('publish'); });
+  playForm.addEventListener('submit', function (e) { e.preventDefault(); submitPlay('draft'); });
+
+  /* ══════════ 플레이 삭제 ══════════ */
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest && e.target.closest('[data-delplay]');
+    if (!d) return;
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 삭제할 수 없습니다'); return; }
+    var slug = d.getAttribute('data-delplay');
+    var p = findPlay(slug);
+    if (!p) return;
+    if (!confirm('"' + p.title + '" 플레이를 목록에서 삭제할까요?\n삭제해도 [최근 변경 기록]에서 되돌릴 수 있습니다.')) return;
+    snapshot('플레이 삭제 · ' + p.title);
+    STORE.plays = STORE.plays.filter(function (x) { return x.slug !== slug; });
+    commit('플레이 삭제됨 · 필요하면 [최근 변경 기록]에서 롤백하세요');
+    renderPlays(); renderSpecial();
+  });
+  $('#openFront').addEventListener('click', function () { window.open('index.html', '_blank', 'noopener'); });
+
+  /* ══════════ 이전 버전 롤백 (특정 플레이) ══════════ */
+  var RB_SLUG = null;
+  function openRollback(slug) {
+    RB_SLUG = slug;
+    var p = findPlay(slug);
+    var cur = p ? JSON.stringify(p) : null;
+    var snaps = readSnaps().filter(function (s) {
+      var t = (s.plays || []).filter(function (x) { return x.slug === slug; })[0];
+      if (!t) return !!cur;               /* 지금은 없고 예전에 있던 경우(복구 가능) */
+      return JSON.stringify(t) !== cur;
+    });
+    $('#rbTitle').textContent = (p ? p.title : slug) + ' · 이전 버전으로 롤백';
+    $('#rbDesc').textContent = p
+      ? '이 플레이만 되돌립니다. 지금 상태도 자동으로 저장되니, 되돌린 뒤 다시 복구할 수 있습니다.'
+      : '지금 목록에 없는 플레이입니다. 예전 기록에서 되살릴 수 있습니다.';
+    $('#rbList').innerHTML = snaps.map(function (s) {
+      var t = (s.plays || []).filter(function (x) { return x.slug === slug; })[0];
+      return '<div class="ver-item">' +
+        '<span class="v-when">' + fmtWhen(s.at) + '</span>' +
+        '<span class="v-lab">' + esc(s.label || '변경') + (t ? ' · 제목 "' + esc(t.title) + '"' : ' · 이 버전에는 없음') + '</span>' +
+        '<button type="button" data-restore-play="' + esc(s.id) + '">' + (t ? '이 버전으로 복구' : '이 버전 상태로(삭제)') + '</button>' +
+        '</div>';
+    }).join('');
+    $('#rbEmpty').hidden = snaps.length !== 0;
+    rollbackModal.hidden = false;
+  }
+  var rollbackModal = $('#rollbackModal');
+  $('#rbCancel').addEventListener('click', function () { rollbackModal.hidden = true; });
+  rollbackModal.addEventListener('click', function (e) { if (e.target === rollbackModal) rollbackModal.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !rollbackModal.hidden) rollbackModal.hidden = true; });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-rollback]');
+    if (!b) return;
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 되돌릴 수 없습니다'); return; }
+    openRollback(b.getAttribute('data-rollback'));
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-restore-all]');
+    if (b) restoreAll(b.getAttribute('data-restore-all'));
+    var pb = e.target.closest && e.target.closest('[data-restore-play]');
+    if (!pb) return;
+    if (ROLE === 'viewer') return;
+    var snap = readSnaps().filter(function (s) { return s.id === pb.getAttribute('data-restore-play'); })[0];
+    if (!snap) return;
+    var target = (snap.plays || []).filter(function (x) { return x.slug === RB_SLUG; })[0];
+    if (!confirm((target ? '"' + target.title + '" 플레이를 ' : '이 플레이를 삭제한 상태로 ') + fmtWhen(snap.at) + ' 버전으로 되돌릴까요?')) return;
+    snapshot('플레이 복구 전 · ' + RB_SLUG, true);
+    if (target) {
+      var i = -1;
+      for (var k = 0; k < STORE.plays.length; k++) if (STORE.plays[k].slug === RB_SLUG) { i = k; break; }
+      if (i >= 0) STORE.plays[i] = clone(target); else STORE.plays.push(clone(target));
+    } else {
+      STORE.plays = STORE.plays.filter(function (x) { return x.slug !== RB_SLUG; });
+    }
+    commit('이전 버전으로 복구 · ' + RB_SLUG);
+    renderPlays(); renderSpecial();
+    rollbackModal.hidden = true;
+  });
+
+  /* ══════════ 스페셜 컬렉션 탭 ══════════ */
+  function renderSpecial() {
+    var list = STORE.plays.filter(function (p) { return p.cat === 'special'; })
+      .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    $('#specialRows').innerHTML = list.map(rowHTML).join('') ||
+      '<p class="empty-note">스페셜 모델이 없습니다. 플레이 관리에서 카테고리를 스페셜로 바꾸거나 새로 등록하세요.</p>';
+    $('#cntSpecial').textContent = list.length;
+  }
+
+  /* ══════════ ZIP · 패키지 (기존 기능 유지) ══════════ */
+  /* ══════════ ZIP ══════════ */
+  var crcTable = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u8) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = crcTable[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function u16(n) { return [n & 255, (n >>> 8) & 255]; }
+  function u32(n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+  function makeZip(files) {
+    var enc = new TextEncoder();
+    var locals = [], centrals = [], offset = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = f.data, crc = crc32(data);
+      var lh = [].concat([0x50, 0x4b, 0x03, 0x04], u16(20), u16(0), u16(0), u16(0), u16(0), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      locals.push(new Uint8Array(lh), name, data);
+      var ch = [].concat([0x50, 0x4b, 0x01, 0x02], u16(20), u16(20), u16(0), u16(0), u16(0), u16(0), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
+      centrals.push(new Uint8Array(ch), name);
+      offset += 30 + name.length + data.length;
+    });
+    var cd = new Blob(centrals), cdSize = cd.size;
+    var eocd = [].concat([0x50, 0x4b, 0x05, 0x06], u16(0), u16(0), u16(files.length), u16(files.length), u32(cdSize), u32(offset), u16(0));
+    return new Blob(locals.concat([cd, new Uint8Array(eocd)]), { type: 'application/zip' });
+  }
+
+  function parseZip(buf) {
+    var dv = new DataView(buf), eocd = -1;
+    var min = Math.max(0, buf.byteLength - 65558);
+    for (var i = buf.byteLength - 22; i >= min; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('ZIP 형식이 아닙니다 (EOCD를 찾지 못했습니다).');
+    var count = dv.getUint16(eocd + 10, true);
+    var cdOff = dv.getUint32(eocd + 16, true);
+    var p = cdOff, out = [];
+    for (var n = 0; n < count; n++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true);
+      var csize = dv.getUint32(p + 20, true);
+      var usize = dv.getUint32(p + 24, true);
+      var nlen = dv.getUint16(p + 28, true);
+      var elen = dv.getUint16(p + 30, true);
+      var clen = dv.getUint16(p + 32, true);
+      var lho = dv.getUint32(p + 42, true);
+      var name = new TextDecoder('utf-8').decode(new Uint8Array(buf, p + 46, nlen));
+      out.push({ name: name, method: method, csize: csize, usize: usize, lho: lho });
+      p += 46 + nlen + elen + clen;
+    }
+    return out;
+  }
+  async function extractEntry(buf, e) {
+    var dv = new DataView(buf);
+    var nlen = dv.getUint16(e.lho + 26, true);
+    var elen = dv.getUint16(e.lho + 28, true);
+    var start = e.lho + 30 + nlen + elen;
+    var data = new Uint8Array(buf, start, e.csize);
+    if (e.method === 0) return data;
+    if (e.method === 8 && 'DecompressionStream' in window) {
+      var ds = new DecompressionStream('deflate-raw');
+      var stream = new Blob([data]).stream().pipeThrough(ds);
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    throw new Error(e.name + ' — 지원하지 않는 압축 방식(' + e.method + ')');
+  }
+
+  var LAST_PKG = null;
+
+  function showZipResult(html, bad) {
+    var box = $('#zipResult');
+    box.hidden = false;
+    box.className = 'zip-result' + (bad ? ' bad' : '');
+    box.innerHTML = html;
+  }
+
+  async function handleZip(file) {
+    if (!file) return;
+    if (file.size > 20 * 1024 * 1024) { showZipResult('20MB 이하 ZIP만 업로드할 수 있습니다.', true); return; }
+    try {
+      var buf = await file.arrayBuffer();
+      var entries = parseZip(buf);
+      var files = {};
+      var total = 0;
+      for (var i = 0; i < entries.length; i++) {
+        var e = entries[i];
+        if (e.name.endsWith('/')) continue;
+        var data = await extractEntry(buf, e);
+        files[e.name.replace(/^.*\//, '')] = data;
+        total += data.length;
+      }
+      var names = Object.keys(files);
+      var manRaw = files['manifest.json'];
+      if (!manRaw) throw new Error('manifest.json 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.');
+      var man = JSON.parse(new TextDecoder('utf-8').decode(manRaw));
+      var idx = files['index.html'];
+      if (!idx) throw new Error('index.html 이 없습니다.');
+      var thumbName = man.thumbnail || names.filter(function (n) { return /\.(svg|png|jpe?g|webp)$/i.test(n); })[0];
+      var thumb = thumbName && files[thumbName] ? URL.createObjectURL(new Blob([files[thumbName]], { type: 'image/' + (thumbName.split('.').pop().replace('jpg', 'jpeg')) })) : '';
+
+      LAST_PKG = {
+        slug: man.slug || ('pkg-' + Date.now().toString(36).slice(-5)),
+        title: man.title || '업로드 플레이',
+        desc: man.description || '',
+        cat: man.category || 'game',
+        sub: man.sub || '',
+        thumb: thumbName && files[thumbName] ? await toDataURL(files[thumbName], thumbName) : '',
+        html: new TextDecoder('utf-8').decode(idx),
+        manifest: man
+      };
+      showZipResult('<b>✅ 패키지 인식 완료</b><br>' +
+        '파일 ' + names.length + '개 · 압축 해제 ' + (total / 1024).toFixed(1) + 'KB<br>' +
+        'manifest: <code>' + esc(man.title || '-') + '</code> / <code>' + esc(man.slug || '-') + '</code> / <code>' + esc(man.category || '-') + '</code><br>' +
+        'index.html ' + (idx.length / 1024).toFixed(1) + 'KB' + (thumbName ? ' · 썸네일 <code>' + esc(thumbName) + '</code>' : ' · 썸네일 없음') +
+        '<ul>' + names.slice(0, 8).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + (names.length > 8 ? '<li>외 ' + (names.length - 8) + '개</li>' : '') + '</ul>');
+
+      var form = $('#regForm');
+      form.title.value = LAST_PKG.title;
+      form.slug.value = LAST_PKG.slug;
+      form.desc.value = LAST_PKG.desc;
+      form.cat.value = LAST_PKG.cat;
+      form.published.value = '1';
+      $('#registerBox').hidden = false;
+      $('#registerBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      showZipResult('<b>❌ 인식 실패</b><br>' + esc(err.message), true);
+    }
+  }
+  function toDataURL(u8, name) {
+    return new Promise(function (res) {
+      var type = /\.svg$/i.test(name) ? 'image/svg+xml' : ('image/' + name.split('.').pop().replace('jpg', 'jpeg'));
+      var fr = new FileReader();
+      fr.onload = function () { res(fr.result); };
+      fr.onerror = function () { res(''); };
+      fr.readAsDataURL(new Blob([u8], { type: type }));
+    });
+  }
+
+  var drop = $('#dropZone');
+  $('#zipInput').addEventListener('change', function (e) { handleZip(e.target.files[0]); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) handleZip(e.dataTransfer.files[0]); });
+
+  function demoFiles() {
+    var enc = new TextEncoder();
+    var thumbSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20204A"/><stop offset="1" stop-color="#5B3E86"/></linearGradient></defs><rect width="320" height="240" fill="url(#g)"/><g fill="#FFE9A8"><circle cx="60" cy="50" r="4"/><circle cx="250" cy="70" r="3"/><circle cx="180" cy="40" r="2.5"/><circle cx="90" cy="180" r="2"/><circle cx="270" cy="180" r="3.5"/></g><path d="M160 60l14 34 36 4-27 24 8 36-31-19-31 19 8-36-27-24 36-4z" fill="#FFD166"/><text x="160" y="215" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff">별똥별 잡기</text></svg>';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>별똥별 잡기 — 반반</title>' +
+      '<style>html,body{height:100%;margin:0}body{background:radial-gradient(circle at 50% 30%,#252550,#101024 70%);color:#fff;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;user-select:none}' +
+      'h1{font-size:24px;margin:0 0 6px}p{margin:0 0 18px;color:#B9B6D6;font-size:15px}' +
+      '.score{font-size:52px;font-weight:900;color:#FFD166;line-height:1}' +
+      '.star{position:absolute;font-size:38px;cursor:pointer;transition:transform .12s;filter:drop-shadow(0 0 12px rgba(255,209,102,.7))}' +
+      '.star:active{transform:scale(.8)}' +
+      'button{margin-top:22px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:#FFD166;color:#221C05;font-size:17px;font-weight:800;cursor:pointer}' +
+      '.time{font-size:14px;color:#9C99BD;margin-top:10px}</style></head><body>' +
+      '<h1>별똥별 잡기</h1><p>10초 동안 별을 최대한 많이 눌러 보세요.</p>' +
+      '<div class="score" id="s">0</div><div class="time" id="t">10.0초</div>' +
+      '<button id="b">시작하기</button>' +
+      '<script>(function(){var s=0,run=false,left=10,timer=null;var S=document.getElementById("s"),T=document.getElementById("t"),B=document.getElementById("b");' +
+      'function spawn(){var e=document.createElement("div");e.className="star";e.textContent="★";e.style.left=(8+Math.random()*78)+"%";e.style.top=(22+Math.random()*58)+"%";' +
+      'e.addEventListener("click",function(){if(!run)return;s++;S.textContent=s;e.remove();spawn();});document.body.appendChild(e);}' +
+      'B.addEventListener("click",function(){s=0;left=10;run=true;S.textContent=0;B.style.display="none";document.querySelectorAll(".star").forEach(function(x){x.remove()});spawn();' +
+      'timer=setInterval(function(){left-=0.1;T.textContent=left.toFixed(1)+"초";if(left<=0){clearInterval(timer);run=false;document.querySelectorAll(".star").forEach(function(x){x.remove()});T.textContent="끝! "+s+"개 잡았어요";B.textContent="다시 하기";B.style.display="";}},100);});})();<\/script>' +
+      '</body></html>';
+    var man = JSON.stringify({
+      slug: 'demo-star-catch', title: '별똥별 잡기', sub: '10초 순발력',
+      description: '10초 동안 화면에 나타나는 별을 최대한 많이 누르는 순발력 미니게임. 설치 없이 바로 플레이.',
+      category: 'game', entry: 'index.html', thumbnail: 'thumb.svg', version: '1.0.0'
+    }, null, 2);
+    return [
+      { name: 'manifest.json', data: enc.encode(man) },
+      { name: 'index.html', data: enc.encode(html) },
+      { name: 'thumb.svg', data: enc.encode(thumbSvg) }
+    ];
+  }
+  $('#demoZipBtn').addEventListener('click', async function () {
+    var blob = makeZip(demoFiles());
+    var file = new File([blob], 'demo-star-catch.zip', { type: 'application/zip' });
+    await handleZip(file);
+  });
+  $('#demoZipDownload').addEventListener('click', function () {
+    var blob = makeZip(demoFiles());
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'banban-demo-star-catch.zip';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  /* IndexedDB 패키지 저장 */
+  function idb() {
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open('banban_v2_pkgs', 1);
+      r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('files')) r.result.createObjectStore('files'); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function idbPut(key, val) {
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').put(val, key);
+        tx.oncomplete = function () { res(); };
+        tx.onerror = function () { rej(tx.error); };
+      });
+    });
+  }
+  function idbDel(key) {
+    return idb().then(function (db) {
+      return new Promise(function (res) {
+        var tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').delete(key);
+        tx.oncomplete = res; tx.onerror = res;
+      });
+    });
+  }
+  function idbAll() {
+    return idb().then(function (db) {
+      return new Promise(function (res) {
+        var tx = db.transaction('files', 'readonly');
+        var req = tx.objectStore('files').getAllKeys();
+        req.onsuccess = function () { res(req.result || []); };
+        req.onerror = function () { res([]); };
+      });
+    });
+  }
+
+  $('#regForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (!LAST_PKG) return;
+    var f = e.target;
+    var slug = f.slug.value.trim();
+    if (findPlay(slug)) { alert('이미 같은 고유 주소명이 있습니다: ' + slug); return; }
+    snapshot('패키지 플레이 등록 · ' + f.title.value.trim());
+    await idbPut(slug, LAST_PKG.html);
+    var art = LAST_PKG.thumb
+      ? '<img src="' + LAST_PKG.thumb + '" alt="' + esc(f.title.value) + ' 썸네일" loading="lazy">'
+      : '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#FFF6E4,#FCE8DF);font:900 26px/1 sans-serif;color:#CF6544">' + esc(f.title.value.slice(0, 2)) + '</span>';
+    STORE.plays.forEach(function (x) { x.order = (x.order || 0) + 1; });
+    STORE.plays.push({
+      slug: slug, title: f.title.value.trim(), sub: LAST_PKG.sub || '', cat: f.cat.value,
+      desc: f.desc.value.trim(), tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']],
+      cap: '새로 등록된 플레이', url: 'apps/' + slug + '/', pkg: slug,
+      tint: '#FBF1E2', accent: '#B0813A', cta1: '#D9B36A', cta2: '#8F6A1B',
+      art: art, thumb: LAST_PKG.thumb, published: f.published.value === '1', pinned: false,
+      order: 1
+    });
+    renumber(orderedAll());
+    saveStore(STORE);
+    renderPlays(); renderSpecial(); renderPkgs();
+    flashSave('패키지 등록 완료 · 프론트에 반영');
+    $('#registerBox').hidden = true;
+    LAST_PKG = null;
+    $('#zipResult').hidden = true;
+    showTab('plays');
+  });
+  $('#regCancel').addEventListener('click', function () { $('#registerBox').hidden = true; });
+
+  /* 수동 등록 */
+  $('#manualForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var slug = f.slug.value.trim();
+    if (findPlay(slug)) { alert('이미 같은 고유 주소명이 있습니다: ' + slug); return; }
+    snapshot('수동 플레이 등록 · ' + f.title.value.trim());
+    STORE.plays.forEach(function (x) { x.order = (x.order || 0) + 1; });
+    STORE.plays.push({
+      slug: slug, title: f.title.value.trim(), sub: '', cat: f.cat.value,
+      desc: f.desc.value.trim() || '새로 등록된 플레이입니다.',
+      tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']], cap: '새로 등록된 플레이',
+      url: f.url.value.trim(), tint: '#EFF7F2', accent: '#2E8F6E', cta1: '#54B98F', cta2: '#1F7E60',
+      art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#EFF8F2,#DFF1E8);font:900 26px/1 sans-serif;color:#2E8F6E">NEW</span>',
+      published: true, pinned: false, order: 1
+    });
+    renumber(orderedAll());
+    saveStore(STORE); renderPlays(); renderSpecial();
+    flashSave('수동 등록 완료');
+    f.reset();
+  });
+
+  /* 패키지 목록 */
+  async function renderPkgs() {
+    var keys = await idbAll();
+    var pkgPlays = STORE.plays.filter(function (p) { return p.pkg; });
+    $('#pkgEmpty').hidden = pkgPlays.length !== 0;
+    $('#pkgList').innerHTML = pkgPlays.map(function (p) {
+      return '<div class="pkg-item"><div class="t">' + thumbHTML(p) + '</div><div class="sp"><div class="nm">' + esc(p.title) + '</div><div class="sub">' + esc(p.slug) + ' · ' + (p.published ? '공개' : '비공개') + ' · IndexedDB</div></div>' +
+        '<button class="btn small danger" data-delpkg="' + esc(p.slug) + '">삭제</button></div>';
+    }).join('') || '';
+  }
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-delpkg]');
+    if (!b) return;
+    var slug = b.getAttribute('data-delpkg');
+    if (!confirm('이 패키지 플레이를 삭제할까요? [최근 변경 기록]에서 되돌릴 수 있습니다.')) return;
+    snapshot('패키지 플레이 삭제 · ' + slug);
+    STORE.plays = STORE.plays.filter(function (p) { return p.slug !== slug; });
+    await idbDel(slug);
+    saveStore(STORE); renderPlays(); renderSpecial(); renderPkgs();
+    flashSave('삭제됨');
+  });
+
+  /* ══════════ 배너 · 팝업 ══════════ */
+  var PDEF = (window.BANBAN_DEFAULTS && window.BANBAN_DEFAULTS.promo) || {
+    ribbon: { on: false, text: '', link: '', bg: '#17161B', color: '#FFF7EC', target: '_self', image: '' },
+    popup: { on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '' }
+  };
+  function promo() {
+    if (!STORE.promo) STORE.promo = clone(PDEF);
+    if (!STORE.promo.ribbon) STORE.promo.ribbon = clone(PDEF.ribbon);
+    if (!STORE.promo.popup) STORE.promo.popup = clone(PDEF.popup);
+    return STORE.promo;
+  }
+  function imgPrev(box, src) {
+    if (!box) return;
+    box.innerHTML = src ? '<img src="' + esc(src) + '" alt="등록된 이미지 미리보기">' : '<span class="none">등록된 이미지가 없습니다.</span>';
+  }
+  function paintPromo() {
+    var pr = promo(), r = pr.ribbon, o = pr.popup;
+    $('#promoRibbonText').value = r.text || '';
+    $('#promoRibbonLink').value = r.link || '';
+    $('#promoRibbonBg').value = r.bg || '#17161B';
+    $('#promoRibbonColor').value = r.color || '#FFF7EC';
+    $('#promoRibbonImage').value = /^data:/.test(r.image || '') ? '' : (r.image || '');
+    imgPrev($('#ribbonImgPrev'), r.image || '');
+    $('#ribbonToggle').setAttribute('aria-pressed', String(!!r.on));
+    $('#ribbonToggle').textContent = r.on ? '노출 ON' : '노출 OFF';
+    $('#ribbonState').textContent = r.on ? 'ON' : 'OFF';
+    $('#ribbonState').style.color = r.on ? '#2C7A58' : '#8E9099';
+    var prev = $('#ribbonPreview');
+    prev.style.background = r.bg || '#17161B';
+    prev.style.color = r.color || '#FFF7EC';
+    prev.style.borderStyle = 'solid';
+    prev.innerHTML = r.image
+      ? '<img src="' + esc(r.image) + '" alt="" style="max-height:90px;object-fit:contain">' + (r.text ? '<div style="padding:8px 0 2px">' + esc(r.text) + '</div>' : '')
+      : esc(r.text || '띠배너 문구를 입력하면 여기에 보입니다.');
+
+    $('#promoPopTitle').value = o.title || '';
+    $('#promoPopBody').value = o.body || '';
+    $('#promoPopImage').value = /^data:/.test(o.image || '') ? '' : (o.image || '');
+    imgPrev($('#popImgPrev'), o.image || '');
+    $('#promoPopLink').value = o.link || '';
+    $('#promoPopTarget').value = o.target || '_self';
+    $('#promoPopFrom').value = o.from || '';
+    $('#promoPopTo').value = o.to || '';
+    $('#popupToggle').setAttribute('aria-pressed', String(!!o.on));
+    $('#popupToggle').textContent = o.on ? '노출 ON' : '노출 OFF';
+    $('#popupState').textContent = o.on ? 'ON' : 'OFF';
+    $('#popupState').style.color = o.on ? '#2C7A58' : '#8E9099';
+  }
+  var PROMO_BIND = [
+    ['#promoRibbonText', 'ribbon', 'text'], ['#promoRibbonLink', 'ribbon', 'link'],
+    ['#promoRibbonBg', 'ribbon', 'bg'], ['#promoRibbonColor', 'ribbon', 'color'],
+    ['#promoPopTitle', 'popup', 'title'], ['#promoPopBody', 'popup', 'body'],
+    ['#promoPopImage', 'popup', 'image'], ['#promoPopLink', 'popup', 'link'],
+    ['#promoPopTarget', 'popup', 'target'], ['#promoPopFrom', 'popup', 'from'], ['#promoPopTo', 'popup', 'to']
+  ];
+  PROMO_BIND.forEach(function (b) {
+    var el = $(b[0]);
+    if (!el) return;
+    if (b[0] === '#promoRibbonImage') return;
+    el.addEventListener('input', function () {
+      if (ROLE === 'viewer') return;
+      promo()[b[1]][b[2]] = el.value;
+      if (b[0] === '#promoRibbonText' || b[0] === '#promoRibbonBg' || b[0] === '#promoRibbonColor') paintPromo();
+      saveSoon();
+    });
+    el.addEventListener('change', function () {
+      if (ROLE === 'viewer') return;
+      promo()[b[1]][b[2]] = el.value;
+      paintPromo();
+      saveSoon();
+    });
+  });
+  /* 이미지 주소 입력 */
+  $('#promoRibbonImage').addEventListener('input', function () {
+    if (ROLE === 'viewer') return;
+    promo().ribbon.image = this.value.trim();
+    imgPrev($('#ribbonImgPrev'), this.value.trim());
+    paintPromo();
+    saveSoon();
+  });
+  /* 이미지 파일 업로드 */
+  function bindImageFile(inputId, target) {
+    var el = $(inputId);
+    if (!el) return;
+    el.addEventListener('change', function () {
+      if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); el.value = ''; return; }
+      var file = el.files && el.files[0];
+      el.value = '';
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { flashSave('이미지 파일만 올릴 수 있습니다'); return; }
+      if (file.size > 3 * 1024 * 1024) { flashSave('3MB 이하 이미지만 올릴 수 있습니다'); return; }
+      if (file.size > 500 * 1024) flashSave('500KB 이하를 권장합니다 · 지금 ' + Math.round(file.size / 1024) + 'KB');
+      var fr = new FileReader();
+      fr.onload = function () {
+        snapshot('배너 이미지 변경', true);
+        if (target === 'ribbon') promo().ribbon.image = String(fr.result || '');
+        else promo().popup.image = String(fr.result || '');
+        paintPromo();
+        commit('이미지 등록 · 프론트에 반영');
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  bindImageFile('#promoRibbonFile', 'ribbon');
+  bindImageFile('#promoPopFile', 'popup');
+
+  function promoGuard() {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); paintPromo(); return false; }
+    return true;
+  }
+  $('#ribbonToggle').addEventListener('click', function () {
+    if (!promoGuard()) return;
+    var r = promo().ribbon;
+    if (!r.on && !String(r.text || '').trim() && !r.image) { flashSave('띠배너 문구나 이미지를 먼저 등록하세요'); $('#promoRibbonText').focus(); return; }
+    snapshot('띠배너 ' + (r.on ? 'OFF' : 'ON'), true);
+    r.on = !r.on;
+    commit(r.on ? '상단 띠배너 노출 ON · 프론트에 반영' : '상단 띠배너 OFF');
+    paintPromo();
+  });
+  $('#popupToggle').addEventListener('click', function () {
+    if (!promoGuard()) return;
+    var o = promo().popup;
+    if (!o.on && !String(o.title || '').trim()) { flashSave('팝업 제목을 먼저 입력하세요'); $('#promoPopTitle').focus(); return; }
+    snapshot('이벤트 팝업 ' + (o.on ? 'OFF' : 'ON'), true);
+    o.on = !o.on;
+    commit(o.on ? '이벤트 팝업 노출 ON · 프론트에 반영' : '이벤트 팝업 OFF');
+    paintPromo();
+  });
+  $('#promoOpenFront').addEventListener('click', function () { window.open('index.html', '_blank', 'noopener'); });
+
+  /* ══════════ 관리자 계정 관리 ══════════ */
+  var ADMINS_KEY = 'banban_v2_admins';
+  function seedAdmins() {
+    return [
+      { name: '반반 운영팀', email: 'ops@banban.co.kr', role: 'super_admin', status: 'active' },
+      { name: '콘텐츠 기획', email: 'editor@banban.co.kr', role: 'editor', status: 'active' },
+      { name: '제휴 파트너', email: 'partner@banban.co.kr', role: 'viewer', status: 'pending' }
+    ];
+  }
+  function loadAdmins() {
+    try {
+      var raw = localStorage.getItem(ADMINS_KEY);
+      if (raw) { var a = JSON.parse(raw); if (Array.isArray(a) && a.length) return a; }
+    } catch (e) {}
+    var seed = seedAdmins();
+    try { localStorage.setItem(ADMINS_KEY, JSON.stringify(seed)); } catch (e) {}
+    return seed;
+  }
+  var ADMINS = loadAdmins();
+  function saveAdmins() { try { localStorage.setItem(ADMINS_KEY, JSON.stringify(ADMINS)); } catch (e) {} }
+
+  function renderAdmins() {
+    var body = $('#accBody');
+    if (!body) return;
+    body.innerHTML = ADMINS.map(function (a, i) {
+      var st = a.status === 'active' ? '활성' : (a.status === 'paused' ? '정지' : '초대 대기');
+      return '<tr data-i="' + i + '">' +
+        '<td><span class="nm">' + esc(a.name) + '</span></td>' +
+        '<td><span class="mail">' + esc(a.email) + '</span></td>' +
+        '<td><span class="acc-role ' + esc(a.role) + '">' + esc(ROLES[a.role] ? ROLES[a.role].label : a.role) + '</span></td>' +
+        '<td><span class="acc-state ' + esc(a.status) + '">' + st + '</span></td>' +
+        '<td><div class="acc-act">' +
+          '<button type="button" data-acc-toggle="' + i + '">' + (a.status === 'paused' ? '해제' : '정지') + '</button>' +
+          '<button type="button" class="danger" data-acc-del="' + i + '">삭제</button>' +
+        '</div></td></tr>';
+    }).join('');
+  }
+
+  var accModal = $('#accModal'), accForm = $('#accForm'), accErr = $('#accErr');
+  function openAccModal() {
+    if (ROLE !== 'super_admin') { flashSave('관리자 초대는 슈퍼 관리자만 가능합니다'); return; }
+    accErr.textContent = '';
+    accForm.reset();
+    accForm.elements.role.value = 'editor';
+    accModal.hidden = false;
+    try { accForm.elements.name.focus(); } catch (e) {}
+  }
+  function closeAccModal() { accModal.hidden = true; }
+  $('#accAddBtn').addEventListener('click', openAccModal);
+  $('#accCancel').addEventListener('click', closeAccModal);
+  accModal.addEventListener('click', function (e) { if (e.target === accModal) closeAccModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !accModal.hidden) closeAccModal(); });
+
+  accForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (ROLE !== 'super_admin') { accErr.textContent = '슈퍼 관리자만 초대할 수 있습니다.'; return; }
+    var name = accForm.elements.name.value.trim(), email = accForm.elements.email.value.trim(), role = accForm.elements.role.value;
+    if (name.length < 2) { accErr.textContent = '이름을 2자 이상 적어 주세요.'; accForm.elements.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { accErr.textContent = '이메일 형식을 확인해 주세요.'; accForm.elements.email.focus(); return; }
+    if (ADMINS.some(function (a) { return a.email.toLowerCase() === email.toLowerCase(); })) {
+      accErr.textContent = '이미 등록된 이메일입니다.'; accForm.elements.email.focus(); return;
+    }
+    ADMINS.push({ name: name, email: email, role: role, status: 'pending' });
+    saveAdmins();
+    renderAdmins();
+    closeAccModal();
+    flashSave(name + ' 님을 ' + ROLES[role].label + '(으)로 초대');
+  });
+
+  document.addEventListener('click', function (e) {
+    var del = e.target.closest && e.target.closest('[data-acc-del]');
+    if (del) {
+      if (ROLE !== 'super_admin') { flashSave('삭제는 슈퍼 관리자만 가능합니다'); return; }
+      var i = parseInt(del.getAttribute('data-acc-del'), 10);
+      var a = ADMINS[i];
+      if (!a) return;
+      if (!confirm(a.name + ' 님의 관리자 권한을 삭제할까요?')) return;
+      ADMINS.splice(i, 1);
+      saveAdmins(); renderAdmins(); flashSave('관리자 권한 삭제');
+      return;
+    }
+    var tg = e.target.closest && e.target.closest('[data-acc-toggle]');
+    if (tg) {
+      if (ROLE !== 'super_admin') { flashSave('상태 변경은 슈퍼 관리자만 가능합니다'); return; }
+      var j = parseInt(tg.getAttribute('data-acc-toggle'), 10);
+      var b = ADMINS[j];
+      if (!b) return;
+      b.status = b.status === 'paused' ? 'active' : 'paused';
+      saveAdmins(); renderAdmins(); flashSave(b.status === 'paused' ? '계정 정지' : '계정 활성화');
+    }
+  });
+
+  /* ══════════ 약관 · 개인정보처리방침 · FAQ ══════════ */
+  var LDEF = window.BANBAN_LEGAL_DEFAULTS || { terms: '', privacy: '', faq: '', meta: {} };
+  var LEGAL = (function () {
+    var l = null;
+    try { l = JSON.parse(localStorage.getItem(LEGAL_KEY) || 'null'); } catch (e) {}
+    if (!l || typeof l !== 'object') l = { version: 1, updatedAt: 0, docs: {}, history: [] };
+    if (!l.docs) l.docs = {};
+    if (!Array.isArray(l.history)) l.history = [];
+    return l;
+  })();
+  var LEGAL_DOC = 'terms';
+  var LEGAL_META = { terms: '이용약관', privacy: '개인정보처리방침', faq: '자주 묻는 질문' };
+
+  function legalHtml(doc) {
+    return (LEGAL.docs[doc] && LEGAL.docs[doc].html) || LDEF[doc] || '';
+  }
+  function fmtDate(ts) {
+    if (!ts) return '기본 문구';
+    var d = new Date(ts);
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function paintLegalPreview() {
+    var ed = $('#legalEditor');
+    $('#legalPreview').innerHTML = ed.value || '<p style="color:#9A968C">본문이 비어 있습니다.</p>';
+  }
+  function renderLegal(resetEditor) {
+    if (!$('#panel-legal')) return;
+    $$('.legal-menu button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.legal === LEGAL_DOC));
+    });
+    $('#legalTitle').textContent = LEGAL_META[LEGAL_DOC];
+    var meta = LEGAL.docs[LEGAL_DOC];
+    $('#legalMeta').textContent = meta
+      ? '마지막 저장: ' + fmtDate(meta.updatedAt) + ' · 저장하면 프론트에 바로 반영됩니다.'
+      : '아직 고친 적이 없어 기본 문구를 보여 줍니다.';
+    if (resetEditor || document.activeElement !== $('#legalEditor')) {
+      $('#legalEditor').value = legalHtml(LEGAL_DOC);
+      paintLegalPreview();
+    }
+    renderLegalVersions();
+  }
+  function renderLegalVersions() {
+    var box = $('#legalVersions');
+    if (!box) return;
+    var list = (LEGAL.history || []).slice(0, 10);
+    box.innerHTML = list.map(function (h, i) {
+      return '<div class="legal-ver">' +
+        '<span>' + fmtDate(h.at) + ' · ' + esc(LEGAL_META[h.doc] || h.doc) + '</span>' +
+        '<span style="flex:1"></span>' +
+        '<button type="button" data-legal-restore="' + i + '">이 버전으로 되돌리기</button>' +
+        '</div>';
+    }).join('');
+    $('#legalVersEmpty').hidden = list.length !== 0;
+  }
+  function saveLegal() {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 저장할 수 없습니다'); return; }
+    var html = String($('#legalEditor').value || '').trim();
+    if (!html) { $('#legalMsg').textContent = '본문이 비어 있습니다.'; return; }
+    var at = Date.now();
+    LEGAL.docs[LEGAL_DOC] = { html: html, updatedAt: at };
+    LEGAL.updatedAt = at;
+    LEGAL.history.unshift({ at: at, doc: LEGAL_DOC, html: html });
+    LEGAL.history = LEGAL.history.slice(0, 10);
+    try { localStorage.setItem(LEGAL_KEY, JSON.stringify(LEGAL)); } catch (e) {}
+    if (SB) SB.push('legal:v1', LEGAL);
+    broadcast('legal');
+    $('#legalMsg').textContent = LEGAL_META[LEGAL_DOC] + ' 저장 완료 · terms/privacy/faq 페이지와 모달에 반영됩니다.';
+    renderLegal(false);
+    flashSave('약관·FAQ 저장 · 프론트에 반영');
+  }
+  $$('.legal-menu button').forEach(function (b) {
+    b.addEventListener('click', function () { LEGAL_DOC = b.dataset.legal; $('#legalMsg').textContent = ''; renderLegal(true); });
+  });
+  $('#legalEditor').addEventListener('input', paintLegalPreview);
+  $('#legalSave').addEventListener('click', saveLegal);
+  $('#legalDefault').addEventListener('click', function () {
+    if (!confirm(LEGAL_META[LEGAL_DOC] + ' 본문을 기본 문구로 되돌릴까요? (저장을 눌러야 반영됩니다)')) return;
+    $('#legalEditor').value = LDEF[LEGAL_DOC] || '';
+    paintLegalPreview();
+    $('#legalMsg').textContent = '기본 문구를 불러왔습니다. [저장]을 눌러 적용하세요.';
+  });
+  $('#legalCopy').addEventListener('click', function () { copyText($('#legalEditor').value, '본문을 복사했습니다'); });
+  $('#legalPreviewOpen').addEventListener('click', function () {
+    window.open(LEGAL_DOC + '.html', '_blank', 'noopener');
+  });
+  $('#legalOpen').addEventListener('click', function () { window.open(LEGAL_DOC + '.html', '_blank', 'noopener'); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-legal-restore]');
+    if (!b) return;
+    if (ROLE === 'viewer') return;
+    var h = LEGAL.history[parseInt(b.getAttribute('data-legal-restore'), 10)];
+    if (!h) return;
+    if (!confirm('이 버전(' + fmtDate(h.at) + ' · ' + (LEGAL_META[h.doc] || h.doc) + ')으로 되돌릴까요?')) return;
+    LEGAL_DOC = h.doc;
+    $('#legalEditor').value = h.html;
+    paintLegalPreview();
+    renderLegal(true);
+    $('#legalMsg').textContent = '되돌릴 본문을 불러왔습니다. [저장]을 눌러 확정하세요.';
+  });
+
+  /* ══════════ 통계 ══════════ */
+  function readStats() {
+    var st = { events: [] };
+    try {
+      var raw = localStorage.getItem(STATS_KEY);
+      if (raw) st = JSON.parse(raw);
+    } catch (e) {}
+    if (!st.events) st.events = [];
+    return st;
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+  }
+  function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+  function renderStats() {
+    var st = readStats(), ev = st.events || [];
+    var pv = ev.filter(function (e) { return e.t === 'view'; }).length;
+    var uvSet = {}, clicks = 0, opens = 0, shares = 0;
+    ev.forEach(function (e) {
+      if (e.vid) uvSet[e.vid] = 1;
+      if (e.t === 'play_click') clicks++;
+      if (e.t === 'app_view') opens++;
+      if (e.t === 'share') shares++;
+    });
+    $('#mPV').textContent = pv; $('#mUV').textContent = Object.keys(uvSet).length;
+    $('#mClick').textContent = clicks; $('#mOpen').textContent = opens; $('#mShare').textContent = shares;
+
+    var days = [], map = {};
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+      var k = dayKey(d); map[k] = 0; days.push({ k: k, d: d });
+    }
+    ev.forEach(function (e) {
+      if (e.t !== 'view') return;
+      var k = dayKey(new Date(e.ts));
+      if (map[k] != null) map[k]++;
+    });
+    var max = Math.max.apply(null, days.map(function (x) { return map[x.k]; }).concat([1]));
+    $('#chart7').innerHTML = days.map(function (x) {
+      var v = map[x.k], h = Math.round((v / max) * 120);
+      return '<div class="bar-wrap"><span class="bar-val">' + (v || '') + '</span><div class="bar" style="height:' + Math.max(v ? 6 : 2, h) + 'px"></div><span class="bar-lab">' + (x.d.getMonth() + 1) + '/' + x.d.getDate() + '</span></div>';
+    }).join('');
+    $('#chartNote').textContent = pv ? ('최근 7일 합계 ' + pv + ' PV · 오늘 ' + map[dayKey(new Date())] + ' PV') : '아직 기록이 없습니다. 프론트를 열면 여기에 쌓입니다.';
+
+    var bySlug = {};
+    ev.forEach(function (e) {
+      if (e.t !== 'play_click' && e.t !== 'app_view') return;
+      var s = e.slug || '(기타)';
+      bySlug[s] = bySlug[s] || { click: 0, open: 0 };
+      if (e.t === 'play_click') bySlug[s].click++;
+      else bySlug[s].open++;
+    });
+    var rows = Object.keys(bySlug).map(function (s) {
+      var p = findPlay(s);
+      return { slug: s, title: p ? p.title : s, click: bySlug[s].click, open: bySlug[s].open, total: bySlug[s].click + bySlug[s].open };
+    }).sort(function (a, b) { return b.total - a.total; });
+    var top = rows.length ? rows[0].total : 1;
+    $('#rankBody').innerHTML = rows.slice(0, 10).map(function (r, i) {
+      return '<tr><td class="num" style="text-align:left;color:#A0A3AA">' + (i + 1) + '</td>' +
+        '<td><div class="nm">' + esc(r.title) + '</div><div style="font-size:11.5px;color:#A0A3AA">' + esc(r.slug) + '</div></td>' +
+        '<td class="barc"><div class="minibar"><i style="width:' + Math.round((r.total / top) * 100) + '%"></i></div></td>' +
+        '<td class="num">' + r.click + '</td><td class="num">' + r.open + '</td></tr>';
+    }).join('');
+    $('#rankEmpty').hidden = rows.length !== 0;
+
+    var src = {};
+    ev.forEach(function (e) {
+      if (e.t !== 'view') return;
+      var s = e.src || 'direct';
+      src[s] = (src[s] || 0) + 1;
+    });
+    var srcArr = Object.keys(src).map(function (k) { return { k: k, n: src[k] }; }).sort(function (a, b) { return b.n - a.n; });
+    var total = srcArr.reduce(function (a, b) { return a + b.n; }, 0);
+    var colors = ['#EE6A4B', '#7C63D8', '#2E8F6E', '#B0813A', '#3B69A6', '#C25E7E', '#8E9099'];
+    if (!total) {
+      $('#donut').style.background = '#F1EDE4';
+      $('#donut').innerHTML = '<b>데이터 없음</b>';
+      $('#legend').innerHTML = '';
+      $('#srcRows').innerHTML = '';
+    } else {
+      var acc = 0, stops = [];
+      srcArr.forEach(function (s, i) {
+        var from = (acc / total) * 360, to = ((acc + s.n) / total) * 360;
+        stops.push(colors[i % colors.length] + ' ' + from + 'deg ' + to + 'deg');
+        acc += s.n;
+      });
+      $('#donut').style.background = 'conic-gradient(' + stops.join(',') + ')';
+      $('#donut').innerHTML = '<b>유입 ' + total + '건</b>';
+      $('#legend').innerHTML = srcArr.slice(0, 6).map(function (s, i) {
+        return '<span><i style="background:' + colors[i % colors.length] + '"></i>' + esc(s.k) + ' ' + Math.round((s.n / total) * 100) + '%</span>';
+      }).join('');
+      $('#srcRows').innerHTML = srcArr.map(function (s) {
+        return '<div class="src-row"><span class="nm">' + esc(s.k) + '</span><span class="mini"><i style="width:' + Math.round((s.n / total) * 100) + '%"></i></span><span class="pct">' + s.n + '</span></div>';
+      }).join('');
+    }
+
+    var names = { view: '진입', play_click: '클릭', app_view: '플레이 열림', share: '공유', filter: '필터', special_click: '스페셜', more: '더보기' };
+    var last = ev.slice(-12).reverse();
+    $('#events').innerHTML = last.map(function (e) {
+      return '<div class="ev"><span class="ty">' + (names[e.t] || e.t) + '</span><span>' + esc(e.slug || e.path || '') + (e.src ? ' · ' + esc(e.src) : '') + '</span><span class="tm">' + fmtTime(e.ts) + '</span></div>';
+    }).join('');
+    $('#eventsEmpty').hidden = last.length !== 0;
+  }
+  $('#statsRefresh').addEventListener('click', renderStats);
+  $('#statsReset').addEventListener('click', function () {
+    if (!confirm('통계 기록을 모두 지울까요? 플레이 설정은 그대로입니다.')) return;
+    try { localStorage.removeItem(STATS_KEY); } catch (e) {}
+    renderStats(); flashSave('통계 초기화');
+  });
+  setInterval(function () {
+    if (!$('#panel-stats').hidden) renderStats();
+  }, 4000);
+  try {
+    var ch = new BroadcastChannel(CH_NAME);
+    ch.onmessage = function (e) {
+      if (!e.data) return;
+      if (e.data.type === 'stats' && !$('#panel-stats').hidden) renderStats();
+      if (e.data.type === 'store') {
+        var raw = localStorage.getItem(STORE_KEY);
+        if (raw) { try { STORE = JSON.parse(raw); } catch (err) {} }
+        renderPlays(); renderSpecial(); renderPkgs();
+        flashSave('다른 탭의 변경을 반영');
+      }
+      if (e.data.type === 'legal') {
+        try { LEGAL = JSON.parse(localStorage.getItem(LEGAL_KEY) || 'null') || LEGAL; } catch (err) {}
+        if (!$('#panel-legal').hidden) renderLegal(false);
+      }
+    };
+  } catch (e) {}
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORE_KEY) {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) { try { STORE = JSON.parse(raw); } catch (err) {} }
+      renderPlays(); renderSpecial(); renderPkgs();
+    }
+    if (e.key === STATS_KEY && !$('#panel-stats').hidden) renderStats();
+  });
+
+  /* ══════════ 설정 · Supabase ══════════ */
+  var SQL = [
+    '-- 반반(BANBAN) V2 — 기획단 실시간 테스트용 최소 테이블 (Supabase SQL Editor에 1회 실행)',
+    'create table if not exists public.banban_kv (',
+    '  key text primary key,',
+    '  value jsonb not null,',
+    '  updated_at timestamptz not null default now()',
+    ');',
+    'alter table public.banban_kv enable row level security;',
+    'drop policy if exists banban_kv_read on public.banban_kv;',
+    'create policy banban_kv_read on public.banban_kv for select using (true);',
+    'drop policy if exists banban_kv_insert on public.banban_kv;',
+    'create policy banban_kv_insert on public.banban_kv for insert with check (true);',
+    'drop policy if exists banban_kv_update on public.banban_kv;',
+    'create policy banban_kv_update on public.banban_kv for update using (true) with check (true);',
+    'drop policy if exists banban_kv_delete on public.banban_kv;',
+    'create policy banban_kv_delete on public.banban_kv for delete using (true);',
+    '',
+    '-- (선택) 다른 PC·휴대폰에 즉시 반영되는 실시간 구독',
+    'do $$ begin',
+    '  alter publication supabase_realtime add table public.banban_kv;',
+    'exception when duplicate_object then null; end $$;'
+  ].join('\n');
+  if ($('#sbSql')) $('#sbSql').textContent = SQL;
+  $('#sbSqlCopy').addEventListener('click', function () { copyText(SQL, '테이블 생성 SQL을 복사했습니다 · Supabase SQL Editor에 붙여넣고 Run'); });
+  var sbBannerCopy = $('#sbBannerCopy');
+  if (sbBannerCopy) sbBannerCopy.addEventListener('click', function () { copyText(SQL, '테이블 생성 SQL을 복사했습니다'); });
+  var sbBannerGo = $('#sbBannerGo');
+  if (sbBannerGo) sbBannerGo.addEventListener('click', function () { showTab('settings'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  function updateSbStatus() {
+    var st = SB ? SB.status() : { mode: 'local', note: 'Supabase 스크립트 없음' };
+    var txt = SB ? SB.label() : '로컬 저장 모드';
+    var pill = $('#livePill'), lt = $('#liveText');
+    if (lt) lt.textContent = txt;
+    if (pill) {
+      pill.className = 'sb-pill' + (st.mode === 'cloud' ? ' ok' : (st.table === 'missing' ? ' warn' : ''));
+    }
+    if ($('#sbState')) $('#sbState').value = txt;
+    var banner = $('#sbBanner');
+    if (banner) banner.hidden = !(st.table === 'missing');
+  }
+  function adoptCloudStore(v) {
+    if (!v || !Array.isArray(v.plays)) return;
+    if ((v.updatedAt || 0) <= (STORE.updatedAt || 0)) return;
+    STORE = clone(v);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
+    renderPlays(); renderSpecial(); flashSave('다른 PC의 변경을 불러왔습니다');
+  }
+  function adoptCloudLegal(v) {
+    if (!v || !v.docs) return;
+    if (LEGAL && (v.updatedAt || 0) <= (LEGAL.updatedAt || 0)) return;
+    LEGAL = clone(v);
+    try { localStorage.setItem(LEGAL_KEY, JSON.stringify(LEGAL)); } catch (e) {}
+    renderLegal(false);
+  }
+  if (SB) {
+    SB.onStatus(updateSbStatus);
+    SB.pull('store:v2').then(function (row) { if (row) adoptCloudStore(row.value); updateSbStatus(); });
+    SB.subscribe('store:v2', function (row) { adoptCloudStore(row.value); });
+    SB.pull('legal:v1').then(function (row) { if (row) adoptCloudLegal(row.value); });
+    SB.subscribe('legal:v1', function (row) { adoptCloudLegal(row.value); });
+  }
+  updateSbStatus();
+
+  $('#sbPull').addEventListener('click', function () {
+    if (!SB) return;
+    Promise.all([SB.pull('store:v2'), SB.pull('legal:v1')]).then(function (rows) {
+      var got = 0;
+      if (rows[0]) { adoptCloudStore(rows[0].value); got++; }
+      if (rows[1]) { adoptCloudLegal(rows[1].value); got++; }
+      flashSave(got ? 'Supabase에서 최신 내용을 불러왔습니다' : '불러올 내용이 없거나 연결할 수 없습니다');
+      updateSbStatus();
+    });
+  });
+  $('#sbPush').addEventListener('click', function () {
+    if (!SB) return;
+    SB.push('store:v2', STORE).then(function (ok1) {
+      SB.push('legal:v1', LEGAL).then(function (ok2) {
+        flashSave(ok1 || ok2 ? 'Supabase에 올렸습니다 · 다른 기기에 반영됩니다' : '올리지 못했습니다 · 테이블/연결 상태를 확인하세요');
+        updateSbStatus();
+      });
+    });
+  });
+
+  /* 설정 */
+  $('#exportBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(STORE, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'banban-v2-store.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $('#importFile').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var obj = JSON.parse(fr.result);
+        if (!obj.plays || !Array.isArray(obj.plays)) throw new Error('plays 배열이 없습니다');
+        snapshot('JSON 가져오기', true);
+        STORE = obj; commit('가져오기 완료'); renderPlays(); renderSpecial(); renderPkgs();
+      } catch (err) { alert('가져오기 실패: ' + err.message); }
+    };
+    fr.readAsText(f); e.target.value = '';
+  });
+  $('#resetStore').addEventListener('click', function () {
+    if (!confirm('모든 플레이 설정을 기본값으로 되돌릴까요? 등록한 새 플레이는 사라지지만, [최근 변경 기록]에서 되돌릴 수 있습니다.')) return;
+    snapshot('기본값 복원', true);
+    STORE = defaultsStore(); commit('기본값 복원'); renderPlays(); renderSpecial(); renderPkgs();
+  });
+  function meta() {
+    var d = new Date(STORE.updatedAt || Date.now());
+    if ($('#storeMeta')) $('#storeMeta').textContent = '플레이 ' + STORE.plays.length + '개 · 마지막 저장 ' + d.toLocaleString('ko-KR');
+  }
+
+  /* ══════════ 시작 ══════════ */
+  renderAll();
+  try { renderPkgs(); } catch (e) {}
+  showTab((location.hash || '#plays').slice(1));
+  setInterval(meta, 10000);
+
+  (function boot() {
+    var saved = readSession();
+    if (saved) { unlock(saved); return; }
+    $('#admRoot').hidden = true;
+    gate.hidden = false;
+    try { gatePw.focus({ preventScroll: true }); } catch (e) {}
+  })();
+})();

@@ -14,6 +14,7 @@
     --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{margin:0;padding:0}
   body{background:var(--bg);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all}
   a{color:inherit}
@@ -232,6 +233,8 @@
     .prow > .ord{grid-area:ord;flex-direction:row;justify-content:flex-start;gap:6px}
     .prow > .ord button{width:30px;height:28px}
     .prow > .row-extra{grid-column:1 / -1}
+    .prow{grid-template-areas:"thumb main main main" "thumb cat cat cat" "ord ord pub pin" "acts acts acts acts"}
+    .prow > .acts{grid-area:acts;grid-column:1 / -1;justify-content:flex-start}
   }
 
   /* ═══════════ 로그인 게이트 ═══════════ */
@@ -369,6 +372,103 @@
   .tgl{min-height:36px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font-size:13px;font-weight:800;color:#4C4F58}
   .tgl[aria-pressed="true"]{background:#17161B;border-color:#17161B;color:#fff}
   .promo-preview{padding:12px 16px;border-radius:11px;border:1px dashed var(--line2);background:#FAF8F3;font-size:14px;font-weight:700;color:#6E727B;text-align:center}
+
+  /* ═══════════ 2026-12-03 추가: 미리보기 · 롤백 · 이미지 · 약관 · Supabase ═══════════ */
+  .sb-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(142,187,255,.14);color:#BBD6FF;font-size:12px;font-weight:800;white-space:nowrap}
+  .sb-pill i{width:7px;height:7px;border-radius:50%;background:#8EBBFF;display:inline-block}
+  .sb-pill.ok{background:rgba(122,211,174,.16);color:#7AD3AE}.sb-pill.ok i{background:#7AD3AE}
+  .sb-pill.warn{background:rgba(243,226,188,.16);color:#F3E2BC}.sb-pill.warn i{background:#E3BE74}
+  .sb-banner{max-width:1280px;margin:12px auto 0;padding:14px 18px;border-radius:14px;background:#FFF7E8;border:1px solid #EBD9B4;color:#7A5B20;font-size:13.5px;font-weight:700;line-height:1.6}
+  .sb-banner[hidden]{display:none}
+  .sb-banner code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px}
+  .sb-banner .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+
+  @media (min-width:901px){ .prow{grid-template-columns:70px 64px minmax(0,1fr) 128px 76px 76px} }
+  .prow .acts{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:9px;margin-top:4px}
+  .prow .acts button{min-height:36px;padding:0 11px;border-radius:9px;border:1.5px solid var(--line2);background:#fff;font-size:12.5px;font-weight:800;color:#4C4F58}
+  .prow .acts button:hover{background:#F7F4ED;border-color:#C7BFB0}
+  .prow .acts button.danger{color:#A6433C;border-color:#E7C9C6}
+  .prow .acts button.danger:hover{background:#FBEFEE}
+  .prow .p-title{font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+  .prow .p-desc{margin:3px 0 7px;font-size:13.5px;line-height:1.55;color:#6E727B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .prow .p-meta{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:#9A968C;font-weight:700;line-height:1.7}
+  .prow .p-meta code{background:#F5F2EC;padding:2px 6px;border-radius:5px;color:#5D616A;font-size:11px;font-weight:800}
+  .mini-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#F1EDE4;color:#6E685C;font-size:10.5px;font-weight:800}
+  .mini-badge.off{background:#17161B;color:#FFE9A8}
+  .mini-badge.pin{background:#F6EBD4;color:#8A6A2A}
+  .mini-badge.special{background:#FBF0D8;color:#8A6A2A}
+  .more-wrap-admin{display:flex;justify-content:center;margin:2px 0 18px}
+  .more-wrap-admin .btn{min-width:200px;min-height:50px;font-size:15px;border-radius:999px}
+  .more-wrap-admin .btn[hidden]{display:none!important}
+
+  .ver-list{display:flex;flex-direction:column;gap:8px}
+  .ver-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FAF8F3;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .ver-item .v-when{font-size:12.5px;font-weight:800;color:#3C3F47;min-width:150px}
+  .ver-item .v-lab{flex:1 1 180px;font-size:12.5px;color:#6E727B;font-weight:700}
+  .ver-item .v-cnt{font-size:11.5px;color:#9A968C;font-weight:700}
+  .ver-item button{min-height:34px;padding:0 11px;border-radius:8px;border:1.5px solid var(--line2);background:#fff;font-size:12px;font-weight:800;color:#4C4F58}
+  .ver-item button:hover{background:#F1EDE4}
+
+  .modal-card.wide{max-width:640px}
+  .modal-card .sub2{margin:0 0 14px;font-size:13px;color:#8E9099;line-height:1.6}
+  .addr-prev{margin:7px 0 0;padding:9px 11px;border-radius:9px;background:#F4F1E9;border:1px solid #E7E0D2;font-size:12.5px;font-weight:800;color:#5D616A;word-break:break-all}
+  .addr-prev b{color:#17161B}
+  .field textarea{min-height:84px}
+  .thumb-prev{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .thumb-prev img{width:92px;height:70px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:#F4F0E7}
+  .thumb-prev .tp-empty{width:92px;height:70px;border-radius:10px;border:1.5px dashed var(--line2);display:grid;place-items:center;font-size:11px;color:#9A968C;font-weight:800}
+  .guide{background:#FFF7E8;border:1px solid #EBD9B4;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.65;color:#7A5B20;font-weight:700;margin:7px 0 0}
+  .guide b{color:#5F4614}
+  .guide ul{margin:4px 0 0;padding-left:18px}
+  .img-prev{margin:8px 0 0}
+  .img-prev img{max-width:100%;max-height:150px;border-radius:10px;border:1px solid var(--line2);background:#F4F0E7;display:block}
+  .img-prev .none{font-size:12px;color:#9A968C;font-weight:700}
+  .modal-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
+  .modal-acts .btn{min-height:44px}
+  .extra-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+  .extra-row .btn{min-height:38px;font-size:12.5px}
+
+  .legal-grid{display:grid;grid-template-columns:212px minmax(0,1fr);gap:14px;align-items:start}
+  .legal-menu{display:flex;flex-direction:column;gap:8px;position:sticky;top:80px}
+  .legal-menu button{
+    text-align:left;min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line2);
+    background:#fff;font-size:14.5px;font-weight:800;color:#4C4F58;
+  }
+  .legal-menu button[aria-pressed="true"]{background:#17161B;border-color:#17161B;color:#fff}
+  .legal-menu small{display:block;font-size:11px;font-weight:700;color:#9A968C;margin-top:2px}
+  .legal-menu button[aria-pressed="true"] small{color:#B9B2A6}
+  .legal-editor textarea{
+    width:100%;min-height:380px;padding:14px;border:1.5px solid var(--line2);border-radius:12px;background:#FFFDF8;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;color:#2C2F36;resize:vertical;
+  }
+  .legal-editor textarea:focus{outline:none;border-color:#17161B;background:#fff}
+  .legal-preview{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;max-height:460px;overflow:auto}
+  .legal-preview h3{margin:20px 0 8px;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--coral);text-transform:uppercase}
+  .legal-preview h3:first-child{margin-top:0}
+  .legal-preview p,.legal-preview li{font-size:15px;line-height:1.75;color:#3A3E46}
+  .legal-preview ul{padding-left:20px}
+  .legal-preview .note{background:#FBF8F2;border:1px solid #EDE6D8;border-radius:12px;padding:12px 14px;color:#5B6472}
+  .legal-preview details{border-bottom:1px solid #F1EEE7;padding:6px 0}
+  .legal-preview summary{font-size:15.5px;font-weight:800;color:#17161B;cursor:pointer;padding:8px 0}
+  .legal-preview .a{font-size:14.5px;color:#3A414C;padding-bottom:8px}
+  .legal-ver{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #EFEBE2;font-size:12.5px;color:#6E727B;font-weight:700}
+  .legal-ver:last-child{border-bottom:0}
+  .legal-ver button{min-height:32px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line2);background:#fff;font-size:11.5px;font-weight:800}
+
+  .kbd-sql{background:#17161B;color:#F3EEE4;border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.7;overflow:auto;max-height:340px;white-space:pre}
+  details.sqlbox summary{cursor:pointer;font-weight:800;color:#3C3F47;font-size:13.5px;padding:6px 0}
+
+  @media (max-width:900px){
+    .legal-grid{grid-template-columns:1fr}
+    .legal-menu{position:static;flex-direction:row;flex-wrap:wrap}
+    .legal-menu button{flex:1 1 140px;min-height:46px;font-size:13.5px}
+  }
+  @media (max-width:640px){
+    .prow .acts button{min-height:34px;font-size:11.5px;padding:0 9px}
+    .legal-editor textarea{min-height:280px;font-size:12px}
+    .modal-card.wide{padding:18px}
+  }
+
 </style>
 </head>
 <body>
@@ -395,7 +495,7 @@
 <header class="adm-head">
   <a class="adm-brand" href="index.html"><span class="mk" aria-hidden="true"></span>반반 <small>ADMIN</small></a>
   <div class="sp"></div>
-  <span class="live-pill" id="livePill"><i aria-hidden="true"></i><span>로컬 실시간 연동</span></span>
+  <span class="sb-pill" id="livePill"><i aria-hidden="true"></i><span id="liveText">연결 확인 중…</span></span>
   <span class="role-chip" id="roleChip"><i aria-hidden="true"></i><span id="roleChipText">슈퍼 관리자</span></span>
   <label class="role-switch"><span>권한 테스트</span>
     <select id="roleSwitch" aria-label="권한 역할 전환">
@@ -410,8 +510,9 @@
 
 <div class="limit-badge">
   <span class="ic" aria-hidden="true">⚠️</span>
-  <div><b>브라우저 로컬 실시간 연동 프로토타입</b>
-  저장은 이 브라우저의 localStorage에만 남고, 프론트와의 실시간 반영은 같은 브라우저의 열린 탭 사이에서만 동작합니다. 다중 기기·영구 DB는 Cloudflare KV / Supabase 연결 시 동작합니다. (개발팀 전달 문서: DEV_HANDOFF.md)</div>
+  <div><b>기획단 실시간 테스트 모드 — 저장은 Supabase + 이 기기(localStorage) 이중 저장</b>
+  PC 어드민에서 바꾼 내용이 다른 PC·모바일 사파리에도 곧 반영됩니다. Supabase 테이블이 없거나 오프라인이면 이 기기 저장소로만 동작합니다.
+  <b>개인정보(하객 이름·연락처·참석 여부·청첩장 내용)는 Supabase에 저장하지 않습니다.</b> (개발팀 전달 문서: DEV_HANDOFF.md)</div>
 </div>
 
 <nav class="tabs" role="tablist" aria-label="어드민 메뉴">
@@ -419,24 +520,30 @@
   <button class="tab" role="tab" data-tab="pkg" aria-selected="false">패키지·신규 등록</button>
   <button class="tab" role="tab" data-tab="special" aria-selected="false">스페셜 컬렉션 <span class="cnt" id="cntSpecial">4</span></button>
   <button class="tab" role="tab" data-tab="stats" aria-selected="false">실시간 통계</button>
+  <button class="tab" role="tab" data-tab="legal" aria-selected="false">약관·FAQ 관리</button>
   <button class="tab" role="tab" data-tab="promo" aria-selected="false">배너·팝업</button>
   <button class="tab" role="tab" data-tab="admins" aria-selected="false">관리자 계정</button>
   <button class="tab" role="tab" data-tab="settings" aria-selected="false">설정</button>
 </nav>
 
+<div class="sb-banner" id="sbBanner" hidden>
+  <b>Supabase 테이블이 아직 없습니다.</b> 아래 SQL을 Supabase 대시보드 → <b>SQL Editor</b>에 한 번만 붙여넣고 실행하면, 다른 PC·휴대폰에서도 같은 내용이 보입니다.
+  <div class="acts"><button class="btn small dark" type="button" id="sbBannerCopy">SQL 복사</button><button class="btn small" type="button" id="sbBannerGo">설정 탭에서 보기</button></div>
+</div>
+
 <main>
   <!-- ══════════ 플레이 관리 ══════════ -->
   <section class="panel" id="panel-plays" role="tabpanel">
     <p class="role-note viewer">파트너 뷰어 권한입니다. 플레이 편집과 순서 변경은 할 수 없고, 통계만 볼 수 있습니다.</p>
-    <p class="role-note editor">운영 관리자 권한입니다. 플레이·순서·스페셜·통계를 관리할 수 있고, 관리자 계정은 슈퍼 관리자만 다룰 수 있습니다.</p>
+    <p class="role-note editor">운영 관리자 권한입니다. 플레이·순서·스페셜·통계·약관/FAQ를 관리할 수 있고, 관리자 계정은 슈퍼 관리자만 다룰 수 있습니다.</p>
     <div class="panel-head">
       <div>
         <h1>플레이 관리</h1>
-        <p>공개 ON/OFF · 상단 고정(Pin) · 카테고리/제목/설명을 바꾸면 열린 프론트에 즉시 반영됩니다. <b>▲▼ 버튼이나 왼쪽 순서 번호</b>로 노출 순서를 바꿀 수 있습니다. 변경은 자동 저장됩니다.</p>
+        <p>새로 등록한 플레이는 <b>맨 앞(1번)</b>에 놓입니다. 각 플레이에서 <b>[수정] · [미리보기] · [주소 복사] · [복구/롤백] · [삭제]</b>를 쓸 수 있고, 공개 스위치를 켜면 프론트에 바로 나타납니다. 목록은 12개씩 보이고 <b>[더보기]</b>로 이어집니다.</p>
       </div>
       <div class="acts">
-        <button class="btn small" id="openFront">프론트 열기 ↗</button>
-        <button class="btn small dark" id="addPlayBtn">+ 새 플레이</button>
+        <button class="btn small" id="openFront" type="button">프론트 열기 ↗</button>
+        <button class="btn small dark" id="addPlayBtn" type="button">+ 새 플레이</button>
       </div>
     </div>
     <div class="toolbar">
@@ -444,10 +551,22 @@
       <button class="chip" data-pfilter="pub" aria-pressed="false">공개</button>
       <button class="chip" data-pfilter="off" aria-pressed="false">비공개</button>
       <button class="chip" data-pfilter="pinned" aria-pressed="false">상단 고정</button>
-      <input class="search" id="playSearch" type="search" placeholder="제목·슬러그 검색" aria-label="플레이 검색">
+      <input class="search" id="playSearch" type="search" placeholder="제목 · 고유 주소명 검색" aria-label="플레이 검색">
     </div>
     <div id="playRows"></div>
+    <div class="more-wrap-admin"><button class="btn" id="playMore" type="button" hidden>더보기</button></div>
     <p class="empty-note" id="playEmpty" hidden>조건에 맞는 플레이가 없습니다.</p>
+
+    <div class="card-block" id="historyBox">
+      <div class="panel-head" style="margin:0 0 10px">
+        <div>
+          <h2 style="margin:0">최근 변경 기록 · 이전 버전으로 롤백</h2>
+          <p style="margin:4px 0 0">플레이를 추가·수정·삭제·공개 전환할 때마다 직전 상태를 자동으로 10개까지 보관합니다. 실수했다면 여기서 한 번에 되돌리세요.</p>
+        </div>
+      </div>
+      <div class="ver-list" id="snapList"></div>
+      <p class="empty-note" id="snapEmpty">아직 변경 기록이 없습니다. 플레이를 수정하면 여기에 쌓입니다.</p>
+    </div>
   </section>
 
   <!-- ══════════ 패키지 · 신규 등록 ══════════ -->
@@ -480,7 +599,7 @@
       <form id="regForm">
         <div class="grid2">
           <label class="field"><span>제목</span><input name="title" required maxlength="60"></label>
-          <label class="field"><span>슬러그 (URL 주소)</span><input name="slug" required pattern="[a-z0-9\-]+" maxlength="40"></label>
+          <label class="field"><span>고유 주소명 (영문)</span><input name="slug" required pattern="[a-z0-9\-]+" maxlength="40" placeholder="예: hidden-picture"></label>
         </div>
         <label class="field"><span>한 줄 설명</span><input name="desc" maxlength="160"></label>
         <div class="grid2">
@@ -513,7 +632,7 @@
       <form id="manualForm">
         <div class="grid2">
           <label class="field"><span>제목</span><input name="title" required maxlength="60" placeholder="예: 숨은 그림 찾기"></label>
-          <label class="field"><span>슬러그</span><input name="slug" required pattern="[a-z0-9\-]+" maxlength="40" placeholder="hidden-picture"></label>
+          <label class="field"><span>고유 주소명 (영문)</span><input name="slug" required pattern="[a-z0-9\-]+" maxlength="40" placeholder="예: hidden-picture"><small class="hint" style="display:block;margin-top:5px">영문 소문자·숫자·하이픈. 입력하면 <b>…/apps/고유주소명</b> 주소가 만들어집니다.</small></label>
         </div>
         <label class="field"><span>설명</span><input name="desc" maxlength="160" placeholder="한 줄 소개"></label>
         <div class="grid2">
@@ -611,12 +730,12 @@
     <div class="panel-head">
       <div>
         <h1>배너 · 팝업 관리</h1>
-        <p>프로모션용 슬롯입니다. <b>기본값은 모두 OFF</b>라서 지금은 프론트에 아무것도 뜨지 않습니다. 켜면 프론트에 즉시 반영됩니다.</p>
+        <p>문구뿐 아니라 <b>이미지 파일 업로드 · 이미지 주소</b>도 등록할 수 있습니다. 기본값은 모두 OFF라서 켜기 전에는 프론트에 아무것도 뜨지 않습니다.</p>
       </div>
       <div class="acts"><button class="btn small" id="promoOpenFront" type="button">프론트 열기 ↗</button></div>
     </div>
 
-    <p class="role-note editor">운영 관리자 권한입니다. 배너·팝업 문구와 노출을 관리할 수 있습니다.</p>
+    <p class="role-note editor">운영 관리자 권한입니다. 배너·팝업 문구와 이미지, 노출을 관리할 수 있습니다.</p>
 
     <div class="card-block">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
@@ -630,8 +749,18 @@
         <label class="field"><span>배경색</span><input id="promoRibbonBg" type="color" value="#17161B"></label>
         <label class="field"><span>글자색</span><input id="promoRibbonColor" type="color" value="#FFF7EC"></label>
       </div>
+      <label class="field"><span>배너 이미지 파일 업로드 (선택)</span><input id="promoRibbonFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+      <label class="field"><span>또는 배너 이미지 주소(URL)</span><input id="promoRibbonImage" type="text" maxlength="300" placeholder="https://.../banner.jpg"></label>
+      <div class="img-prev" id="ribbonImgPrev"><span class="none">등록된 이미지가 없습니다.</span></div>
       <p class="hint">미리보기</p>
       <div class="promo-preview" id="ribbonPreview">띠배너 문구를 입력하면 여기에 보입니다.</div>
+      <div class="guide">
+        <b>권장 사이즈 · 포맷</b>
+        <ul>
+          <li>상단 띠 배너: <b>1200 × 120px</b> (모바일 <b>750 × 120px</b>) · JPG / PNG / WebP · <b>500KB 이하</b></li>
+          <li>글자는 이미지 왼쪽 1/3 안에 넣으면 모바일에서 잘리지 않습니다.</li>
+        </ul>
+      </div>
     </div>
 
     <div class="card-block">
@@ -644,6 +773,8 @@
         <label class="field"><span>제목</span><input id="promoPopTitle" type="text" maxlength="40" placeholder="예: 반반 오픈 기념 이벤트"></label>
         <label class="field"><span>이미지 URL (선택)</span><input id="promoPopImage" type="text" maxlength="300" placeholder="https://.../event.jpg"></label>
       </div>
+      <label class="field"><span>팝업 이미지 파일 업로드 (선택)</span><input id="promoPopFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+      <div class="img-prev" id="popImgPrev"><span class="none">등록된 이미지가 없습니다.</span></div>
       <label class="field"><span>내용</span><textarea id="promoPopBody" rows="3" maxlength="200" placeholder="팝업에 보일 안내 문구"></textarea></label>
       <div class="grid2">
         <label class="field"><span>링크 (선택)</span><input id="promoPopLink" type="text" maxlength="200" placeholder="https://..."></label>
@@ -654,6 +785,13 @@
         <label class="field"><span>종료일 (선택)</span><input id="promoPopTo" type="date"></label>
       </div>
       <p class="hint">기간을 비워 두면 노출을 켠 동안 계속 보입니다. 한 번 닫으면 그 세션에서는 다시 뜨지 않습니다.</p>
+      <div class="guide">
+        <b>권장 사이즈 · 포맷</b>
+        <ul>
+          <li>레이어 팝업 배너: <b>800 × 1000px</b>(4:5) 또는 <b>800 × 800px</b>(1:1) · JPG / PNG / WebP · <b>500KB 이하</b></li>
+          <li>모바일에서는 카드 폭에 맞춰 줄어들므로, 핵심 문구는 위쪽 40% 안에 넣어 주세요.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -685,6 +823,50 @@
     </div>
   </section>
 
+  <!-- ══════════ 약관 · FAQ 관리 ══════════ -->
+  <section class="panel" id="panel-legal" role="tabpanel" hidden>
+    <p class="role-note viewer">파트너 뷰어 권한입니다. 약관·FAQ는 읽을 수 없습니다.</p>
+    <p class="role-note editor">운영 관리자 권한입니다. 약관·개인정보처리방침·FAQ 본문을 직접 고치고 저장할 수 있습니다.</p>
+    <div class="panel-head">
+      <div>
+        <h1>약관 · FAQ 관리</h1>
+        <p>개발팀을 거치지 않고 바로 고칩니다. 저장하면 <b>terms.html · privacy.html · faq.html</b>과 메인 화면의 약관/방침/FAQ 모달에 즉시 반영됩니다. (최근 10회 저장 기록에서 되돌릴 수 있습니다.)</p>
+      </div>
+      <div class="acts"><button class="btn small" id="legalOpen" type="button">현재 페이지 열기 ↗</button></div>
+    </div>
+    <div class="legal-grid">
+      <div class="legal-menu" role="group" aria-label="문서 선택">
+        <button type="button" data-legal="terms" aria-pressed="true">이용약관<small>terms.html</small></button>
+        <button type="button" data-legal="privacy" aria-pressed="false">개인정보처리방침<small>privacy.html</small></button>
+        <button type="button" data-legal="faq" aria-pressed="false">자주 묻는 질문<small>faq.html</small></button>
+      </div>
+      <div>
+        <div class="card-block legal-editor">
+          <h2 id="legalTitle">이용약관</h2>
+          <p class="desc" id="legalDesc">본문을 HTML로 직접 고칩니다. 제목은 <code>&lt;h3&gt;</code>, 문단은 <code>&lt;p&gt;</code>, 목록은 <code>&lt;ul&gt;&lt;li&gt;</code>를 씁니다.</p>
+          <label class="field"><span>본문</span><textarea id="legalEditor" spellcheck="false"></textarea></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button class="btn dark" type="button" id="legalSave">저장</button>
+            <button class="btn" type="button" id="legalDefault">기본 문구로 되돌리기</button>
+            <button class="btn" type="button" id="legalCopy">본문 복사</button>
+            <button class="btn" type="button" id="legalPreviewOpen">미리보기 새 창 ↗</button>
+          </div>
+          <p class="hint" id="legalMeta"></p>
+          <p class="hint" id="legalMsg" style="color:#2C7A58"></p>
+        </div>
+        <div class="card-block">
+          <h2>저장 전 미리보기</h2>
+          <div class="legal-preview" id="legalPreview">본문을 입력하면 여기에 보입니다.</div>
+        </div>
+        <div class="card-block">
+          <h2>최근 저장 기록</h2>
+          <div id="legalVersions"></div>
+          <p class="empty-note" id="legalVersEmpty">아직 저장 기록이 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════ 설정 ══════════ -->
   <section class="panel" id="panel-settings" role="tabpanel" hidden>
     <div class="panel-head">
@@ -699,6 +881,24 @@
         <button class="btn danger" id="resetStore">기본값으로 되돌리기</button>
       </div>
       <p class="hint" id="storeMeta"></p>
+    </div>
+    <div class="card-block" id="sbCard">
+      <h2>Supabase 실시간 연동</h2>
+      <p class="desc">플레이 목록·순서·공개 상태·배너/팝업·약관/FAQ만 동기화합니다. <b>하객 개인정보와 청첩장 내용은 저장하지 않습니다.</b> 테이블이 없거나 오프라인이면 이 기기 저장소로만 동작합니다.</p>
+      <div class="grid2">
+        <div class="field"><span>연결 상태</span><input id="sbState" value="확인 중…" readonly></div>
+        <div class="field"><span>저장 위치</span><input value="Supabase banban_kv + localStorage 폴백" readonly></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" type="button" id="sbPull">지금 가져오기</button>
+        <button class="btn small dark" type="button" id="sbPush">지금 올리기</button>
+        <button class="btn small" type="button" id="sbSqlCopy">테이블 생성 SQL 복사</button>
+      </div>
+      <p class="hint" id="sbNote">Supabase SQL Editor에 아래 SQL을 한 번만 붙여넣으면 이 기기 밖(다른 PC·휴대폰)에서도 같은 내용이 보입니다.</p>
+      <details class="sqlbox">
+        <summary>테이블 생성 SQL 보기 (1회 실행)</summary>
+        <pre class="kbd-sql" id="sbSql"></pre>
+      </details>
     </div>
     <div class="card-block">
       <h2>연결 대상 (개발 참고)</h2>
@@ -738,17 +938,19 @@
   </form>
 </div>
 
-<!-- ══════════ 새 플레이 등록 모달 ══════════ -->
+<!-- ══════════ 플레이 등록 / 수정 모달 ══════════ -->
 <div class="modal-back" id="playModal" hidden role="dialog" aria-modal="true" aria-labelledby="playModalTitle">
-  <form class="modal-card" id="playForm" novalidate>
+  <form class="modal-card wide" id="playForm" novalidate>
     <h2 id="playModalTitle">새 플레이 등록</h2>
-    <p class="desc">카드에 보일 정보와 <b>실제로 열릴 실행 주소</b>를 입력하세요. 등록 후 <b>공개</b>를 켜면 프론트에 나타납니다.</p>
+    <p class="desc" id="playModalDesc">카드에 보일 정보와 <b>실제로 열릴 실행 파일 주소</b>를 입력하세요. 아래 두 버튼으로 <b>비공개 저장</b>과 <b>저장 후 공개</b>를 나눠 누를 수 있습니다.</p>
     <label class="field"><span>제목 *</span><input name="title" type="text" maxlength="40" placeholder="예: 숨은 그림 찾기" required></label>
     <div class="grid2">
-      <label class="field"><span>슬러그(경로) *</span><input name="slug" type="text" maxlength="40" pattern="[a-z0-9\-]+" placeholder="hidden-picture" required></label>
+      <label class="field"><span>고유 주소명 (영문) *</span><input name="slug" type="text" maxlength="40" pattern="[a-z0-9\-]+" placeholder="예: spin-60" required></label>
       <label class="field"><span>한 줄 부제 (선택)</span><input name="sub" type="text" maxlength="24" placeholder="예: 3분 관찰력 게임"></label>
     </div>
-    <label class="field"><span>설명</span><input name="desc" type="text" maxlength="120" placeholder="카드에 보일 한 줄 소개"></label>
+    <p class="addr-prev">고유 주소 미리보기 → <b id="slugPrev">…/apps/spin-60</b></p>
+    <p class="hint" style="margin:6px 0 12px">고유 주소명은 목록·미리보기 주소에 쓰입니다. 이미 공유한 링크가 있다면 주소명을 바꾸지 않는 것이 좋습니다. (파일이 자동으로 옮겨지지는 않습니다)</p>
+    <label class="field"><span>설명</span><textarea name="desc" rows="2" maxlength="200" placeholder="카드에 보일 두 줄 소개"></textarea></label>
     <div class="grid2">
       <label class="field"><span>카테고리</span>
         <select name="cat">
@@ -769,1136 +971,56 @@
         </span>
       </label>
     </div>
-    <label class="field"><span>실행 주소(URL) *</span>
+    <div class="grid2" id="licBox" hidden>
+      <label class="field"><span>라이선스 상태</span>
+        <select name="licStatus"><option value="proposal">제안 시안</option><option value="contracted">계약 진행</option><option value="licensed">라이선스 완료</option><option value="expired">라이선스 만료</option></select>
+      </label>
+      <label class="field"><span>라이선스 만료일</span><input name="licExpires" type="date"></label>
+      <label class="field"><span>파트너</span><input name="licPartner" type="text" maxlength="30" placeholder="예: 인피니스"></label>
+    </div>
+    <label class="field"><span>실행 파일 주소 (URL) *</span>
       <input name="url" type="text" maxlength="200" placeholder="apps/my-game/ 또는 https://example.com/game/" required>
     </label>
-    <p class="hint">같은 사이트 안의 플레이면 <code>apps/폴더명/</code>, 외부에 있으면 <code>https://…</code> 전체 주소를 넣으세요. 이 주소가 카드 클릭 시 그대로 열립니다.</p>
+    <p class="hint">같은 사이트 안의 플레이는 <code>apps/폴더명/</code>, 외부에 있으면 <code>https://…</code> 전체 주소를 넣습니다. <b>이 주소가 카드를 눌렀을 때 실제로 열립니다.</b></p>
+    <label class="field"><span>썸네일 이미지 (선택)</span><input name="thumb" type="text" maxlength="400" placeholder="https://... 또는 아래 [이미지 선택]"></label>
+    <input id="playThumbFile" type="file" accept="image/png,image/jpeg,image/webp" class="sr">
+    <div class="thumb-prev">
+      <span id="playThumbPrev"><span class="tp-empty">기본 그림</span></span>
+      <label class="btn small" for="playThumbFile">이미지 선택</label>
+      <button type="button" class="btn small" id="playThumbClear">썸네일 지우기</button>
+    </div>
+    <p class="hint" id="playThumbNote">썸네일을 넣지 않으면 기본 일러스트가 표시됩니다. 권장 1200×900px · 500KB 이하.</p>
+    <label class="field"><span>노출 순서 (선택)</span><input name="order" type="number" min="1" max="999" placeholder="새 플레이는 비워 두면 맨 앞(1번)"></label>
+    <p class="hint">새로 등록하는 플레이는 별도 지정이 없으면 <b>최신 순서(맨 앞)</b>로 들어갑니다.</p>
     <p class="hint" id="pmErr" style="color:#C0403A;min-height:18px"></p>
-    <div class="foot">
+    <div class="extra-row" id="pmExtra" hidden>
+      <button type="button" class="btn small" id="pmPreview">새 창 미리보기 ↗</button>
+      <button type="button" class="btn small" id="pmCopy">미리보기 주소 복사</button>
+      <button type="button" class="btn small" id="pmListPreview">목록에서 미리보기 ↗</button>
+    </div>
+    <div class="modal-acts">
       <button class="btn" type="button" id="pmCancel">취소</button>
-      <button class="btn dark" type="submit">등록하기</button>
+      <button class="btn" type="button" id="pmSaveDraft">임시저장(비공개)</button>
+      <button class="btn dark" type="button" id="pmSavePublish">저장 후 공개</button>
     </div>
   </form>
 </div>
 
+<!-- ══════════ 이전 버전 롤백 모달 ══════════ -->
+<div class="modal-back" id="rollbackModal" hidden role="dialog" aria-modal="true" aria-labelledby="rbTitle">
+  <div class="modal-card wide">
+    <h2 id="rbTitle">이전 버전으로 롤백</h2>
+    <p class="desc" id="rbDesc">되돌릴 시점을 고르세요. 지금 상태도 자동으로 한 번 더 저장되므로, 되돌린 뒤 다시 취소할 수 있습니다.</p>
+    <div class="ver-list" id="rbList"></div>
+    <p class="empty-note" id="rbEmpty">이 항목의 이전 기록이 없습니다.</p>
+    <div class="foot"><button class="btn" type="button" id="rbCancel">닫기</button></div>
+  </div>
+</div>
+
 <script src="assets/banban-data.js"></script>
-<script>
-(function () {
-  'use strict';
-  var STORE_KEY = 'banban_v2_store';
-  var STATS_KEY = 'banban_v2_stats';
-  var CH_NAME = 'banban_v2_sync';
-  var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', special: '스페셜 컬렉션' };
-  var LIC = { proposal: '제안 시안', contracted: '계약 진행', licensed: '라이선스 완료', expired: '라이선스 만료' };
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+<script src="assets/banban-legal-defaults.js"></script>
+<script src="assets/banban-supabase.js"></script>
+<script src="assets/banban-admin.js"></script>
 
-  /* ══════════ 관리자 인증 · 권한(RBAC) ══════════
-     프로토타입: 비밀번호 → 역할 매칭 + sessionStorage 보관.
-     실서버에서는 아래 ROLES를 서버가 내려주는 role 클레임으로 대체한다. (DEV_HANDOFF.md 3장) */
-  var AUTH_KEY = 'banban_admin_session';
-  var ROLES = {
-    super_admin: { label: '슈퍼 관리자', pw: 'ncl2026', tabs: ['plays', 'pkg', 'special', 'stats', 'promo', 'admins', 'settings'] },
-    editor: { label: '운영 관리자', pw: 'editor2026', tabs: ['plays', 'pkg', 'special', 'stats', 'promo', 'admins'] },
-    viewer: { label: '파트너 뷰어', pw: 'partner2026', tabs: ['stats'] }
-  };
-  var ROLE = null;
-  var gate = $('#gate'), gateForm = $('#gateForm'), gatePw = $('#gatePw'),
-    gateErr = $('#gateErr'), gateCard = $('.gate-card'), gateToast = $('#gateToast'), gTimer = null;
-
-  function warn(msg) {
-    if (!gateToast) return;
-    gateToast.textContent = msg;
-    gateToast.classList.add('on');
-    clearTimeout(gTimer);
-    gTimer = setTimeout(function () { gateToast.classList.remove('on'); }, 2800);
-  }
-  function roleFromPw(pw) {
-    for (var k in ROLES) if (ROLES[k].pw === pw) return k;
-    return null;
-  }
-  function readSession() {
-    try {
-      var o = JSON.parse(sessionStorage.getItem(AUTH_KEY) || 'null');
-      return o && ROLES[o.role] ? o.role : null;
-    } catch (e) { return null; }
-  }
-  function writeSession(role) {
-    try { sessionStorage.setItem(AUTH_KEY, JSON.stringify({ role: role, at: Date.now() })); } catch (e) {}
-  }
-  function clearSession() { try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {} }
-
-  function applyRole(role) {
-    ROLE = role;
-    document.documentElement.setAttribute('data-role', role);
-    $('#roleChip').className = 'role-chip ' + role;
-    $('#roleChipText').textContent = ROLES[role].label;
-    $('#roleSwitch').value = role;
-    $$('.tab').forEach(function (t) {
-      var k = t.dataset.tab;
-      var locked = (k === 'admins' && role !== 'super_admin');
-      t.classList.toggle('locked', locked);
-      t.hidden = !locked && ROLES[role].tabs.indexOf(k) < 0;
-    });
-    renderPlays(); renderSpecial(); renderAdmins(); paintPromo();
-    var cur = document.querySelector('.tab[aria-selected="true"]');
-    var curKey = cur && cur.dataset.tab;
-    if (!curKey || ROLES[role].tabs.indexOf(curKey) < 0) showTab(ROLES[role].tabs[0]);
-    flashSave(ROLES[role].label + ' 화면');
-  }
-
-  function unlock(role) {
-    gate.hidden = true;
-    $('#admRoot').hidden = false;
-    applyRole(role);
-  }
-  function lock() {
-    clearSession();
-    ROLE = null;
-    document.documentElement.removeAttribute('data-role');
-    $('#admRoot').hidden = true;
-    gate.hidden = false;
-    gatePw.value = '';
-    gateErr.textContent = '';
-    try { gatePw.focus({ preventScroll: true }); } catch (e) {}
-  }
-
-  gateForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var role = roleFromPw(String(gatePw.value || '').trim());
-    if (!role) {
-      gateErr.textContent = '비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
-      gateCard.classList.remove('shake');
-      void gateCard.offsetWidth;               /* 같은 애니메이션을 다시 재생하려면 리플로우 강제 */
-      gateCard.classList.add('shake');
-      warn('로그인 실패 · 사내 비밀번호를 확인하세요');
-      gatePw.value = '';
-      gatePw.focus();
-      return;
-    }
-    gateErr.textContent = '';
-    writeSession(role);
-    unlock(role);
-  });
-  $('#logoutBtn').addEventListener('click', lock);
-  $('#roleSwitch').addEventListener('change', function () {
-    if (ROLE !== 'super_admin') { this.value = ROLE || 'super_admin'; flashSave('역할 전환은 슈퍼 관리자만 가능합니다'); return; }
-    var r = this.value;
-    writeSession(r);
-    gate.hidden = true;
-    $('#admRoot').hidden = false;
-    applyRole(r);
-  });
-
-  /* 잠긴 탭은 눌러도 열리지 않게 안내 (캡처 단계에서 먼저 막는다) */
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('.tab.locked');
-    if (!t) return;
-    e.preventDefault();
-    e.stopPropagation();
-    flashSave('관리자 계정 관리는 슈퍼 관리자만 가능합니다');
-  }, true);
-
-  /* ── 저장소 ── */
-  function defaults() {
-    var d = clone(window.BANBAN_DEFAULTS);
-    d.updatedAt = Date.now();
-    return d;
-  }
-  function loadStore() {
-    var raw = null;
-    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
-    var st = null;
-    if (raw) { try { st = JSON.parse(raw); } catch (e) {} }
-    if (!st || !Array.isArray(st.plays) || !st.plays.length) {
-      st = defaults();
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
-      return st;
-    }
-    var have = {};
-    st.plays.forEach(function (p) { have[p.slug] = true; });
-    var added = false;
-    window.BANBAN_DEFAULTS.plays.forEach(function (p) {
-      if (!have[p.slug]) { st.plays.push(clone(p)); added = true; }
-    });
-    if (added) saveStore(st);
-    return st;
-  }
-  var STORE = loadStore();
-  var saveTimer = null;
-  function saveStore(st) {
-    STORE.updatedAt = Date.now();
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
-    try {
-      var ch = new BroadcastChannel(CH_NAME);
-      ch.postMessage({ type: 'store', at: Date.now() });
-      ch.close();
-    } catch (e) {}
-    flashSave();
-  }
-  function saveSoon() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () { saveStore(STORE); }, 260);
-  }
-  var saveState = $('#saveState'), saveMsg = $('#saveMsg'), flashTimer = null;
-  function flashSave(msg) {
-    saveMsg.textContent = msg || '저장됨 · 프론트에 반영';
-    saveState.classList.add('on');
-    clearTimeout(flashTimer);
-    flashTimer = setTimeout(function () { saveState.classList.remove('on'); }, 1800);
-  }
-
-  /* ── 탭 ── */
-  function showTab(name) {
-    $$('.tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === name)); });
-    $$('.panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
-    if (name === 'stats') renderStats();
-    try { history.replaceState(null, '', '#' + name); } catch (e) {}
-  }
-  $$('.tab').forEach(function (t) { t.addEventListener('click', function () { showTab(t.dataset.tab); }); });
-  showTab((location.hash || '#plays').slice(1));
-
-  /* ── 상태 표시 ── */
-  function counts() {
-    var pub = STORE.plays.filter(function (p) { return p.published; }).length;
-    $('#cntPlays').textContent = STORE.plays.length;
-    $('#cntSpecial').textContent = STORE.plays.filter(function (p) { return p.cat === 'special'; }).length;
-  }
-
-  /* ── 썸네일 ── */
-  function thumbHTML(p) {
-    var m = (p.art || '').match(/src="([^"]+)"/);
-    if (p.thumb) return '<img src="' + esc(p.thumb) + '" alt="">';
-    if (m) return '<img src="' + esc(m[1]) + '" alt="">';
-    return esc((p.title || '?').slice(0, 2));
-  }
-
-  /* ── 플레이 행 ── */
-  var PFILTER = 'all', PSEARCH = '';
-  function rowHTML(p) {
-    var isSp = p.cat === 'special';
-    var canEdit = ROLE !== 'viewer';
-    var ro = canEdit ? '' : ' readonly';
-    var extra = '';
-    if (isSp) {
-      var l = p.license || {};
-      extra = '<div class="row-extra">' +
-        '<label>라이선스</label>' +
-        '<select data-f="license.status"' + (canEdit ? '' : ' disabled') + '>' +
-          ['proposal', 'contracted', 'licensed', 'expired'].map(function (k) {
-            return '<option value="' + k + '"' + (l.status === k ? ' selected' : '') + '>' + LIC[k] + '</option>';
-          }).join('') +
-        '</select>' +
-        '<label>만료일</label>' +
-        '<input type="date" data-f="license.expires" value="' + esc(l.expires || '') + '"' + (canEdit ? '' : ' disabled') + '>' +
-        '<label>파트너</label>' +
-        '<input type="text" data-f="license.partner" value="' + esc(l.partner || '') + '" placeholder="예: 인피니스" style="width:130px"' + (canEdit ? '' : ' disabled') + '>' +
-        '<span class="lic ' + esc(l.status || '') + '">' + esc(LIC[l.status] || '제안') + '</span>' +
-      '</div>';
-    }
-    return '<div class="prow' + (p.published ? '' : ' off') + (isSp ? ' special' : '') + '" data-slug="' + esc(p.slug) + '">' +
-      '<div class="ord">' +
-        '<button type="button" data-move="up" aria-label="' + esc(p.title) + ' 위로 이동" title="위로">▲</button>' +
-        '<input type="number" min="1" max="999" data-f="order" value="' + (p.order || 99) + '" aria-label="' + esc(p.title) + ' 노출 순서">' +
-        '<button type="button" data-move="down" aria-label="' + esc(p.title) + ' 아래로 이동" title="아래로">▼</button>' +
-      '</div>' +
-      '<div class="thumb">' + thumbHTML(p) + '</div>' +
-      '<div class="main">' +
-        '<div class="ttl"><input data-f="title" value="' + esc(p.title) + '" aria-label="제목"' + ro + '><span class="slug">' + esc(p.slug) + '</span>' +
-          (canEdit ? '<button type="button" class="del-btn" data-delplay="' + esc(p.slug) + '" title="이 플레이 삭제">삭제</button>' : '') + '</div>' +
-        '<textarea data-f="desc" aria-label="설명" rows="2"' + ro + '>' + esc(p.desc) + '</textarea>' +
-        '<div class="url-row"><span class="u-k">실행 주소</span>' +
-          '<input data-f="url" value="' + esc(p.url || '') + '" aria-label="실행 주소" placeholder="apps/my-game/ 또는 https://..."' + (canEdit ? '' : ' readonly') + '>' +
-        '</div>' +
-      '</div>' +
-      '<div class="cat"><select data-f="cat"' + (isSp || !canEdit ? ' disabled' : '') + '>' +
-        ['game', 'letter', 'life', 'special'].map(function (k) {
-          return '<option value="' + k + '"' + (p.cat === k ? ' selected' : '') + '>' + CAT[k] + '</option>';
-        }).join('') + '</select></div>' +
-      '<div class="switch pub"><button type="button" data-toggle="published" aria-pressed="' + !!p.published + '" aria-label="공개"></button>공개</div>' +
-      '<div class="switch pin"><button type="button" data-toggle="pinned" aria-pressed="' + !!p.pinned + '" aria-label="상단 고정"></button>고정</div>' +
-      extra +
-    '</div>';
-  }
-
-  function renderPlays() {
-    var list = STORE.plays.slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
-    if (PFILTER === 'pub') list = list.filter(function (p) { return p.published; });
-    if (PFILTER === 'off') list = list.filter(function (p) { return !p.published; });
-    if (PFILTER === 'pinned') list = list.filter(function (p) { return p.pinned; });
-    if (PSEARCH) {
-      var q = PSEARCH.toLowerCase();
-      list = list.filter(function (p) { return (p.title + ' ' + p.slug).toLowerCase().indexOf(q) >= 0; });
-    }
-    $('#playRows').innerHTML = list.map(rowHTML).join('');
-    $('#playEmpty').hidden = list.length !== 0;
-    counts();
-  }
-
-  /* 행 이벤트: 입력 · 토글 */
-  document.addEventListener('input', function (e) {
-    var f = e.target.getAttribute && e.target.getAttribute('data-f');
-    if (!f) return;
-    var row = e.target.closest('.prow');
-    if (!row) return;
-    var p = findPlay(row.dataset.slug);
-    if (!p) return;
-    setDeep(p, f, e.target.value);
-    if (f === 'title' || f === 'cat') saveSoon();
-    else saveSoon();
-  });
-  document.addEventListener('change', function (e) {
-    var f = e.target.getAttribute && e.target.getAttribute('data-f');
-    if (!f) return;
-    var row = e.target.closest('.prow');
-    if (!row) return;
-    var p = findPlay(row.dataset.slug);
-    if (!p) return;
-    if (f === 'order') { applyOrder(row.dataset.slug, e.target.value); return; }
-    setDeep(p, f, e.target.value);
-    if (f === 'cat') renderPlays();
-    saveSoon();
-  });
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-toggle]');
-    if (!t) return;
-    var row = t.closest('.prow');
-    if (!row) return;
-    var p = findPlay(row.dataset.slug);
-    if (!p) return;
-    var key = t.getAttribute('data-toggle');
-    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
-    if (key === 'pinned' && p.cat === 'special' && ROLE !== 'super_admin') {
-      flashSave('스페셜 상단 고정은 슈퍼 관리자만 켤 수 있습니다');
-      return;
-    }
-    p[key] = !p[key];
-    t.setAttribute('aria-pressed', String(p[key]));
-    row.classList.toggle('off', !p.published);
-    saveStore(STORE);
-    flashSave(key === 'pinned' ? (p.pinned ? '상단 고정 ON' : '상단 고정 OFF') : (p.published ? '공개 ON' : '비공개로 전환'));
-    if (p.cat === 'special') renderSpecial();
-  });
-  function setDeep(o, path, v) {
-    var parts = path.split('.'), k = parts[0];
-    if (parts.length === 1) { o[k] = v; return; }
-    o[k] = o[k] || {};
-    o[k][parts[1]] = v;
-  }
-  function findPlay(slug) {
-    for (var i = 0; i < STORE.plays.length; i++) if (STORE.plays[i].slug === slug) return STORE.plays[i];
-    return null;
-  }
-
-  /* ── 노출 순서 조정 ── */
-  function orderedAll() {
-    return STORE.plays.slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
-  }
-  function renumber(list) { list.forEach(function (p, i) { p.order = i + 1; }); }
-  function movePlay(slug, dir) {
-    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 순서를 바꿀 수 없습니다'); return; }
-    var list = orderedAll(), i = -1;
-    for (var k = 0; k < list.length; k++) if (list[k].slug === slug) i = k;
-    if (i < 0) return;
-    var j = dir === 'up' ? i - 1 : i + 1;
-    if (j < 0 || j >= list.length) { flashSave('이미 맨 ' + (dir === 'up' ? '위' : '아래') + '입니다'); return; }
-    var t = list[i]; list[i] = list[j]; list[j] = t;
-    renumber(list);
-    saveStore(STORE);
-    renderPlays(); renderSpecial();
-    flashSave('노출 순서 ' + (j + 1) + '번으로 이동 · 프론트에 반영');
-  }
-  function applyOrder(slug, val) {
-    if (ROLE === 'viewer') return;
-    var n = parseInt(val, 10);
-    if (isNaN(n)) { renderPlays(); return; }
-    var list = orderedAll().filter(function (p) { return p.slug !== slug; });
-    n = Math.max(1, Math.min(list.length + 1, n));
-    var me = findPlay(slug);
-    list.splice(n - 1, 0, me);
-    renumber(list);
-    saveStore(STORE);
-    renderPlays(); renderSpecial();
-    flashSave('노출 순서 ' + n + '번으로 이동 · 프론트에 반영');
-  }
-  document.addEventListener('click', function (e) {
-    var mv = e.target.closest && e.target.closest('[data-move]');
-    if (!mv) return;
-    var row = mv.closest('.prow');
-    if (!row) return;
-    e.preventDefault();
-    movePlay(row.dataset.slug, mv.getAttribute('data-move'));
-  });
-  $$('.chip[data-pfilter]').forEach(function (c) {
-    c.addEventListener('click', function () {
-      PFILTER = c.dataset.pfilter;
-      $$('.chip[data-pfilter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
-      renderPlays();
-    });
-  });
-  $('#playSearch').addEventListener('input', function (e) { PSEARCH = e.target.value.trim(); renderPlays(); });
-
-  /* ── 스페셜 컬렉션 탭 ── */
-  function renderSpecial() {
-    var list = STORE.plays.filter(function (p) { return p.cat === 'special'; })
-      .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
-    $('#specialRows').innerHTML = list.map(rowHTML).join('') ||
-      '<p class="empty-note">스페셜 모델이 없습니다. 플레이 관리에서 카테고리를 스페셜로 바꾸거나 새로 등록하세요.</p>';
-    $('#cntSpecial').textContent = list.length;
-  }
-
-  /* ══════════ 새 플레이 등록 모달 ══════════ */
-  var TINTS = [
-    { id: 'peach', tint: '#FDF3E7', accent: '#CF6544', cta1: '#FF8A5C', cta2: '#F0526B' },
-    { id: 'mint', tint: '#EFF7F2', accent: '#2E8F6E', cta1: '#54B98F', cta2: '#1F7E60' },
-    { id: 'sky', tint: '#F1F5FB', accent: '#4A73A8', cta1: '#6C9BD4', cta2: '#3D6394' },
-    { id: 'lilac', tint: '#EFEDF7', accent: '#6F61B5', cta1: '#8E7BEF', cta2: '#5B49BE' },
-    { id: 'rose', tint: '#FDEFF2', accent: '#C25E7E', cta1: '#E88AA6', cta2: '#B94A6B' },
-    { id: 'butter', tint: '#FBF3E0', accent: '#A87C2E', cta1: '#D9B364', cta2: '#96701F' }
-  ];
-  var NEWTINT = TINTS[0];
-  var playModal = $('#playModal'), playForm = $('#playForm');
-  function paintSwatches() {
-    $$('.sw-c').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.tint === NEWTINT.id));
-    });
-  }
-  function openPlayModal() {
-    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 플레이를 등록할 수 없습니다'); return; }
-    playForm.reset();
-    $('#pmErr').textContent = '';
-    playForm.elements.slug.value = 'play-' + Date.now().toString(36).slice(-5);
-    NEWTINT = TINTS[0]; paintSwatches();
-    playModal.hidden = false;
-    try { playForm.elements.title.focus(); } catch (e) {}
-  }
-  function closePlayModal() { playModal.hidden = true; }
-  $('#addPlayBtn').addEventListener('click', openPlayModal);
-  $('#pmCancel').addEventListener('click', closePlayModal);
-  playModal.addEventListener('click', function (e) { if (e.target === playModal) closePlayModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !playModal.hidden) closePlayModal(); });
-  $$('.sw-c').forEach(function (b) {
-    b.addEventListener('click', function () {
-      NEWTINT = TINTS.filter(function (t) { return t.id === b.dataset.tint; })[0] || TINTS[0];
-      paintSwatches();
-    });
-  });
-  playForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = playForm.elements;
-    var title = f.title.value.trim(), slug = f.slug.value.trim(), url = f.url.value.trim();
-    var err = $('#pmErr');
-    if (title.length < 1) { err.textContent = '제목을 입력하세요.'; f.title.focus(); return; }
-    if (!/^[a-z0-9\-]+$/.test(slug)) { err.textContent = '슬러그는 영문 소문자·숫자·하이픈만 됩니다.'; f.slug.focus(); return; }
-    if (findPlay(slug)) { err.textContent = '이미 같은 슬러그가 있습니다: ' + slug; f.slug.focus(); return; }
-    if (!url) { err.textContent = '실행 주소를 입력해야 카드가 실제로 열립니다. 예) apps/my-game/'; f.url.focus(); return; }
-    if (!/^(https?:\/\/|\/|\.\/|[a-zA-Z0-9])/.test(url)) { err.textContent = '주소 형식을 확인하세요.'; f.url.focus(); return; }
-    var maxOrder = STORE.plays.reduce(function (m, p) { return Math.max(m, p.order || 0); }, 0);
-    STORE.plays.push({
-      slug: slug, title: title, sub: f.sub.value.trim(), cat: f.cat.value,
-      desc: f.desc.value.trim() || '새로 등록된 플레이입니다.',
-      tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']],
-      cap: title, url: url,
-      tint: NEWTINT.tint, accent: NEWTINT.accent, cta1: NEWTINT.cta1, cta2: NEWTINT.cta2,
-      art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,' + NEWTINT.tint + ',' + NEWTINT.accent + '22);font:900 30px/1 sans-serif;color:' + NEWTINT.accent + '">NEW</span>',
-      published: false, pinned: false, order: maxOrder + 1
-    });
-    saveStore(STORE);
-    renderPlays(); renderSpecial();
-    closePlayModal();
-    flashSave('플레이 등록 완료 · 공개로 바꾸면 프론트에 나타납니다');
-    var row = $('#playRows .prow[data-slug="' + slug + '"]');
-    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-
-  /* 행 삭제 */
-  document.addEventListener('click', function (e) {
-    var d = e.target.closest && e.target.closest('[data-delplay]');
-    if (!d) return;
-    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 삭제할 수 없습니다'); return; }
-    var slug = d.getAttribute('data-delplay');
-    var p = findPlay(slug);
-    if (!p) return;
-    if (!confirm('"' + p.title + '" 플레이를 목록에서 삭제할까요? 되돌릴 수 없습니다.')) return;
-    STORE.plays = STORE.plays.filter(function (x) { return x.slug !== slug; });
-    saveStore(STORE);
-    renderPlays(); renderSpecial();
-    flashSave('플레이 삭제됨');
-  });
-  $('#openFront').addEventListener('click', function () { window.open('index.html', '_blank', 'noopener'); });
-
-  /* ══════════ ZIP ══════════ */
-  var crcTable = (function () {
-    var t = new Uint32Array(256);
-    for (var n = 0; n < 256; n++) {
-      var c = n;
-      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-      t[n] = c >>> 0;
-    }
-    return t;
-  })();
-  function crc32(u8) {
-    var c = 0xFFFFFFFF;
-    for (var i = 0; i < u8.length; i++) c = crcTable[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
-    return (c ^ 0xFFFFFFFF) >>> 0;
-  }
-  function u16(n) { return [n & 255, (n >>> 8) & 255]; }
-  function u32(n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
-  function makeZip(files) {
-    var enc = new TextEncoder();
-    var locals = [], centrals = [], offset = 0;
-    files.forEach(function (f) {
-      var name = enc.encode(f.name), data = f.data, crc = crc32(data);
-      var lh = [].concat([0x50, 0x4b, 0x03, 0x04], u16(20), u16(0), u16(0), u16(0), u16(0), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
-      locals.push(new Uint8Array(lh), name, data);
-      var ch = [].concat([0x50, 0x4b, 0x01, 0x02], u16(20), u16(20), u16(0), u16(0), u16(0), u16(0), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
-      centrals.push(new Uint8Array(ch), name);
-      offset += 30 + name.length + data.length;
-    });
-    var cd = new Blob(centrals), cdSize = cd.size;
-    var eocd = [].concat([0x50, 0x4b, 0x05, 0x06], u16(0), u16(0), u16(files.length), u16(files.length), u32(cdSize), u32(offset), u16(0));
-    return new Blob(locals.concat([cd, new Uint8Array(eocd)]), { type: 'application/zip' });
-  }
-
-  function parseZip(buf) {
-    var dv = new DataView(buf), eocd = -1;
-    var min = Math.max(0, buf.byteLength - 65558);
-    for (var i = buf.byteLength - 22; i >= min; i--) {
-      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-    }
-    if (eocd < 0) throw new Error('ZIP 형식이 아닙니다 (EOCD를 찾지 못했습니다).');
-    var count = dv.getUint16(eocd + 10, true);
-    var cdOff = dv.getUint32(eocd + 16, true);
-    var p = cdOff, out = [];
-    for (var n = 0; n < count; n++) {
-      if (dv.getUint32(p, true) !== 0x02014b50) break;
-      var method = dv.getUint16(p + 10, true);
-      var csize = dv.getUint32(p + 20, true);
-      var usize = dv.getUint32(p + 24, true);
-      var nlen = dv.getUint16(p + 28, true);
-      var elen = dv.getUint16(p + 30, true);
-      var clen = dv.getUint16(p + 32, true);
-      var lho = dv.getUint32(p + 42, true);
-      var name = new TextDecoder('utf-8').decode(new Uint8Array(buf, p + 46, nlen));
-      out.push({ name: name, method: method, csize: csize, usize: usize, lho: lho });
-      p += 46 + nlen + elen + clen;
-    }
-    return out;
-  }
-  async function extractEntry(buf, e) {
-    var dv = new DataView(buf);
-    var nlen = dv.getUint16(e.lho + 26, true);
-    var elen = dv.getUint16(e.lho + 28, true);
-    var start = e.lho + 30 + nlen + elen;
-    var data = new Uint8Array(buf, start, e.csize);
-    if (e.method === 0) return data;
-    if (e.method === 8 && 'DecompressionStream' in window) {
-      var ds = new DecompressionStream('deflate-raw');
-      var stream = new Blob([data]).stream().pipeThrough(ds);
-      return new Uint8Array(await new Response(stream).arrayBuffer());
-    }
-    throw new Error(e.name + ' — 지원하지 않는 압축 방식(' + e.method + ')');
-  }
-
-  var LAST_PKG = null;
-
-  function showZipResult(html, bad) {
-    var box = $('#zipResult');
-    box.hidden = false;
-    box.className = 'zip-result' + (bad ? ' bad' : '');
-    box.innerHTML = html;
-  }
-
-  async function handleZip(file) {
-    if (!file) return;
-    if (file.size > 20 * 1024 * 1024) { showZipResult('20MB 이하 ZIP만 업로드할 수 있습니다.', true); return; }
-    try {
-      var buf = await file.arrayBuffer();
-      var entries = parseZip(buf);
-      var files = {};
-      var total = 0;
-      for (var i = 0; i < entries.length; i++) {
-        var e = entries[i];
-        if (e.name.endsWith('/')) continue;
-        var data = await extractEntry(buf, e);
-        files[e.name.replace(/^.*\//, '')] = data;
-        total += data.length;
-      }
-      var names = Object.keys(files);
-      var manRaw = files['manifest.json'];
-      if (!manRaw) throw new Error('manifest.json 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.');
-      var man = JSON.parse(new TextDecoder('utf-8').decode(manRaw));
-      var idx = files['index.html'];
-      if (!idx) throw new Error('index.html 이 없습니다.');
-      var thumbName = man.thumbnail || names.filter(function (n) { return /\.(svg|png|jpe?g|webp)$/i.test(n); })[0];
-      var thumb = thumbName && files[thumbName] ? URL.createObjectURL(new Blob([files[thumbName]], { type: 'image/' + (thumbName.split('.').pop().replace('jpg', 'jpeg')) })) : '';
-
-      LAST_PKG = {
-        slug: man.slug || ('pkg-' + Date.now().toString(36).slice(-5)),
-        title: man.title || '업로드 플레이',
-        desc: man.description || '',
-        cat: man.category || 'game',
-        sub: man.sub || '',
-        thumb: thumbName && files[thumbName] ? await toDataURL(files[thumbName], thumbName) : '',
-        html: new TextDecoder('utf-8').decode(idx),
-        manifest: man
-      };
-      showZipResult('<b>✅ 패키지 인식 완료</b><br>' +
-        '파일 ' + names.length + '개 · 압축 해제 ' + (total / 1024).toFixed(1) + 'KB<br>' +
-        'manifest: <code>' + esc(man.title || '-') + '</code> / <code>' + esc(man.slug || '-') + '</code> / <code>' + esc(man.category || '-') + '</code><br>' +
-        'index.html ' + (idx.length / 1024).toFixed(1) + 'KB' + (thumbName ? ' · 썸네일 <code>' + esc(thumbName) + '</code>' : ' · 썸네일 없음') +
-        '<ul>' + names.slice(0, 8).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + (names.length > 8 ? '<li>외 ' + (names.length - 8) + '개</li>' : '') + '</ul>');
-
-      var form = $('#regForm');
-      form.title.value = LAST_PKG.title;
-      form.slug.value = LAST_PKG.slug;
-      form.desc.value = LAST_PKG.desc;
-      form.cat.value = LAST_PKG.cat;
-      form.published.value = '1';
-      $('#registerBox').hidden = false;
-      $('#registerBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } catch (err) {
-      showZipResult('<b>❌ 인식 실패</b><br>' + esc(err.message), true);
-    }
-  }
-  function toDataURL(u8, name) {
-    return new Promise(function (res) {
-      var type = /\.svg$/i.test(name) ? 'image/svg+xml' : ('image/' + name.split('.').pop().replace('jpg', 'jpeg'));
-      var fr = new FileReader();
-      fr.onload = function () { res(fr.result); };
-      fr.onerror = function () { res(''); };
-      fr.readAsDataURL(new Blob([u8], { type: type }));
-    });
-  }
-
-  var drop = $('#dropZone');
-  $('#zipInput').addEventListener('change', function (e) { handleZip(e.target.files[0]); e.target.value = ''; });
-  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
-  drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) handleZip(e.dataTransfer.files[0]); });
-
-  function demoFiles() {
-    var enc = new TextEncoder();
-    var thumbSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20204A"/><stop offset="1" stop-color="#5B3E86"/></linearGradient></defs><rect width="320" height="240" fill="url(#g)"/><g fill="#FFE9A8"><circle cx="60" cy="50" r="4"/><circle cx="250" cy="70" r="3"/><circle cx="180" cy="40" r="2.5"/><circle cx="90" cy="180" r="2"/><circle cx="270" cy="180" r="3.5"/></g><path d="M160 60l14 34 36 4-27 24 8 36-31-19-31 19 8-36-27-24 36-4z" fill="#FFD166"/><text x="160" y="215" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff">별똥별 잡기</text></svg>';
-    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>별똥별 잡기 — 반반</title>' +
-      '<style>html,body{height:100%;margin:0}body{background:radial-gradient(circle at 50% 30%,#252550,#101024 70%);color:#fff;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;user-select:none}' +
-      'h1{font-size:24px;margin:0 0 6px}p{margin:0 0 18px;color:#B9B6D6;font-size:15px}' +
-      '.score{font-size:52px;font-weight:900;color:#FFD166;line-height:1}' +
-      '.star{position:absolute;font-size:38px;cursor:pointer;transition:transform .12s;filter:drop-shadow(0 0 12px rgba(255,209,102,.7))}' +
-      '.star:active{transform:scale(.8)}' +
-      'button{margin-top:22px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:#FFD166;color:#221C05;font-size:17px;font-weight:800;cursor:pointer}' +
-      '.time{font-size:14px;color:#9C99BD;margin-top:10px}</style></head><body>' +
-      '<h1>별똥별 잡기</h1><p>10초 동안 별을 최대한 많이 눌러 보세요.</p>' +
-      '<div class="score" id="s">0</div><div class="time" id="t">10.0초</div>' +
-      '<button id="b">시작하기</button>' +
-      '<script>(function(){var s=0,run=false,left=10,timer=null;var S=document.getElementById("s"),T=document.getElementById("t"),B=document.getElementById("b");' +
-      'function spawn(){var e=document.createElement("div");e.className="star";e.textContent="★";e.style.left=(8+Math.random()*78)+"%";e.style.top=(22+Math.random()*58)+"%";' +
-      'e.addEventListener("click",function(){if(!run)return;s++;S.textContent=s;e.remove();spawn();});document.body.appendChild(e);}' +
-      'B.addEventListener("click",function(){s=0;left=10;run=true;S.textContent=0;B.style.display="none";document.querySelectorAll(".star").forEach(function(x){x.remove()});spawn();' +
-      'timer=setInterval(function(){left-=0.1;T.textContent=left.toFixed(1)+"초";if(left<=0){clearInterval(timer);run=false;document.querySelectorAll(".star").forEach(function(x){x.remove()});T.textContent="끝! "+s+"개 잡았어요";B.textContent="다시 하기";B.style.display="";}},100);});})();<\/script>' +
-      '</body></html>';
-    var man = JSON.stringify({
-      slug: 'demo-star-catch', title: '별똥별 잡기', sub: '10초 순발력',
-      description: '10초 동안 화면에 나타나는 별을 최대한 많이 누르는 순발력 미니게임. 설치 없이 바로 플레이.',
-      category: 'game', entry: 'index.html', thumbnail: 'thumb.svg', version: '1.0.0'
-    }, null, 2);
-    return [
-      { name: 'manifest.json', data: enc.encode(man) },
-      { name: 'index.html', data: enc.encode(html) },
-      { name: 'thumb.svg', data: enc.encode(thumbSvg) }
-    ];
-  }
-  $('#demoZipBtn').addEventListener('click', async function () {
-    var blob = makeZip(demoFiles());
-    var file = new File([blob], 'demo-star-catch.zip', { type: 'application/zip' });
-    await handleZip(file);
-  });
-  $('#demoZipDownload').addEventListener('click', function () {
-    var blob = makeZip(demoFiles());
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'banban-demo-star-catch.zip';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-  });
-
-  /* IndexedDB 패키지 저장 */
-  function idb() {
-    return new Promise(function (res, rej) {
-      var r = indexedDB.open('banban_v2_pkgs', 1);
-      r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('files')) r.result.createObjectStore('files'); };
-      r.onsuccess = function () { res(r.result); };
-      r.onerror = function () { rej(r.error); };
-    });
-  }
-  function idbPut(key, val) {
-    return idb().then(function (db) {
-      return new Promise(function (res, rej) {
-        var tx = db.transaction('files', 'readwrite');
-        tx.objectStore('files').put(val, key);
-        tx.oncomplete = function () { res(); };
-        tx.onerror = function () { rej(tx.error); };
-      });
-    });
-  }
-  function idbDel(key) {
-    return idb().then(function (db) {
-      return new Promise(function (res) {
-        var tx = db.transaction('files', 'readwrite');
-        tx.objectStore('files').delete(key);
-        tx.oncomplete = res; tx.onerror = res;
-      });
-    });
-  }
-  function idbAll() {
-    return idb().then(function (db) {
-      return new Promise(function (res) {
-        var tx = db.transaction('files', 'readonly');
-        var req = tx.objectStore('files').getAllKeys();
-        req.onsuccess = function () { res(req.result || []); };
-        req.onerror = function () { res([]); };
-      });
-    });
-  }
-
-  $('#regForm').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    if (!LAST_PKG) return;
-    var f = e.target;
-    var slug = f.slug.value.trim();
-    if (findPlay(slug)) { alert('이미 같은 슬러그가 있습니다: ' + slug); return; }
-    await idbPut(slug, LAST_PKG.html);
-    var art = LAST_PKG.thumb
-      ? '<img src="' + LAST_PKG.thumb + '" alt="' + esc(f.title.value) + ' 썸네일" loading="lazy">'
-      : '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#FFF6E4,#FCE8DF);font:900 26px/1 sans-serif;color:#CF6544">' + esc(f.title.value.slice(0, 2)) + '</span>';
-    STORE.plays.push({
-      slug: slug, title: f.title.value.trim(), sub: LAST_PKG.sub || '', cat: f.cat.value,
-      desc: f.desc.value.trim(), tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']],
-      cap: '새로 등록된 플레이', url: 'apps/' + slug + '/', pkg: slug,
-      tint: '#FBF1E2', accent: '#B0813A', cta1: '#D9B36A', cta2: '#8F6A1B',
-      art: art, thumb: LAST_PKG.thumb, published: f.published.value === '1', pinned: false,
-      order: 40 + (STORE.plays.length % 20)
-    });
-    saveStore(STORE);
-    renderPlays(); renderSpecial(); renderPkgs();
-    flashSave('패키지 등록 완료 · 프론트에 반영');
-    $('#registerBox').hidden = true;
-    LAST_PKG = null;
-    $('#zipResult').hidden = true;
-    showTab('plays');
-  });
-  $('#regCancel').addEventListener('click', function () { $('#registerBox').hidden = true; });
-
-  /* 수동 등록 */
-  $('#manualForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = e.target;
-    var slug = f.slug.value.trim();
-    if (findPlay(slug)) { alert('이미 같은 슬러그가 있습니다: ' + slug); return; }
-    STORE.plays.push({
-      slug: slug, title: f.title.value.trim(), sub: '', cat: f.cat.value,
-      desc: f.desc.value.trim() || '새로 등록된 플레이입니다.',
-      tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']], cap: '새로 등록된 플레이',
-      url: f.url.value.trim(), tint: '#EFF7F2', accent: '#2E8F6E', cta1: '#54B98F', cta2: '#1F7E60',
-      art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#EFF8F2,#DFF1E8);font:900 26px/1 sans-serif;color:#2E8F6E">NEW</span>',
-      published: true, pinned: false, order: 40 + (STORE.plays.length % 20)
-    });
-    saveStore(STORE); renderPlays(); renderSpecial();
-    flashSave('수동 등록 완료');
-    f.reset();
-  });
-
-  /* 패키지 목록 */
-  async function renderPkgs() {
-    var keys = await idbAll();
-    var pkgPlays = STORE.plays.filter(function (p) { return p.pkg; });
-    $('#pkgEmpty').hidden = pkgPlays.length !== 0;
-    $('#pkgList').innerHTML = pkgPlays.map(function (p) {
-      return '<div class="pkg-item"><div class="t">' + thumbHTML(p) + '</div><div class="sp"><div class="nm">' + esc(p.title) + '</div><div class="sub">' + esc(p.slug) + ' · ' + (p.published ? '공개' : '비공개') + ' · IndexedDB</div></div>' +
-        '<button class="btn small danger" data-delpkg="' + esc(p.slug) + '">삭제</button></div>';
-    }).join('') || '';
-  }
-  document.addEventListener('click', async function (e) {
-    var b = e.target.closest('[data-delpkg]');
-    if (!b) return;
-    var slug = b.getAttribute('data-delpkg');
-    if (!confirm('이 패키지 플레이를 삭제할까요? 되돌릴 수 없습니다.')) return;
-    STORE.plays = STORE.plays.filter(function (p) { return p.slug !== slug; });
-    await idbDel(slug);
-    saveStore(STORE); renderPlays(); renderSpecial(); renderPkgs();
-    flashSave('삭제됨');
-  });
-
-
-  /* ══════════ 배너 · 팝업 슬롯 ══════════ */
-  var PDEF = (window.BANBAN_DEFAULTS && window.BANBAN_DEFAULTS.promo) || {
-    ribbon: { on: false, text: '', link: '', bg: '#17161B', color: '#FFF7EC', target: '_self' },
-    popup: { on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '' }
-  };
-  function promo() {
-    if (!STORE.promo) STORE.promo = clone(PDEF);
-    if (!STORE.promo.ribbon) STORE.promo.ribbon = clone(PDEF.ribbon);
-    if (!STORE.promo.popup) STORE.promo.popup = clone(PDEF.popup);
-    return STORE.promo;
-  }
-  function paintPromo() {
-    var pr = promo(), r = pr.ribbon, o = pr.popup;
-    $('#promoRibbonText').value = r.text || '';
-    $('#promoRibbonLink').value = r.link || '';
-    $('#promoRibbonBg').value = r.bg || '#17161B';
-    $('#promoRibbonColor').value = r.color || '#FFF7EC';
-    $('#ribbonToggle').setAttribute('aria-pressed', String(!!r.on));
-    $('#ribbonToggle').textContent = r.on ? '노출 ON' : '노출 OFF';
-    $('#ribbonState').textContent = r.on ? 'ON' : 'OFF';
-    $('#ribbonState').style.color = r.on ? '#2C7A58' : '#8E9099';
-    var prev = $('#ribbonPreview');
-    prev.style.background = r.bg || '#17161B';
-    prev.style.color = r.color || '#FFF7EC';
-    prev.style.borderStyle = 'solid';
-    prev.textContent = r.text || '띠배너 문구를 입력하면 여기에 보입니다.';
-
-    $('#promoPopTitle').value = o.title || '';
-    $('#promoPopBody').value = o.body || '';
-    $('#promoPopImage').value = o.image || '';
-    $('#promoPopLink').value = o.link || '';
-    $('#promoPopTarget').value = o.target || '_self';
-    $('#promoPopFrom').value = o.from || '';
-    $('#promoPopTo').value = o.to || '';
-    $('#popupToggle').setAttribute('aria-pressed', String(!!o.on));
-    $('#popupToggle').textContent = o.on ? '노출 ON' : '노출 OFF';
-    $('#popupState').textContent = o.on ? 'ON' : 'OFF';
-    $('#popupState').style.color = o.on ? '#2C7A58' : '#8E9099';
-  }
-  var PROMO_BIND = [
-    ['#promoRibbonText', 'ribbon', 'text'], ['#promoRibbonLink', 'ribbon', 'link'],
-    ['#promoRibbonBg', 'ribbon', 'bg'], ['#promoRibbonColor', 'ribbon', 'color'],
-    ['#promoPopTitle', 'popup', 'title'], ['#promoPopBody', 'popup', 'body'],
-    ['#promoPopImage', 'popup', 'image'], ['#promoPopLink', 'popup', 'link'],
-    ['#promoPopTarget', 'popup', 'target'], ['#promoPopFrom', 'popup', 'from'], ['#promoPopTo', 'popup', 'to']
-  ];
-  PROMO_BIND.forEach(function (b) {
-    var el = $(b[0]);
-    if (!el) return;
-    el.addEventListener('input', function () {
-      if (ROLE === 'viewer') return;
-      promo()[b[1]][b[2]] = el.value;
-      if (b[0] === '#promoRibbonText' || b[0] === '#promoRibbonBg' || b[0] === '#promoRibbonColor') paintPromo();
-      saveSoon();
-    });
-    el.addEventListener('change', function () {
-      if (ROLE === 'viewer') return;
-      promo()[b[1]][b[2]] = el.value;
-      paintPromo();
-      saveSoon();
-    });
-  });
-  function promoGuard() {
-    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); paintPromo(); return false; }
-    return true;
-  }
-  $('#ribbonToggle').addEventListener('click', function () {
-    if (!promoGuard()) return;
-    var r = promo().ribbon;
-    if (!r.on && !String(r.text || '').trim()) { flashSave('띠배너 문구를 먼저 입력하세요'); $('#promoRibbonText').focus(); return; }
-    r.on = !r.on;
-    saveStore(STORE); paintPromo();
-    flashSave(r.on ? '상단 띠배너 노출 ON · 프론트에 반영' : '상단 띠배너 OFF');
-  });
-  $('#popupToggle').addEventListener('click', function () {
-    if (!promoGuard()) return;
-    var o = promo().popup;
-    if (!o.on && !String(o.title || '').trim()) { flashSave('팝업 제목을 먼저 입력하세요'); $('#promoPopTitle').focus(); return; }
-    o.on = !o.on;
-    saveStore(STORE); paintPromo();
-    flashSave(o.on ? '이벤트 팝업 노출 ON · 프론트에 반영' : '이벤트 팝업 OFF');
-  });
-  $('#promoOpenFront').addEventListener('click', function () { window.open('index.html', '_blank', 'noopener'); });
-
-  /* ══════════ 관리자 계정 관리 ══════════ */
-  var ADMINS_KEY = 'banban_v2_admins';
-  function seedAdmins() {
-    return [
-      { name: '반반 운영팀', email: 'ops@banban.co.kr', role: 'super_admin', status: 'active' },
-      { name: '콘텐츠 기획', email: 'editor@banban.co.kr', role: 'editor', status: 'active' },
-      { name: '제휴 파트너', email: 'partner@banban.co.kr', role: 'viewer', status: 'pending' }
-    ];
-  }
-  function loadAdmins() {
-    try {
-      var raw = localStorage.getItem(ADMINS_KEY);
-      if (raw) { var a = JSON.parse(raw); if (Array.isArray(a) && a.length) return a; }
-    } catch (e) {}
-    var seed = seedAdmins();
-    try { localStorage.setItem(ADMINS_KEY, JSON.stringify(seed)); } catch (e) {}
-    return seed;
-  }
-  var ADMINS = loadAdmins();
-  function saveAdmins() { try { localStorage.setItem(ADMINS_KEY, JSON.stringify(ADMINS)); } catch (e) {} }
-
-  function renderAdmins() {
-    var body = $('#accBody');
-    if (!body) return;
-    body.innerHTML = ADMINS.map(function (a, i) {
-      var st = a.status === 'active' ? '활성' : (a.status === 'paused' ? '정지' : '초대 대기');
-      return '<tr data-i="' + i + '">' +
-        '<td><span class="nm">' + esc(a.name) + '</span></td>' +
-        '<td><span class="mail">' + esc(a.email) + '</span></td>' +
-        '<td><span class="acc-role ' + esc(a.role) + '">' + esc(ROLES[a.role] ? ROLES[a.role].label : a.role) + '</span></td>' +
-        '<td><span class="acc-state ' + esc(a.status) + '">' + st + '</span></td>' +
-        '<td><div class="acc-act">' +
-          '<button type="button" data-acc-toggle="' + i + '">' + (a.status === 'paused' ? '해제' : '정지') + '</button>' +
-          '<button type="button" class="danger" data-acc-del="' + i + '">삭제</button>' +
-        '</div></td></tr>';
-    }).join('');
-  }
-
-  var accModal = $('#accModal'), accForm = $('#accForm'), accErr = $('#accErr');
-  function openAccModal() {
-    if (ROLE !== 'super_admin') { flashSave('관리자 초대는 슈퍼 관리자만 가능합니다'); return; }
-    accErr.textContent = '';
-    accForm.reset();
-    accForm.elements.role.value = 'editor';
-    accModal.hidden = false;
-    try { accForm.elements.name.focus(); } catch (e) {}
-  }
-  function closeAccModal() { accModal.hidden = true; }
-  $('#accAddBtn').addEventListener('click', openAccModal);
-  $('#accCancel').addEventListener('click', closeAccModal);
-  accModal.addEventListener('click', function (e) { if (e.target === accModal) closeAccModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !accModal.hidden) closeAccModal(); });
-
-  accForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (ROLE !== 'super_admin') { accErr.textContent = '슈퍼 관리자만 초대할 수 있습니다.'; return; }
-    var name = accForm.elements.name.value.trim(), email = accForm.elements.email.value.trim(), role = accForm.elements.role.value;
-    if (name.length < 2) { accErr.textContent = '이름을 2자 이상 적어 주세요.'; accForm.elements.name.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { accErr.textContent = '이메일 형식을 확인해 주세요.'; accForm.elements.email.focus(); return; }
-    if (ADMINS.some(function (a) { return a.email.toLowerCase() === email.toLowerCase(); })) {
-      accErr.textContent = '이미 등록된 이메일입니다.'; accForm.elements.email.focus(); return;
-    }
-    ADMINS.push({ name: name, email: email, role: role, status: 'pending' });
-    saveAdmins();
-    renderAdmins();
-    closeAccModal();
-    flashSave(name + ' 님을 ' + ROLES[role].label + '(으)로 초대');
-  });
-
-  document.addEventListener('click', function (e) {
-    var del = e.target.closest && e.target.closest('[data-acc-del]');
-    if (del) {
-      if (ROLE !== 'super_admin') { flashSave('삭제는 슈퍼 관리자만 가능합니다'); return; }
-      var i = parseInt(del.getAttribute('data-acc-del'), 10);
-      var a = ADMINS[i];
-      if (!a) return;
-      if (!confirm(a.name + ' 님의 관리자 권한을 삭제할까요?')) return;
-      ADMINS.splice(i, 1);
-      saveAdmins(); renderAdmins(); flashSave('관리자 권한 삭제');
-      return;
-    }
-    var tg = e.target.closest && e.target.closest('[data-acc-toggle]');
-    if (tg) {
-      if (ROLE !== 'super_admin') { flashSave('상태 변경은 슈퍼 관리자만 가능합니다'); return; }
-      var j = parseInt(tg.getAttribute('data-acc-toggle'), 10);
-      var b = ADMINS[j];
-      if (!b) return;
-      b.status = b.status === 'paused' ? 'active' : 'paused';
-      saveAdmins(); renderAdmins(); flashSave(b.status === 'paused' ? '계정 정지' : '계정 활성화');
-    }
-  });
-
-  /* ══════════ 통계 ══════════ */
-  function readStats() {
-    var st = { events: [] };
-    try {
-      var raw = localStorage.getItem(STATS_KEY);
-      if (raw) st = JSON.parse(raw);
-    } catch (e) {}
-    if (!st.events) st.events = [];
-    return st;
-  }
-  function fmtTime(ts) {
-    var d = new Date(ts);
-    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
-  }
-  function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-
-  function renderStats() {
-    var st = readStats(), ev = st.events || [];
-    var pv = ev.filter(function (e) { return e.t === 'view'; }).length;
-    var uvSet = {}, clicks = 0, opens = 0, shares = 0;
-    ev.forEach(function (e) {
-      if (e.vid) uvSet[e.vid] = 1;
-      if (e.t === 'play_click') clicks++;
-      if (e.t === 'app_view') opens++;
-      if (e.t === 'share') shares++;
-    });
-    $('#mPV').textContent = pv; $('#mUV').textContent = Object.keys(uvSet).length;
-    $('#mClick').textContent = clicks; $('#mOpen').textContent = opens; $('#mShare').textContent = shares;
-
-    /* 7일 차트 */
-    var days = [], map = {};
-    for (var i = 6; i >= 0; i--) {
-      var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
-      var k = dayKey(d); map[k] = 0; days.push({ k: k, d: d });
-    }
-    ev.forEach(function (e) {
-      if (e.t !== 'view') return;
-      var k = dayKey(new Date(e.ts));
-      if (map[k] != null) map[k]++;
-    });
-    var max = Math.max.apply(null, days.map(function (x) { return map[x.k]; }).concat([1]));
-    $('#chart7').innerHTML = days.map(function (x) {
-      var v = map[x.k], h = Math.round((v / max) * 120);
-      return '<div class="bar-wrap"><span class="bar-val">' + (v || '') + '</span><div class="bar" style="height:' + Math.max(v ? 6 : 2, h) + 'px"></div><span class="bar-lab">' + (x.d.getMonth() + 1) + '/' + x.d.getDate() + '</span></div>';
-    }).join('');
-    $('#chartNote').textContent = pv ? ('최근 7일 합계 ' + pv + ' PV · 오늘 ' + map[dayKey(new Date())] + ' PV') : '아직 기록이 없습니다. 프론트를 열면 여기에 쌓입니다.';
-
-    /* 순위 */
-    var bySlug = {};
-    ev.forEach(function (e) {
-      if (e.t !== 'play_click' && e.t !== 'app_view') return;
-      var s = e.slug || '(기타)';
-      bySlug[s] = bySlug[s] || { click: 0, open: 0 };
-      if (e.t === 'play_click') bySlug[s].click++;
-      else bySlug[s].open++;
-    });
-    var rows = Object.keys(bySlug).map(function (s) {
-      var p = findPlay(s);
-      return { slug: s, title: p ? p.title : s, click: bySlug[s].click, open: bySlug[s].open, total: bySlug[s].click + bySlug[s].open };
-    }).sort(function (a, b) { return b.total - a.total; });
-    var top = rows.length ? rows[0].total : 1;
-    $('#rankBody').innerHTML = rows.slice(0, 10).map(function (r, i) {
-      return '<tr><td class="num" style="text-align:left;color:#A0A3AA">' + (i + 1) + '</td>' +
-        '<td><div class="nm">' + esc(r.title) + '</div><div style="font-size:11.5px;color:#A0A3AA">' + esc(r.slug) + '</div></td>' +
-        '<td class="barc"><div class="minibar"><i style="width:' + Math.round((r.total / top) * 100) + '%"></i></div></td>' +
-        '<td class="num">' + r.click + '</td><td class="num">' + r.open + '</td></tr>';
-    }).join('');
-    $('#rankEmpty').hidden = rows.length !== 0;
-
-    /* 유입 */
-    var src = {};
-    ev.forEach(function (e) {
-      if (e.t !== 'view') return;
-      var s = e.src || 'direct';
-      src[s] = (src[s] || 0) + 1;
-    });
-    var srcArr = Object.keys(src).map(function (k) { return { k: k, n: src[k] }; }).sort(function (a, b) { return b.n - a.n; });
-    var total = srcArr.reduce(function (a, b) { return a + b.n; }, 0);
-    var colors = ['#EE6A4B', '#7C63D8', '#2E8F6E', '#B0813A', '#3B69A6', '#C25E7E', '#8E9099'];
-    if (!total) {
-      $('#donut').style.background = '#F1EDE4';
-      $('#donut').innerHTML = '<b>데이터 없음</b>';
-      $('#legend').innerHTML = '';
-      $('#srcRows').innerHTML = '';
-    } else {
-      var acc = 0, stops = [];
-      srcArr.forEach(function (s, i) {
-        var from = (acc / total) * 360, to = ((acc + s.n) / total) * 360;
-        stops.push(colors[i % colors.length] + ' ' + from + 'deg ' + to + 'deg');
-        acc += s.n;
-      });
-      $('#donut').style.background = 'conic-gradient(' + stops.join(',') + ')';
-      $('#donut').innerHTML = '<b>유입 ' + total + '건</b>';
-      $('#legend').innerHTML = srcArr.slice(0, 6).map(function (s, i) {
-        return '<span><i style="background:' + colors[i % colors.length] + '"></i>' + esc(s.k) + ' ' + Math.round((s.n / total) * 100) + '%</span>';
-      }).join('');
-      $('#srcRows').innerHTML = srcArr.map(function (s) {
-        return '<div class="src-row"><span class="nm">' + esc(s.k) + '</span><span class="mini"><i style="width:' + Math.round((s.n / total) * 100) + '%"></i></span><span class="pct">' + s.n + '</span></div>';
-      }).join('');
-    }
-
-    /* 최근 이벤트 */
-    var names = { view: '진입', play_click: '클릭', app_view: '플레이 열림', share: '공유', filter: '필터', special_click: '스페셜' };
-    var last = ev.slice(-12).reverse();
-    $('#events').innerHTML = last.map(function (e) {
-      return '<div class="ev"><span class="ty">' + (names[e.t] || e.t) + '</span><span>' + esc(e.slug || e.path || '') + (e.src ? ' · ' + esc(e.src) : '') + '</span><span class="tm">' + fmtTime(e.ts) + '</span></div>';
-    }).join('');
-    $('#eventsEmpty').hidden = last.length !== 0;
-  }
-  $('#statsRefresh').addEventListener('click', renderStats);
-  $('#statsReset').addEventListener('click', function () {
-    if (!confirm('통계 기록을 모두 지울까요? 플레이 설정은 그대로입니다.')) return;
-    try { localStorage.removeItem(STATS_KEY); } catch (e) {}
-    renderStats(); flashSave('통계 초기화');
-  });
-  setInterval(function () {
-    if (!$('#panel-stats').hidden) renderStats();
-  }, 4000);
-  try {
-    var ch = new BroadcastChannel(CH_NAME);
-    ch.onmessage = function (e) {
-      if (!e.data) return;
-      if (e.data.type === 'stats' && !$('#panel-stats').hidden) renderStats();
-      if (e.data.type === 'store') {
-        var raw = localStorage.getItem(STORE_KEY);
-        if (raw) { try { STORE = JSON.parse(raw); } catch (err) {} }
-        renderPlays(); renderSpecial(); renderPkgs();
-        flashSave('다른 탭의 변경을 반영');
-      }
-    };
-  } catch (e) {}
-  window.addEventListener('storage', function (e) {
-    if (e.key === STORE_KEY) {
-      var raw = localStorage.getItem(STORE_KEY);
-      if (raw) { try { STORE = JSON.parse(raw); } catch (err) {} }
-      renderPlays(); renderSpecial(); renderPkgs();
-    }
-    if (e.key === STATS_KEY && !$('#panel-stats').hidden) renderStats();
-  });
-
-  /* 설정 */
-  $('#exportBtn').addEventListener('click', function () {
-    var blob = new Blob([JSON.stringify(STORE, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'banban-v2-store.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-  });
-  $('#importFile').addEventListener('change', function (e) {
-    var f = e.target.files[0]; if (!f) return;
-    var fr = new FileReader();
-    fr.onload = function () {
-      try {
-        var obj = JSON.parse(fr.result);
-        if (!obj.plays || !Array.isArray(obj.plays)) throw new Error('plays 배열이 없습니다');
-        STORE = obj; saveStore(STORE); renderPlays(); renderSpecial(); renderPkgs();
-        flashSave('가져오기 완료');
-      } catch (err) { alert('가져오기 실패: ' + err.message); }
-    };
-    fr.readAsText(f); e.target.value = '';
-  });
-  $('#resetStore').addEventListener('click', function () {
-    if (!confirm('모든 플레이 설정을 기본값으로 되돌릴까요? 등록한 새 플레이는 사라집니다.')) return;
-    STORE = defaults(); saveStore(STORE); renderPlays(); renderSpecial(); renderPkgs();
-    flashSave('기본값 복원');
-  });
-  function meta() {
-    var d = new Date(STORE.updatedAt || Date.now());
-    $('#storeMeta').textContent = '플레이 ' + STORE.plays.length + '개 · 마지막 저장 ' + d.toLocaleString('ko-KR');
-  }
-
-  /* 시작 */
-  renderPlays();
-  renderSpecial();
-  renderAdmins();
-  paintPromo();
-  renderPkgs();
-  meta();
-  setInterval(meta, 10000);
-
-  (function boot() {
-    var saved = readSession();
-    if (saved) { unlock(saved); return; }
-    $('#admRoot').hidden = true;
-    gate.hidden = false;
-    try { gatePw.focus({ preventScroll: true }); } catch (e) {}
-  })();
-})();
-</script>
 </body>
 </html>

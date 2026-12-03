@@ -10,7 +10,7 @@
 
 | 영역 | 프로토타입 구현 | 운영 전환 시 |
 |---|---|---|
-| 플레이 목록 | `localStorage['banban_v2_store']` | `GET /api/plays` (KV 또는 Supabase) |
+| 플레이 목록 | `localStorage['banban_v2_store']` + **Supabase `banban_kv('store:v2')`** (실패 시 로컬 폴백) | `GET /api/plays` (회사 DB) |
 | 공개/고정/카테고리/제목 수정 | 어드민에서 자동 저장 + `BroadcastChannel`로 열린 프론트 즉시 반영 | `PUT /api/plays` + 선택적 WebSocket/SSE |
 | **노출 순서 조정** | 어드민 행의 `▲/▼` 또는 순서 번호 입력 → 즉시 저장·반영 | `PUT /api/plays/order` (배열 순서 일괄 저장) |
 | **스페셜(SPECIAL) 컬렉션** | 카테고리 `special`, 공개+고정 시 프론트 상단 골드 쇼케이스 | 동일 필드 |
@@ -18,10 +18,13 @@
 | 통계 | `localStorage['banban_v2_stats']`에 이벤트 적재, 어드민 대시보드 집계 | `POST /api/track` → KV/ClickHouse/Supabase |
 | **어드민 로그인·권한(RBAC)** | 비밀번호 → 역할 매칭, `sessionStorage` 유지, 역할별 탭/버튼 제어 | Cloudflare Access(Zero Trust) 또는 Supabase Auth + 서버 role 검증 |
 | **관리자 계정 관리** | `localStorage['banban_v2_admins']` 목록 · 초대 모달 · 정지/삭제 | `GET/POST/PATCH/DELETE /api/admin/users` |
-| **배너·팝업 슬롯** | `store.promo` (기본 전부 OFF) — 켰을 때만 프론트 노출 | `GET /api/promo` (CDN 캐시 60s) |
+| **배너·팝업 슬롯** | `store.promo` (기본 전부 OFF) — 문구 + **이미지 파일/URL**, 켰을 때만 노출 | `GET /api/promo` (CDN 캐시 60s) |
+| **약관·개인정보·FAQ** | 어드민 `[약관·FAQ 관리]` → `banban_kv('legal:v1')` + localStorage → `terms.html`·`privacy.html`·`faq.html`·모달 | `GET/PUT /api/legal` |
+| **변경 스냅샷·롤백** | `banban_v2_snapshots` + `banban_kv('history:v1')` 최근 10개 | `GET /api/history` |
+| **비공개 미리보기** | `?preview=1` / `?preview={slug}` / 실행주소 `?preview=1` + 상단 안내 바 (통계 제외) | 동일 |
 | **모바일 청첩장 빌더** | 브라우저 안에서 제작 → `#c=` 링크로 공유 (서버 0) | 그대로 유지 (서버 저장 불필요) |
 
-**한계(화면에도 표기됨)**: 저장과 실시간 반영은 *같은 브라우저*에서만 동작합니다. 다중 기기·영구 보관은 아래 API/DB 연결 후 동작합니다. 어드민 비밀번호 게이트도 프로토타입 수준(클라이언트 검사)이므로 **운영에서는 반드시 서버 인증으로 교체**해야 합니다(6장).
+**한계(화면에도 표기됨)**: 같은 브라우저에서는 즉시, 다른 기기에서는 Supabase(12초 폴링 + 실시간 구독)로 반영됩니다. Supabase 테이블이 없거나 오프라인이면 이 기기 저장소로만 동작합니다. 어드민 비밀번호 게이트도 프로토타입 수준(클라이언트 검사)이므로 **운영에서는 반드시 서버 인증으로 교체**해야 합니다(6장).
 
 ---
 
@@ -99,11 +102,11 @@ function siteUrl(rel){ return new URL(rel, ROOT).href; }
 
 | 링크 | 팝업 안에서의 동작 |
 |---|---|
-| 반반 홈 | `window.opener.focus()` → `window.close()` (메인 창으로 복귀) |
-| 다른 플레이 보기(`#services`) | 메인 창을 해당 섹션으로 이동 후 팝업 닫기 |
-| 개인정보처리방침 · 이용약관 · 반반 소개 | `window.open(..., '_blank', 'noopener')` 새 탭(넓은 화면) |
+| 반반 홈 · 다른 플레이(`#services`) | **부모 메인 창(`window.opener`)을 그 주소로 이동 + 포커스** 후 팝업 닫기 |
+| 개인정보처리방침 · 이용약관 · FAQ (`terms.html`·`privacy.html`·`faq.html`) | 위와 동일하게 **부모 메인 창에서 연다** (Edge에서 또 팝업이 생기지 않음) |
+| 부모 창 접근 불가(차단·이름만 남은 창) | `window.open` 대신 **`<a target="_blank">` 클릭 → 일반 새 탭** |
 
-팝업이 아니면(휴대폰·직접 연 탭) 아무것도 가로채지 않습니다.
+팝업이 아니면(휴대폰·직접 연 탭) 아무것도 가로채지 않습니다. Edge는 팝업 안의 `window.open(..., '_blank')`을 다시 팝업으로 띄우기 때문에, 이 분기는 `window.open`을 쓰지 않는 방식으로 바뀌었습니다.
 
 ---
 
@@ -158,7 +161,7 @@ function siteUrl(rel){ return new URL(rel, ROOT).href; }
 ```jsonc
 // Promo 슬롯 (5.1 / 9장 참고)
 "promo": {
-  "ribbon": { "on": false, "text": "", "link": "", "bg": "#17161B", "color": "#FFF7EC", "target": "_self" },
+  "ribbon": { "on": false, "text": "", "link": "", "bg": "#17161B", "color": "#FFF7EC", "target": "_self", "image": "" },
   "popup":  { "on": false, "title": "", "body": "", "image": "", "link": "", "target": "_self", "from": "", "to": "" }
 }
 ```
@@ -172,8 +175,11 @@ function siteUrl(rel){ return new URL(rel, ROOT).href; }
 | `banban_v2_pkgs` | IndexedDB | 업로드 패키지 `index.html` 문자열 |
 | `banban_v2_admins` | localStorage | 관리자 계정 목록(프로토타입) |
 | `banban_admin_session` | sessionStorage | `{role, at}` — 탭/창을 닫으면 사라짐 |
-| `banban_wedding_cfg_v1` | localStorage | 청첩장 빌더 값(사진 dataURL 포함) |
-| `banban_v2_sync` | BroadcastChannel | `{type:'store'|'stats'}` 변경 알림 |
+| `banban_wedding_cfg_v1` | localStorage | 청첩장 빌더 값(사진 dataURL 포함) — **하객에게 전송되지 않음** |
+| `banban_v2_snapshots` | localStorage | 플레이·배너 변경 스냅샷 최근 10개 |
+| `banban_legal_v1` | localStorage | 약관·개인정보·FAQ 본문 + 저장 기록 |
+| `banban_v2_sync` | BroadcastChannel | `{type:'store'|'stats'|'legal'}` 변경 알림 |
+| `banban_kv` | Supabase | `store:v2` · `legal:v1` · `history:v1` (개인정보 없음) |
 
 ---
 
@@ -374,10 +380,13 @@ https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
 - 업로드 사진은 **URL에 담지 않습니다**(용량·개인정보). 사진은 `FileReader` → `canvas`로 최대 1100px·JPEG 0.82 축소 후 `localStorage['banban_wedding_cfg_v1']`에만 저장되고, 링크를 받은 사람에게는 선택한 일러스트가 보입니다.
 - 운영 확장 시: 사진은 R2/S3 업로드 후 `image_url`만 페이로드에 넣고, 계좌번호는 서버 저장 + 조회 토큰 방식 권장.
 
-### 8.3 프라이버시
-- 인물 사진·실명·연락처를 **수집하지 않습니다**(기본값은 가상 인물, 예시 계좌번호도 형식 예시).
-- RSVP·방명록은 `localStorage`에만 저장 → 실제 운영에는 알림톡/문자 연동 또는 서버 저장 필요.
-- `noindex` + 개인정보처리방침에 "브라우저 내 처리" 명시.
+### 8.3 프라이버시 — RSVP **Zero-Data** (2026-12-03 확정)
+- **참석 여부는 서버·DB·Supabase·브라우저 어디에도 저장하지 않습니다.** 입력 후 `[문자로 보내기]`(`sms:` 본문 프리필) 또는 `[카톡용 메시지 복사]`로 하객의 폰에서만 전달됩니다.
+- 별도 알림톡 가입·연동 없음. 신랑·신부는 문자/카톡으로 받습니다.
+- 청첩장 내용(이름·일시·장소·계좌)은 계속 `#c=` URL에만 담습니다. 서버에 저장하지 않아 주소가 길어집니다.
+  - 상용에서 짧은 주소가 필요하면 **7일 후 자동 만료되는 익명 캐시**(`banban.co.kr/w/{6자리}`)를 별도 선택지로 둡니다(참석 여부·연락처는 저장하지 않음).
+- 하객 화면에서 반반 브랜드 푸터·광고·FAQ를 제거했습니다(순수 청첩장 화면).
+- 방명록은 하객 기기 `localStorage`에만 저장됩니다(서버 전송 없음). 상용에서 서버 방명록을 쓰려면 별도 동의·보유기간이 필요합니다.
 
 ---
 
@@ -467,48 +476,28 @@ https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
 ```
 6. KV 바인딩: `BANBAN_KV` (plays, stats, ref, role, promo) · R2: `BANBAN_R2` (업로드 패키지·청첩장 사진)
 
-### Supabase 스키마(권장)
+### Supabase 스키마 (기획단 테스트 = `banban_kv` 1개)
+
 ```sql
-create table plays (
-  slug text primary key,
-  title text not null, sub text,
-  cat text not null check (cat in ('game','letter','life','special')),
-  description text, url text,
-  published boolean default false,
-  pinned boolean default false,
-  sort_order int default 50,
-  license jsonb,
-  updated_at timestamptz default now()
+create table if not exists public.banban_kv (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
 );
-create table events (
-  id bigserial primary key, type text not null, slug text, vid text, src text, path text,
-  ts timestamptz default now()
-);
-create index events_ts on events(ts);
-create index events_src on events(src);
-
-create table admin_users (
-  id uuid primary key default gen_random_uuid(),
-  email text unique not null,
-  name text,
-  role text not null check (role in ('super_admin','editor','viewer')),
-  status text not null default 'pending' check (status in ('active','paused','pending')),
-  created_at timestamptz default now()
-);
-
-create table promo_slots (
-  id text primary key,
-  type text not null check (type in ('ribbon','popup','feature')),
-  title text, body text, image_url text, link text, target text default '_self',
-  active boolean default false,
-  active_start date, active_end date,
-  weight int default 1, audience text default 'all', style jsonb
-);
-alter table plays enable row level security;
-create policy "public read published" on plays for select using (published = true);
+alter table public.banban_kv enable row level security;
+-- 내부 테스트용: anon 읽기/쓰기 허용 (상용에서는 서버 role로만 쓰기)
+create policy banban_kv_read   on public.banban_kv for select using (true);
+create policy banban_kv_insert on public.banban_kv for insert with check (true);
+create policy banban_kv_update on public.banban_kv for update using (true) with check (true);
+create policy banban_kv_delete on public.banban_kv for delete using (true);
+do $$ begin
+  alter publication supabase_realtime add table public.banban_kv;
+exception when duplicate_object then null; end $$;
 ```
-- 쓰기는 `service_role` 키를 가진 Worker에서만 수행(RLS 우회) · 역할 검사는 6.3
-- 영업인별 성과는 `events.src = 'ref:'||영업인ID`로 조회
+
+- 키: `store:v2`(플레이·배너), `legal:v1`(약관/FAQ), `history:v1`(스냅샷)
+- 상용(회사 DB)에서는 `plays`, `promo_slots`, `legal_docs` 테이블로 나누고 **쓰기는 서버에서만** 허용합니다.
+- 영업인 성과는 `events.src = 'ref:'||영업인ID`로 조회 (통계는 상용에서 `/api/track`).
 
 ---
 

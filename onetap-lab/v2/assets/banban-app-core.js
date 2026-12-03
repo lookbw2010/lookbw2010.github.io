@@ -1,12 +1,15 @@
-/* 반반(BANBAN) V2 — 프론트엔드 코어 (렌더링 · 추적 · 팝업 · 실시간 동기화)
+/* 반반(BANBAN) V2 — 프론트엔드 코어 (렌더링 · 추적 · 팝업 · 실시간 동기화 · 미리보기)
    · 공유: 모바일=OS 공유 시트 / PC=원클릭 링크 복사 + 토스트
-   · 주소: 이 파일 위치로 사이트 루트를 계산 → 도메인을 붙이면 자동으로 banban.co.kr 기준이 됨 */
+   · 주소: 이 파일 위치로 사이트 루트를 계산 → 도메인을 붙이면 자동으로 banban.co.kr 기준이 됨
+   · 동기화: Supabase(운영 데이터만) ↔ localStorage 폴백 · 개인정보 저장 없음 */
 (function () {
   'use strict';
 
   var STORE_KEY = 'banban_v2_store';
   var STATS_KEY = 'banban_v2_stats';
+  var LEGAL_KEY = 'banban_legal_v1';
   var CH_NAME = 'banban_v2_sync';
+  var PAGE_SIZE = 12;
   /* 내부 키는 'special'. 예전 'b2b' 값은 아래 migrate()에서 자동 변환한다. */
   var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', special: '스페셜' };
 
@@ -24,6 +27,15 @@
   var MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
+  var qs = new URLSearchParams(location.search);
+  /* ── 비공개 미리보기: ?preview=1 (전체) / ?preview={slug} (해당 플레이만) ── */
+  var PREVIEW = (function () {
+    if (!qs.has('preview')) return null;
+    var v = String(qs.get('preview') || '').trim();
+    return (!v || v === '1' || v === 'true') ? '1' : v;
+  })();
+  function isPreview() { return !!PREVIEW; }
+
   /* ── 유틸 ── */
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -36,8 +48,13 @@
   function migrate(store) {
     var changed = false;
     (store.plays || []).forEach(function (p) { if (p.cat === 'b2b') { p.cat = 'special'; changed = true; } });
-    if (changed) { store.updatedAt = Date.now(); saveStore(store, true); }
+    if (changed) saveStore(store, true);
     return store;
+  }
+  function defaultsStore() {
+    var d = clone(window.BANBAN_DEFAULTS);
+    d.updatedAt = 0;           /* 기본값은 '수정 시각 없음' — Supabase 최신본을 덮어쓰지 않는다 */
+    return d;
   }
   function loadStore() {
     var raw = null;
@@ -45,33 +62,43 @@
     var store = null;
     if (raw) { try { store = JSON.parse(raw); } catch (e) {} }
     if (!store || !Array.isArray(store.plays) || !store.plays.length) {
-      store = clone(window.BANBAN_DEFAULTS);
-      store.updatedAt = Date.now();
+      store = defaultsStore();
       saveStore(store, true);
       return store;
     }
-    /* 배너·팝업 슬롯이 없는 예전 데이터에는 기본값(OFF)을 채운다 */
     if (!store.promo) { store.promo = clone(window.BANBAN_DEFAULTS.promo); saveStore(store, true); }
-    /* 새 기본 플레이가 추가된 경우 병합 */
+    /* 새 기본 플레이가 추가된 경우 병합 (수정 시각은 건드리지 않는다) */
     var have = {};
     store.plays.forEach(function (p) { have[p.slug] = true; });
     var added = false;
     (window.BANBAN_DEFAULTS.plays || []).forEach(function (p) {
       if (!have[p.slug]) { store.plays.push(clone(p)); added = true; }
     });
-    if (added) { store.updatedAt = Date.now(); saveStore(store, true); }
+    if (added) saveStore(store, true);
     return migrate(store);
   }
   function saveStore(store, quiet) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
-    if (!quiet) return;
+    if (!quiet) { /* 프론트에서는 저장 알림 없음 */ }
   }
 
   var STORE = loadStore();
   var FILTER = 'all';
+  var SHOWN = PAGE_SIZE;
+
+  /* ── 약관·FAQ 저장본 (어드민 [약관·FAQ 관리]에서 수정) ── */
+  var LEGAL = null;
+  try { LEGAL = JSON.parse(localStorage.getItem(LEGAL_KEY) || 'null'); } catch (e) {}
+  function legalHtml(key) {
+    if (!LEGAL || !LEGAL.docs || !LEGAL.docs[key]) return '';
+    return LEGAL.docs[key].html || '';
+  }
+  function legalUpdated(key) {
+    if (!LEGAL || !LEGAL.docs || !LEGAL.docs[key]) return 0;
+    return LEGAL.docs[key].updatedAt || LEGAL.updatedAt || 0;
+  }
 
   /* ── 방문/유입 추적 ── */
-  var qs = new URLSearchParams(location.search);
   function sourceLabel() {
     var utm = qs.get('utm_source');
     if (utm) return utm;
@@ -100,6 +127,7 @@
     return vid;
   }
   function track(t, extra) {
+    if (isPreview()) return;   /* 미리보기 방문은 통계에 넣지 않는다 */
     try {
       var st = { v: 1, events: [], createdAt: Date.now() };
       var raw = localStorage.getItem(STATS_KEY);
@@ -127,6 +155,7 @@
   var MCTA = '바로 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   var COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H16"/></svg>';
   var RIBBON = '<span class="special-ribbon">✦ SPECIAL</span>';
+  var PRIVATE_BADGE = '<span class="priv-badge">비공개</span>';
 
   function playCard(p) {
     var tags = (p.tags || []).map(function (t) {
@@ -148,11 +177,14 @@
       lic = '<div class="mini"><span class="lic-badge ' + esc(p.license.status) + '">' + esc(L[p.license.status] || p.license.status) + '</span>' +
         (p.license.expires ? '<span class="lic-date">~' + esc(p.license.expires) + '</span>' : '') + '</div>';
     }
+    var shareBtn = isPreview() ? '' :
+      '<button type="button" class="share-btn" data-share="' + esc(p.slug) + '">' + COPY + '링크 복사</button>';
     return '' +
       '<article class="card' + (isSpecial ? ' card-special' : '') + '" data-cat="' + esc(p.cat) + '" data-slug="' + esc(p.slug) + '" style="' + styleVars(p) + '">' +
         (isSpecial ? RIBBON : '') +
+        (!p.published ? PRIVATE_BADGE : '') +
         visualOpen +
-          p.art + ARROW +
+          (p.thumb ? '<img class="card-thumb" src="' + esc(p.thumb) + '" alt="" loading="lazy" decoding="async">' : p.art) + ARROW +
           '<span class="cap">' + CAP + esc(p.cap || '') + '</span>' +
         visualClose +
         '<div class="card-body">' +
@@ -161,8 +193,7 @@
           '<p>' + esc(p.desc) + '</p>' +
           '<div class="tags">' + tags + '</div>' +
           lic +
-          '<div class="card-foot"><button type="button" class="share-btn" data-share="' + esc(p.slug) + '">' +
-            COPY + '링크 복사</button></div>' +
+          '<div class="card-foot">' + shareBtn + '</div>' +
           (isSpecial
             ? '<button type="button" class="m-cta" ' + open + '>안내 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'
             : '<a class="m-cta" href="' + esc(href) + '" ' + open + '>' + MCTA + '</a>') +
@@ -171,7 +202,8 @@
   }
 
   function publishedList() {
-    return STORE.plays.filter(function (p) { return p.published; });
+    /* 미리보기 모드에서는 비공개 플레이도 함께 보여 준다 */
+    return STORE.plays.filter(function (p) { return isPreview() || p.published; });
   }
   function sorted(list) {
     return list.slice().sort(function (a, b) {
@@ -187,15 +219,16 @@
   var scWrap = document.getElementById('b2bShowcase');
   var scGrid = document.getElementById('scGrid');
   var pillSpecial = document.getElementById('pillSpecial');
+  var moreBtn = document.getElementById('moreBtn');
 
   function render() {
     var pub = publishedList();
     var publicPlays = sorted(pub.filter(function (p) { return p.cat !== 'special'; }));
     var specialPub = pub.filter(function (p) { return p.cat === 'special'; });
 
-    /* 상단 스페셜 쇼케이스: 공개 + 상단 고정만 */
-    var showcase = specialPub.filter(function (p) { return p.pinned; });
-    if (showcase.length) {
+    /* 상단 스페셜 쇼케이스: 공개 + 상단 고정만 (미리보기에서는 고정 스페셜 전부) */
+    var showcase = specialPub.filter(function (p) { return p.pinned || (isPreview() && p.cat === 'special'); });
+    if (showcase.length && PREVIEW !== '1' && FILTER === 'all') {
       scWrap.hidden = false;
       scGrid.innerHTML = showcase.map(playCard).join('');
     } else {
@@ -203,19 +236,27 @@
       scGrid.innerHTML = '';
     }
 
-    /* 필터 pill */
     if (pillSpecial) pillSpecial.hidden = specialPub.length === 0;
 
-    /* 그리드: 공개 플레이 + (스페셜 중 고정되지 않은 것) */
-    var list = publicPlays.concat(specialPub.filter(function (p) { return !p.pinned; }));
-    if (FILTER !== 'all') list = list.filter(function (p) { return p.cat === FILTER; });
+    var list = publicPlays.concat(specialPub.filter(function (p) { return !p.pinned || PREVIEW === '1'; }));
+    if (PREVIEW && PREVIEW !== '1') list = pub.filter(function (p) { return p.slug === PREVIEW; });
+    else if (FILTER !== 'all') list = list.filter(function (p) { return p.cat === FILTER; });
     list = sorted(list);
 
-    grid.innerHTML = list.map(playCard).join('');
+    var view = list.slice(0, SHOWN);
+    grid.innerHTML = view.map(playCard).join('');
     empty.hidden = list.length !== 0;
 
-    var n = publicPlays.length;
-    countNote.innerHTML = '지금 공개 <b>' + n + '</b>개 · 계속 추가 중';
+    if (moreBtn) {
+      var left = list.length - view.length;
+      moreBtn.hidden = left <= 0;
+      moreBtn.textContent = '더보기 (' + left + '개)';
+    }
+
+    var n = isPreview() ? list.length : publicPlays.length;
+    countNote.innerHTML = isPreview()
+      ? '미리보기 <b>' + n + '</b>개 · 비공개 포함'
+      : '지금 공개 <b>' + n + '</b>개 · 계속 추가 중';
     document.querySelectorAll('.pill').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === FILTER));
       if (b.getAttribute('data-cat') === 'all') b.textContent = '전체 ' + n;
@@ -225,11 +266,45 @@
   document.querySelectorAll('.pill').forEach(function (b) {
     b.addEventListener('click', function () {
       FILTER = b.getAttribute('data-cat');
+      SHOWN = PAGE_SIZE;
       render();
       track('filter', { slug: FILTER });
     });
   });
+  if (moreBtn) moreBtn.addEventListener('click', function () {
+    SHOWN += PAGE_SIZE;
+    render();
+    track('more', { });
+  });
 
+  /* ── 미리보기 상단 바 ── */
+  function paintPreviewBar() {
+    if (isPreview()) {
+      document.documentElement.classList.add('bb-preview-on');
+      var pb = document.getElementById('bbPreviewBar');
+      if (pb) document.documentElement.style.setProperty('--bb-preview-h', (pb.offsetHeight || 44) + 'px');
+    }
+    if (isPreview() && !document.querySelector('meta[name="robots"][data-preview]')) {
+      var m = document.createElement('meta');
+      m.name = 'robots';
+      m.content = 'noindex,nofollow';
+      m.setAttribute('data-preview', '1');
+      document.head.appendChild(m);
+    }
+    var bar = document.getElementById('bbPreviewBar');
+    if (!bar) return;
+    bar.hidden = !isPreview();
+    if (!isPreview()) return;
+    var exit = document.getElementById('bbPreviewExit');
+    if (exit && !exit.__bound) {
+      exit.__bound = true;
+      exit.addEventListener('click', function () {
+        var u = new URL(location.href);
+        u.searchParams.delete('preview');
+        location.href = u.toString();
+      });
+    }
+  }
 
   /* ── 상단 띠배너 · 이벤트 팝업 (기본 OFF → 아무것도 뜨지 않는다) ── */
   function inPeriod(p) {
@@ -246,20 +321,36 @@
     var seenRibbon = false;
     try { seenRibbon = sessionStorage.getItem('banban_ribbon_off') === '1'; } catch (e) {}
     if (ribEl) {
-      if (rib.on && rib.text && !seenRibbon) {
+      if (rib.on && (rib.text || rib.image) && !seenRibbon) {
         ribEl.hidden = false;
         ribEl.style.background = rib.bg || '#17161B';
         ribEl.style.color = rib.color || '#FFF7EC';
+        var inner = rib.text ? (rib.link
+          ? '<a href="' + esc(rib.link) + '" target="' + (rib.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">' + esc(rib.text) + '</a>'
+          : '<span>' + esc(rib.text) + '</span>') : '';
         ribEl.innerHTML = '<span class="rb-in">' +
-          (rib.link ? '<a href="' + esc(rib.link) + '" target="' + (rib.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">' + esc(rib.text) + '</a>'
-                    : '<span>' + esc(rib.text) + '</span>') +
+          (rib.image ? '<img class="rb-img" src="' + esc(rib.image) + '" alt="' + esc(rib.text || '배너 이미지') + '">' : '') +
+          inner +
           '<button type="button" class="rb-x" aria-label="배너 닫기">✕</button></span>';
         ribEl.querySelector('.rb-x').addEventListener('click', function () {
           ribEl.hidden = true;
+          document.documentElement.style.setProperty('--bb-ribbon-h', '0px');
           try { sessionStorage.setItem('banban_ribbon_off', '1'); } catch (e) {}
         });
+        /* 띠배너가 있으면 우측 상단 문의 버튼이 가리지 않게 아래로 내린다 */
+        requestAnimationFrame(function () {
+          document.documentElement.style.setProperty('--bb-ribbon-h', ribEl.offsetHeight + 'px');
+        });
+        if (rib.image && rib.link) {
+          ribEl.querySelector('.rb-img').addEventListener('click', function () {
+            if (rib.target === '_blank') window.open(rib.link, '_blank', 'noopener');
+            else location.href = rib.link;
+          });
+          ribEl.querySelector('.rb-img').style.cursor = 'pointer';
+        }
       } else {
         ribEl.hidden = true;
+        document.documentElement.style.setProperty('--bb-ribbon-h', '0px');
       }
     }
 
@@ -279,10 +370,10 @@
             (pop.link ? '<a class="btn btn-ink pp-cta" href="' + esc(pop.link) + '" target="' + (pop.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">자세히 보기</a>' : '') +
             '</div>' +
           '</div>';
-        document.body.style.overflow = 'hidden';
+        lockScroll();
         var shut = function () {
           popEl.hidden = true;
-          document.body.style.overflow = '';
+          unlockScroll();
           try { sessionStorage.setItem('banban_popup_off', '1'); } catch (e) {}
         };
         popEl.querySelector('.pp-x').addEventListener('click', shut);
@@ -322,9 +413,17 @@
     return null;
   }
 
+  function previewUrl(url) {
+    if (!isPreview()) return url;
+    var u;
+    try { u = new URL(url, location.href); } catch (e) { return url; }
+    u.searchParams.set('preview', '1');
+    return u.href;
+  }
+
   function openPlay(slug, url) {
     if (!url) return;
-    var abs = siteUrl(url);
+    var abs = previewUrl(siteUrl(url));
     track('play_click', { slug: slug });
     if (window.innerWidth >= 768) {
       var w = window.open(abs, 'banban_' + slug, 'width=460,height=820,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes');
@@ -402,6 +501,30 @@
     toastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
   }
 
+  /* ── iOS 사파리 세로 스크롤 잠금/해제 (body overflow만 건드리면 iOS에서 멈출 수 있어 고정 방식 사용) ── */
+  var lockCount = 0, lockY = 0;
+  function lockScroll() {
+    if (lockCount++ > 0) return;
+    lockY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('bb-scroll-lock');
+    document.body.style.top = (-lockY) + 'px';
+  }
+  function unlockScroll() {
+    if (lockCount > 0) lockCount--;
+    if (lockCount > 0) return;
+    document.documentElement.classList.remove('bb-scroll-lock');
+    document.body.style.top = '';
+    if (lockY) { try { window.scrollTo(0, lockY); } catch (e) {} }
+    lockY = 0;
+  }
+  function unlockAll() {
+    lockCount = 0;
+    document.documentElement.classList.remove('bb-scroll-lock');
+    document.body.style.top = '';
+  }
+  window.addEventListener('pageshow', unlockAll);
+  window.addEventListener('pagehide', unlockAll);
+
   /* ── 모달 ── */
   var modal = document.getElementById('modal');
   var mTitle = document.getElementById('modalTitle');
@@ -426,18 +549,25 @@
     mTitle.textContent = meta.t;
     mKicker.textContent = meta.k;
     mBody.innerHTML = '';
-    mBody.appendChild(tpl.content.cloneNode(true));
+    var saved = legalHtml(key);
+    if (saved) {
+      mBody.classList.add('legal-doc');
+      mBody.innerHTML = saved;
+    } else {
+      mBody.classList.remove('legal-doc');
+      mBody.appendChild(tpl.content.cloneNode(true));
+    }
     mBody.scrollTop = 0;
     lastFocus = document.activeElement;
     modal.hidden = false;
-    document.body.style.overflow = 'hidden';
+    lockScroll();
     closeMenu();
     try { mX.focus({ preventScroll: true }); } catch (e) {}
   }
   function closeModal() {
     if (modal.hidden) return;
     modal.hidden = true;
-    document.body.style.overflow = '';
+    unlockScroll();
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   mX.addEventListener('click', closeModal);
@@ -450,11 +580,11 @@
     if (!opener) return;
     var key = opener.getAttribute('data-open');
     if (!key || key === 'none') return;
-    if (opener.tagName === 'A' && (opener.getAttribute('href') || '').charAt(0) === '#') e.preventDefault();
     e.preventDefault();
     openModal(key);
   });
-  document.getElementById('fab').addEventListener('click', function () { openModal('quick'); });
+  var fab = document.getElementById('fab');
+  if (fab) fab.addEventListener('click', function () { openModal('quick'); });
   document.addEventListener('click', function (e) {
     if (!e.target.closest('[data-close-modal]')) return;
     closeModal();
@@ -471,9 +601,10 @@
     var lic = p.license || {};
     mTitle.textContent = p.title;
     mKicker.textContent = 'SPECIAL COLLECTION · ' + (lic.partner || '반반 제안');
+    mBody.classList.remove('legal-doc');
     mBody.innerHTML =
       '<img class="big" src="' + esc((p.art.match(/src="([^"]+)"/) || [, ''])[1]) + '" alt="' + esc(p.title) + ' 시안">' +
-      '<p class="ip-notice"><b>[제안용 시안]</b>해당 브랜드·구단 로고 및 아트워크의 상표권·저작권은 각 원저작권자에 있으며, 실제 상용 배포 시 정식 라이선스 계약 후 적용됩니다.</p>' +
+      '<p class="ip-notice"><b>[제안용 시안]</b>스페셜 쇼케이스에 표시된 브랜드·기업 로고 및 아트워크는 각 원저작권자의 상표·저작물이며, 실제 상용 배포 시 정식 라이선스 계약 후 적용됩니다. 예시 화면에 사용된 인물·정보는 가상의 샘플입니다.</p>' +
       '<p>' + esc(p.desc) + '</p>' +
       '<div class="kv">' +
         '<div><span>라이선스</span><b>' + esc(L[lic.status] || '제안') + '</b></div>' +
@@ -490,7 +621,7 @@
       '</div>';
     lastFocus = document.activeElement;
     modal.hidden = false;
-    document.body.style.overflow = 'hidden';
+    lockScroll();
     try { mX.focus({ preventScroll: true }); } catch (e) {}
   }
 
@@ -503,36 +634,74 @@
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', '메뉴 열기');
   }
-  menuBtn.addEventListener('click', function () {
-    var open = mobileMenu.hidden;
-    mobileMenu.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-  });
-  document.querySelectorAll('[data-close-menu]').forEach(function (el) {
-    el.addEventListener('click', closeMenu);
-  });
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileMenu.hidden;
+      mobileMenu.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    document.querySelectorAll('[data-close-menu]').forEach(function (el) {
+      el.addEventListener('click', closeMenu);
+    });
+  }
 
   /* ── 맨 위로 ── */
   var toTop = document.getElementById('toTop');
   if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-  /* ── 실시간 동기화 ── */
+  /* ── 실시간 동기화 (같은 브라우저 탭 + Supabase) ── */
   function reloadStore() {
     STORE = loadStore();
     render();
     renderPromo();
+  }
+  function adoptStore(remote) {
+    if (!remote || !Array.isArray(remote.plays) || !remote.plays.length) return;
+    if ((remote.updatedAt || 0) <= (STORE.updatedAt || 0)) return;
+    STORE = migrate(clone(remote));
+    saveStore(STORE, true);
+    render();
+    renderPromo();
+  }
+  function adoptLegal(remote) {
+    if (!remote || !remote.docs) return;
+    if (LEGAL && (remote.updatedAt || 0) <= (LEGAL.updatedAt || 0)) return;
+    LEGAL = clone(remote);
+    try { localStorage.setItem(LEGAL_KEY, JSON.stringify(LEGAL)); } catch (e) {}
+    if (!modal.hidden) {
+      var cur = (location.hash || '').replace('#', '');
+      if (cur && META[cur]) openModal(cur);
+    }
   }
   try {
     var ch = new BroadcastChannel(CH_NAME);
     ch.onmessage = function (e) {
       if (!e.data) return;
       if (e.data.type === 'store') reloadStore();
+      if (e.data.type === 'legal') {
+        try { LEGAL = JSON.parse(localStorage.getItem(LEGAL_KEY) || 'null'); } catch (err) {}
+        if (!modal.hidden) {
+          var cur = (location.hash || '').replace('#', '');
+          if (cur && META[cur]) openModal(cur);
+        }
+      }
     };
   } catch (e) {}
   window.addEventListener('storage', function (e) {
     if (e.key === STORE_KEY) reloadStore();
+    if (e.key === LEGAL_KEY) {
+      try { LEGAL = JSON.parse(e.newValue || 'null'); } catch (err) {}
+    }
   });
+
+  var SB = window.BANBAN_SB;
+  if (SB) {
+    SB.pull('store:v2').then(function (row) { if (row) adoptStore(row.value); });
+    SB.subscribe('store:v2', function (row) { adoptStore(row.value); });
+    SB.pull('legal:v1').then(function (row) { if (row) adoptLegal(row.value); });
+    SB.subscribe('legal:v1', function (row) { adoptLegal(row.value); });
+  }
 
   /* ── 해시로 정책 모달 바로 열기 ── */
   function openFromHash() {
@@ -542,8 +711,14 @@
   window.addEventListener('hashchange', openFromHash);
 
   /* ── 시작 ── */
+  paintPreviewBar();
   render();
   renderPromo();
   track('view', { path: location.pathname });
   openFromHash();
+
+  /* 다른 PC·휴대폰에서 저장한 약관/FAQ가 늦게 도착하면 열려 있는 모달도 갱신 */
+  window.BANBAN_REFRESH_LEGAL = function () {
+    try { LEGAL = JSON.parse(localStorage.getItem(LEGAL_KEY) || 'null'); } catch (e) {}
+  };
 })();

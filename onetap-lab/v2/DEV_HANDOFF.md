@@ -1,93 +1,174 @@
 # 반반(BANBAN) V2 — 개발팀 1페이지 퀵가이드
 
-> **목표**: 현재 정적 프로토타입(`localStorage`)을 **`banban.co.kr` + Cloudflare Pages + R2 + Supabase** 실서버에 연결  
-> **참고**: 상세 QA·로드맵·기획 세부사항은 [`DEV_REFERENCE.md`](./DEV_REFERENCE.md) 참고
+> **상용 배포(`banban.co.kr`)는 Cloudflare·Supabase가 아니라 회사 기존 서버·DB 기준입니다.**
+> 지금 연결된 Cloudflare Pages + Supabase는 **기획단이 서로 다른 PC·휴대폰에서 실시간으로 확인하기 위한 테스트 환경**입니다.
+> 화면·기능은 상용에서도 그대로 쓰고, **저장소 주소(`assets/banban-supabase.js`)만 회사 API로 바꾸면** 됩니다.
+
+최종 갱신: 2026-12-03 · 상세 내역은 [`DEV_REFERENCE.md`](./DEV_REFERENCE.md)
 
 ---
 
-## 1. 폴더 구조 (그대로 배포 가능)
+## 0. 이번(12/03) 반영 요약
 
-```text
-onetap-lab/v2/
-├─ index.html              # 프론트 메인 (플레이 목록 · 스페셜 쇼케이스 · 배너/팝업 슬롯)
-├─ admin.html              # 어드민 (로그인 · 플레이 등록/순서/삭제 · 통계 · 배너 · 권한관리)
-├─ assets/
-│  ├─ banban-data.js       # 기본 데이터 스키마 확인용 (17종 + promo 기본값)
-│  ├─ banban-app-core.js   # 프론트/어드민 핵심 로직 (여기 fetch만 연결하면 전환 끝)
-│  └─ banban-app.js        # 개별 플레이 공통 푸터/광고 제어 (?mode=pumss 시 광고 자동 숨김)
-└─ apps/{slug}/            # 13개 플레이 (각 폴더 = banban.co.kr/apps/{slug}/ 독립 경로)
-```
-
----
-
-## 2. 교체할 API 엔드포인트 (딱 7개)
-
-현재 `banban-app-core.js`가 `localStorage`에서 읽고 쓰는 부분을 아래 API로만 교체하면 됩니다.
-
-| 기능 | Method & Path | 설명 |
+| # | 요청 | 반영 |
 |---|---|---|
-| 플레이 목록 조회 | `GET /api/plays` | 프론트/어드민 초기 로드 (`order` 오름차순) |
-| 플레이 등록·수정 | `PUT /api/plays` | 제목, 슬러그, 설명, 실행 URL, 공개/고정 여부 저장 |
-| 노출 순서 일괄 저장 | `PUT /api/plays/order` | 어드민 `▲/▼` 순서 변경 반영 |
-| ZIP 업로드 → URL 생성 | `POST /api/admin/upload` | ZIP 압축 해제 후 R2 업로드 → `/apps/{slug}/` 경로 반환 |
-| 배너·팝업 설정 | `GET/PUT /api/promo` | `store.promo` (기본 OFF, CDN 캐시 60s) |
-| 이벤트 통계 적재 | `POST /api/track` | 클릭·실행·공유 이벤트 적재 (어드민 대시보드 집계) |
-| 관리자 계정·권한 | `GET/POST/DELETE /api/admin/users` | RBAC 3역할(`super` · `editor` · `viewer`) |
+| 1 | Edge에서 개별 플레이 팝업의 약관 클릭 시 또 팝업 | 팝업 안에서는 **부모 메인 창을 이동+포커스 후 팝업 닫기**, 부모 접근 불가 시 **일반 새 탭** |
+| 2 | 스페셜 라이선스·샘플 문구에서 LIFE·구단·이지은 제거 | 브랜드·기업 / 가상의 샘플로 일반화 (푸터·약관·모달·카드 alt) |
+| 3 | 오픈 전 미리보기(주소 형태) | `?preview=1` · `?preview={고유주소명}` · 실행주소 `?preview=1` + 상단 🔒 안내 바 |
+| 4 | 배너 이미지 등록 + 사이즈 가이드 | 띠배너·팝업 **파일 업로드/URL**, 입력칸 아래 **권장 사이즈·용량 안내** |
+| 5 | 플레이 수정 롤백 + 저장 버튼 정리 | **최근 10개 자동 백업**, `[복구/롤백]`, `[임시저장(비공개)]` / `[저장 후 공개]` 분리 |
+| 6 | 어려운 용어·수정·정렬·페이징 | `슬러그` → **고유 주소명(영문)** + 주소 미리보기, **기존 플레이 [수정] 모달**, 새 플레이 **맨 앞(1번)**, **12개 + [더보기]** |
+| 7 | 약관·개인정보·FAQ 어드민 편집 | **`[약관·FAQ 관리]` 탭** → `terms.html` · `privacy.html` · `faq.html` · 메인 모달에 즉시 반영, 최근 10회 되돌리기 |
+| 8 | 청첩장 정리 | 하단 반반 푸터·광고 **제거**, RSVP **완전 무저장**(문자/카톡 복사), 초대는 `#c=`만 사용 |
+| 9 | iOS 사파리 스크롤 멈춤 | 모달 본문 `flex + min-height:0` 스크롤 수정, iOS 안전 스크롤 잠금, 잘린 화면 세로 스크롤 허용 |
+| + | Supabase 실시간 연동 | 플레이·배너·약관/FAQ만 동기화, 테이블/오프라인 시 **localStorage 폴백** |
 
 ---
 
-## 3. DB 핵심 테이블 (Supabase 기준 3개)
+## 1. 지금 열어 볼 주소
+
+| 화면 | 테스트 주소 |
+|---|---|
+| 프론트 | `https://lookbw2010-github-io.pages.dev/onetap-lab/v2/` |
+| 어드민 | `.../onetap-lab/v2/admin.html` |
+| 약관 · 개인정보 · FAQ | `.../onetap-lab/v2/terms.html` · `privacy.html` · `faq.html` |
+| 청첩장 | `.../onetap-lab/v2/apps/wedding-invite/` |
+| 상용 목표 | `https://banban.co.kr/` · `/apps/{고유주소명}/` · `/w/{코드}` |
+
+- 어드민 데모 비밀번호(프로토타입 클라이언트 검사): `ncl2026`(슈퍼) · `editor2026`(운영) · `partner2026`(뷰어)
+- Zip 업로드·패키지 미리보기는 이 브라우저의 IndexedDB에 보관됩니다.
+
+---
+
+## 2. Supabase — 기획단 실시간 테스트용 (1회만)
+
+**Project URL**: `https://dptvyzqpkgaepxmfmfwn.supabase.co`
+**Publishable key**: `sb_publishable_6nmvPsRR9khDj9tp26RXzg_tP-x5_ma` (`assets/banban-supabase.js`에 내장)
+
+Supabase 대시보드 → **SQL Editor** → 아래를 **한 번만** 붙여넣고 Run:
 
 ```sql
--- 1) 플레이 & B2B 스페셜
-create table plays (
-  id uuid primary key default gen_random_uuid(),
-  slug text unique not null,          -- 예: dblife-tax (미입력 시 랜덤 생성)
-  title text not null,
-  description text,
-  category text not null,             -- game | letter | util | special
-  url text not null,                  -- 실행 경로 (/apps/{slug}/ 또는 외부 URL)
-  is_public boolean default true,
-  is_pinned boolean default false,    -- special + public + pinned = 상단 쇼케이스
-  sort_order int default 0,
-  updated_at timestamptz default now()
+-- 반반(BANBAN) V2 — 기획단 실시간 테스트용 최소 테이블
+create table if not exists public.banban_kv (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
 );
+alter table public.banban_kv enable row level security;
 
--- 2) 배너·팝업 슬롯
-create table promo_config (
-  id int primary key default 1,
-  banner_on boolean default false,
-  banner_text text,
-  popup_on boolean default false,
-  popup_data jsonb
-);
+drop policy if exists banban_kv_read on public.banban_kv;
+create policy banban_kv_read on public.banban_kv for select using (true);
 
--- 3) 통계 이벤트
-create table play_events (
-  id bigint generated always as identity primary key,
-  play_slug text not null,
-  event_type text not null,           -- view | open | share
-  ref_code text,                      -- ?ref=영업인ID (성과 집계용)
-  created_at timestamptz default now()
-);
+drop policy if exists banban_kv_insert on public.banban_kv;
+create policy banban_kv_insert on public.banban_kv for insert with check (true);
+
+drop policy if exists banban_kv_update on public.banban_kv;
+create policy banban_kv_update on public.banban_kv for update using (true) with check (true);
+
+drop policy if exists banban_kv_delete on public.banban_kv;
+create policy banban_kv_delete on public.banban_kv for delete using (true);
+
+-- (선택) 다른 PC·휴대폰에 즉시 반영되는 실시간 구독
+do $$ begin
+  alter publication supabase_realtime add table public.banban_kv;
+exception when duplicate_object then null; end $$;
 ```
 
+> ⚠️ 이 정책은 **내부 테스트용**입니다. publishable 키는 공개되는 키라 누구나 읽고 쓸 수 있습니다.
+> 상용 전환 시에는 회사 서버에서 **service_role/서버 세션으로만 쓰기**를 허용하세요.
+
+### 저장 키 (개인정보 없음)
+
+| key | 내용 |
+|---|---|
+| `store:v2` | 플레이 목록·순서·공개 상태·썸네일·배너/팝업 설정 |
+| `legal:v1` | 이용약관·개인정보처리방침·FAQ 본문 + 저장 기록(10회) |
+| `history:v1` | 플레이·배너 변경 스냅샷(최근 10개) |
+
+- 저장하지 않는 것: **하객 이름·연락처·참석 여부, 청첩장 내용, 통계 원본** (청첩장은 `#c=`만, 통계는 각 기기 localStorage만)
+- 상태 확인: 어드민 우측 상단 배지 또는 **설정 → Supabase 실시간 연동**
+  - `Supabase 실시간 연결` = 정상
+  - `테이블 없음 · SQL 1회 실행 필요` = 위 SQL 미실행
+  - `오프라인 · 이 기기 저장소로만 동작` = 네트워크/키 문제 → localStorage로 계속 동작
+
 ---
 
-## 4. 보안·인증 필수 교체 3가지 (중요)
+## 3. 오픈 전 미리보기 (기획단·영업 공유)
 
-1. **어드민 로그인**: 현재 `admin.html`의 데모 비밀번호(`ncl2026` 등)는 **프로토타입용 클라이언트 검사**입니다. 운영 전환 시 **Cloudflare Access(Zero Trust)** 또는 **Supabase Auth + 서버 role 검증**으로 반드시 교체하세요.
-2. **개인정보 무저장(Zero-Data)**: 모바일 청첩장 등은 URL 해시(`#c=`)로만 동작하며 서버 DB에 고객 개인정보·사진을 저장하지 않습니다.
-3. **B2B 화이트라벨**: `?mode=pumss` 또는 `apps/{b2b-slug}/` 진입 시 메인 네비게이션·광고가 자동 숨김 처리됩니다.
+| 목적 | 주소 |
+|---|---|
+| 프론트에서 비공개 포함 전체 보기 | `index.html?preview=1` |
+| 프론트에서 특정 플레이만 보기 | `index.html?preview={고유주소명}` |
+| 플레이 화면 자체를 비공개로 열기 | `apps/{고유주소명}/?preview=1` |
+
+- 미리보기로 열면 상단에 **🔒 비공개 미리보기 모드** 바가 뜨고, **통계에 집계되지 않습니다.**
+- 어드민 각 플레이 행: `[새 창 미리보기]` `[미리보기 주소 복사]` — 주소를 받은 사람만 열 수 있는 링크입니다.
+- 일반 방문자에게는 비공개 플레이가 목록에 나오지 않습니다.
 
 ---
 
-## 5. 개발 작업 순서 (5단계)
+## 4. 어드민 구조
 
-1. **호스팅 연결**: Cloudflare Pages에 `onetap-lab/v2/` 연결 + 도메인 `banban.co.kr` 바인딩
-2. **인증 교체**: `admin.html`에 Cloudflare Access 또는 Supabase Auth 적용 (데모 비번 제거)
-3. **API 연결**: `banban-app-core.js`의 `localStorage` → 위 7개 API(`fetch`)로 교체
-4. **ZIP 파이프라인**: `POST /api/admin/upload` → Cloudflare R2 버킷에 압축 해제 배포 + `/apps/{slug}/` 라우팅
-5. **GA4 / AdSense / Search Console** 등록 및 `?ref=영업인ID` 리포트 연결
+| 탭 | 하는 일 |
+|---|---|
+| 플레이 관리 | 공개/고정, ▲▼·번호로 순서, **수정 모달**, **미리보기**, **주소 복사**, **복구/롤백**, **삭제**, 12개 + **더보기**, **최근 변경 기록 10개** |
+| 패키지·신규 등록 | ZIP 업로드(manifest·index.html) / 외부 URL 수동 등록 → **맨 앞(1번)** 등록 |
+| 스페셜 컬렉션 | 라이선스 상태·만료일·파트너 (수정 모달에서 편집) |
+| 실시간 통계 | PV·UV·클릭·열림·공유, 7일 차트, 순위, 유입 경로 |
+| 약관·FAQ 관리 | 본문 HTML 편집 → `terms.html`·`privacy.html`·`faq.html` + 메인 모달, 저장 기록 되돌리기 |
+| 배너·팝업 | 문구 + **이미지 파일/URL**, 권장 사이즈 안내(1200×120 / 800×1000·800×800, 500KB), 기간·링크 |
+| 관리자 계정 · 설정 | RBAC(프로토타입), JSON 백업/복원, **Supabase 상태·SQL 복사·지금 올리기/가져오기** |
+
+- 저장 버튼: **`[임시저장(비공개)]`** = 공개하지 않고 저장 / **`[저장 후 공개]`** = 즉시 공개.
+- `플레이 추가·수정·삭제·공개 전환·순서 변경`마다 직전 상태를 **최근 10개**까지 자동 보관합니다.
+- `[복구/롤백]`은 그 플레이만, **최근 변경 기록**의 `[이 버전으로 롤백]`은 전체(플레이+배너)를 되돌립니다.
+- 제목·설명·고유 주소명·실행 주소·카테고리·썸네일은 **`[수정]` 모달**에서 모두 바꿀 수 있습니다.
+
+---
+
+## 5. 모바일 청첩장 — 개인정보 Zero-Data
+
+- **RSVP**: `성함 · 측 · 참석/불참 · 인원 · 식사 · 주차 · 한마디` 입력 → **`[문자로 보내기]`**(`sms:` 본문 프리필) 또는 **`[카톡용 메시지 복사]`**.
+  - 서버·DB·Supabase에 **0바이트 저장**. 하객 기기 브라우저에도 저장하지 않습니다.
+  - 별도 알림톡 가입·연동 **없음**. 신랑·신부는 문자/카톡으로 받습니다.
+- **초대 데이터**: 신랑·신부·일시·장소·계좌는 계속 **URL 해시(`#c=`)** 에만 담습니다(서버 저장 없음).
+  - 주소가 긴 이유: 내용을 서버에 두지 않기 때문입니다.
+  - 상용에서 짧은 주소가 필요하면 **7일 후 자동 만료되는 익명 캐시**(`banban.co.kr/w/6자리`)를 두는 선택지가 있습니다. 이 경우에도 참석 여부·연락처는 저장하지 않습니다.
+- 하객 화면에서 반반 브랜드 푸터·광고·FAQ를 제거했습니다(순수 청첩장 화면).
+
+---
+
+## 6. 상용(회사 서버·DB) 전환 체크리스트
+
+1. **저장 어댑터 교체**: `assets/banban-supabase.js`의 `PROJECT_URL`/REST 호출 → 회사 API(`/api/plays`, `/api/promo`, `/api/legal`)로. 화면 코드는 그대로.
+2. **인증**: `admin.html`의 데모 비밀번호 제거 → Cloudflare Access(Zero Trust) 또는 Supabase Auth/사내 SSO + **서버 role 검증**.
+3. **업로드**: ZIP·배너 이미지 → 회사 스토리지(R2/S3) 업로드, URL만 저장.
+4. **통계**: `localStorage` 이벤트 → `POST /api/track` 적재, `?ref=영업인ID` 리포트 연결.
+5. **짧은 주소**: `/w/{코드}` 라우팅(익명·7일 만료 캐시) — 선택.
+6. **GA4·AdSense·Search Console**: `banban.co.kr` 등록, `ads.txt`, 동의 문구는 `privacy.html`(어드민 편집)에서.
+7. **개인정보**: RSVP·청첩장은 계속 무저장 유지. 리드 수집을 넣을 경우에만 목적·보유기간·파기 절차를 방침에 추가.
+
+---
+
+## 7. 앞으로 수정은 어디서? (운영 정책)
+
+- **자주 바뀌는 것** — 플레이 등록/순서/공개, 배너·팝업, 이용약관·개인정보처리방침·FAQ → **어드민에서 바로** (개발팀 배포 불필요)
+- **새 기능·디자인·새 플레이 화면** → 복근이 작업 후 GitHub 푸시 → Cloudflare 자동 배포, 개발팀은 상용 서버 반영
+- 배포: `main` 브랜치 푸시 = GitHub Pages + Cloudflare Pages 테스트 자동 반영
+
+## 8. 기획단 확인 순서 (처음 보는 기준)
+
+1. **프론트** `.../v2/` → 카드 12개 + 맨 아래 **[더보기 (1개)]** → 13개로 늘어나는지
+2. **어드민** `.../v2/admin.html` → `ncl2026` → 우측 상단 **`Supabase 실시간 연결`** 확인
+3. 플레이 관리 → 아무 플레이 **`[수정]`** → 제목 바꾸고 **`[임시저장(비공개)]`** → 목록에서 **비공개** 표시 → **`[새 창 미리보기]`** (상단 🔒 배너) → **`[복구/롤백]`**에서 직전으로 되돌리기
+4. **`+ 새 플레이`** → 제목·고유 주소명(`spin-60`)·실행 주소 입력 → 주소 미리보기 확인 → **`[저장 후 공개]`** → 목록 **맨 앞 1번**인지
+5. **배너·팝업** → 이미지 파일 선택 → 미리보기·권장 사이즈 확인 → 띠배너 **노출 ON** → 프론트 새로고침해 상단 배너 확인
+6. **약관·FAQ 관리** → FAQ 문구 수정 → **저장** → `faq.html` 새로고침 반영 확인
+7. **청첩장** `.../apps/wedding-invite/` → 만들기 → 완성 → **참석 여부** 입력 → **`[문자로 보내기]` / `[카톡용 메시지 복사]`** (저장되는 개인정보 없음)
+
+## 9. QA (2026-12-03)
+
+- Playwright PC 1280×800 · 모바일 390×844: 프론트·13개 플레이·약관/방침/FAQ·어드민 전 탭 **콘솔 에러 0건**
+- 확인: 12개+더보기, 임시저장/공개, 수정/롤백, 미리보기 `?preview`, 배너 이미지 업로드, 약관 저장→페이지 반영, 청첩장 무저장 RSVP, 팝업→부모 창 이동
 
 - **문의**: 반반 기획/운영 (`pumss@pumss.co.kr`)

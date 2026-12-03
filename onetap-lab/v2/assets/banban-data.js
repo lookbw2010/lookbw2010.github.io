@@ -122,7 +122,7 @@
       tags: [['청첩장', 't-rose'], ['RSVP', 't-mint'], ['무료 제작', 't-butter']],
       cap: '직접 만들어 보세요', url: 'apps/wedding-invite/',
       tint: '#FBF0EE', accent: '#B4705F', cta1: '#D79A8D', cta2: '#A85D4E',
-      art: '<span class="art art-wedding" aria-hidden="true"><span class="invite"><svg class="sprig sp1" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg><span class="eye">WEDDING INVITATION</span><span class="names">김서준<i>·</i>이지은</span><span class="date">2027. 05. 22 SAT</span><span class="rsvp">참석 여부</span><svg class="sprig sp2" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg></span></span>',
+      art: '<span class="art art-wedding" aria-hidden="true"><span class="invite"><svg class="sprig sp1" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg><span class="eye">WEDDING INVITATION</span><span class="names">김서준<i>·</i>한지우</span><span class="date">2027. 05. 22 SAT</span><span class="rsvp">참석 여부</span><svg class="sprig sp2" viewBox="0 0 60 60" fill="none"><path d="M8 52c14-6 26-18 40-40" stroke="#C3A98A" stroke-width="1.4" stroke-linecap="round"/><path d="M22 34c-7-2-9-8-7-13 6 0 10 5 7 13z" fill="#D8C3A6"/><path d="M32 22c-2-7 2-12 7-13 2 6-1 11-7 13z" fill="#E3CDB0"/><path d="M16 44c-6 1-11-3-12-8 6-1 10 3 12 8z" fill="#D8C3A6"/></svg></span></span>',
       published: true, pinned: false, order: 13
     },
 
@@ -131,9 +131,9 @@
       slug: 'life-edition', title: 'LIFE 탄생일 에디션', sub: '태어난 날의 표지', cat: 'special',
       desc: '태어난 날의 LIFE 표지·지면을 만들어 주는 생일 선물. 무료 디지털 카드로 퍼뜨리고 정품 액자 포스터로 이어집니다.',
       tags: [['라이선스 IP', 't-butter'], ['POD 인쇄', 't-peach'], ['생일·환갑', 't-mint']],
-      cap: '이지은 님의 1994.05.12', url: '',
+      cap: '가상 인물의 탄생일 표지 시안', url: '',
       tint: '#F7F0E4', accent: '#8A6A2A', cta1: '#3F3A32', cta2: '#1B1916',
-      art: IMG('life.jpg', 'LIFE 탄생일 에디션 시안 — 가상 인물 이지은 님의 1994년 5월 12일 표지', 1000, 1000),
+      art: IMG('life.jpg', '탄생일 에디션 제안 시안 — 생일 표지 형태의 샘플 화면', 1000, 1000),
       published: false, pinned: false, order: 90,
       license: { partner: '인피니스', status: 'proposal', expires: '2027-06-30' }
     },
@@ -174,7 +174,7 @@
      ribbon : 상단 띠배너 / popup : 이벤트 팝업 (기간·링크·이미지 포함) */
   var PROMO = {
     version: 1,
-    ribbon: { on: false, text: '', link: '', bg: '#17161B', color: '#FFF7EC', target: '_self' },
+    ribbon: { on: false, text: '', link: '', bg: '#17161B', color: '#FFF7EC', target: '_self', image: '' },
     popup: { on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '' }
   };
 

@@ -26,6 +26,13 @@
 <body>
 <a class="skip" href="#services">본문으로 건너뛰기</a>
 
+<!-- 비공개 미리보기 모드 (어드민 [미리보기]로 열었을 때만 표시) -->
+<div class="bb-preview-bar" id="bbPreviewBar" hidden>
+  <span class="pb-lock" aria-hidden="true">🔒</span>
+  <span>비공개 미리보기 모드 <em>— 일반 방문자에게는 노출되지 않습니다</em></span>
+  <button type="button" class="pb-x" id="bbPreviewExit" aria-label="미리보기 종료">✕</button>
+</div>
+
 <!-- 상단 띠배너 · 이벤트 팝업 (어드민에서 켰을 때만 노출 · 기본 OFF) -->
 <div class="bb-ribbon" id="bbRibbon" hidden></div>
 <div class="bb-promo" id="bbPromoPop" hidden></div>
@@ -136,7 +143,7 @@
           <p class="sc-eyebrow">SPECIAL COLLECTION · 지금 함께하는 브랜드</p>
           <h2>우리 브랜드 이름으로, 같은 재미를</h2>
         </div>
-        <p class="sc-note">아래는 <b>브랜드·구단과 함께 준비 중인 스페셜 모델</b>입니다. 같은 재미에 우리 브랜드의 이름과 컬러만 얹습니다.</p>
+        <p class="sc-note">아래는 <b>브랜드·기업과 함께 준비 중인 스페셜 모델</b>입니다. 같은 재미에 우리 브랜드의 이름과 컬러만 얹습니다.</p>
       </div>
       <div class="sc-grid" id="scGrid"></div>
     </div>
@@ -158,6 +165,7 @@
 
   <div class="wrap">
     <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button type="button" class="btn btn-ghost more-btn" id="moreBtn" hidden>더보기</button></div>
     <p class="empty" id="empty" hidden>이 카테고리에는 아직 플레이가 없습니다. 다른 카테고리를 눌러 보세요.</p>
 
     <!-- 스페셜 컬렉션 안내 밴드 -->
@@ -199,9 +207,9 @@
     <div class="foot-links">
       <button type="button" data-open="about">반반 소개</button>
       <button type="button" data-open="guide">이용 가이드</button>
-      <button type="button" data-open="faq">자주 묻는 질문</button>
-      <button type="button" data-open="privacy">개인정보처리방침</button>
-      <button type="button" data-open="terms">이용약관</button>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
       <button type="button" data-open="pumss">제휴 · 품스 안내</button>
       <a href="admin.html">관리자</a>
     </div>
@@ -210,7 +218,7 @@
       <span>문의 pumss@pumss.co.kr</span>
       <span>© 2026 BANBAN. All rights reserved.</span>
     </div>
-    <p class="copyright">반반의 플레이·코드·이미지·캐릭터·디자인의 <b>무단 복제·상업적 재배포를 금지</b>합니다. 스페셜 컬렉션에 표시된 브랜드·구단 로고 및 아트워크는 각 원저작권자의 상표·저작물이며, 실제 상용 배포 시 정식 라이선스 계약 후 적용됩니다. LIFE 탄생일 에디션 시안의 인물(이지은 · 1994.05.12)은 가상의 샘플입니다.</p>
+    <p class="copyright">반반의 플레이·코드·이미지·캐릭터·디자인의 <b>무단 복제·상업적 재배포를 금지</b>합니다. 스페셜 쇼케이스에 표시된 브랜드·기업 로고 및 아트워크는 각 원저작권자의 상표·저작물이며, 실제 상용 배포 시 정식 라이선스 계약 후 적용됩니다. 예시 화면에 사용된 인물·정보는 가상의 샘플입니다.</p>
   </div>
   <button type="button" class="to-top" id="toTop" aria-label="맨 위로">↑</button>
 </footer>
@@ -377,7 +385,7 @@
   <ul>
     <li><b>무단 복제·상업적 재배포 금지</b> — 서비스의 전부 또는 일부를 복제·수정·번역·배포하거나 상업적으로 재사용·재판매·2차 제작하는 행위를 금지합니다. 인용 시에는 출처(반반 BANBAN)를 표시해야 합니다.</li>
     <li>이용자가 직접 입력한 문구와 이를 담은 카드는 <b>개인적 용도</b>로 자유롭게 사용할 수 있습니다. 상품·광고물로 판매하거나 대량 유포하려면 회사의 서면 동의가 필요합니다.</li>
-    <li><b>스페셜 컬렉션 시안</b> — 표시된 브랜드·구단의 로고와 아트워크는 각 원저작권자의 상표·저작물입니다. 실제 상용 배포 시 정식 라이선스 계약 후 적용됩니다.</li>
+    <li><b>스페셜 컬렉션 시안</b> — 표시된 브랜드·기업의 로고와 아트워크는 각 원저작권자의 상표·저작물입니다. 실제 상용 배포 시 정식 라이선스 계약 후 적용됩니다. 예시 화면에 사용된 인물·정보는 가상의 샘플입니다.</li>
   </ul>
   <h3>제5조 (보안 및 이용 제한)</h3>
   <ul>
@@ -411,7 +419,7 @@
   <div class="kv">
     <div><span>① 브랜드 스킨</span><b>로고·컬러·문구 교체</b></div>
     <div><span>② 캠페인형</span><b>쿠폰·알림톡·신청 폼</b></div>
-    <div><span>③ 라이선스 IP</span><b>브랜드·구단 콜라보</b></div>
+    <div><span>③ 라이선스 IP</span><b>브랜드·기업 콜라보</b></div>
   </div>
   <p>①만 원하시면 1~2주, ②는 품스 서버 연동 범위에 따라 3~4주, ③은 권리자 승인 일정에 따릅니다. 정확한 일정·견적은 문의 후 확정합니다.</p>
   <div class="actions">

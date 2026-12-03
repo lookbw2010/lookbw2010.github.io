@@ -26,8 +26,10 @@
     line-height:1.65;
     word-break:keep-all;
     -webkit-text-size-adjust:100%;
-    overflow-x:hidden;
+    /* iOS 사파리: body에 overflow-x:hidden을 두면 세로 스크롤이 잠기는 사례가 있어 clip 사용 */
+    overflow-x:clip;
   }
+  @supports not (overflow:clip){ body{overflow-x:hidden} }
   img{max-width:100%;display:block}
   a{color:inherit}
   button{font-family:inherit}
@@ -38,7 +40,7 @@
 
   /* ── 우측 상단 고정 문의 버튼 ── */
   .fab{
-    position:fixed;top:20px;right:20px;z-index:999;
+    position:fixed;top:calc(20px + var(--bb-ribbon-h, 0px));right:20px;z-index:999;transition:top .18s ease;
     display:inline-flex;align-items:center;gap:9px;
     min-height:52px;padding:0 20px;
     border:0;border-radius:999px;cursor:pointer;
@@ -366,15 +368,15 @@
   /* ── 모달 ── */
   .modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,19,24,.5);padding:0}
   .modal[hidden]{display:none}
-  .modal-card{width:100%;max-width:860px;max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -18px 60px rgba(23,22,27,.3)}
-  @media (min-width:780px){.modal{align-items:center;padding:28px}.modal-card{border-radius:26px;max-height:88vh}}
+  .modal-card{width:100%;max-width:860px;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -18px 60px rgba(23,22,27,.3)}
+  @media (min-width:780px){.modal{align-items:center;padding:28px}.modal-card{border-radius:26px;max-height:88vh;max-height:88dvh}}
   .modal-head{display:flex;align-items:flex-start;gap:12px;padding:22px 24px 16px;border-bottom:1px solid #F1EEE7}
   .modal-head .hd{flex:1 1 auto;min-width:0}
   .modal-kicker{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--coral);text-transform:uppercase}
   .modal-head h2{margin:0;font-size:23px;line-height:1.32;font-weight:900;letter-spacing:-.035em;color:var(--ink)}
   .modal-x{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:#FAF8F3;color:#5B6472;font-size:18px;font-weight:800;cursor:pointer;line-height:1}
   .modal-x:hover{background:#F2EFE8}
-  .modal-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:22px 24px calc(32px + env(safe-area-inset-bottom))}
+  .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:22px 24px calc(32px + env(safe-area-inset-bottom))}
   .modal-body .big{width:100%;border-radius:16px;border:1px solid var(--line);margin:0 0 18px;background:#F4F0E7;max-height:58vh;object-fit:contain}
   .modal-body p{margin:0 0 14px;font-size:16px;line-height:1.72;color:#3A3E46}
   .modal-body h3{margin:24px 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--coral);text-transform:uppercase}
