@@ -2,7 +2,7 @@
 
 > 대상: 사내 개발팀 · 목적: `banban.co.kr` 도메인 + Cloudflare Pages + KV/Supabase 위에 그대로 얹기
 > 현재 상태: **프론트·어드민 실동작 프로토타입** (정적 HTML/CSS/JS, 서버 없음, localStorage + BroadcastChannel 동기화)
-> 최종 갱신: 2026-12-02
+> 최종 갱신: 2026-12-03
 
 ---
 
@@ -23,8 +23,10 @@
 | **변경 스냅샷·롤백** | `banban_v2_snapshots` + `banban_kv('history:v1')` 최근 10개 | `GET /api/history` |
 | **비공개 미리보기** | `?preview=1` / `?preview={slug}` / 실행주소 `?preview=1` + 상단 안내 바 (통계 제외) | 동일 |
 | **모바일 청첩장 빌더** | 브라우저 안에서 제작 → `#c=` 링크로 공유 (서버 0) | 그대로 유지 (서버 저장 불필요) |
+| **문의** | `assets/banban-contact.js` 팝업(주소·내용 복사 / 메일 앱은 선택 시에만) — 서버 0바이트 | `POST /api/contact` 를 둘 경우 목적·보유기간을 방침에 추가 |
+| **플레이 방법 안내** | 12개 플레이 공통 오른쪽 `? 플레이 방법` 탭 → 하단 `#bbFoot` 시트(청첩장 제외) | 동일 |
 
-**한계(화면에도 표기됨)**: 같은 브라우저에서는 즉시, 다른 기기에서는 Supabase(12초 폴링 + 실시간 구독)로 반영됩니다. Supabase 테이블이 없거나 오프라인이면 이 기기 저장소로만 동작합니다. 어드민 비밀번호 게이트도 프로토타입 수준(클라이언트 검사)이므로 **운영에서는 반드시 서버 인증으로 교체**해야 합니다(6장).
+**한계(화면에도 표기됨)**: 같은 브라우저에서는 즉시, 다른 기기에서는 Supabase(12초 폴링 + 실시간 구독)로 반영됩니다. Supabase 테이블이 없거나 오프라인이면 이 기기 저장소로만 동작합니다. **Supabase 요청은 `apikey` 헤더로만 보냅니다** — `sb_publishable_...` 키는 JWT가 아니므로 `Authorization: Bearer` 를 붙이면 연결이 거부됩니다. 어드민 비밀번호 게이트도 프로토타입 수준(클라이언트 검사)이므로 **운영에서는 반드시 서버 인증으로 교체**해야 합니다(6장).
 
 ---
 
@@ -42,8 +44,13 @@ onetap-lab/v2/
 │  ├─ banban-v2.css           # 쇼케이스·공유·토스트·스페셜 골드·배너/팝업 추가 스타일
 │  ├─ banban-data.js          # 기본 플레이 17종(공개 13 + 스페셜 4 비공개) + promo 슬롯 기본값
 │  ├─ banban-app-core.js      # 프론트 렌더링·추적·팝업·공유·배너/팝업·실시간 동기화
-│  ├─ banban-app.css          # 13개 플레이 공통 안내 푸터·광고 슬롯·공통 토스트
-│  ├─ banban-app.js           # 공통 푸터 시트·광고 숨김·공유·팝업 링크 분기·플레이 열림 기록
+│  ├─ banban-contact.js       # 문의 팝업(주소 복사·내용 복사·메일 앱 열기) — 서버 저장 0바이트
+│  ├─ banban-app.css          # 13개 플레이 공통 안내 푸터·플레이 방법 탭/시트·광고 슬롯·공통 토스트
+│  ├─ banban-app.js           # 공통 푸터 시트·‘? 플레이 방법’ 탭·광고 숨김·공유·팝업 링크 분기·플레이 열림 기록
+│  ├─ banban-art.css          # 카드 기본 일러스트(.art-*) — 어드민 기본 그림 미리보기와 공용
+│  ├─ banban-admin.js         # 어드민 전체 동작(로그인·플레이·패키지·스페셜·통계·약관·배너·설정)
+│  ├─ banban-supabase.js      # Supabase KV 어댑터(apikey 헤더만 사용) + localStorage 폴백
+│  ├─ banban-legal-page.js    # 약관/개인정보/FAQ 페이지 렌더러(문의 팝업 연결 포함)
 │  ├─ art/                    # 카드·스페셜 시안 이미지
 │  └─ thumbs/                 # OG 이미지용 썸네일
 └─ apps/
@@ -55,7 +62,8 @@ onetap-lab/v2/
 - 하단 `플레이 방법(300~500자) + 활용 팁 + 미니 FAQ + 푸터(개인정보처리방침·이용약관)`
 - `?mode=pumss` 또는 `?ref=`/`utm_source=pumss`일 때 **광고 슬롯 자동 숨김** (`assets/banban-app.js`)
 - 반반 홈(`../../index.html`) 링크, `이 플레이 공유` 버튼
-- 전체 화면형 앱(도미노·무한 줌인·별빛·겉과 속·고민 블랙홀)은 오른쪽 `BANBAN` 탭 → 안내 시트로 열림
+- 전체 화면형 앱을 포함해 **12개 플레이 모두** 오른쪽 `? 플레이 방법` 탭 → 하단 `#bbFoot`(플레이 방법·자주 묻는 질문·반반 홈) 안내 시트. 청첩장은 반반 푸터를 넣지 않음
+- 하단 푸터의 `문의하기` 와 `mailto:` 링크는 **문의 팝업**(`assets/banban-contact.js`)으로 대체 — 주소 복사 + 제목·내용 작성 + `[내용 복사하기]` / `[메일 앱으로 열기]`, 서버·기기 저장 없음
 
 ---
 
@@ -80,7 +88,7 @@ function siteUrl(rel){ return new URL(rel, ROOT).href; }
 - **코드 수정 없이 자동 반영**됩니다. 저장소 경로가 `/onetap-lab/v2/`든 `/`든 스크립트가 자기 위치를 읽어 루트를 구하기 때문입니다.
 - 도메인을 코드로 고정하고 싶으면 `banban-app.js`보다 먼저 한 줄:
   `window.BANBAN_SITE_ORIGIN = 'https://banban.co.kr';`
-- 예외: `<link rel="canonical">`, `og:url`, `sitemap.xml`은 SEO용 **절대 주소**라 `https://banban.co.kr/…`로 고정되어 있습니다. 미리보기 도메인에서 검색 노출을 막으려면 배포 시 `robots.txt`의 `Disallow` 또는 `noindex` 메타를 사용하세요.
+- 예외: `<link rel="canonical">`, `og:url`, `og:image`, `sitemap.xml`은 크롤러가 읽는 **절대 주소**입니다. 2026-12-03 기준으로는 시연용 라이브 도메인 `https://lookbw2010-github-io.pages.dev/onetap-lab/v2/` 가 박혀 있고(카톡 미리보기 확인용), `sitemap.xml`·`robots.txt`만 `https://banban.co.kr/` 기준입니다. **상용 이관 시 17개 HTML(index·terms·privacy·faq + 13개 플레이)의 canonical/og:url/og:image 도메인을 `https://banban.co.kr/` 로 일괄 치환**해야 카톡·문자 미리보기가 깨지지 않습니다(DEV_HANDOFF 6-0).
 
 ---
 
@@ -518,7 +526,8 @@ exception when duplicate_object then null; end $$;
 ### Search Console · 네이버 서치어드바이저
 - [ ] 도메인 속성/사이트 등록, `sitemap.xml`·`robots.txt` 제출
 - [ ] 색인 요청: `/`, 13개 `/apps/*/`
-- [ ] OG 이미지 1200×630 교체, 카카오 공유 캐시 초기화
+- [ ] OG 이미지 1200×630 이상으로 교체, 카카오 공유 캐시 초기화(공유 디버거)
+- [ ] canonical·`og:url`·`og:image` 도메인을 `https://banban.co.kr/` 로 일괄 치환 (DEV_HANDOFF 6-0)
 
 ---
 
@@ -635,3 +644,10 @@ frame-ancestors 'self' https://pumss.co.kr https://*.pumss.co.kr;
 
 - 서비스·기획: 반반 BANBAN · pumss@pumss.co.kr
 - 스페셜·품스 연동: 품스(PUMSS) 제휴 창구
+
+### 17.1 문의 팝업 (`assets/banban-contact.js`)
+- `mailto:` 링크를 누르면 OS 기본 메일 앱을 찾느라 앱 선택창이 뜨는 문제 때문에 만들었습니다. 이제 화면 어디서든 문의는 **팝업**으로 열립니다.
+- 구성: `pumss@pumss.co.kr` 표시 + `[주소 복사]` → `제목`·`내용` 입력 → `[내용 복사하기]` / `[메일 앱으로 열기]`.
+- **개인정보 0바이트**: 입력값을 서버·DB·localStorage 어디에도 저장/전송하지 않습니다. 메일 앱은 사용자가 `[메일 앱으로 열기]`를 누를 때만 열립니다(`mailto:` 프리필).
+- 붙이기: 페이지에 `<script src="…/assets/banban-contact.js"></script>` 한 줄 + 버튼에 `data-bb-contact data-subject="[반반] OO 문의"`. 기존 `mailto:pumss@pumss.co.kr` 링크·어드민이 저장한 약관 본문 안의 mailto 링크도 자동으로 팝업으로 바뀝니다.
+- 스타일은 파일 안에서 `<style>`로 주입되므로 별도 CSS 불러오기가 필요 없습니다.

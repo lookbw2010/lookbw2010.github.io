@@ -625,8 +625,18 @@
     e.preventDefault();
     openModal(key);
   });
+  /* 우측 상단 [문의하기] — 기본 메일 앱을 강제로 열지 않고 문의 팝업을 띄운다 (assets/banban-contact.js) */
+  function openContact(subject) {
+    if (window.BANBAN_CONTACT && window.BANBAN_CONTACT.open) {
+      window.BANBAN_CONTACT.open({ subject: subject || '[반반] 문의' });
+      return true;
+    }
+    return false;
+  }
   var fab = document.getElementById('fab');
-  if (fab) fab.addEventListener('click', function () { openModal('quick'); });
+  if (fab) fab.addEventListener('click', function () {
+    if (!openContact('[반반] 문의')) openModal('quick');
+  });
   document.addEventListener('click', function (e) {
     if (!e.target.closest('[data-close-modal]')) return;
     closeModal();
@@ -658,7 +668,7 @@
       '<li>쿠폰·알림톡·신청 폼·통계까지 붙인 캠페인형으로 확장할 수 있습니다.</li>' +
       '<li>품스 개인품이 있으면 고객에게 바로 배포하고 반응을 확인할 수 있습니다.</li></ul>' +
       '<div class="actions">' +
-        '<a class="mailto" href="mailto:pumss@pumss.co.kr?subject=%5B%EB%B0%98%EB%B0%98%5D%20' + encodeURIComponent(p.title) + '%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98">✉️ 이 모델로 제작 문의</a>' +
+        '<button type="button" class="mailto" data-bb-contact data-subject="[반반] ' + esc(p.title) + ' 제작 문의">✉️ 이 모델로 제작 문의</button>' +
         '<button type="button" class="btn btn-ghost" data-open="pumss">품스 제휴 안내</button>' +
       '</div>';
     lastFocus = document.activeElement;

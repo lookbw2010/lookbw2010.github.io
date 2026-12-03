@@ -138,14 +138,18 @@
 </style>
 <title>틀린 그림 찾기 — 5단계 관찰력 게임 | 반반 BANBAN</title>
 <meta name="description" content="위아래 두 그림에서 다른 곳을 찾는 관찰력 게임. 봄날 거실, 한강 소풍, 한옥 찻상, 전통시장, 바닷가 등대까지 5단계 18군데를 찾아보세요.">
-<link rel="canonical" href="https://banban.co.kr/apps/spot-difference/">
+<link rel="canonical" href="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/apps/spot-difference/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="반반 BANBAN">
 <meta property="og:title" content="틀린 그림 찾기 — 5단계 관찰력 게임 | 반반 BANBAN">
 <meta property="og:description" content="위아래 두 그림에서 다른 곳을 찾는 관찰력 게임. 봄날 거실, 한강 소풍, 한옥 찻상, 전통시장, 바닷가 등대까지 5단계 18군데를 찾아보세요.">
-<meta property="og:url" content="https://banban.co.kr/apps/spot-difference/">
-<meta property="og:image" content="https://banban.co.kr/assets/thumbs/spot-difference.jpg">
+<meta property="og:url" content="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/apps/spot-difference/">
+<meta property="og:image" content="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/assets/thumbs/spot-difference.jpg">
+<meta property="og:image:width" content="1260">
+<meta property="og:image:height" content="784">
+<meta property="og:image:alt" content="틀린 그림 찾기 — 5단계 관찰력 게임">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/assets/thumbs/spot-difference.jpg">
 <link rel="stylesheet" href="../../assets/banban-app.css">
 </head>
 <body>
@@ -943,9 +947,10 @@
   ];
 
   var NS = 'http://www.w3.org/2000/svg';
-  var SHARE_URL = 'https://banban.co.kr/apps/spot-difference/';
+  /* 공유 주소: 지금 열려 있는 이 페이지 주소 (도메인이 바뀌어도 자동) */
+  var SHARE_URL = /^https?:$/.test(location.protocol) ? location.href.split('#')[0] : '../../index.html';
   var HUB_URL = '../';
-  var BANBAN_URL = 'https://banban.co.kr/';
+  var BANBAN_URL = '../../index.html#services';
 
   var el = function(id){ return document.getElementById(id); };
   var boxTop = el('boxTop'), boxBot = el('boxBot'), board = el('board');
@@ -1320,9 +1325,10 @@
       <button type="button" class="bb-ghost" data-bb-share>이 플레이 공유</button>
     </div>
     <p class="bb-copy">© 2026 <b>BANBAN</b> · 틀린 그림 찾기 — 설치 없이 링크로 여는 인터랙티브 플레이.<br>
-    <a href="../../privacy.html">개인정보처리방침</a> · <a href="../../terms.html">이용약관</a> · <a href="../../faq.html">자주 묻는 질문</a> · <a href="../../index.html#about">반반 소개</a> · 문의 pumss@pumss.co.kr</p>
+    <a href="../../privacy.html">개인정보처리방침</a> · <a href="../../terms.html">이용약관</a> · <a href="../../faq.html">자주 묻는 질문</a> · <a href="../../index.html#about">반반 소개</a> · 문의 <button type="button" class="bb-copy-link" data-bb-contact data-subject="[반반] 틀린 그림 찾기 문의">pumss@pumss.co.kr</button></p>
   </div>
 </section>
+<script src="../../assets/banban-contact.js"></script>
 <script src="../../assets/banban-app.js"></script>
 </body>
 </html>

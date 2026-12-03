@@ -34,10 +34,11 @@
     if (changed) emit();
   }
 
+  /* sb_publishable_... 키는 JWT가 아니므로 apikey 헤더로만 보낸다.
+     (Authorization: Bearer 를 함께 보내면 Supabase가 요청을 거부해 오프라인으로 떨어진다) */
   function headers(extra) {
     var h = {
       'apikey': PUBLISHABLE_KEY,
-      'Authorization': 'Bearer ' + PUBLISHABLE_KEY,
       'Accept': 'application/json'
     };
     if (extra) for (var k in extra) h[k] = extra[k];

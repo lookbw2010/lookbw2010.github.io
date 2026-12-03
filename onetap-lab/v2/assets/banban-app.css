@@ -31,7 +31,7 @@
   background:#FAF8F4;
   border-top:1px solid #EDE8DE;
   color:#545861;
-  font:400 17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  font:400 18px/1.78 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
   word-break:keep-all;
   text-align:left;
   -webkit-text-size-adjust:100%;
@@ -53,10 +53,10 @@
   border-radius:8px;background:#17161B;color:#fff;font-size:12.5px;vertical-align:2px;
 }
 .bb-foot p{margin:0 0 14px}
-.bb-foot .bb-guide{font-size:17px;line-height:1.85;color:#4C4F58}
+.bb-foot .bb-guide{font-size:18.5px;line-height:1.85;color:#4C4F58}
 .bb-foot .bb-tips{
   margin:0 0 6px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid #EDE8DE;
-  font-size:16px;line-height:1.8;
+  font-size:17.5px;line-height:1.8;
 }
 .bb-foot .bb-tips b{color:#17161B}
 .bb-foot .bb-faq{margin:0 0 10px;border:1px solid #EDE8DE;border-radius:12px;background:#fff;overflow:hidden}
@@ -64,7 +64,7 @@
 .bb-foot .bb-faq details:last-child{border-bottom:0}
 .bb-foot .bb-faq summary{
   list-style:none;cursor:pointer;padding:14px 44px 14px 16px;position:relative;
-  font-size:16.5px;font-weight:800;color:#17161B;
+  font-size:17.5px;font-weight:800;color:#17161B;
 }
 .bb-foot .bb-faq summary::-webkit-details-marker{display:none}
 .bb-foot .bb-faq summary::after{
@@ -72,7 +72,7 @@
   font-size:20px;font-weight:700;color:#A0A3AA;
 }
 .bb-foot .bb-faq details[open] summary::after{content:"–"}
-.bb-foot .bb-faq .bb-a{padding:0 16px 15px;font-size:16px;line-height:1.8;color:#5D616A}
+.bb-foot .bb-faq .bb-a{padding:0 16px 15px;font-size:17px;line-height:1.8;color:#5D616A}
 .bb-foot .bb-links{
   display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px;
 }
@@ -90,37 +90,50 @@
   font-size:12.5px;line-height:1.7;color:#9A968C;
 }
 .bb-foot .bb-copy b{color:#6E6A61}
+.bb-foot .bb-copy-link{
+  padding:0;border:0;background:none;cursor:pointer;color:#17161B;
+  font:inherit;font-size:inherit;font-weight:800;text-decoration:underline;
+  text-underline-offset:3px;
+}
+.bb-foot .bb-copy-link:hover{color:#EE6A4B}
 
-/* 전체 화면형 앱(별빛 편지·겉과 속·무한 줌인·도미노·고민 블랙홀)에서는
-   하단 푸터가 화면 밖에 있으므로, 오른쪽 옆 탭으로 안내 시트를 연다. */
+/* ── 플레이 방법 열기: 13개 플레이 공통 오른쪽 '? 플레이 방법' 탭 ──
+   · 전체 화면형 앱(도미노·별빛 편지·겉과 속·무한 줌인·고민 블랙홀)은 하단 푸터가 화면 밖이라 이 탭이 유일한 입구다.
+   · 일반 앱도 같은 탭을 두어, 아래로 스크롤하거나 탭 한 번으로 같은 안내 시트를 연다(동작·디자인 통일). */
 .bb-tab{
   position:fixed;right:0;top:50%;transform:translateY(-50%);
-  z-index:70;display:none;
-  align-items:center;justify-content:center;
-  padding:14px 7px;border:0;border-radius:12px 0 0 12px;cursor:pointer;
-  background:#17161B;color:#fff;
-  font:800 11px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
-  letter-spacing:.16em;writing-mode:vertical-rl;
-  box-shadow:0 6px 20px rgba(0,0,0,.28);
+  z-index:70;display:inline-flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+  min-height:44px;padding:9px 6px;border:0;border-radius:11px 0 0 11px;cursor:pointer;
+  background:rgba(23,22,27,.88);color:#fff;
+  font:800 11px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+  box-shadow:0 6px 20px rgba(0,0,0,.24);
 }
-.bb-tab i{font-style:normal;color:#E9B45E;writing-mode:horizontal-tb;margin-bottom:5px;font-size:13px}
-.bb-sheet-mode .bb-tab{display:inline-flex}
+.bb-tab .lbl{writing-mode:vertical-rl;letter-spacing:.1em}
+.bb-tab i{
+  font-style:normal;
+  display:grid;place-items:center;width:19px;height:19px;border-radius:50%;
+  background:#E9B45E;color:#17161B;font-size:12px;font-weight:900;line-height:1;
+}
+.bb-tab:hover{background:#17161B}
+.bb-tab:focus-visible{outline:3px solid #E9B45E;outline-offset:2px}
 .bb-sheet-mode .bb-foot{display:none}
-.bb-sheet-mode.bb-open .bb-foot{
-  display:block;position:fixed;inset:0;z-index:90;
+html.bb-foot-open .bb-foot{
+  display:block!important;position:fixed;inset:0;z-index:90;
   margin:0;overflow-y:auto;overscroll-behavior:contain;
   background:#FAF8F4;border-top:0;
-  padding:66px 20px 40px;
+  padding:70px 20px 40px;
   -webkit-overflow-scrolling:touch;
 }
+html.bb-foot-open{overflow:hidden!important}
+html.bb-foot-open .bb-tab{visibility:hidden;pointer-events:none}
 .bb-sheet-close{
   display:none;position:fixed;right:14px;top:14px;z-index:95;
   width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
   background:#17161B;color:#fff;font-size:17px;font-weight:800;line-height:1;
   box-shadow:0 6px 18px rgba(0,0,0,.24);
 }
-.bb-sheet-mode.bb-open .bb-sheet-close{display:block}
-.bb-sheet-mode.bb-open{overflow:hidden}
+html.bb-foot-open .bb-sheet-close{display:block}
 
 /* 공통 토스트 — 공유 링크 복사 안내 등 */
 .bb-note{
@@ -137,9 +150,9 @@
 .bb-note.on{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:480px){
-  .bb-foot{padding:36px 16px 30px;font-size:16.5px}
+  .bb-foot{padding:36px 16px 30px;font-size:17.5px}
   .bb-foot h2{font-size:22px}
-  .bb-foot .bb-guide{font-size:16.5px}
+  .bb-foot .bb-guide{font-size:18px}
 }
 @media print{
   .bb-ad,.bb-tab{display:none!important}

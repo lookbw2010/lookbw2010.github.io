@@ -179,40 +179,69 @@
     document.documentElement.classList.add('bb-preview-on');
   }
 
-  /* ── 7) 전체 화면형 앱은 오른쪽 '반반' 탭 → 안내 시트 ── */
+  /* ── 7) '플레이 방법' 입구를 12개 플레이에서 통일 ──
+     · 오른쪽 '? 플레이 방법' 탭 → 하단 #bbFoot(플레이 방법·자주 묻는 질문·반반 홈)을
+       전체 화면 시트로 연다. 전체 화면 고정(overflow:hidden·position:fixed)으로
+       푸터가 화면 밖에 있는 플레이도 이 탭으로 항상 열 수 있다.
+     · 일반 플레이는 아래로 스크롤해도 같은 푸터가 그대로 보인다(레이아웃은 건드리지 않음). */
   var isSheet = document.documentElement.getAttribute('data-bb-sheet') === '1' ||
     document.body.getAttribute('data-bb-sheet') === '1';
   var foot = document.getElementById('bbFoot');
-  if (isSheet && foot) {
-    document.body.classList.add('bb-sheet-mode');
+  if (foot) {
+    if (isSheet) document.body.classList.add('bb-sheet-mode');
+
     var tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'bb-tab';
-    tab.setAttribute('aria-label', '반반 플레이 안내 열기');
-    tab.innerHTML = '<i>✦</i>BANBAN';
+    tab.setAttribute('aria-controls', 'bbFoot');
+    tab.setAttribute('aria-expanded', 'false');
+    tab.setAttribute('aria-label', '플레이 방법 열기');
+    tab.innerHTML = '<i aria-hidden="true">?</i><span class="lbl">플레이 방법</span>';
     document.body.appendChild(tab);
 
     var close = document.createElement('button');
     close.type = 'button';
     close.className = 'bb-sheet-close';
-    close.setAttribute('aria-label', '반반 안내 닫기');
+    close.setAttribute('aria-label', '플레이 방법 닫기');
     close.textContent = '✕';
     document.body.appendChild(close);
 
+    var footY = 0;
     var open = function () {
-      document.body.classList.add('bb-open');
-      try { foot.querySelector('.bb-sheet-close, h2').focus({ preventScroll: true }); } catch (e) {}
+      /* 푸터가 흐름에서 빠지며 문서 높이가 줄어 스크롤이 튀지 않도록 위치를 기억했다가 되돌린다 */
+      footY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add('bb-foot-open');
+      tab.setAttribute('aria-expanded', 'true');
+      try { foot.scrollTop = 0; } catch (e) {}
+      try { close.focus({ preventScroll: true }); } catch (e) {}
     };
     var shut = function () {
-      document.body.classList.remove('bb-open');
-      try { tab.focus({ preventScroll: true }); } catch (e) {}
+      document.documentElement.classList.remove('bb-foot-open');
+      tab.setAttribute('aria-expanded', 'false');
+      requestAnimationFrame(function () {
+        if (footY) { try { window.scrollTo(0, footY); } catch (e) {} }
+        try { tab.focus({ preventScroll: true }); } catch (e) {}
+      });
     };
     tab.addEventListener('click', open);
     close.addEventListener('click', shut);
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.body.classList.contains('bb-open')) shut();
+      if (!document.documentElement.classList.contains('bb-foot-open')) return;
+      if (e.key === 'Escape') { shut(); return; }
+      if (e.key !== 'Tab') return;
+      var f = foot.querySelectorAll('a[href],button,summary,details');
+      var list = [close].concat(Array.prototype.slice.call(f));
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+    /* 주소 끝에 #bbFoot 로 들어오면 바로 열어 준다 (푸터 '플레이 방법' 링크 공유 대비) */
+    if ((location.hash || '').toLowerCase() === '#bbfoot') setTimeout(open, 60);
   }
+
+  /* ── 7-2) 하단 '문의하기' 는 메일 앱을 강제로 열지 않고 문의 팝업을 띄운다.
+     버튼은 `data-bb-contact`, 실제 연결은 assets/banban-contact.js 가 [data-bb-contact]·mailto 를 모두 받아 처리한다. ── */
 
   /* ── 8) iOS 사파리: body가 스크롤을 막고 있는데 내용이 화면보다 길면 세로 스크롤을 허용한다.
      (전체 화면형 플레이에서 아래쪽 버튼·결과가 잘려 '스크롤이 멈춘' 것처럼 보이는 문제 방지) ── */

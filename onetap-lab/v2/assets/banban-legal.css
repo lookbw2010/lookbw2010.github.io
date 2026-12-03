@@ -63,6 +63,9 @@ body.legal-page{
 }
 .legal-actions .btn-ink{background:#17161B;border-color:#17161B;color:#fff}
 .legal-foot{margin:30px 0 0;font-size:13px;color:var(--muted);text-align:center;line-height:1.7}
+/* 푸터 문의 — mailto: 대신 문의 팝업(assets/banban-contact.js)을 연다 */
+.legal-contact{padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.legal-contact:hover{color:#EE6A4B}
 @media (max-width:620px){
   .legal-wrap{padding:24px 15px 60px}
   .legal-wrap h1{font-size:26px}

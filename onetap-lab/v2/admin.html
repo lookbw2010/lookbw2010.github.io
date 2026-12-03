@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>반반 BANBAN — 어드민 (플레이 · 스페셜 · 통계)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FAF8F4'/%3E%3Cpath d='M32 2a30 30 0 0 0 0 60z' fill='%2317161B'/%3E%3Ccircle cx='32' cy='32' r='30' fill='none' stroke='%2317161B' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/banban-art.css">
 <style>
   :root{
     --ink:#17161B; --body:#4C4F58; --muted:#8E9099; --line:#E8E3D8; --line2:#DBD4C5;
@@ -421,6 +422,14 @@
   .thumb-prev{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .thumb-prev img{width:92px;height:70px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:#F4F0E7}
   .thumb-prev .tp-empty{width:92px;height:70px;border-radius:10px;border:1.5px dashed var(--line2);display:grid;place-items:center;font-size:11px;color:#9A968C;font-weight:800}
+  /* 썸네일 미리보기 박스 — 썸네일이 없으면 이 플레이의 [기본 그림]이 그대로 그려진다 */
+  .thumb-prev #playThumbPrev{display:block;flex:0 0 auto;width:132px;height:100px;border-radius:11px;overflow:hidden;border:1px solid var(--line2);background:#F4F0E7}
+  .thumb-prev #playThumbPrev img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;background:#F4F0E7}
+  .thumb-prev #playThumbPrev .tp-empty{width:100%;height:100%;border:1.5px dashed var(--line2);border-radius:0;font-size:12px}
+  .thumb-prev #playThumbPrev[data-kind="art"]{border-style:solid;border-color:var(--line2)}
+  .tp-art{display:block;position:relative;width:100%;height:100%;overflow:hidden;container-type:inline-size}
+  .tp-art .art{position:absolute;inset:0}
+  .tp-art > img{display:block;width:100%;height:100%;object-fit:cover}
   .guide{background:#FFF7E8;border:1px solid #EBD9B4;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.65;color:#7A5B20;font-weight:700;margin:7px 0 0}
   .guide b{color:#5F4614}
   .guide ul{margin:4px 0 0;padding-left:18px}

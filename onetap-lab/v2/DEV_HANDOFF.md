@@ -4,11 +4,23 @@
 > 지금 연결된 Cloudflare Pages + Supabase는 **기획단이 서로 다른 PC·휴대폰에서 실시간으로 확인하기 위한 테스트 환경**입니다.
 > 화면·기능은 상용에서도 그대로 쓰고, **저장소 주소(`assets/banban-supabase.js`)만 회사 API로 바꾸면** 됩니다.
 
-최종 갱신: 2026-12-03 · 상세 내역은 [`DEV_REFERENCE.md`](./DEV_REFERENCE.md)
+최종 갱신: 2026-12-03 (2차 수정 반영) · 상세 내역은 [`DEV_REFERENCE.md`](./DEV_REFERENCE.md)
 
 ---
 
 ## 0. 이번(12/03) 반영 요약
+
+### 2차 (오후 · 시연 전 긴급 수정 5건)
+
+| # | 요청 | 반영 |
+|---|---|---|
+| 1 | Supabase가 계속 `오프라인 · 이 기기 저장소만 동작` | `assets/banban-supabase.js` 의 `Authorization: Bearer <publishable key>` 헤더 **삭제** → `apikey` 헤더로만 요청 (sb_publishable 키는 JWT가 아님) |
+| 2 | 카카오톡 공유 미리보기 이미지가 빈 네모 | 13개 플레이 + 메인의 `og:image`·`og:url`·`canonical` 을 **현재 라이브 도메인(`https://lookbw2010-github-io.pages.dev/onetap-lab/v2/`)** 기준으로 교체, `og:image:width/height/alt`·`twitter:image` 추가. 이미지 파일 존재 확인 |
+| 3 | PC에서 `pumss@pumss.co.kr` 클릭 시 윈도우 메일 앱 선택창 | `mailto:` 대신 **문의 팝업**(`assets/banban-contact.js`) — 주소 원클릭 복사 + 제목·내용 입력 + `[내용 복사하기]` / `[메일 앱으로 열기]`(누를 때만 메일 앱). **서버·DB·localStorage 저장 0바이트** |
+| 4 | 어드민 수정 모달 `[기본 그림]` 이 비어 있음 | 썸네일이 없으면 그 자리에 **이 플레이의 카드 일러스트(코드 그림 또는 `assets/art` 이미지)** 를 그대로 미리보기(`admin.html` + `banban-admin.js`, 미리보기 박스 132×100) |
+| 5 | 일부 플레이에 `플레이 방법` 이 없음 | 오른쪽 **`? 플레이 방법` 탭**을 12개 플레이 공통으로 두고, 누르면 하단 `#bbFoot`(플레이 방법·자주 묻는 질문·반반 홈)을 전체 화면 시트로 연다. 전체 화면 고정(`overflow:hidden`) 플레이도 항상 열람 가능. 청첩장(`wedding-invite`)은 요청대로 제외 |
+
+### 1차 (오전)
 
 | # | 요청 | 반영 |
 |---|---|---|
@@ -74,6 +86,9 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 ```
 
+> ⚠️ `sb_publishable_...` 키는 **JWT가 아닙니다.** 반드시 `apikey` 헤더로만 보내세요.
+> `Authorization: Bearer <publishable key>` 를 함께 보내면 Supabase가 요청을 거부해 화면이 `오프라인 · 이 기기 저장소만 동작` 으로 떨어집니다. (12/03 수정)
+
 > ⚠️ 이 정책은 **내부 테스트용**입니다. publishable 키는 공개되는 키라 누구나 읽고 쓸 수 있습니다.
 > 상용 전환 시에는 회사 서버에서 **service_role/서버 세션으로만 쓰기**를 허용하세요.
 
@@ -123,6 +138,7 @@ exception when duplicate_object then null; end $$;
 - `플레이 추가·수정·삭제·공개 전환·순서 변경`마다 직전 상태를 **최근 10개**까지 자동 보관합니다.
 - `[복구/롤백]`은 그 플레이만, **최근 변경 기록**의 `[이 버전으로 롤백]`은 전체(플레이+배너)를 되돌립니다.
 - 제목·설명·고유 주소명·실행 주소·카테고리·썸네일은 **`[수정]` 모달**에서 모두 바꿀 수 있습니다.
+- **[수정] 모달의 썸네일 미리보기**: 썸네일을 넣으면 그 이미지가, 비워 두면 **그 플레이의 카드 기본 그림**(코드 일러스트 또는 `assets/art` 이미지)이 132×100 박스에 그대로 보입니다. 목록 카드와 같은 그림인지 바로 확인할 수 있습니다.
 
 ---
 
@@ -139,6 +155,17 @@ exception when duplicate_object then null; end $$;
 ---
 
 ## 6. 상용(회사 서버·DB) 전환 체크리스트
+
+### 6-0. `banban.co.kr` 도메인 이관 시 반드시 함께 바꿀 4가지
+1. **`og:image` · `og:url` · `canonical` 도메인 치환** — 지금은 시연용으로 `https://lookbw2010-github-io.pages.dev/onetap-lab/v2/` 가 박혀 있습니다. 이관 시 아래 17개 파일에서 이 도메인만 `https://banban.co.kr/` 로 일괄 치환하세요. (치환하지 않으면 카카오톡·문자 공유 미리보기가 빈 네모로 나옵니다)
+   - `index.html` · `terms.html` · `privacy.html` · `faq.html`
+   - `apps/{big-number, same-picture, spot-difference, birthday-domino, zoom-letter, big-word, star-letter, orbit-story, typopop, spin-flip, spiral-mind, tax-refund-1min, wedding-invite}/index.html`
+   - `og:image` 대상 파일은 모두 `assets/thumbs/*.jpg`(1260×784) · `assets/art/*.jpg` 에 실재합니다. 새 썸네일로 바꿀 때는 **1200×630 이상 · 500KB 이하**를 권장합니다.
+2. **`sitemap.xml` · `robots.txt`** — 두 파일은 아직 `banban.co.kr` 기준으로 적혀 있습니다. 상용 도메인에 올릴 때 그대로 쓰면 되고, 시연 도메인에서 검색 노출을 원하면 같은 방식으로 치환하세요.
+3. **공유 스크립트의 주소 계산** — `banban-app-core.js` · `banban-app.js` 는 자기 파일 경로로 사이트 루트를 계산하므로 **도메인이 바뀌어도 수정 불필요**합니다. 도메인을 코드로 고정하고 싶으면 두 스크립트보다 먼저 `window.BANBAN_SITE_ORIGIN = 'https://banban.co.kr';` 한 줄만 넣으세요.
+4. **카카오 공유 캐시 초기화** — 도메인 이관 후 카카오디벨로퍼스 `도구 → 공유 디버거`에서 새 주소의 `og:image` 를 한 번 조회하면 미리보기 캐시가 갱신됩니다. (네이버·페이스북도 각각 캐시 갱신 도구가 있습니다)
+
+### 6-1. 서버·인증·저장
 
 1. **저장 어댑터 교체**: `assets/banban-supabase.js`의 `PROJECT_URL`/REST 호출 → 회사 API(`/api/plays`, `/api/promo`, `/api/legal`)로. 화면 코드는 그대로.
 2. **인증**: `admin.html`의 데모 비밀번호 제거 → Cloudflare Access(Zero Trust) 또는 Supabase Auth/사내 SSO + **서버 role 검증**.
@@ -168,7 +195,13 @@ exception when duplicate_object then null; end $$;
 
 ## 9. QA (2026-12-03)
 
-- Playwright PC 1280×800 · 모바일 390×844: 프론트·13개 플레이·약관/방침/FAQ·어드민 전 탭 **콘솔 에러 0건**
+- Playwright PC 1280×800 · 모바일 390×844: 프론트·13개 플레이·약관/방침/FAQ·어드민 전 탭 **콘솔 에러 0건**(샌드박스 외부망 미해석 제외)
 - 확인: 12개+더보기, 임시저장/공개, 수정/롤백, 미리보기 `?preview`, 배너 이미지 업로드, 약관 저장→페이지 반영, 청첩장 무저장 RSVP, 팝업→부모 창 이동
+- **2차 QA(오후)**:
+  - Supabase 요청 헤더를 가로채 확인 — `apikey` 만 나가고 `Authorization` 없음 · 200 응답 시 배지 `Supabase 실시간 연결` / 401 `권한 오류` / 404 `테이블 없음` 문구 정상
+  - 카톡 미리보기: 13개 플레이 + 메인의 `og:image` URL이 모두 `assets/thumbs/*.jpg`(1260×784) 실파일을 가리킴
+  - 문의 팝업: PC·모바일에서 열림/주소 복사/내용 복사/ESC 닫기/포커스 복귀, `mailto:` 자동 변환, 서버 요청 0건
+  - 어드민 `[수정]` 모달 `[기본 그림]`: 코드 일러스트(큰 수·TypoPop)와 이미지(도미노) 모두 미리보기 렌더 확인
+  - `? 플레이 방법` 탭: 청첩장 제외 **12개 플레이 전부** PC·모바일에서 열림, `1 플레이 방법` 이 스크롤 없이 첫 화면에 노출
 
 - **문의**: 반반 기획/운영 (`pumss@pumss.co.kr`)

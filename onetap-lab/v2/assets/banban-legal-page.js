@@ -75,4 +75,24 @@
   document.querySelectorAll('[data-doc-link]').forEach(function (a) {
     if (a.getAttribute('data-doc-link') === DOC) a.setAttribute('aria-current', 'page');
   });
+
+  /* 5) 문의 — 메일 앱을 강제로 열지 않고 문의 팝업을 띄운다.
+     (assets/banban-contact.js 가 있으면 그쪽이 처리하고, 없으면 여기서 한 번만 불러와 연다) */
+  function ensureContact(done) {
+    if (window.BANBAN_CONTACT && window.BANBAN_CONTACT.open) { done(); return; }
+    var s = document.createElement('script');
+    s.src = 'assets/banban-contact.js';
+    s.onload = function () { done(); };
+    s.onerror = function () { done(); };
+    document.head.appendChild(s);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-bb-contact]');
+    if (!b || (window.BANBAN_CONTACT && window.BANBAN_CONTACT.open)) return;
+    e.preventDefault();
+    var subject = b.getAttribute('data-subject') || '[반반] 문의';
+    ensureContact(function () {
+      if (window.BANBAN_CONTACT && window.BANBAN_CONTACT.open) window.BANBAN_CONTACT.open({ subject: subject });
+    });
+  });
 })();

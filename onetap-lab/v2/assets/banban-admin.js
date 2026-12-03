@@ -499,7 +499,7 @@
     { id: 'butter', tint: '#FBF3E0', accent: '#A87C2E', cta1: '#D9B364', cta2: '#96701F' }
   ];
   var NEWTINT = TINTS[0];
-  var EDIT_SLUG = null, EDIT_THUMB = '', EDIT_TINT = TINTS[0];
+  var EDIT_SLUG = null, EDIT_THUMB = '', EDIT_ART = '', EDIT_TINT = TINTS[0];
   var playModal = $('#playModal'), playForm = $('#playForm');
 
   function tintByColors(p) {
@@ -513,14 +513,28 @@
     var v = (playForm.elements.slug.value || '').trim() || 'my-play';
     $('#slugPrev').textContent = '…/apps/' + v;
   }
+  /* 썸네일 미리보기
+     · 썸네일 URL/이미지가 있으면 그것을, 없으면 이 플레이의 [기본 그림](카드에 실제로 그려지는
+       코드 일러스트 또는 assets/art 이미지)을 그대로 보여 준다. 목록 카드와 같은 그림이 보인다. */
   function paintThumbPrev() {
     var box = $('#playThumbPrev');
-    if (!EDIT_THUMB) { box.innerHTML = '<span class="tp-empty">기본 그림</span>'; return; }
-    box.innerHTML = '<img src="' + esc(EDIT_THUMB) + '" alt="썸네일 미리보기">';
+    var url = String(EDIT_THUMB || '').trim();
+    if (url) {
+      box.innerHTML = '<img src="' + esc(url) + '" alt="썸네일 미리보기">';
+      box.setAttribute('data-kind', 'thumb');
+      return;
+    }
+    if (EDIT_ART) {
+      box.innerHTML = '<span class="tp-art" role="img" aria-label="기본 그림 미리보기" title="기본 그림">' + EDIT_ART + '</span>';
+      box.setAttribute('data-kind', 'art');
+      return;
+    }
+    box.innerHTML = '<span class="tp-empty">기본 그림</span>';
+    box.setAttribute('data-kind', 'empty');
   }
   function openCreate() {
     if (ROLE === 'viewer') { flashSave('파트너 뷰어는 플레이를 등록할 수 없습니다'); return; }
-    EDIT_SLUG = null; NEWTINT = TINTS[0]; EDIT_THUMB = '';
+    EDIT_SLUG = null; NEWTINT = TINTS[0]; EDIT_THUMB = ''; EDIT_ART = '';
     playForm.reset();
     playForm.elements.slug.value = 'play-' + Date.now().toString(36).slice(-5);
     playForm.elements.order.value = '';
@@ -539,6 +553,7 @@
     if (!p) return;
     EDIT_SLUG = slug;
     EDIT_THUMB = p.thumb || '';
+    EDIT_ART = p.art || '';
     EDIT_TINT = tintByColors(p);
     playForm.reset();
     var f = playForm.elements;
@@ -578,7 +593,8 @@
   playForm.elements.slug.addEventListener('input', paintSlugPrev);
   playForm.elements.cat.addEventListener('change', function () { $('#licBox').hidden = this.value !== 'special'; });
   playForm.elements.thumb.addEventListener('input', function () {
-    if (this.value.trim()) { EDIT_THUMB = this.value.trim(); paintThumbPrev(); }
+    EDIT_THUMB = this.value.trim();
+    paintThumbPrev();
   });
   $('#playThumbFile').addEventListener('change', function (e) {
     var file = e.target.files && e.target.files[0];
