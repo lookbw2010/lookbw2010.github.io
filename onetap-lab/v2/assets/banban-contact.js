@@ -67,6 +67,22 @@
 
   var el = null, lastFocus = null, subjectEl = null, bodyEl = null, statusEl = null;
 
+  /* ── 스크롤 잠금 ──
+     · 같은 페이지에 모달·시트가 열려 있으면 그 잠금과 섞이지 않도록 사이트의 공용
+       잠금 장치(window.BANBAN_SCROLL)를 'contact' 이름으로 함께 쓴다. 공용 장치는
+       열린 것의 목록으로 판단하므로, 팝업을 닫아도 아래 모달이 열려 있으면 잠금이
+       유지되고, 둘 다 닫히면 반드시 풀린다.
+     · 이 파일 하나만 쓰는 페이지(플레이·약관)에는 공용 장치가 없으므로 기존처럼
+       body.bbc-lock 클래스로 잠근다. (클래스만 더하고 빼므로 원래 상태로 돌아간다) */
+  function lockPage() {
+    if (window.BANBAN_SCROLL && window.BANBAN_SCROLL.lock) window.BANBAN_SCROLL.lock('contact');
+    else document.body.classList.add('bbc-lock');
+  }
+  function unlockPage() {
+    if (window.BANBAN_SCROLL && window.BANBAN_SCROLL.unlock) window.BANBAN_SCROLL.unlock('contact');
+    else document.body.classList.remove('bbc-lock');
+  }
+
   function injectCss() {
     if (document.getElementById('bbc-css')) return;
     var s = document.createElement('style');
@@ -158,7 +174,14 @@
   }
 
   function trap(e) {
-    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Escape') {
+      /* ESC는 지금 가장 위에 떠 있는 이 팝업만 닫는다.
+         (멈추지 않으면 아래 모달·플레이 방법 시트의 ESC 처리까지 같이 닫혀 버린다) */
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+      return;
+    }
     if (e.key !== 'Tab') return;
     var f = el.querySelectorAll('button, input, textarea, a[href]');
     if (!f.length) return;
@@ -175,14 +198,14 @@
     bodyEl.value = o.body || '';
     say('', false);
     el.hidden = false;
-    document.body.classList.add('bbc-lock');
+    lockPage();
     try { subjectEl.focus({ preventScroll: true }); } catch (e) {}
   }
 
   function close() {
     if (!el || el.hidden) return;
     el.hidden = true;
-    document.body.classList.remove('bbc-lock');
+    unlockPage();
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
 

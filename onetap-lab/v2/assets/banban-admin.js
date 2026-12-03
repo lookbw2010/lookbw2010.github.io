@@ -1774,6 +1774,23 @@
     if ($('#storeMeta')) $('#storeMeta').textContent = '플레이 ' + STORE.plays.length + '개 · 마지막 저장 ' + d.toLocaleString('ko-KR');
   }
 
+  /* ══════════ 모달 배경 스크롤 잠금 ══════════
+     어떤 경로로 닫혀도(취소·배경 클릭·ESC·저장 후 자동 닫힘) 잠금이 남지 않도록
+     각 모달의 hidden 속성만 지켜보고 판단한다. */
+  (function modalScrollLock() {
+    var mods = $$('.modal-back');
+    function sync() {
+      var any = mods.some(function (m) { return !m.hidden; });
+      document.documentElement.classList.toggle('adm-lock', any);
+    }
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(sync);
+      mods.forEach(function (m) { mo.observe(m, { attributes: true, attributeFilter: ['hidden'] }); });
+    }
+    sync();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) sync(); });
+  })();
+
   /* ══════════ 시작 ══════════ */
   renderAll();
   try { renderPkgs(); } catch (e) {}

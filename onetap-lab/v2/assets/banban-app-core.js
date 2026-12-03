@@ -314,6 +314,12 @@
     if (p.to) { var t = new Date(p.to + 'T23:59:59').getTime(); if (!isNaN(t) && now > t) return false; }
     return true;
   }
+  /* 이벤트 팝업 닫기 함수 (ESC는 한 번만 등록해 쓴다 — renderPromo가 여러 번 돌아도
+     keydown 리스너가 쌓이지 않도록) */
+  var popupShut = null;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && popupShut) { e.stopPropagation(); popupShut(); }
+  });
   function renderPromo() {
     var promo = STORE.promo || {};
     var rib = promo.ribbon || {};
@@ -370,17 +376,20 @@
             (pop.link ? '<a class="btn btn-ink pp-cta" href="' + esc(pop.link) + '" target="' + (pop.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">자세히 보기</a>' : '') +
             '</div>' +
           '</div>';
-        lockScroll();
+        setLock('promo', true);
         var shut = function () {
           popEl.hidden = true;
-          unlockScroll();
+          popupShut = null;
+          setLock('promo', false);
           try { sessionStorage.setItem('banban_popup_off', '1'); } catch (e) {}
         };
+        popupShut = shut;
         popEl.querySelector('.pp-x').addEventListener('click', shut);
         popEl.addEventListener('click', function (e) { if (e.target === popEl) shut(); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !popEl.hidden) shut(); });
       } else {
         popEl.hidden = true;
+        popupShut = null;
+        setLock('promo', false);
       }
     }
   }
@@ -543,28 +552,67 @@
     toastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
   }
 
-  /* ── iOS 사파리 세로 스크롤 잠금/해제 (body overflow만 건드리면 iOS에서 멈출 수 있어 고정 방식 사용) ── */
-  var lockCount = 0, lockY = 0;
-  function lockScroll() {
-    if (lockCount++ > 0) return;
+  /* ── 세로 스크롤 잠금 (body overflow만 건드리면 iOS에서 멈출 수 있어 고정 방식 사용)
+     ─────────────────────────────────────────────────────────────────────────
+     · 예전 방식은 '열 때 +1, 닫을 때 -1' 카운터였다. 모달 위에 모달을 겹쳐 열면
+       (반반은 어떤 곳 → 제휴 문의 → 문의 팝업) 열 때는 두 번 세고 닫을 때는 팝업
+       하나당 한 번만 세서 숫자가 남았고, 그 상태로 창을 닫으면 html.bb-scroll-lock과
+       body{position:fixed}가 그대로 남아 'PC 화면이 움직이지 않는' 증상이 났다.
+     · 지금은 '지금 무엇이 열려 있는지'를 id로 기억한다. 같은 id는 몇 번을 잠가도
+       한 번으로 치고, 열린 것이 하나도 없을 때만 푼다. 잠금 해제 판단이 세는 순서에
+       기대지 않으므로 팝업·모달을 어떤 순서로 닫아도 남지 않는다. */
+  var LOCKS = {}, lockY = 0, lockOn = false;
+  function applyLock() {
+    if (lockOn) return;
+    lockOn = true;
     lockY = window.scrollY || window.pageYOffset || 0;
     document.documentElement.classList.add('bb-scroll-lock');
     document.body.style.top = (-lockY) + 'px';
   }
-  function unlockScroll() {
-    if (lockCount > 0) lockCount--;
-    if (lockCount > 0) return;
+  function releaseLock() {
+    if (!lockOn) return;
+    lockOn = false;
     document.documentElement.classList.remove('bb-scroll-lock');
     document.body.style.top = '';
-    if (lockY) { try { window.scrollTo(0, lockY); } catch (e) {} }
+    var y = lockY;
     lockY = 0;
+    if (!y) return;
+    /* 잠금을 푼 직후에는 브라우저가 아직 '고정된 body' 기준으로 높이를 계산 중이라
+       scrollTo가 몇십 px 못 미치게 될 수 있다. 스타일 반영 뒤 한 번 더 맞춘다. */
+    var restore = function () { try { window.scrollTo(0, y); } catch (e) {} };
+    restore();
+    requestAnimationFrame(function () {
+      restore();
+      requestAnimationFrame(function () {
+        if (Math.abs((window.scrollY || 0) - y) > 2) restore();
+      });
+    });
+  }
+  function syncLock() {
+    for (var id in LOCKS) { if (LOCKS[id]) { applyLock(); return; } }
+    releaseLock();
+  }
+  function setLock(id, on) {
+    if (on) LOCKS[id] = true;
+    else delete LOCKS[id];
+    syncLock();
   }
   function unlockAll() {
-    lockCount = 0;
-    document.documentElement.classList.remove('bb-scroll-lock');
-    document.body.style.top = '';
+    LOCKS = {};
+    releaseLock();
   }
-  window.addEventListener('pageshow', unlockAll);
+  /* 플레이 페이지 등 다른 스크립트(문의 팝업)도 같은 잠금을 쓰도록 공개한다 */
+  window.BANBAN_SCROLL = {
+    lock: function (id) { setLock(id || 'overlay', true); },
+    unlock: function (id) { setLock(id || 'overlay', false); },
+    release: unlockAll,
+    sync: syncLock,
+    isLocked: function () { return lockOn; }
+  };
+  /* bfcache로 돌아온 페이지에 남아 있는 잠금만 둔다.
+     평범한 첫 로드에서도 pageshow는 발생하므로, 이때 unlockAll을 부르면
+     배너 팝업·해시로 연 모달의 잠금까지 지워져 배경이 스크롤됐다. */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) unlockAll(); });
   window.addEventListener('pagehide', unlockAll);
 
   /* ── 모달 ── */
@@ -602,14 +650,14 @@
     mBody.scrollTop = 0;
     lastFocus = document.activeElement;
     modal.hidden = false;
-    lockScroll();
+    setLock('modal', true);
     closeMenu();
     try { mX.focus({ preventScroll: true }); } catch (e) {}
   }
   function closeModal() {
     if (modal.hidden) return;
     modal.hidden = true;
-    unlockScroll();
+    setLock('modal', false);
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   mX.addEventListener('click', closeModal);
@@ -673,7 +721,7 @@
       '</div>';
     lastFocus = document.activeElement;
     modal.hidden = false;
-    lockScroll();
+    setLock('modal', true);
     try { mX.focus({ preventScroll: true }); } catch (e) {}
   }
 

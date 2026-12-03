@@ -350,6 +350,8 @@
   .acc-act button.danger{color:#A6433C;border-color:#E7C9C6}
 
   /* ═══════════ 모달 ═══════════ */
+  /* 모달이 떠 있는 동안 배경 스크롤 잠금 (닫힘 경로가 무엇이든 hidden 변화만 지켜본다) */
+  html.adm-lock{overflow:hidden}
   .modal-back{position:fixed;inset:0;z-index:560;display:grid;place-items:center;padding:18px;background:rgba(23,22,27,.55)}
   .modal-back[hidden]{display:none}
   .modal-card{width:100%;max-width:452px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 40px 80px rgba(0,0,0,.4);max-height:92vh;overflow:auto}
