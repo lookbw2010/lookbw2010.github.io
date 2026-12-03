@@ -1,0 +1,98 @@
+/* 반반(BANBAN) — 프론트 카드 일러스트(.art-*) 스타일 (어드민 썸네일 공용)
+   원본: assets/banban-site.css 「비주얼 아트」 블록과 같은 내용으로 유지합니다. */
+:root{--serif:Georgia,"Times New Roman",serif}
+  /* ── 비주얼 아트 ── */
+  /* 1. 큰 수 찾기 */
+  .art-num{background:linear-gradient(150deg,#FFF6E4 0%,#FCE8DF 58%,#F8E2EE 100%)}
+  .art-num .num{position:absolute;display:grid;place-items:center;border-radius:16%;background:#fff;font-weight:900;letter-spacing:-.04em;box-shadow:0 2.4cqw 4.4cqw rgba(140,100,66,.14)}
+  .art-num .a{left:8%;top:11%;width:21%;height:21%;font-size:14cqw;color:#E08A57;transform:rotate(-7deg)}
+  .art-num .b{left:37%;top:7%;width:27%;height:19%;font-size:10cqw;color:#7FA9DE;transform:rotate(5deg)}
+  .art-num .c{left:11%;top:42%;width:50%;height:27%;font-size:15cqw;color:#232128;transform:rotate(-2deg);z-index:2}
+  .art-num .d{right:7%;top:32%;width:24%;height:17%;font-size:9.4cqw;color:#9A83D8;transform:rotate(8deg)}
+  .art-num .e{left:55%;top:70%;width:35%;height:18%;font-size:9.6cqw;color:#5FAE8B;transform:rotate(-4deg)}
+  .art-num .f{left:8%;top:78%;width:17%;height:14%;font-size:8cqw;color:#D46A8A;transform:rotate(6deg)}
+  .art-num .pick{position:absolute;left:8%;top:38%;width:56%;height:35%;border:2.5px dashed #E08A57;border-radius:20px;transform:rotate(-2deg);z-index:1}
+  /* 2. 같은 그림 */
+  .art-match{background:linear-gradient(150deg,#EFF8F2 0%,#DFF1E8 100%)}
+  .art-match .mt{position:absolute;width:29cqw;height:29cqw;border-radius:24%;display:grid;place-items:center;font-size:14cqw;line-height:1;background:#fff;box-shadow:0 2.4cqw 4.6cqw rgba(40,90,66,.13)}
+  .art-match .m1{left:12%;top:12%;color:#4FA982;transform:rotate(-8deg)}
+  .art-match .m2{right:12%;top:9%;color:#D9A857;transform:rotate(7deg)}
+  .art-match .m3{left:14%;bottom:11%;color:#7C9FE0;transform:rotate(5deg)}
+  .art-match .m4{right:13%;bottom:14%;color:#4FA982;transform:rotate(-5deg);box-shadow:0 0 0 .9cqw #8FD3B2, 0 2.4cqw 4.6cqw rgba(40,90,66,.16)}
+  /* 3. 틀린 그림 */
+  .art-spot{background:linear-gradient(160deg,#EEF4FB 0%,#E2EDF9 100%)}
+  .art-spot .frame{position:absolute;left:11%;width:78%;border-radius:11px;overflow:hidden;box-shadow:0 2cqw 4cqw rgba(34,58,96,.16);background:#FFF9EE}
+  .art-spot .f1{top:8%;height:37%}
+  .art-spot .f2{bottom:8%;height:37%}
+  .art-spot .frame svg{width:100%;height:100%;display:block}
+  .art-spot .diff{position:absolute;left:27%;top:52%;width:14%;height:34%;border:1.8px solid #E8613F;border-radius:50%;box-shadow:0 0 0 .6cqw rgba(232,97,63,.14)}
+  /* 4. 무한 줌인 */
+  .art-zoom{background:radial-gradient(circle at 50% 48%, #FFF3D4 0 1%, #EBC57C 3%, #6C517F 9%, #2C2449 24%, #181631 50%, #0F0E1B 100%)}
+  .art-zoom .ring{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,216,150,.16)}
+  .art-zoom .r1{width:24%;height:24%;border-style:dashed;border-color:rgba(255,216,150,.3)}
+  .art-zoom .r2{width:42%;height:42%;border-color:rgba(255,216,150,.14)}
+  .art-zoom .r3{width:64%;height:64%;border-color:rgba(255,216,150,.1)}
+  .art-zoom .r4{width:88%;height:88%;border-color:rgba(255,216,150,.07)}
+  .art-zoom .dot{position:absolute;left:50%;top:48%;width:3.4%;height:3.4%;transform:translate(-50%,-50%);border-radius:50%;background:#FFEDC4;box-shadow:0 0 5cqw 1.6cqw rgba(255,214,140,.55)}
+  .art-zoom .st{position:absolute;width:1.1%;height:1.1%;border-radius:50%;background:#FFE7B0;opacity:.85}
+  .art-zoom .s1{left:22%;top:24%}.art-zoom .s2{left:74%;top:30%}.art-zoom .s3{left:30%;top:72%}.art-zoom .s4{left:68%;top:76%}.art-zoom .s5{left:52%;top:16%}
+  /* 5. 글자 블록 */
+  .art-blocks{background:linear-gradient(170deg,#FBF5E9 0%,#F2E7D6 100%)}
+  .art-blocks .bk{position:absolute;width:25cqw;height:25cqw;border-radius:24%;display:grid;place-items:center;font-size:11.5cqw;font-weight:900;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.1);box-shadow:inset 0 -1.5cqw 0 rgba(0,0,0,.13), 0 2.4cqw 4.6cqw rgba(96,74,50,.18)}
+  .art-blocks .b1{left:30%;top:6%;background:#E8736A;transform:rotate(-5deg)}
+  .art-blocks .b2{left:47%;top:13%;background:#F0AE4C;transform:rotate(4deg)}
+  .art-blocks .b3{left:29%;top:32%;background:#7FBF9A;transform:rotate(3deg)}
+  .art-blocks .b4{left:47%;top:40%;background:#6E9BD6;transform:rotate(-4deg)}
+  .art-blocks .b5{left:29%;top:59%;background:#A98BD8;transform:rotate(-3deg)}
+  .art-blocks .b6{left:47%;top:67%;background:#E889B0;transform:rotate(5deg)}
+  /* 6. 인연 궤적 */
+  .art-orbit{background:radial-gradient(circle at 50% 44%, #25244A 0%, #16152C 58%, #0D0C17 100%)}
+  .art-orbit svg{position:absolute;inset:5%;width:90%;height:90%}
+  /* 7. TypoPop */
+  .art-typo{background:linear-gradient(160deg,#FCFAF4 0%,#F0EDE3 100%)}
+  .art-typo .w1{position:absolute;left:9%;top:15%;font-size:7.6cqw;font-weight:800;color:#83858C;letter-spacing:-.02em}
+  .art-typo .w2{position:absolute;left:6%;top:28%;font-size:27cqw;font-weight:900;color:#17161B;letter-spacing:-.07em;line-height:.9}
+  .art-typo .w2 i{font-style:normal;color:#EE6A4B}
+  .art-typo .chip{position:absolute;right:7%;top:22%;background:#EE6A4B;color:#fff;font-size:4.4cqw;font-weight:800;padding:1.8cqw 3.2cqw;border-radius:999px;transform:rotate(-7deg);box-shadow:0 2cqw 4cqw rgba(200,70,40,.25)}
+  .art-typo .line{position:absolute;left:9%;top:70%;width:56%;height:.7cqw;background:#DBD5C7;border-radius:999px}
+  /* 8. 겉과 속 */
+  .art-anamorph{background:conic-gradient(from 210deg at 32% 28%, #F8DEE6, #E8E2FB, #DCF0E9, #FCEDD2, #F8DEE6)}
+  .art-anamorph .ca{position:absolute;left:10%;top:13%;width:44%;height:50%;background:rgba(255,255,255,.95);border-radius:14px;transform:rotate(-8deg);box-shadow:0 2.6cqw 5cqw rgba(60,40,80,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw}
+  .art-anamorph .ca b{font-size:10cqw;font-weight:900;color:#2A2733;line-height:1}
+  .art-anamorph .ca span{font-size:3cqw;color:#8B8494;letter-spacing:.16em;font-weight:700}
+  .art-anamorph .cb{position:absolute;right:9%;bottom:10%;width:40%;height:48%;background:#1B1A22;border-radius:14px;display:grid;place-items:center;box-shadow:0 2.6cqw 5cqw rgba(40,30,60,.24)}
+  .art-anamorph .cb b{writing-mode:vertical-rl;font-size:5.6cqw;font-weight:800;color:#F7E7C2;letter-spacing:.1em;line-height:1}
+  .art-anamorph .deg{position:absolute;left:7%;top:7%;width:11cqw;height:11cqw;border-radius:50%;background:#fff;color:#7A5FB8;font-size:3.2cqw;font-weight:900;display:grid;place-items:center;box-shadow:0 1.6cqw 3cqw rgba(60,40,80,.15);transform:rotate(-8deg)}
+  /* 9. 연말정산 */
+  .art-tax{background:linear-gradient(160deg,#FDF6E4 0%,#F8E9CE 100%)}
+  .art-tax .receipt{position:absolute;left:23%;top:10%;width:54%;height:76%;background:#fff;border-radius:8px 8px 3px 3px;box-shadow:0 3cqw 6cqw rgba(130,96,40,.16);padding:6cqw 5cqw 4cqw}
+  .art-tax .receipt b{display:block;font-size:5cqw;font-weight:900;color:#2A2721;letter-spacing:-.03em;margin-bottom:1.6cqw}
+  .art-tax .amt{display:block;font-size:7.4cqw;font-weight:900;color:#D96A44;letter-spacing:-.05em;margin-bottom:3cqw;line-height:1}
+  .art-tax .amt em{font-style:normal;font-size:3.2cqw;color:#8A7A62;margin-left:.8cqw;letter-spacing:0}
+  .art-tax .receipt i{display:block;height:1.3cqw;border-radius:999px;background:#EFE8DB;margin-bottom:2.2cqw}
+  .art-tax .receipt i:nth-child(3){width:78%}
+  .art-tax .receipt i:nth-child(4){width:60%}
+  .art-tax .stamp{position:absolute;right:7%;top:44%;border:1.6px solid #E0764E;color:#D96A44;font-size:5.2cqw;font-weight:900;padding:1.4cqw 2.4cqw;border-radius:7px;transform:rotate(-12deg);opacity:.92}
+  .art-tax .coin{position:absolute;display:grid;place-items:center;border-radius:50%;background:linear-gradient(160deg,#F5CF75,#DFA93F);color:#8A5F14;font-weight:900;box-shadow:0 1.8cqw 3cqw rgba(150,110,40,.28)}
+  .art-tax .c1{left:7%;bottom:17%;width:17%;height:17%;font-size:6.4cqw}
+  .art-tax .c2{right:6%;bottom:8%;width:13%;height:13%;font-size:5cqw}
+  /* 10. 품스 개인품 */
+  .art-pumss{background:linear-gradient(160deg,#EAF7F1 0%,#D7EFE4 100%)}
+  .art-pumss .phone{position:absolute;left:23%;top:7%;width:54%;height:86%;background:#17161B;border-radius:7cqw;padding:1.8cqw;box-shadow:0 3.4cqw 7cqw rgba(30,80,60,.2)}
+  .art-pumss .screen{position:absolute;inset:1.8cqw;background:#fff;border-radius:5.4cqw;padding:6cqw 4.4cqw 4.4cqw;display:flex;flex-direction:column}
+  .art-pumss .pm{font-size:4.4cqw;font-weight:900;color:#1F8A66;letter-spacing:.06em}
+  .art-pumss .screen b{margin-top:2.4cqw;font-size:6.2cqw;line-height:1.22;color:#17161B;letter-spacing:-.04em}
+  .art-pumss .mbtn{margin-top:auto;background:#1F8A66;color:#fff;border-radius:999px;text-align:center;font-size:3.2cqw;font-weight:800;padding:2.4cqw 0}
+  .art-pumss .chip{position:absolute;left:5%;top:9%;background:#fff;color:#1F8A66;border:1px solid #BFE2D3;font-size:3.4cqw;font-weight:800;padding:1.6cqw 2.6cqw;border-radius:999px;box-shadow:0 1.6cqw 3cqw rgba(30,80,60,.12);transform:rotate(-5deg)}
+  /* 11. 모바일 청첩장 */
+  .art-wedding{background:linear-gradient(160deg,#FCF1EF 0%,#F5E2DD 100%)}
+  .art-wedding .invite{position:absolute;left:16%;top:11%;width:68%;height:78%;background:#FFFDF8;border:1px solid #EBDCC3;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3cqw 7cqw rgba(130,86,64,.16)}
+  .art-wedding .eye{font-size:2.9cqw;letter-spacing:.26em;color:#B08A5E;font-weight:800}
+  .art-wedding .names{margin:2.4cqw 0 1.6cqw;font-family:var(--serif);font-size:7.2cqw;font-weight:600;color:#2C2418;letter-spacing:.03em}
+  .art-wedding .names i{font-style:normal;color:#C08C82;font-size:5cqw;padding:0 .6cqw}
+  .art-wedding .date{font-size:3.3cqw;letter-spacing:.14em;color:#8C7C64}
+  .art-wedding .rsvp{margin-top:3cqw;font-size:3.1cqw;font-weight:800;color:#fff;background:#C98F86;padding:1.9cqw 3.4cqw;border-radius:999px}
+  .art-wedding .sprig{position:absolute;width:18cqw;height:18cqw;opacity:.55}
+  .art-wedding .sp1{left:4%;top:5%}
+  .art-wedding .sp2{right:4%;bottom:5%;transform:rotate(180deg)}
+

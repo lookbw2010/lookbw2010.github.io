@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EA">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="모래를 쓸거나 핀을 밀어 올리면 숨겨 둔 숫자·문구가 모래 알갱이와 금빛 핀으로 새겨지는 인터랙티브 넘버보드. 생일·기념일·행운의 숫자를 새기고 링크로 보내 보세요. 설치도 회원가입도 없습니다.">
+<title>샌드 &amp; 핀아트 넘버보드 — 쓸면 새겨지는 숫자판 | 반반 BANBAN</title>
+<style>
+:root{
+  --cream:#FBF6EA; --cream2:#F3E8D3; --ink:#2A2118; --ink2:#5A4A34; --muted:#86735A;
+  --gold:#C08A2E; --gold2:#D9B36A; --gold3:#7E5C1E; --line:#EADCC2; --card:#FFFCF6;
+  --coral:#E2683F;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  position:fixed;inset:0;overflow:hidden;
+  background:radial-gradient(120% 85% at 50% -12%,#FFF9EC 0%,#FBF3E4 46%,#F3E7D2 100%);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;
+  overscroll-behavior:none;touch-action:manipulation;
+}
+button{font-family:inherit}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:10px 14px 12px;max-width:1120px;margin:0 auto}
+
+/* ── header ── */
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;padding:0 2px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand .mk{width:27px;height:27px;border-radius:9px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,#F0D79B,#C08A2E 55%,#A97520);
+  box-shadow:0 4px 10px rgba(160,115,40,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.brand b{font-size:13px;letter-spacing:.16em;font-weight:900;color:#3A2C18}
+.brand em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted);padding-left:9px;margin-left:1px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .note{font-size:12.5px;font-weight:600;color:#9A866A;white-space:nowrap}
+@media (max-width:380px){.top .note{display:none}}
+
+/* ── stage ── */
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.board-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;justify-content:center}
+.board-fit{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.board{position:relative;border-radius:26px;padding:9px;
+  background:linear-gradient(155deg,#FFFDF8 0%,#F8EFDD 52%,#EFE1C6 100%);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 20px 38px rgba(120,88,36,.20),0 2px 6px rgba(120,88,36,.10),inset 0 1px 0 #fff;
+  transition:box-shadow .3s}
+.glass{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden;background:#F6ECDA;
+  box-shadow:inset 0 0 0 1px rgba(150,110,50,.20),inset 0 2px 7px rgba(120,88,36,.24),inset 0 -8px 18px rgba(120,88,36,.12)}
+canvas#cvs{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas#cvs:active{cursor:grabbing}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;z-index:3;pointer-events:none;
+  background:radial-gradient(circle at 34% 28%,#FFF6D8,#DDB96C 42%,#9A7229 78%,#7A5718 100%);
+  box-shadow:0 1px 2px rgba(90,60,20,.45),inset 0 0 1px rgba(255,255,255,.9)}
+.screw::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:rgba(92,62,18,.55);border-radius:1px}
+.screw.s1{left:4px;top:4px}.screw.s2{right:4px;top:4px}.screw.s3{left:4px;bottom:4px}.screw.s4{right:4px;bottom:4px}
+
+/* hint */
+.hint{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);z-index:2;pointer-events:none;word-break:keep-all;
+  display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:84%;
+  color:#6B4F2A;font-size:14.5px;font-weight:800;letter-spacing:-.01em;text-align:center;
+  background:rgba(255,251,242,.78);border:1px solid rgba(255,255,255,.6);border-radius:16px;
+  padding:8px 14px 9px;box-shadow:0 6px 18px rgba(120,88,36,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  text-shadow:0 1px 0 rgba(255,255,255,.75);transition:opacity .45s,transform .45s}
+.hint.dark{color:#FFF2D6;background:rgba(30,23,15,.62);border-color:rgba(255,240,205,.18);text-shadow:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hint .fin{width:40px;height:40px;animation:sweep 2.1s ease-in-out infinite}
+.hint .fin svg{width:100%;height:100%;display:block}
+.hint.off{opacity:0;transform:translate(-50%,8px)}
+.hint.coming{bottom:auto;top:7%;color:#8A5A18;font-size:13.5px;padding:7px 13px}
+.hint.coming.dark{color:#FFE9B8}
+@keyframes sweep{0%,100%{transform:translateY(-7px);opacity:.65}50%{transform:translateY(9px);opacity:1}}
+.board.shake{animation:shake .62s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{
+  10%,90%{transform:translate(-1px,0) rotate(-.35deg)}
+  20%,80%{transform:translate(3px,1px) rotate(.5deg)}
+  30%,50%,70%{transform:translate(-5px,-1px) rotate(-.7deg)}
+  40%,60%{transform:translate(5px,1px) rotate(.7deg)}
+}
+
+/* meter */
+.meter{flex:none;display:flex;align-items:center;gap:8px;padding:0 8px;height:15px;opacity:.55;transition:opacity .3s}
+.meter.live{opacity:1}
+.meter .track{flex:1;height:4px;border-radius:99px;background:#EADDC5;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E6C88B,#C08A2E);transition:width .16s ease-out}
+.meter span{font-size:12.5px;font-weight:800;color:#8B7455;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+
+/* ── panel ── */
+.panel{flex:none;display:flex;flex-direction:column;gap:6px}
+.ttl h1{margin:0;font-size:20px;line-height:1.22;font-weight:900;letter-spacing:-.035em}
+.ttl p{margin:2px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted);font-weight:600;letter-spacing:-.01em}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F2E7D2;border:1px solid #E9DBBF;border-radius:14px;padding:4px}
+.seg button{height:38px;border:0;background:transparent;border-radius:11px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:15px;font-weight:800;color:#8A7452;letter-spacing:-.02em;transition:.18s}
+.seg button svg{width:18px;height:18px}
+.seg button[aria-pressed="true"]{background:#FFFDF8;color:#3A2C18;box-shadow:0 2px 8px rgba(140,100,40,.18),inset 0 0 0 1px #EEE0C6}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label{font-size:13px;font-weight:800;color:#7C6747;padding-left:2px;letter-spacing:-.01em}
+.field .row{display:flex;gap:6px}
+.field input{flex:1;min-width:0;height:43px;border-radius:12px;border:1px solid #E6D7BC;background:#FFFDF8;
+  padding:0 12px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:.01em;font-family:inherit}
+.field input::placeholder{font-weight:600;color:#B3A087}
+.field input:focus{outline:none;border-color:#D9B36A;box-shadow:0 0 0 3px rgba(217,179,106,.24)}
+.field .apply{height:43px;padding:0 15px;border-radius:12px;border:1px solid #E3CCA0;cursor:pointer;
+  background:linear-gradient(180deg,#FFF8E6,#F3E1B9);font-size:15px;font-weight:900;color:#6B4E1C;letter-spacing:-.02em}
+.field .apply:active{transform:translateY(1px)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:31px;padding:0 12px;border-radius:99px;border:1px solid #EADCC2;background:#FBF4E5;
+  font-size:14px;font-weight:800;color:#836B49;cursor:pointer;white-space:nowrap;letter-spacing:-.02em}
+.chips button:active{transform:scale(.97)}
+.chips button:hover{background:#FFF9EC;border-color:#E1CFA9}
+
+/* result card */
+.res{display:flex;align-items:center;gap:10px;min-height:70px;padding:9px 11px;border-radius:16px;
+  background:linear-gradient(180deg,#FFFDF8,#FAF2E1);border:1px solid #EDE0C8;transition:.3s;opacity:.62}
+.res .ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#F6EAD0;color:#B0842F}
+.res .ico svg{width:20px;height:20px}
+.res .tx{flex:1;min-width:0}
+.res h2{margin:0;font-size:16px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res p{margin:2px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted);font-weight:600;letter-spacing:-.01em;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.res .heart{flex:none;color:#D9B36A;opacity:0;transform:scale(.6);transition:.4s}
+.res .heart svg{width:22px;height:22px}
+.res.on{opacity:1;border-color:#E7C888;box-shadow:0 10px 24px rgba(190,145,70,.20)}
+.res.on .heart{opacity:1;transform:none}
+.res.juston{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.985)}55%{transform:scale(1.012)}100%{transform:scale(1)}}
+
+/* actions */
+.actions{display:grid;grid-template-columns:.92fr 1.08fr;gap:8px}
+.btn{height:47px;border-radius:14px;border:1px solid #E6D6B8;background:#FFFDF8;color:#5C4728;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:16px;font-weight:900;letter-spacing:-.03em;box-shadow:0 2px 6px rgba(140,100,40,.08)}
+.btn svg{width:18px;height:18px}
+.btn:active{transform:translateY(1px)}
+.btn.gold{border:0;color:#fff;background:linear-gradient(180deg,#D9B269,#BC862B);
+  box-shadow:0 8px 18px rgba(178,126,44,.30),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn.gold.ready{animation:pulse 1.9s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 18px rgba(178,126,44,.30),0 0 0 0 rgba(217,179,106,.45)}50%{box-shadow:0 8px 18px rgba(178,126,44,.30),0 0 0 9px rgba(217,179,106,0)}}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:60;max-width:86vw;
+  background:#2A2118;color:#FFF6E2;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:700;
+  text-align:center;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 28px rgba(0,0,0,.24)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:900px){
+  .app{padding:20px 30px 24px;gap:14px;max-width:1060px}
+  .stage{flex-direction:row;align-items:stretch;gap:34px;justify-content:center}
+  .board-wrap{flex:0 0 auto;width:min(46vw,460px);height:100%}
+  .panel{width:384px;justify-content:center;gap:9px}
+  .ttl h1{font-size:27px}
+  .ttl p{font-size:14.5px;margin-top:4px}
+  .seg button{height:44px;font-size:16px}
+  .field input{height:50px;font-size:18px}
+  .field .apply{height:50px;font-size:16px;padding:0 18px}
+  .chips button{height:34px;font-size:14.5px}
+  .res{min-height:94px;padding:14px 15px;gap:13px}
+  .res .ico{width:44px;height:44px;border-radius:13px}
+  .res .ico svg{width:23px;height:23px}
+  .res h2{font-size:18px}
+  .res p{font-size:14.5px}
+  .btn{height:54px;font-size:17px}
+  .hint{font-size:16px;bottom:13%}
+  .hint .fin{width:46px;height:46px}
+  .meter span{font-size:13px}
+}
+@media (max-width:380px){.hint{font-size:13px;padding:7px 11px}.hint .fin{width:32px;height:32px}}
+@media (max-height:720px) and (max-width:899px){
+  .app{padding:8px 12px 10px;gap:6px}
+  .ttl p{display:none}
+  .top{min-height:28px}
+  .field input,.field .apply{height:40px}
+  .seg button{height:35px}
+  .res{min-height:62px;padding:8px 10px}
+  .res p{-webkit-line-clamp:1}
+  .btn{height:43px}
+  .chips{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hint .fin{animation:none}
+  .board.shake{animation:none}
+  .btn.gold.ready{animation:none}
+  .res.juston{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mk" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#5A3F0F" stroke-width="1.9" stroke-linecap="round">
+          <path d="M3 16c2.4-2 4-2 6.4 0s4 2 6.4 0 3.6-2 5.2-1"/><path d="M3 20c2.4-2 4-2 6.4 0s4 2 6.4 0 3.6-2 5.2-1"/>
+          <circle cx="12" cy="7" r="3.2" fill="#FFF3D2" stroke="#5A3F0F" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <b>BANBAN</b><em>넘버보드</em>
+    </div>
+    <span class="note">쓸어서 새기는 숫자판</span>
+  </header>
+
+  <div class="stage">
+    <div class="board-wrap">
+      <div class="board-fit" id="boardFit">
+        <div class="board" id="boardShell">
+          <div class="glass" id="glass">
+            <canvas id="cvs" role="img" aria-label="모래와 핀으로 숫자를 새기는 인터랙티브 보드. 손가락이나 마우스로 쓸어 내리면 숨은 숫자가 나타납니다."></canvas>
+            <div class="hint" id="hint">
+              <span class="fin" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M32 8v24" stroke-width="3" opacity=".38"/>
+                  <path d="M21 27l11 11 11-11" stroke-width="3.4"/>
+                  <path d="M16 47c9 7 23 7 32 0" stroke-width="3" opacity=".45"/>
+                  <circle cx="32" cy="55" r="2.2" fill="currentColor" stroke="none" opacity=".45"/>
+                </svg>
+              </span>
+              <span id="hintTxt">쓸어 내리면 숫자가 새겨져요</span>
+            </div>
+          </div>
+          <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+        </div>
+      </div>
+      <div class="meter" id="meter">
+        <div class="track"><i id="bar"></i></div>
+        <span id="pct">0%</span>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="ttl">
+        <h1>샌드 &amp; 핀아트 넘버보드</h1>
+        <p>모래를 쓸거나 핀을 밀어 올리면 숨겨 둔 숫자가 새겨집니다</p>
+      </div>
+
+      <div class="seg" role="group" aria-label="보드 종류">
+        <button type="button" data-mode="sand" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 16c2.4-2 4.2-2 6.6 0s4.2 2 6.6 0 3.6-2 4.8-1.2"/><path d="M3 20c2.4-2 4.2-2 6.6 0s4.2 2 6.6 0 3.6-2 4.8-1.2"/><circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="17" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+          모래 보드
+        </button>
+        <button type="button" data-mode="pin" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="6" r="1.7"/><circle cx="18" cy="12" r="1.7"/><circle cx="12" cy="18" r="1.7"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+          핀아트 보드
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="txt">새길 숫자 · 문구</label>
+        <div class="row">
+          <input id="txt" type="text" inputmode="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="예: 2000.01.01">
+          <button type="button" class="apply" id="apply">새기기</button>
+        </div>
+      </div>
+
+      <div class="chips" id="chips">
+        <button type="button" data-p="birth">생일</button>
+        <button type="button" data-p="anniv">기념일</button>
+        <button type="button" data-p="lucky">행운</button>
+        <button type="button" data-p="cheer">응원</button>
+        <button type="button" data-p="star">별 모양</button>
+      </div>
+
+      <div class="res" id="res" aria-live="polite">
+        <span class="ico" id="resIco" aria-hidden="true"></span>
+        <span class="tx"><h2 id="resTitle">결과 카드</h2><p id="resBody">보드를 다 새기면 결과가 열려요.</p></span>
+        <span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg></span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M4.6 14a7.6 7.6 0 1 0 1.6-6.2"/></svg>
+          흔들어 초기화
+        </button>
+        <button type="button" class="btn gold" id="share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>
+          결과 공유하기
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════════════════ dom ══════════════════════ */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+
+  var fit = $('#boardFit'), shell = $('#boardShell'), glass = $('#glass');
+  var cvs = $('#cvs'), ctx = cvs.getContext('2d');
+  var hint = $('#hint'), hintTxt = $('#hintTxt');
+  var bar = $('#bar'), pct = $('#pct'), meter = $('#meter');
+  var input = $('#txt'), applyBtn = $('#apply'), chips = $('#chips');
+  var resCard = $('#res'), resTitle = $('#resTitle'), resBody = $('#resBody'), resIco = $('#resIco');
+  var resetBtn = $('#reset'), shareBtn = $('#share');
+  var toastEl = $('#toast');
+  var modeBtns = [].slice.call(document.querySelectorAll('.seg button'));
+
+  var FONT = '"Arial Black","Helvetica Neue","Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif';
+
+  /* ══════════════════════ state ══════════════════════ */
+  var S = {
+    mode: 'sand',
+    text: '2000.01.01',
+    layout: null,
+    W: 0, H: 0, DPR: 1,
+    cell: 4, cols: 0, rows: 0,
+    mask: null, glyphN: 0, glyphDone: 0,
+    rev: null,
+    progress: 0, done: false, started: false,
+    pin: null,
+    floorCv: null, sandOrig: null, sandCv: null,
+    sprites: null,
+    particles: [],
+    refillT: 1, refillStart: 0,
+    raf: 0, needs: false, lastT: 0,
+    pointerDown: false, lx: 0, ly: 0, strokes: 0,
+    received: false
+  };
+
+  /* ══════════════════════ canvas helpers ══════════════════════ */
+  function mkCanvas(w, h) {
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * S.DPR));
+    c.height = Math.max(1, Math.round(h * S.DPR));
+    return c;
+  }
+  function ctxOf(c) {
+    var g = c.getContext('2d');
+    g.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
+    return g;
+  }
+  function copyCanvas(src) {
+    var c = mkCanvas(S.W, S.H);
+    c.getContext('2d').drawImage(src, 0, 0);
+    return c;
+  }
+
+  /* ══════════════════════ beads ══════════════════════ */
+  function beadSprite(c1, c2, c3, c4) {
+    var SZ = 20, c = document.createElement('canvas');
+    c.width = c.height = Math.ceil(SZ * S.DPR);
+    var g = c.getContext('2d');
+    g.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
+    var r = SZ / 2;
+    var rg = g.createRadialGradient(r * 0.64, r * 0.58, r * 0.08, r, r, r);
+    rg.addColorStop(0, c1); rg.addColorStop(0.42, c2); rg.addColorStop(0.82, c3); rg.addColorStop(1, c4);
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(r, r, r - 0.4, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.42)';
+    g.beginPath(); g.arc(r * 0.66, r * 0.58, r * 0.17, 0, Math.PI * 2); g.fill();
+    return c;
+  }
+  function buildSprites() {
+    S.sprites = {
+      bed: [
+        beadSprite('#FFF1CE', '#E8CB91', '#CBA567', '#A9853F'),
+        beadSprite('#F9E7BC', '#DCBB7C', '#BE9655', '#9C7836'),
+        beadSprite('#FFF8E2', '#EBD39C', '#D2AE6C', '#B08A46')
+      ],
+      top: [
+        beadSprite('#FFF7DC', '#EED49C', '#D0AA66', '#AC8644'),
+        beadSprite('#FFFDF0', '#F3DDAE', '#DBB878', '#B8914B')
+      ]
+    };
+  }
+  function bead(g, sp, x, y, r, a) {
+    if (a != null) g.globalAlpha = a;
+    g.drawImage(sp, x - r, y - r, r * 2, r * 2);
+    if (a != null) g.globalAlpha = 1;
+  }
+  function hash(i, j) {
+    var n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+
+  /* ══════════════════════ layout ══════════════════════ */
+  var meas = document.createElement('canvas').getContext('2d');
+  function isStar(t) { return t === '★' || t === '☆' || t === '별'; }
+  function fontStr(size) { return '900 ' + size + 'px ' + FONT; }
+  function setFont(g, size) {
+    g.font = fontStr(size);
+    if ('letterSpacing' in g) g.letterSpacing = (-size * 0.02) + 'px';
+  }
+  function mWidth(s, size) {
+    setFont(meas, size);
+    return meas.measureText(s).width;
+  }
+
+  function splitWords(text) {
+    return text.trim().split(/\s+/).filter(Boolean);
+  }
+  function candidates(text) {
+    var t = text.trim(), out = [[t]];
+    var ws = splitWords(t);
+    if (ws.length >= 2) {
+      for (var k = 1; k < ws.length; k++) {
+        out.push([ws.slice(0, k).join(' '), ws.slice(k).join(' ')]);
+      }
+      if (ws.length >= 3) {
+        var a = Math.ceil(ws.length / 2);
+        out.push([ws.slice(0, a - 1).join(' '), ws[a - 1], ws.slice(a).join(' ')]);
+      }
+    } else if (t.length >= 5) {
+      var mid = Math.ceil(t.length / 2);
+      var cut = mid;
+      var seps = ['.', '-', '/', '·', ':'];
+      for (var i = 0; i < seps.length; i++) {
+        var idx = t.indexOf(seps[i], Math.max(1, mid - 3));
+        if (idx > 1 && idx < t.length - 1) { cut = idx + 1; break; }
+      }
+      out.push([t.slice(0, cut).trim(), t.slice(cut).trim()]);
+      out.push([t.slice(0, mid).trim(), t.slice(mid).trim()]);
+    }
+    return out.filter(function (lines) {
+      return lines.length && lines.every(function (l) { return l.length > 0; });
+    });
+  }
+
+  function makeLayout(text) {
+    var areaW = S.W - 54;
+    var areaH = S.H * 0.60;
+    var best = null;
+    var cands = candidates(text);
+    // dates and D-day reads best on a single line, like the reference board
+    var t = text.trim();
+    if (/^\d{4}[.\-\/]\d{1,2}[.\-\/]\d{1,2}$/.test(t) || /^D\s*[+-]\s*\d{1,4}$/i.test(t)) cands = [[t]];
+    for (var c = 0; c < cands.length; c++) {
+      var lines = cands[c];
+      if (lines.length > 3) continue;
+      var bw = 0;
+      for (var i = 0; i < lines.length; i++) bw = Math.max(bw, mWidth(lines[i], 100));
+      var bh = lines.length * 106;
+      var scale = Math.min(areaW / Math.max(bw, 1), areaH / bh, 1.7);
+      var score = scale * (lines.length === 1 ? 1.16 : 1 - 0.035 * (lines.length - 1));
+      if (!best || score > best.score) best = { lines: lines, scale: scale, score: score };
+    }
+    if (!best) best = { lines: [text], scale: 1, score: 0 };
+    var size = 100 * best.scale;
+    return { lines: best.lines, size: size, cx: S.W / 2, cy: S.H * 0.44, lh: size * 1.06 };
+  }
+
+  function paintStar(g, color) {
+    var R = Math.min(S.W - 70, S.H * 0.60) * 0.455;
+    var cx = S.W / 2, cy = S.H * 0.435;
+    var r2 = R * 0.43, pts = [];
+    for (var i = 0; i < 10; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI / 5;
+      var rr = i % 2 ? r2 : R;
+      pts.push([cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr]);
+    }
+    g.beginPath();
+    g.moveTo(pts[0][0], pts[0][1]);
+    for (var k = 1; k < pts.length; k++) g.lineTo(pts[k][0], pts[k][1]);
+    g.closePath();
+    g.fillStyle = color;
+    g.fill();
+    return { cx: cx, cy: cy, R: R };
+  }
+
+  function paintText(g, color, thick) {
+    if (isStar(S.text)) { paintStar(g, color); return; }
+    var L = S.layout;
+    if (!L) return;
+    g.save();
+    g.fillStyle = color;
+    g.strokeStyle = color;
+    g.lineJoin = 'round';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    setFont(g, L.size);
+    if (thick) g.lineWidth = L.size * thick;
+    var totalH = L.lines.length * L.lh;
+    var y = L.cy - totalH / 2 + L.lh / 2;
+    for (var i = 0; i < L.lines.length; i++) {
+      g.fillText(L.lines[i], L.cx, y);
+      if (thick) g.strokeText(L.lines[i], L.cx, y);
+      y += L.lh;
+    }
+    g.restore();
+  }
+
+  /* ══════════════════════ mask ══════════════════════ */
+  function buildMask(cols, rows, sx, sy, ox, oy, ss, thick) {
+    ss = ss || 1;
+    var mc = document.createElement('canvas');
+    mc.width = cols * ss; mc.height = rows * ss;
+    var g = mc.getContext('2d');
+    var k = ss / sx, ky = ss / sy;
+    g.setTransform(k, 0, 0, ky, -(ox || 0) * k, -(oy || 0) * ky);
+    paintText(g, '#000', thick);
+    var data = g.getImageData(0, 0, cols * ss, rows * ss).data;
+    var m = new Uint8Array(cols * rows), n = 0;
+    var need = ss * ss * 255 * 0.34;
+    for (var j = 0; j < rows; j++) {
+      for (var i = 0; i < cols; i++) {
+        var sum = 0;
+        for (var v = 0; v < ss; v++) {
+          var rowOff = ((j * ss + v) * cols * ss) * 4;
+          for (var u = 0; u < ss; u++) sum += data[rowOff + (i * ss + u) * 4 + 3];
+        }
+        if (sum >= need) { m[j * cols + i] = 1; n++; }
+      }
+    }
+    return { mask: m, count: n };
+  }
+
+  /* ══════════════════════ floor ══════════════════════ */
+  function renderSandFloor() {
+    var c = mkCanvas(S.W, S.H), g = ctxOf(c);
+    var bg = g.createLinearGradient(0, 0, S.W * 0.4, S.H);
+    bg.addColorStop(0, '#FCF4E4'); bg.addColorStop(0.5, '#F7EDDA'); bg.addColorStop(1, '#EFE0C6');
+    g.fillStyle = bg; g.fillRect(0, 0, S.W, S.H);
+
+    // paper grain
+    g.fillStyle = 'rgba(150,115,60,.055)';
+    for (var i = 0; i < 420; i++) {
+      var x = hash(i, 7) * S.W, y = hash(i, 13) * S.H, r = 0.4 + hash(i, 19) * 1.1;
+      g.beginPath(); g.arc(x, y, r, 0, 6.284); g.fill();
+    }
+    // soft light pool
+    var vg = g.createRadialGradient(S.W * 0.5, S.H * 0.40, S.W * 0.06, S.W * 0.5, S.H * 0.46, S.W * 0.92);
+    vg.addColorStop(0, 'rgba(255,255,255,.55)'); vg.addColorStop(1, 'rgba(176,138,76,.12)');
+    g.fillStyle = vg; g.fillRect(0, 0, S.W, S.H);
+
+    if (isStar(S.text)) {
+      // rays like the reference sketch
+      var cx = S.W / 2, cy = S.H * 0.435, R = Math.min(S.W - 70, S.H * 0.60) * 0.455;
+      g.strokeStyle = 'rgba(190,150,80,.42)'; g.lineWidth = 2.4; g.lineCap = 'round';
+      for (var k = 0; k < 12; k++) {
+        var a = (k / 12) * Math.PI * 2 + 0.08;
+        var r1 = R * 1.16, r2 = R * (1.28 + (k % 2) * 0.07);
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+        g.stroke();
+      }
+    }
+
+    // glyph body (compacted sand under the beads) + its cast shadow
+    g.save();
+    g.shadowColor = 'rgba(112,78,26,.55)';
+    g.shadowBlur = 8 * S.DPR; g.shadowOffsetY = 3 * S.DPR;
+    paintText(g, '#7A5A24');
+    g.restore();
+    paintText(g, '#7A5A24');
+
+    // bead relief on top of the glyph
+    var cell = S.cell;
+    for (var j = 0; j < S.rows; j++) {
+      for (var ii = 0; ii < S.cols; ii++) {
+        var idx = j * S.cols + ii;
+        if (!S.mask[idx]) continue;
+        var bx = (ii + 0.5) * cell + (hash(ii, j) - 0.5) * cell * 0.30;
+        var by = (j + 0.5) * cell + (hash(j, ii) - 0.5) * cell * 0.30;
+        var sp = S.sprites.top[(ii + j) % 2];
+        bead(g, sp, bx, by, cell * 0.66, 1);
+        if (hash(ii + 3, j + 5) > 0.72) {
+          bead(g, S.sprites.top[(ii + j + 1) % 2], bx + cell * 0.34, by + cell * 0.2, cell * 0.36, 0.9);
+        }
+      }
+    }
+
+    // brand micro-mark
+    g.save();
+    g.fillStyle = 'rgba(140,105,55,.22)';
+    g.font = '800 8px ' + FONT;
+    g.textAlign = 'right'; g.textBaseline = 'bottom';
+    g.fillText('BANBAN · NUMBER BOARD', S.W - 12, S.H - 10);
+    g.restore();
+    return c;
+  }
+
+  function renderSandBed() {
+    var c = mkCanvas(S.W, S.H), g = ctxOf(c);
+    g.clearRect(0, 0, S.W, S.H);
+    // opaque sand base so the lettering underneath cannot show through bead gaps
+    var base = g.createLinearGradient(0, 0, S.W * 0.5, S.H);
+    base.addColorStop(0, '#DCC189');
+    base.addColorStop(0.45, '#D3B478');
+    base.addColorStop(1, '#C6A468');
+    g.fillStyle = base; g.fillRect(0, 0, S.W, S.H);
+    g.fillStyle = 'rgba(120,88,38,.16)';
+    for (var n = 0; n < 700; n++) {
+      g.beginPath();
+      g.arc(hash(n, 41) * S.W, hash(n, 67) * S.H, 0.6 + hash(n, 83) * 1.5, 0, 6.284);
+      g.fill();
+    }
+    var cell = S.cell;
+    for (var j = 0; j < S.rows; j++) {
+      for (var i = 0; i < S.cols; i++) {
+        var h1 = hash(i, j), h2 = hash(j * 3 + 1, i * 5 + 2);
+        if (h1 < 0.045) continue;
+        var x = (i + 0.5) * cell + (h1 - 0.5) * cell * 0.34;
+        var y = (j + 0.5) * cell + (h2 - 0.5) * cell * 0.34;
+        var r = cell * (0.50 + h2 * 0.12);
+        var sp = S.sprites.bed[(i + j * 2) % 3];
+        bead(g, sp, x, y, r, 1);
+        if (h2 > 0.62) {
+          bead(g, S.sprites.bed[(i + 1) % 3], x + cell * 0.42, y + cell * 0.18, cell * 0.32, 0.9);
+        }
+      }
+    }
+    // gentle sheen + edge falloff so the bed reads as a thick layer
+    var sh = g.createLinearGradient(0, 0, S.W, S.H);
+    sh.addColorStop(0, 'rgba(255,255,255,.16)');
+    sh.addColorStop(0.55, 'rgba(255,246,222,.02)');
+    sh.addColorStop(1, 'rgba(120,86,32,.10)');
+    g.fillStyle = sh; g.fillRect(0, 0, S.W, S.H);
+    var edge = g.createRadialGradient(S.W / 2, S.H / 2, Math.min(S.W, S.H) * 0.30, S.W / 2, S.H / 2, Math.max(S.W, S.H) * 0.72);
+    edge.addColorStop(0, 'rgba(0,0,0,0)'); edge.addColorStop(1, 'rgba(104,70,22,.16)');
+    g.fillStyle = edge; g.fillRect(0, 0, S.W, S.H);
+    return c;
+  }
+
+  /* ══════════════════════ pin board ══════════════════════ */
+  function renderPinBase() {
+    var c = mkCanvas(S.W, S.H), g = ctxOf(c);
+    var P = S.pin;
+    var bg = g.createRadialGradient(S.W * 0.44, S.H * 0.34, S.W * 0.08, S.W * 0.5, S.H * 0.5, S.W * 0.95);
+    bg.addColorStop(0, '#3A2D1C');
+    bg.addColorStop(0.55, '#271E13');
+    bg.addColorStop(1, '#171009');
+    g.fillStyle = bg; g.fillRect(0, 0, S.W, S.H);
+
+    // brushed metal streaks
+    g.globalAlpha = 0.06;
+    for (var s = 0; s < 60; s++) {
+      g.strokeStyle = s % 2 ? '#D9B36A' : '#000';
+      g.lineWidth = 1;
+      var y = hash(s, 3) * S.H;
+      g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(S.W * .3, y + 6, S.W * .6, y - 6, S.W, y + 2); g.stroke();
+    }
+    g.globalAlpha = 1;
+
+    // pin holes + resting pin tips
+    for (var j = 0; j < P.rows; j++) {
+      for (var i = 0; i < P.cols; i++) {
+        var x = P.ox + i * P.sp, y = P.oy + j * P.sp;
+        g.fillStyle = 'rgba(0,0,0,.55)';
+        g.beginPath(); g.arc(x, y + 0.9, P.r * 1.02, 0, 6.284); g.fill();
+        g.fillStyle = '#4B3B24';
+        g.beginPath(); g.arc(x, y, P.r * 0.92, 0, 6.284); g.fill();
+        g.fillStyle = 'rgba(255,225,168,.16)';
+        g.beginPath(); g.arc(x - P.r * 0.26, y - P.r * 0.26, P.r * 0.42, 0, 6.284); g.fill();
+      }
+    }
+    // vignette + inner shadow
+    var vig = g.createRadialGradient(S.W / 2, S.H / 2, Math.min(S.W, S.H) * 0.34, S.W / 2, S.H / 2, Math.max(S.W, S.H) * 0.70);
+    vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(0,0,0,.42)');
+    g.fillStyle = vig; g.fillRect(0, 0, S.W, S.H);
+    g.save();
+    g.fillStyle = 'rgba(232,196,124,.18)';
+    g.font = '800 8px ' + FONT; g.textAlign = 'right'; g.textBaseline = 'bottom';
+    g.fillText('BANBAN · PIN BOARD', S.W - 12, S.H - 10);
+    g.restore();
+    return c;
+  }
+
+  function pinTipSprite() {
+    var SZ = 22, c = document.createElement('canvas');
+    c.width = c.height = Math.ceil(SZ * S.DPR);
+    var g = c.getContext('2d');
+    g.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
+    var r = SZ / 2 - 1;
+    var rg = g.createRadialGradient(r * 1.05, r * 0.95, r * 0.05, r, r, r);
+    rg.addColorStop(0, '#FFFDF1');
+    rg.addColorStop(0.28, '#F0D9A4');
+    rg.addColorStop(0.62, '#C9A45C');
+    rg.addColorStop(0.9, '#8A672A');
+    rg.addColorStop(1, '#5E430F');
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(r, r, r, 0, 6.284); g.fill();
+    return c;
+  }
+
+  /* ══════════════════════ build ══════════════════════ */
+  function sizeBoard() {
+    var wrap = fit.parentElement;
+    var availW = wrap.clientWidth || 320;
+    var availH = (wrap.clientHeight || 420) - 22;
+    var AR = 0.84;
+    var w = Math.min(availW, availH * AR);
+    var h = w / AR;
+    if (h > availH) { h = availH; w = h * AR; }
+    w = Math.max(180, Math.floor(w));
+    h = Math.max(200, Math.floor(h));
+    fit.style.flex = '0 0 auto';
+    fit.style.width = w + 'px';
+    fit.style.height = h + 'px';
+    shell.style.width = w + 'px';
+    shell.style.height = h + 'px';
+    var g = glass.getBoundingClientRect();
+    var W = Math.max(180, Math.round(g.width));
+    var H = Math.max(200, Math.round(g.height));
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var changed = W !== S.W || H !== S.H || Math.abs(dpr - S.DPR) > 0.01;
+    S.W = W; S.H = H;
+    if (changed || cvs.width !== Math.round(W * dpr)) {
+      S.DPR = dpr;
+      cvs.width = Math.round(W * dpr);
+      cvs.height = Math.round(H * dpr);
+      buildSprites();
+    }
+    return changed;
+  }
+
+  function build(opts) {
+    S.layout = makeLayout(S.text);
+    S.particles.length = 0;
+    S.refillT = 1;
+    S.done = false;
+    S.progress = 0;
+    S.glyphDone = 0;
+    S.started = false;
+    if (S.mode === 'sand') {
+      S.cell = clamp(S.W / 88, 3.6, 4.8);
+      S.cols = Math.ceil(S.W / S.cell);
+      S.rows = Math.ceil(S.H / S.cell);
+      var m = buildMask(S.cols, S.rows, S.cell, S.cell, 0, 0, 2);
+      S.mask = m.mask; S.glyphN = m.count;
+      S.rev = new Float32Array(S.cols * S.rows);
+      S.pin = null;
+      S.floorCv = renderSandFloor();
+      S.sandOrig = renderSandBed();
+      S.sandCv = copyCanvas(S.sandOrig);
+    } else {
+      var sp = clamp(S.W / 118, 2.6, 3.4);
+      var cols = Math.max(8, Math.floor((S.W - 22) / sp));
+      var rows = Math.max(8, Math.floor((S.H - 22) / sp));
+      var ox = (S.W - (cols - 1) * sp) / 2;
+      var oy = (S.H - (rows - 1) * sp) / 2;
+      S.pin = {
+        sp: sp, cols: cols, rows: rows, ox: ox, oy: oy, r: Math.min(1.7, sp * 0.60),
+        h: new Float32Array(cols * rows),
+        v: new Float32Array(cols * rows),
+        push: new Float32Array(cols * rows)
+      };
+      var pm = buildMask(cols, rows, sp, sp, ox - sp * 0.5, oy - sp * 0.5, 3, 0.05);
+      S.mask = pm.mask; S.glyphN = pm.count;
+      S.rev = new Float32Array(cols * rows);
+      S.cell = sp; S.cols = cols; S.rows = rows;
+      S.floorCv = renderPinBase();
+      S.sandOrig = S.sandCv = null;
+      S.tip = S.tip || pinTipSprite();
+    }
+    // re-apply a previously received/shared reveal? (fresh board always)
+    updateUI();
+    markDirty();
+    if (!opts || !opts.silent) {
+      hint.classList.remove('off');
+      hint.classList.toggle('dark', S.mode === 'pin');
+      if (S.received) {
+        hint.classList.add('coming');
+        hintTxt.textContent = '보내온 보드예요 · 쓸어서 확인해 보세요';
+      } else {
+        hint.classList.remove('coming');
+        hintTxt.textContent = S.mode === 'sand' ? '쓸어 내리면 숫자가 새겨져요' : '핀을 밀어 올리면 숫자가 나타나요';
+      }
+      hint.classList.remove('off');
+    }
+  }
+
+  /* ══════════════════════ render loop ══════════════════════ */
+  function markDirty() { S.needs = true; kick(); }
+  function kick() {
+    if (S.raf) return;
+    S.lastT = 0;
+    S.raf = requestAnimationFrame(tick);
+  }
+  function tick(t) {
+    S.raf = 0;
+    var dt = S.lastT ? Math.min(0.05, (t - S.lastT) / 1000) : 1 / 60;
+    S.lastT = t;
+    var alive = update(dt);
+    if (S.needs || alive) {
+      S.needs = false;
+      draw();
+      if (alive) S.raf = requestAnimationFrame(tick);
+    }
+  }
+
+  function update(dt) {
+    var alive = false;
+
+    if (S.refillT < 1) {
+      S.refillT = Math.min(1, (performance.now() - S.refillStart) / 760);
+      dunePhase = S.refillT;
+      alive = true;
+      if (S.refillT >= 1) {
+        S.rev.fill(0);
+        S.glyphDone = 0;
+        S.progress = 0;
+        S.sandCv = copyCanvas(S.sandOrig);
+        updateUI();
+      }
+    }
+
+    if (S.pin) {
+      var P = S.pin, n = P.cols * P.rows;
+      for (var i = 0; i < n; i++) {
+        var target = (S.mask[i] && S.rev[i] >= 0.5 ? 1 : 0) + P.push[i] * 0.38;
+        if (target > 1.12) target = 1.12;
+        var h = P.h[i], v = P.v[i];
+        v += (target - h) * 300 * dt;
+        v *= Math.pow(0.10, dt); // damping
+        h += v * dt;
+        if (h < 0) { h = 0; if (v < 0) v = 0; }
+        P.h[i] = h; P.v[i] = v;
+        if (Math.abs(h - target) > 0.004 || Math.abs(v) > 0.012) alive = true;
+        if (P.push[i] > 0.002) { P.push[i] *= Math.pow(0.004, dt); if (P.push[i] > 0.002) alive = true; }
+        else if (P.push[i]) P.push[i] = 0;
+      }
+    }
+
+    if (S.particles.length) {
+      alive = true;
+      for (var k = S.particles.length - 1; k >= 0; k--) {
+        var p = S.particles[k];
+        p.vy += 1400 * dt;
+        p.vx *= Math.pow(0.3, dt);
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0 || p.y > S.H + 12) S.particles.splice(k, 1);
+      }
+    }
+    return alive;
+  }
+
+  var dunePhase = 0;
+
+  function draw() {
+    var g = ctx;
+    g.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
+    g.clearRect(0, 0, S.W, S.H);
+
+    if (S.mode === 'sand') {
+      g.drawImage(S.floorCv, 0, 0, S.W, S.H);
+      if (S.refillT < 1) {
+        var yy = S.H * (1 - S.refillT);
+        g.save();
+        g.beginPath();
+        g.moveTo(0, S.H);
+        for (var x = 0; x <= S.W; x += 10) {
+          g.lineTo(x, yy + Math.sin(x * 0.03 + 6) * 5 + Math.sin(x * 0.011) * 6);
+        }
+        g.lineTo(S.W, S.H); g.closePath(); g.clip();
+        g.drawImage(S.sandOrig, 0, 0, S.W, S.H);
+        g.restore();
+      } else {
+        g.drawImage(S.sandCv, 0, 0, S.W, S.H);
+        drawDune(g);
+        drawParticles(g);
+      }
+    } else {
+      g.drawImage(S.floorCv, 0, 0, S.W, S.H);
+      drawPins(g);
+    }
+  }
+
+  function duneHeight() {
+    return Math.min(S.H * 0.13, S.H * 0.13 * S.progress * 1.15 + 2);
+  }
+  function dunePath(g, h) {
+    var base = S.H - h;
+    g.beginPath();
+    g.moveTo(0, S.H);
+    for (var x = 0; x <= S.W; x += 8) {
+      var y = base + Math.sin(x * 0.021 + 1.2) * (h * 0.16) + Math.sin(x * 0.0085 + 0.4) * (h * 0.12);
+      g.lineTo(x, y);
+    }
+    g.lineTo(S.W, S.H);
+    g.closePath();
+  }
+  function drawDune(g) {
+    var h = duneHeight();
+    if (h < 3) return;
+    g.save();
+    dunePath(g, h);
+    g.clip();
+    g.drawImage(S.sandOrig, 0, 0, S.W, S.H);
+    g.restore();
+    // soft crest so the piled sand blends into the swept floor
+    g.save();
+    g.shadowColor = 'rgba(96,66,20,.34)';
+    g.shadowBlur = 7 * S.DPR;
+    g.shadowOffsetY = 2 * S.DPR;
+    g.strokeStyle = 'rgba(140,104,48,.30)';
+    g.lineWidth = 1.2;
+    dunePath(g, h);
+    g.stroke();
+    g.restore();
+  }
+
+  function drawParticles(g) {
+    for (var i = 0; i < S.particles.length; i++) {
+      var p = S.particles[i];
+      var a = Math.min(1, p.life * 2.2);
+      bead(g, S.sprites.bed[p.c % 3], p.x, p.y, p.r, a);
+    }
+  }
+
+  function drawPins(g) {
+    var P = S.pin, n = P.cols * P.rows, tip = S.tip;
+    for (var i = 0; i < n; i++) {
+      var h = P.h[i];
+      if (h < 0.012) continue;
+      var col = i % P.cols, row = (i / P.cols) | 0;
+      var x = P.ox + col * P.sp, y = P.oy + row * P.sp;
+      var lift = h * P.sp * 2.1;
+      var ty = y - lift;
+      // shadow on the plate
+      g.fillStyle = 'rgba(0,0,0,.34)';
+      g.beginPath(); g.ellipse(x + lift * 0.10, y + 1.4, P.r * 1.05, P.r * 0.72, 0, 0, 6.284); g.fill();
+      // stem
+      g.strokeStyle = '#6B5021'; g.lineWidth = P.r * 1.02; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, ty + P.r * 0.4); g.stroke();
+      g.strokeStyle = 'rgba(255,225,165,.45)'; g.lineWidth = P.r * 0.32;
+      g.beginPath(); g.moveTo(x - P.r * 0.30, y); g.lineTo(x - P.r * 0.30, ty + P.r * 0.5); g.stroke();
+      // tip
+      var r = P.r * (1 + h * 0.10);
+      g.drawImage(tip, x - r * 1.18, ty - r * 1.18, r * 2.36, r * 2.36);
+    }
+  }
+
+  /* ══════════════════════ interaction ══════════════════════ */
+  function pos(e) {
+    var r = cvs.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (S.W / r.width), y: (e.clientY - r.top) * (S.H / r.height) };
+  }
+
+  function firstTouch() {
+    if (S.started) return;
+    S.started = true;
+    hint.classList.add('off');
+    meter.classList.add('live');
+  }
+
+  function strokeSand(x0, y0, x1, y1, dt) {
+    var cell = S.cell, R = Math.max(20, S.W * 0.075), R2 = R * R;
+    var dist = Math.hypot(x1 - x0, y1 - y0);
+    var steps = Math.max(1, Math.ceil(dist / 5));
+    var sg = S.sandCv.getContext('2d');
+    sg.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
+    sg.globalCompositeOperation = 'destination-out';
+    for (var s = 0; s <= steps; s++) {
+      var t = s / steps;
+      var x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+      var rg = sg.createRadialGradient(x, y, 0, x, y, R);
+      rg.addColorStop(0, 'rgba(0,0,0,.62)');
+      rg.addColorStop(0.55, 'rgba(0,0,0,.5)');
+      rg.addColorStop(0.82, 'rgba(0,0,0,.18)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      sg.fillStyle = rg;
+      sg.beginPath(); sg.arc(x, y, R, 0, 6.284); sg.fill();
+
+      // reveal bookkeeping
+      var i0 = clamp(Math.floor((x - R) / cell), 0, S.cols - 1);
+      var i1 = clamp(Math.ceil((x + R) / cell), 0, S.cols - 1);
+      var j0 = clamp(Math.floor((y - R) / cell), 0, S.rows - 1);
+      var j1 = clamp(Math.ceil((y + R) / cell), 0, S.rows - 1);
+      for (var j = j0; j <= j1; j++) {
+        for (var i = i0; i <= i1; i++) {
+          var dx = (i + 0.5) * cell - x, dy = (j + 0.5) * cell - y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 > R2) continue;
+          var f = 1 - Math.sqrt(d2) / R;
+          var idx = j * S.cols + i;
+          var nv = Math.min(1, f * 1.55);
+          if (nv > S.rev[idx]) {
+            if (S.mask[idx] && S.rev[idx] < 0.5 && nv >= 0.5) S.glyphDone++;
+            S.rev[idx] = nv;
+          }
+        }
+      }
+    }
+    sg.globalCompositeOperation = 'source-over';
+
+    // beads flying from the edge
+    if (S.particles.length < 150 && steps > 0) {
+      var vx = (x1 - x0) / Math.max(dt, 0.008), vy = (y1 - y0) / Math.max(dt, 0.008);
+      for (var p = 0; p < 2; p++) {
+        var ang = Math.random() * 6.284, rad = R * (0.7 + Math.random() * 0.45);
+        S.particles.push({
+          x: x1 + Math.cos(ang) * rad, y: y1 + Math.sin(ang) * rad,
+          vx: vx * 0.10 + Math.cos(ang) * 70 + (Math.random() - .5) * 90,
+          vy: vy * 0.10 + Math.sin(ang) * 90 - 40 - Math.random() * 60,
+          r: 1.4 + Math.random() * 2.2, life: 0.55 + Math.random() * 0.4, c: (Math.random() * 3) | 0
+        });
+      }
+    }
+    recomputeProgress();
+  }
+
+  function strokePin(x0, y0, x1, y1) {
+    var P = S.pin, R = Math.max(24, S.W * 0.085), R2 = R * R;
+    var dist = Math.hypot(x1 - x0, y1 - y0);
+    var steps = Math.max(1, Math.ceil(dist / (P.sp * 0.8)));
+    for (var s = 0; s <= steps; s++) {
+      var t = s / steps, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+      for (var j = 0; j < P.rows; j++) {
+        var dy = P.oy + j * P.sp - y;
+        if (dy * dy > R2) continue;
+        for (var i = 0; i < P.cols; i++) {
+          var dx = P.ox + i * P.sp - x;
+          var d2 = dx * dx + dy * dy;
+          if (d2 > R2) continue;
+          var f = 1 - Math.sqrt(d2) / R;
+          var idx = j * P.cols + i;
+          if (f > P.push[idx]) P.push[idx] = f;
+          if (S.mask[idx]) {
+            var nv = Math.min(1, f * 1.5);
+            if (nv > S.rev[idx]) {
+              if (S.rev[idx] < 0.5 && nv >= 0.5) S.glyphDone++;
+              S.rev[idx] = nv;
+            }
+          }
+        }
+      }
+    }
+    recomputeProgress();
+  }
+
+  function recomputeProgress() {
+    var p = S.glyphN ? S.glyphDone / S.glyphN : 0;
+    p = clamp(p, 0, 1);
+    if (p !== S.progress) {
+      S.progress = p;
+      updateUI();
+      if (p >= 0.86 && !S.done) {
+        S.done = true;
+        celebrate();
+      }
+    }
+    markDirty();
+  }
+
+  function celebrate() {
+    var n = S.mode === 'sand' ? 26 : 0;
+    for (var i = 0; i < n; i++) {
+      S.particles.push({
+        x: S.W * (0.2 + Math.random() * 0.6), y: S.H * (0.25 + Math.random() * 0.4),
+        vx: (Math.random() - .5) * 220, vy: -120 - Math.random() * 220,
+        r: 1.6 + Math.random() * 2.4, life: 0.7 + Math.random() * 0.6, c: (Math.random() * 3) | 0
+      });
+    }
+    toast('보드가 완성됐어요 · 링크로 공유해 보세요');
+    shareBtn.classList.add('ready');
+    markDirty();
+  }
+
+  /* pointer */
+  function onDown(e) {
+    if (S.refillT < 1) return;
+    firstTouch();
+    S.pointerDown = true;
+    try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = pos(e);
+    S.lx = p.x; S.ly = p.y; S.prevT = performance.now();
+    apply(p.x, p.y, p.x, p.y);
+    e.preventDefault();
+  }
+  function onMove(e) {
+    if (!S.pointerDown) return;
+    var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    var now = performance.now();
+    var dt = Math.max(0.008, (now - (S.prevT || now)) / 1000);
+    for (var i = 0; i < evs.length; i++) {
+      var p = pos(evs[i]);
+      apply(S.lx, S.ly, p.x, p.y, dt);
+      S.lx = p.x; S.ly = p.y;
+    }
+    S.prevT = now;
+    e.preventDefault();
+  }
+  function onUp(e) {
+    S.pointerDown = false;
+    try { cvs.releasePointerCapture(e.pointerId); } catch (err) {}
+  }
+  function apply(x0, y0, x1, y1, dt) {
+    if (S.mode === 'sand') strokeSand(x0, y0, x1, y1, dt || 0.016);
+    else strokePin(x0, y0, x1, y1);
+  }
+  cvs.addEventListener('pointerdown', onDown, { passive: false });
+  cvs.addEventListener('pointermove', onMove, { passive: false });
+  cvs.addEventListener('pointerup', onUp);
+  cvs.addEventListener('pointercancel', onUp);
+  cvs.addEventListener('pointerleave', function () { if (S.pointerDown) S.pointerDown = false; });
+
+  /* ══════════════════════ UI ══════════════════════ */
+  var lastCaption = null;
+  function captionFor(text) {
+    var t = String(text || '').trim();
+    if (isStar(t)) return { kind: 'star', title: '빛나는 하루', body: '오늘도 당신의 하루가 반짝이길.' };
+    var m = t.match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})$/);
+    if (m) {
+      var y = +m[1], mo = +m[2], d = +m[3];
+      var dt = new Date(y, mo - 1, d);
+      if (dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d) {
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var days = Math.floor((today - dt) / 86400000) + 1;
+        if (days > 0) {
+          var isBday = (today.getMonth() === mo - 1 && today.getDate() === d);
+          return {
+            kind: 'cake',
+            title: '태어난 지 ' + days.toLocaleString('ko-KR') + '일째',
+            body: isBday ? '생일 축하해요! 오늘 하루가 가장 반짝이길.' : '당신의 하루하루가 모여 반짝이는 오늘이 되었어요.'
+          };
+        }
+        return { kind: 'calendar', title: '그날까지 ' + (1 - days) + '일', body: '기다리는 날도 설레는 하루가 되길.' };
+      }
+    }
+    var dd = t.match(/^D\s*([+-])\s*(\d{1,4})$/i);
+    if (dd) {
+      var n = parseInt(dd[2], 10);
+      return dd[1] === '-'
+        ? { kind: 'calendar', title: '그날까지 ' + n + '일', body: '기다리는 날도 설레는 하루가 되길.' }
+        : { kind: 'calendar', title: '그날로부터 ' + n + '일', body: '그날의 마음이 오래 남아 있기를.' };
+    }
+    if (/^[\d\s.,:~·-]+$/.test(t) && /\d/.test(t)) {
+      return { kind: 'star', title: '오늘의 행운 숫자', body: '이 숫자가 오늘 당신 곁에 머물기를.' };
+    }
+    if (t.length <= 8) return { kind: 'heart', title: '당신을 위한 한마디', body: '그 한마디가 오늘 하루를 지켜 줄 거예요.' };
+    return { kind: 'heart', title: '오늘의 문장', body: '새겨 둔 마음이 하루를 지켜 줄 거예요.' };
+  }
+
+  var ICONS = {
+    cake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M4.5 20v-5.5c0-1 .8-1.8 1.8-1.8h11.4c1 0 1.8.8 1.8 1.8V20"/><path d="M4.5 16.4c1.4 1 3 1 4.4 0 1.4 1 3 1 4.4 0 1.4 1 3 1 4.4 0"/><path d="M8 12.7V9.6M12 12.7V8.8M16 12.7V9.6"/><path d="M8 6.4c.6-.7.6-1.5 0-2.2M12 5.2c.6-.8.6-1.7 0-2.5M16 6.4c.6-.7.6-1.5 0-2.2"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14.5h3M8 17.5h6"/></svg>'
+  };
+
+  function updateUI() {
+    var p = Math.round(S.progress * 100);
+    bar.style.width = p + '%';
+    pct.textContent = p + '%';
+    var open = S.progress >= 0.45;
+    resCard.classList.toggle('on', open);
+    if (open) {
+      var cap = captionFor(S.text);
+      if (lastCaption !== cap.title) {
+        resIco.innerHTML = ICONS[cap.kind] || ICONS.star;
+        resTitle.textContent = cap.title;
+        resBody.textContent = cap.body;
+        lastCaption = cap.title;
+        resCard.classList.remove('juston');
+        void resCard.offsetWidth;
+        resCard.classList.add('juston');
+      }
+    } else {
+      lastCaption = null;
+      resIco.innerHTML = ICONS.star;
+      resTitle.textContent = '결과 카드';
+      resBody.textContent = S.progress > 0 ? '조금만 더 쓸면 결과가 열려요.' : '보드를 다 새기면 결과가 열려요.';
+    }
+    if (S.done) shareBtn.classList.add('ready');
+    else shareBtn.classList.remove('ready');
+  }
+
+  var toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
+  }
+
+  /* ══════════════════════ actions ══════════════════════ */
+  function applyText() {
+    var v = input.value.replace(/\s+/g, ' ').trim();
+    if (!v) { toast('새길 숫자나 문구를 입력해 주세요'); input.focus(); return; }
+    S.text = v.slice(0, 16);
+    input.value = S.text;
+    S.received = false;
+    build();
+    shareBtn.classList.remove('ready');
+    toast('새 보드를 준비했어요 · 쓸어서 새겨 보세요');
+  }
+
+  function setMode(mode) {
+    if (S.mode === mode) return;
+    S.mode = mode;
+    hint.classList.toggle('dark', mode === 'pin');
+    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+    build();
+    toast(mode === 'sand' ? '모래 보드로 바꿨어요' : '핀아트 보드로 바꿨어요');
+  }
+
+  function resetBoard() {
+    if (S.refillT < 1) return;
+    shell.classList.remove('shake');
+    void shell.offsetWidth;
+    shell.classList.add('shake');
+    hint.classList.add('off');
+    shareBtn.classList.remove('ready');
+    S.done = false;
+    lastCaption = null;
+    resCard.classList.remove('on');
+    if (S.mode === 'sand') {
+      S.refillStart = performance.now();
+      S.refillT = 0;
+      S.progress = 0;
+      S.glyphDone = 0;
+      updateUI();
+      markDirty();
+      toast('모래를 다시 채웠어요');
+    } else {
+      S.rev.fill(0);
+      if (S.pin) S.pin.push.fill(0);
+      S.progress = 0; S.glyphDone = 0;
+      updateUI();
+      markDirty();
+      toast('핀을 다시 눕혔어요');
+    }
+  }
+
+  var CANON = 'https://lookbw2010.github.io/sand-pinart-numberboard/';
+  function baseUrl() {
+    // 반반 어드민 ZIP 등록본은 blob: 주소에서 열리므로, 공유 링크는 배포 주소로 만든다.
+    if (location.protocol === 'blob:' || location.protocol === 'file:') return CANON;
+    return location.href.split('#')[0];
+  }
+  function shareUrl() {
+    return baseUrl() + '#t=' + encodeURIComponent(S.text) + '&m=' + S.mode;
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).catch(function () { return fallbackCopy(t); });
+    }
+    return Promise.resolve(fallbackCopy(t));
+  }
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function doShare() {
+    var url = shareUrl();
+    try { history.replaceState(null, '', url); } catch (e) {}
+    var title = '샌드 & 핀아트 넘버보드 — ' + S.text;
+    var text = '모래를 쓸어서 확인해 보세요. "' + S.text + '"';
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+      navigator.share({ title: title, text: text, url: url }).then(function () {
+        toast('공유 창을 열었어요');
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(url).then(function () { toast('공유 링크를 복사했어요'); });
+      });
+      return;
+    }
+    copyText(url).then(function () { toast('공유 링크를 복사했어요'); });
+  }
+
+  modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.dataset.mode); });
+  });
+  applyBtn.addEventListener('click', applyText);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); applyText(); }
+  });
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]');
+    if (!b) return;
+    var p = b.dataset.p, v = '';
+    if (p === 'birth') v = '1990.05.05';
+    else if (p === 'anniv') v = 'D-100';
+    else if (p === 'lucky') v = String(1000 + Math.floor(Math.random() * 9000));
+    else if (p === 'cheer') v = '오늘도 최고';
+    else if (p === 'star') v = '★';
+    input.value = v;
+    applyText();
+  });
+  resetBtn.addEventListener('click', resetBoard);
+  shareBtn.addEventListener('click', doShare);
+
+  /* device shake (where the browser allows it without a prompt) */
+  var shakeLast = 0, sx = 0, sy = 0, sz = 0;
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity;
+    if (!a) return;
+    var now = Date.now();
+    if (now - shakeLast < 140) return;
+    var dx = Math.abs((a.x || 0) - sx), dy = Math.abs((a.y || 0) - sy), dz = Math.abs((a.z || 0) - sz);
+    sx = a.x || 0; sy = a.y || 0; sz = a.z || 0;
+    if (dx + dy + dz > 26) {
+      shakeLast = now;
+      if (S.pointerDown) return;
+      resetBoard();
+    }
+  }
+  try { window.addEventListener('devicemotion', onMotion); } catch (e) {}
+
+  /* received board via hash */
+  (function readHash() {
+    var h = location.hash.replace(/^#/, '');
+    if (!h) return;
+    var q = {};
+    h.split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i > 0) q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+    });
+    if (!q.t) return;
+    S.text = q.t.slice(0, 16);
+    S.received = true;
+    if (q.m === 'pin') S.mode = 'pin';
+    input.value = S.text;
+    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)); });
+  })();
+
+  /* ══════════════════════ boot ══════════════════════ */
+  function boot() {
+    S.DPR = Math.min(2, window.devicePixelRatio || 1);
+    buildSprites();
+    sizeBoard();
+    input.value = S.text;
+    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)); });
+    build({ silent: true });
+    hint.classList.toggle('dark', S.mode === 'pin');
+    if (S.received) {
+      hint.classList.add('coming');
+      hintTxt.textContent = '보내온 보드예요 · 쓸어서 확인해 보세요';
+      hint.classList.remove('off');
+    }
+    markDirty();
+  }
+
+  var rzTimer = 0, lastW = 0, lastH = 0;
+  function onResize() {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(function () {
+      var r = fit.getBoundingClientRect();
+      if (Math.abs(r.width - lastW) < 2 && Math.abs(r.height - lastH) < 2) return;
+      lastW = r.width; lastH = r.height;
+      var changed = sizeBoard();
+      if (changed) build({ silent: true });
+      else markDirty();
+    }, 120);
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', function () { setTimeout(onResize, 220); });
+
+  boot();
+  // first layout can settle after fonts load
+  setTimeout(function () {
+    var changed = sizeBoard();
+    if (changed) build({ silent: true });
+  }, 350);
+
+})();
+</script>
+</body>
+</html>

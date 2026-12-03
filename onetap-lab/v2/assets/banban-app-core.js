@@ -421,10 +421,52 @@
     return u.href;
   }
 
+  /* ZIP으로 등록한 플레이는 이 브라우저(IndexedDB)에 보관된 HTML을 그대로 연다.
+     · 어드민 [패키지·신규 등록]에서 올린 파일은 서버가 아니라 이 기기에만 있으므로,
+       apps/… 주소가 아니라 저장된 실행 파일로 연다. */
+  function openPkgPlay(p, fallback) {
+    var isPC = window.innerWidth >= 768;
+    var w = isPC ? window.open('', 'banban_' + p.slug, 'width=460,height=820,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes') : null;
+    if (isPC && !w) { showToast(p.slug, fallback); return; }
+    var done = false, timer = 0;
+    function go(html) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (!html) {
+        if (w) { try { w.close(); } catch (e) {} }
+        showMiniToast('이 브라우저에 패키지 파일이 없습니다. 어드민에서 ZIP을 다시 등록해 주세요.');
+        return;
+      }
+      var u = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      if (w) { try { w.location = u; w.focus(); } catch (e) { location.href = u; } }
+      else location.href = u;
+    }
+    try {
+      var r = indexedDB.open('banban_v2_pkgs', 1);
+      r.onupgradeneeded = function () {
+        try { if (!r.result.objectStoreNames.contains('files')) r.result.createObjectStore('files'); } catch (e) {}
+      };
+      r.onsuccess = function () {
+        try {
+          var db = r.result;
+          if (!db.objectStoreNames.contains('files')) { go(null); return; }
+          var req = db.transaction('files', 'readonly').objectStore('files').get(p.pkg);
+          req.onsuccess = function () { go(req.result || null); };
+          req.onerror = function () { go(null); };
+        } catch (e) { go(null); }
+      };
+      r.onerror = function () { go(null); };
+      timer = setTimeout(function () { go(null); }, 3000);
+    } catch (e) { go(null); }
+  }
+
   function openPlay(slug, url) {
     if (!url) return;
     var abs = previewUrl(siteUrl(url));
     track('play_click', { slug: slug });
+    var pl = findPlay(slug);
+    if (pl && pl.pkg && /^apps\//.test(pl.url || '')) { openPkgPlay(pl, abs); return; }
     if (window.innerWidth >= 768) {
       var w = window.open(abs, 'banban_' + slug, 'width=460,height=820,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes');
       if (!w) showToast(slug, abs);

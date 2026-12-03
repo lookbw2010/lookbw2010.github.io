@@ -276,6 +276,10 @@
     var m = (p.art || '').match(/src="([^"]+)"/);
     var src = p.thumb || (m ? m[1] : '');
     if (src) return '<img src="' + esc(src) + '" alt="">';
+    // 이미지 파일이 없는 플레이(코드 일러스트)는 프론트 카드와 같은 아트를 축소해 보여 준다.
+    if (p.art && /class="art/.test(p.art)) {
+      return '<span class="thumb-art" aria-hidden="true">' + p.art + '</span>';
+    }
     return esc((p.title || '?').slice(0, 2));
   }
   function renderAll() {
@@ -1325,8 +1329,92 @@
   var LEGAL_DOC = 'terms';
   var LEGAL_META = { terms: '이용약관', privacy: '개인정보처리방침', faq: '자주 묻는 질문' };
 
+  /* ── 약관·FAQ는 HTML 대신 '일반 글'로 쓰고 읽는다 ── */
+  function stripTags(x) {
+    return String(x || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function decodeEnt(s) {
+    return String(s || '')
+      .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&#39;/g, "'").replace(/&#x27;/gi, "'");
+  }
+  /* 저장된 HTML → 사람이 읽는 일반 텍스트 (기존 HTML 데이터도 그대로 호환) */
+  function htmlToText(html, doc) {
+    var s = String(html || '');
+    if (doc === 'faq') {
+      s = s.replace(/<details[^>]*>([\s\S]*?)<\/details>/gi, function (m, inner) {
+        var q = (inner.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i) || [])[1] || '';
+        var a = (inner.match(/<div[^>]*class="a"[^>]*>([\s\S]*?)<\/div>/i) || [])[1]
+          || inner.replace(/<summary[\s\S]*?<\/summary>/i, '');
+        return 'Q. ' + decodeEnt(stripTags(q)) + '\nA. ' + decodeEnt(stripTags(a)) + '\n\n';
+      });
+    }
+    s = s.replace(/<br\s*\/?>/gi, '\n');
+    s = s.replace(/<\/summary>/gi, '\n');
+    s = s.replace(/<\/p>|<\/h[1-6]>|<\/li>|<\/div>|<\/details>/gi, '\n\n');
+    s = s.replace(/<li[^>]*>/gi, '- ');
+    s = s.replace(/<[^>]*>/g, '');
+    s = decodeEnt(s);
+    s = s.split('\n').map(function (l) { return l.replace(/[ \t]+$/g, ''); }).join('\n');
+    s = s.replace(/\n{3,}/g, '\n\n').trim();
+    return s;
+  }
+  /* 일반 텍스트 → 화면 서식(제목·문단·목록·FAQ 카드). HTML을 몰라도 쓰고 고칠 수 있다. */
+  function textToHtml(text, doc) {
+    var src = String(text || '').replace(/\r\n/g, '\n');
+    var lines = src.split('\n');
+    var out = [], para = [], list = [];
+    var isFaq = doc === 'faq' || /(^|\n)\s*Q\s*[.:)]/.test(src);
+    function flushPara() { if (para.length) { out.push('<p>' + esc(para.join(' ')) + '</p>'); para = []; } }
+    function flushList() { if (list.length) { out.push('<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'); list = []; } }
+    var i = 0;
+    while (i < lines.length) {
+      var line = lines[i].replace(/\s+$/, '').trim();
+      if (!line) { flushPara(); flushList(); i++; continue; }
+
+      var qm = line.match(/^Q\s*[.:)]\s*(.*)$/i);
+      if (isFaq && qm) {
+        flushPara(); flushList();
+        var question = qm[1].trim(), ans = [];
+        i++;
+        while (i < lines.length) {
+          var l2 = lines[i].trim();
+          if (!l2) { if (ans.length) { i++; break; } i++; continue; }
+          if (/^Q\s*[.:)]/i.test(l2)) break;
+          var am = l2.match(/^A\s*[.:)]\s*(.*)$/i);
+          if (am) { if (am[1]) ans.push(am[1].trim()); i++; continue; }
+          ans.push(l2); i++;
+        }
+        if (question) {
+          out.push('<details class="faq"' + (out.length === 0 ? ' open' : '') + '><summary>' + esc(question) +
+            '</summary><div class="a"><p>' + esc(ans.join(' ') || '-') + '</p></div></details>');
+        }
+        continue;
+      }
+
+      if (/^[-·•*]\s+/.test(line)) { flushPara(); list.push(line.replace(/^[-·•*]\s+/, '')); i++; continue; }
+
+      var isHead = /^(제\s*\d+\s*조|\[[^\]]{1,30}\])/.test(line)
+        || (/^\d+[.)]\s+/.test(line) && line.length <= 44 && !/[.。]$/.test(line));
+      if (isHead) { flushPara(); flushList(); out.push('<h3>' + esc(line) + '</h3>'); i++; continue; }
+
+      flushList();
+      para.push(line);
+      i++;
+    }
+    flushPara(); flushList();
+    return out.join('\n') || '<p>본문이 비어 있습니다.</p>';
+  }
+  function legalText(doc) {
+    var d = LEGAL.docs[doc];
+    if (d && typeof d.text === 'string') return d.text;
+    return htmlToText((d && d.html) || LDEF[doc] || '', doc);
+  }
   function legalHtml(doc) {
-    return (LEGAL.docs[doc] && LEGAL.docs[doc].html) || LDEF[doc] || '';
+    var d = LEGAL.docs[doc];
+    if (d && d.html) return d.html;
+    if (d && typeof d.text === 'string') return textToHtml(d.text, doc);
+    return LDEF[doc] || '';
   }
   function fmtDate(ts) {
     if (!ts) return '기본 문구';
@@ -1335,7 +1423,8 @@
   }
   function paintLegalPreview() {
     var ed = $('#legalEditor');
-    $('#legalPreview').innerHTML = ed.value || '<p style="color:#9A968C">본문이 비어 있습니다.</p>';
+    var v = String(ed.value || '').trim();
+    $('#legalPreview').innerHTML = v ? textToHtml(v, LEGAL_DOC) : '<p style="color:#9A968C">본문이 비어 있습니다.</p>';
   }
   function renderLegal(resetEditor) {
     if (!$('#panel-legal')) return;
@@ -1348,7 +1437,7 @@
       ? '마지막 저장: ' + fmtDate(meta.updatedAt) + ' · 저장하면 프론트에 바로 반영됩니다.'
       : '아직 고친 적이 없어 기본 문구를 보여 줍니다.';
     if (resetEditor || document.activeElement !== $('#legalEditor')) {
-      $('#legalEditor').value = legalHtml(LEGAL_DOC);
+      $('#legalEditor').value = legalText(LEGAL_DOC);
       paintLegalPreview();
     }
     renderLegalVersions();
@@ -1368,12 +1457,13 @@
   }
   function saveLegal() {
     if (ROLE === 'viewer') { flashSave('파트너 뷰어는 저장할 수 없습니다'); return; }
-    var html = String($('#legalEditor').value || '').trim();
-    if (!html) { $('#legalMsg').textContent = '본문이 비어 있습니다.'; return; }
+    var text = String($('#legalEditor').value || '').trim();
+    if (!text) { $('#legalMsg').textContent = '본문이 비어 있습니다.'; return; }
     var at = Date.now();
-    LEGAL.docs[LEGAL_DOC] = { html: html, updatedAt: at };
+    var html = textToHtml(text, LEGAL_DOC);
+    LEGAL.docs[LEGAL_DOC] = { text: text, html: html, updatedAt: at };
     LEGAL.updatedAt = at;
-    LEGAL.history.unshift({ at: at, doc: LEGAL_DOC, html: html });
+    LEGAL.history.unshift({ at: at, doc: LEGAL_DOC, text: text, html: html });
     LEGAL.history = LEGAL.history.slice(0, 10);
     try { localStorage.setItem(LEGAL_KEY, JSON.stringify(LEGAL)); } catch (e) {}
     if (SB) SB.push('legal:v1', LEGAL);
@@ -1389,7 +1479,7 @@
   $('#legalSave').addEventListener('click', saveLegal);
   $('#legalDefault').addEventListener('click', function () {
     if (!confirm(LEGAL_META[LEGAL_DOC] + ' 본문을 기본 문구로 되돌릴까요? (저장을 눌러야 반영됩니다)')) return;
-    $('#legalEditor').value = LDEF[LEGAL_DOC] || '';
+    $('#legalEditor').value = htmlToText(LDEF[LEGAL_DOC] || '', LEGAL_DOC);
     paintLegalPreview();
     $('#legalMsg').textContent = '기본 문구를 불러왔습니다. [저장]을 눌러 적용하세요.';
   });
@@ -1406,7 +1496,7 @@
     if (!h) return;
     if (!confirm('이 버전(' + fmtDate(h.at) + ' · ' + (LEGAL_META[h.doc] || h.doc) + ')으로 되돌릴까요?')) return;
     LEGAL_DOC = h.doc;
-    $('#legalEditor').value = h.html;
+    $('#legalEditor').value = (typeof h.text === 'string' ? h.text : htmlToText(h.html || '', h.doc));
     paintLegalPreview();
     renderLegal(true);
     $('#legalMsg').textContent = '되돌릴 본문을 불러왔습니다. [저장]을 눌러 확정하세요.';
