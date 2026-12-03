@@ -180,10 +180,11 @@
   }
 
   /* ── 7) '플레이 방법' 입구를 12개 플레이에서 통일 ──
-     · 오른쪽 '? 플레이 방법' 탭 → 하단 #bbFoot(플레이 방법·자주 묻는 질문·반반 홈)을
-       전체 화면 시트로 연다. 전체 화면 고정(overflow:hidden·position:fixed)으로
-       푸터가 화면 밖에 있는 플레이도 이 탭으로 항상 열 수 있다.
-     · 일반 플레이는 아래로 스크롤해도 같은 푸터가 그대로 보인다(레이아웃은 건드리지 않음). */
+     · 전체 화면 고정(overflow:hidden·position:fixed)이라 하단 푸터가 화면 밖에 있는 플레이
+       (도미노·별빛·겉과 속·무한 줌인·고민 블랙홀)는 오른쪽 '? 플레이 방법' 탭이 항상 떠 있고,
+       누르면 하단 #bbFoot(플레이 방법·자주 묻는 질문·반반 홈)을 전체 화면 시트로 연다.
+     · 일반 플레이는 아래로 스크롤하면 같은 푸터가 그대로 보이므로(레이아웃 유지)
+       본문을 가리지 않도록 탭을 띄우지 않는다. (스크롤로도 푸터에 닿지 않는 화면에서만 탭 표시) */
   var isSheet = document.documentElement.getAttribute('data-bb-sheet') === '1' ||
     document.body.getAttribute('data-bb-sheet') === '1';
   var foot = document.getElementById('bbFoot');
@@ -196,6 +197,7 @@
     tab.setAttribute('aria-controls', 'bbFoot');
     tab.setAttribute('aria-expanded', 'false');
     tab.setAttribute('aria-label', '플레이 방법 열기');
+    tab.hidden = true;
     tab.innerHTML = '<i aria-hidden="true">?</i><span class="lbl">플레이 방법</span>';
     document.body.appendChild(tab);
 
@@ -206,6 +208,22 @@
     close.textContent = '✕';
     document.body.appendChild(close);
 
+    /* 푸터를 스크롤로 볼 수 있으면 탭을 띄우지 않는다 → 본문을 가리지 않음 */
+    function needTab() {
+      if (isSheet) return true;
+      if (getComputedStyle(foot).display === 'none') return true;
+      var de = document.documentElement;
+      return (de.scrollHeight - window.innerHeight) <= 24;
+    }
+    function syncTab() {
+      var need = needTab();
+      tab.hidden = !need;
+      if (!need && de_open()) shut(true);
+    }
+    function de_open() { return document.documentElement.classList.contains('bb-foot-open'); }
+    window.addEventListener('resize', syncTab);
+    window.addEventListener('orientationchange', syncTab);
+
     var footY = 0;
     var open = function () {
       /* 푸터가 흐름에서 빠지며 문서 높이가 줄어 스크롤이 튀지 않도록 위치를 기억했다가 되돌린다 */
@@ -215,16 +233,18 @@
       try { foot.scrollTop = 0; } catch (e) {}
       try { close.focus({ preventScroll: true }); } catch (e) {}
     };
-    var shut = function () {
+    var shut = function (silent) {
       document.documentElement.classList.remove('bb-foot-open');
       tab.setAttribute('aria-expanded', 'false');
       requestAnimationFrame(function () {
         if (footY) { try { window.scrollTo(0, footY); } catch (e) {} }
-        try { tab.focus({ preventScroll: true }); } catch (e) {}
+        if (!silent) { try { tab.focus({ preventScroll: true }); } catch (e) {} }
       });
     };
+    /* 폴더 순서 때문에 open/shut 참조를 함수 선언 이후에 쓴다 */
+    syncTab();
     tab.addEventListener('click', open);
-    close.addEventListener('click', shut);
+    close.addEventListener('click', function () { shut(); });
     document.addEventListener('keydown', function (e) {
       if (!document.documentElement.classList.contains('bb-foot-open')) return;
       if (e.key === 'Escape') { shut(); return; }

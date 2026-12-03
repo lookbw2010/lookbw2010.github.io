@@ -115,6 +115,7 @@
   display:grid;place-items:center;width:19px;height:19px;border-radius:50%;
   background:#E9B45E;color:#17161B;font-size:12px;font-weight:900;line-height:1;
 }
+.bb-tab[hidden]{display:none!important}
 .bb-tab:hover{background:#17161B}
 .bb-tab:focus-visible{outline:3px solid #E9B45E;outline-offset:2px}
 .bb-sheet-mode .bb-foot{display:none}
