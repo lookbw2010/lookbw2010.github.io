@@ -7,6 +7,11 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="모래를 쓸거나 핀을 밀어 올리면 숨겨 둔 숫자·문구가 모래 알갱이와 금빛 핀으로 새겨지는 인터랙티브 넘버보드. 생일·기념일·행운의 숫자를 새기고 링크로 보내 보세요. 설치도 회원가입도 없습니다.">
 <title>샌드 &amp; 핀아트 넘버보드 — 쓸면 새겨지는 숫자판 | 반반 BANBAN</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="반반 BANBAN">
+<meta property="og:title" content="샌드 &amp; 핀아트 넘버보드 — 쓸면 새겨지는 숫자판">
+<meta property="og:description" content="모래를 쓸거나 핀을 밀어 올리면 숨겨 둔 숫자·문구가 모래 알갱이와 금빛 핀으로 새겨집니다. 설치 없이 1초, 링크로 보내면 받은 사람도 같은 보드로 열어요.">
+<meta name="twitter:card" content="summary">
 <style>
 :root{
   --cream:#FBF6EA; --cream2:#F3E8D3; --ink:#2A2118; --ink2:#5A4A34; --muted:#86735A;
@@ -1340,6 +1345,7 @@ canvas#cvs:active{cursor:grabbing}
   function onResize() {
     clearTimeout(rzTimer);
     rzTimer = setTimeout(function () {
+      if (document.activeElement === input) return; // 키보드가 올라온 동안은 보드를 유지
       var r = fit.getBoundingClientRect();
       if (Math.abs(r.width - lastW) < 2 && Math.abs(r.height - lastH) < 2) return;
       lastW = r.width; lastH = r.height;
