@@ -61,6 +61,11 @@
     <div class="gauge"><i id="gaugeFill"></i></div>
   </div>
   <p class="hint-line" id="hintLine"><span class="swipe-ico" aria-hidden="true">↔</span> 화면을 좌우로 돌려 별빛을 모아보세요</p>
+  <!-- 미리보기 모드 — 시트를 닫혀도 바로 수정·공유할 수 있게 (잠긴 상태에서 보임) -->
+  <div class="dock-preview" id="dockPreview" hidden>
+    <button type="button" class="ghost-btn pv-edit" hidden>✏️ 다시 수정</button>
+    <button type="button" class="primary-btn pv-share" hidden>🔗 비밀 링크 복사</button>
+  </div>
 </footer>
 
 <!-- 열린 편지 -->
@@ -70,6 +75,8 @@
   <div class="letter-actions">
     <button type="button" id="againBtn" class="ghost-btn">다시 돌리기</button>
     <button type="button" id="makeBtn" class="primary-btn">나만의 편지 만들기</button>
+    <button type="button" class="ghost-btn pv-edit" hidden>✏️ 다시 수정</button>
+    <button type="button" class="primary-btn pv-share" hidden>🔗 비밀 링크 복사</button>
   </div>
 </section>
 

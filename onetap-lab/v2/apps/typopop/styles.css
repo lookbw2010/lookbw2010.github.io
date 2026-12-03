@@ -34,8 +34,13 @@ body{
   font-family:var(--textf);
   -webkit-font-smoothing:antialiased;
   -webkit-tap-highlight-color:transparent;
-  overflow-x:hidden;
+  /* 가로 넘침은 clip으로만 자른다.
+     body에 overflow-x:hidden을 두면 overflow-y가 auto로 계산되면서 body가 별도
+     스크롤 컨테이너가 되고, Chromium·Edge에서 마우스 휠이 window에 닿지 않아
+     페이지가 휠로 오르내리지 않고 오른쪽 스크롤바를 끌어야만 움직였다. */
+  overflow-x:clip;
 }
+@supports not (overflow:clip){ body{overflow-x:hidden} }
 button{font-family:inherit;color:inherit;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 
@@ -195,14 +200,17 @@ html[lang="en"] .field.has-text #input{padding-right:116px}
 #shareview{
   position:fixed;inset:0;z-index:60;
   background:var(--stage-bg);color:var(--ink);
-  display:flex;align-items:center;justify-content:center;
+  /* 화면보다 내용이 길면(작은 창·모바일 가로 등) 이 안에서 스크롤한다.
+     페이지 잠금은 아래 html.tp-share-open 으로 루트에만 건다(body를 스크롤 컨테이너로 만들지 않음). */
+  display:flex;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   padding:calc(18px + env(safe-area-inset-top)) 0 calc(22px + env(safe-area-inset-bottom));
   animation:svfade .35s ease both;
 }
+html.tp-share-open{overflow:hidden}
 @keyframes svfade{from{opacity:0}to{opacity:1}}
 #shareview[hidden]{display:none!important}
 .sv-inner{
-  width:100%;height:100%;
+  width:100%;min-height:100%;margin:auto;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:calc(12px + 1.6vh);
 }

@@ -362,6 +362,7 @@
   }
 
   function openSheet() {
+    setPreviewMode(false);
     draft.shape = state.shape;
     draft.front = state.front;
     draft.back = state.back;
@@ -370,8 +371,7 @@
     backdrop.hidden = false;
     document.body.dataset.sheet = '1';
     requestAnimationFrame(function () { sheet.classList.add('show'); backdrop.classList.add('show'); });
-  }
-  function closeSheet() {
+  }  function closeSheet() {
     if (sheet.hidden) return;
     sheet.classList.remove('show');
     backdrop.classList.remove('show');
@@ -400,7 +400,28 @@
     animateTo(0);
   }
 
-  $('#previewBtn').addEventListener('click', function () { applyDraft(); closeSheet(); toast('90° 돌려서 확인해 보세요'); });
+  /* ── 미리보기 → 바로 공유 ──
+     전에는 시트의 [미리보기]를 누르면 시트가 닫히면서 [비밀 링크 복사]도 사라져
+     다시 [직접 쓰기]를 열어야 공유할 수 있었다. 이제 미리보기로 들어가면 하단 액션 바가
+     [뒤집기] [다시 수정] [비밀 링크 복사] 로 바꾸어, 90° 돌려 확인한 뒤 그대로 복사한다. */
+  var previewMode = false;
+  function setPreviewMode(on) {
+    previewMode = !!on;
+    document.body.dataset.preview = previewMode ? '1' : '0';
+    dockActions.classList.toggle('preview', previewMode);
+    $('#editBtn').hidden = !previewMode;
+    $('#dockShareBtn').hidden = !previewMode;
+    $('#makeBtn2').hidden = previewMode;
+  }
+
+  $('#previewBtn').addEventListener('click', function () {
+    applyDraft();
+    closeSheet();
+    setPreviewMode(true);
+    toast('90° 돌려 확인한 뒤 [비밀 링크 복사]');
+  });
+  $('#editBtn').addEventListener('click', function () { SL.Audio.ui(); openSheet(); });
+  $('#dockShareBtn').addEventListener('click', function () { SL.Audio.ui(); doShare(); });
   $('#createBtn').addEventListener('click', function () { SL.Audio.unlock(); openSheet(); });
   $('#makeBtn2').addEventListener('click', openSheet);
   $('#sheetClose').addEventListener('click', function () { closeSheet(); SL.Audio.ui(); });
@@ -433,9 +454,14 @@
     return legacyCopy(txt);
   }
 
-  $('#shareBtn').addEventListener('click', function () {
-    if (!draft.back.trim()) { toast('속마음을 먼저 적어주세요'); backInput.focus(); return; }
-    applyDraft();
+  /* 시트 안 [비밀 링크 복사]와 미리보기 하단 [비밀 링크 복사]가 같은 동작을 쓴다 */
+  function doShare() {
+    if (!state.back.trim()) {
+      toast('속마음을 먼저 적어주세요');
+      openSheet();
+      backInput.focus();
+      return;
+    }
     var url = shareUrl();
     copyText(url).catch(function () { });
     if (navigator.share && window.BANBAN && BANBAN.mobile) {   /* PC에서는 OS 공유창 대신 링크 복사 */
@@ -443,7 +469,14 @@
         .then(function () { toast('링크를 보냈어요'); })
         .catch(function () { toast('링크를 복사했어요'); });
     } else toast('링크를 복사했어요');
+  }
+
+  $('#shareBtn').addEventListener('click', function () {
+    if (!draft.back.trim()) { toast('속마음을 먼저 적어주세요'); backInput.focus(); return; }
+    applyDraft();
+    doShare();
     closeSheet();
+    setPreviewMode(true);          /* 공유 뒤에도 하단에 [다시 수정]·[비밀 링크 복사]가 남는다 */
     SL.Audio.ui();
   });
 

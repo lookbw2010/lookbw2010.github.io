@@ -27,8 +27,11 @@ body {
   -webkit-text-size-adjust: 100%;
   word-break: keep-all;
   line-height: 1.6;
-  overflow-x: hidden;
+  /* body{overflow-x:hidden}은 overflow-y를 auto로 만들어 body를 스크롤 컨테이너로
+     잡아 버린다(Chromium·Edge에서 휠 스크롤이 window에 닿지 않음) → clip으로만 자른다. */
+  overflow-x: clip;
 }
+@supports not (overflow: clip) { body { overflow-x: hidden; } }
 
 .view {
   max-width: 560px;

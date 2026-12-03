@@ -271,10 +271,23 @@
       var de = document.documentElement;
       if (cs.overflowY !== 'hidden') return;
       if (de.scrollHeight <= window.innerHeight + 8) return;
+      /* body가 화면 높이에 맞춰진 전체화면 앱이면 body 안 세로 스크롤을 허용한다.
+         반면 body가 내용 높이만큼 늘어난 페이지에 overflow-y:auto를 주면 body가 별도
+         스크롤 컨테이너가 되어(overflow-x가 hidden이면 overflow-y는 auto로 계산됨)
+         Chromium·Edge에서 마우스 휠이 window에 닿지 않고 오른쪽 스크롤바를 끌어야만
+         움직이는 상태가 된다 → body 잠금을 풀고 문서 스크롤로 돌려준다. */
+      var bodyFitsViewport = document.body.clientHeight <= window.innerHeight + 8;
       de.style.overflowY = 'auto';
       de.style.webkitOverflowScrolling = 'touch';
-      document.body.style.overflowY = 'auto';
-      document.body.style.overscrollBehaviorY = 'none';
+      if (bodyFitsViewport) {
+        document.body.style.overflowY = 'auto';
+        document.body.style.overscrollBehaviorY = 'none';
+      } else {
+        document.body.style.overflow = '';
+        document.body.style.overflowX = '';
+        document.body.style.overflowY = '';
+        document.body.style.overscrollBehaviorY = '';
+      }
     } catch (e) {}
   }
   setTimeout(allowVerticalScrollIfClipped, 350);

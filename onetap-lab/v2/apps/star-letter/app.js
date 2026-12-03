@@ -350,6 +350,7 @@
   }
 
   function openSheet() {
+    setPreviewMode(false);
     draft.shape = state.shape;
     draft.message = state.message;
     paintSheet();
@@ -481,11 +482,35 @@
     if (preview) relock();
   }
 
+  /* ── 미리보기 → 바로 공유 ──
+     전에는 시트의 [미리보기]를 누르면 시트가 닫히며 [비밀 링크 복사]도 같이 사라져
+     다시 [만들기]를 열어야 공유할 수 있었다. 이제 미리보기로 들어가면 하단에
+     [다시 수정] [비밀 링크 복사]가 떠서, 돌려서 열어 본 뒤 그대로 복사해서 보낸다. */
+  var previewing = false;
+  function setPreviewMode(on) {
+    previewing = !!on;
+    document.body.classList.toggle('pv-on', previewing);
+    var dockPv = document.getElementById('dockPreview');
+    if (dockPv) dockPv.hidden = !previewing;
+    document.querySelectorAll('.pv-edit').forEach(function (b) { b.hidden = !previewing; });
+    document.querySelectorAll('.pv-share').forEach(function (b) { b.hidden = !previewing; });
+    var again = document.getElementById('againBtn'), make = document.getElementById('makeBtn');
+    if (again) again.hidden = previewing;
+    if (make) make.hidden = previewing;
+  }
+
   $('#previewBtn').addEventListener('click', function () {
     applyDraft(true);
     closeSheet();
-    toast('돌려서 편지를 열어보세요');
+    setPreviewMode(true);
+    toast('돌려서 열고, 아래 [비밀 링크 복사]로 보내세요');
     SL.Audio.ui();
+  });
+  document.querySelectorAll('.pv-edit').forEach(function (b) {
+    b.addEventListener('click', function () { SL.Audio.ui(); openSheet(); });
+  });
+  document.querySelectorAll('.pv-share').forEach(function (b) {
+    b.addEventListener('click', function () { SL.Audio.ui(); doShare(); });
   });
 
   $('#createBtn').addEventListener('click', function () { SL.Audio.unlock(); openSheet(); });
@@ -524,9 +549,8 @@
     });
   }
 
-  $('#shareBtn').addEventListener('click', function () {
-    if (!draft.message.trim()) { toast('메시지를 먼저 적어주세요'); input.focus(); return; }
-    applyDraft(false);
+  function doShare() {
+    if (!state.message.trim()) { toast('메시지를 먼저 적어주세요'); openSheet(); return; }
     var url = shareUrl();
     var msg = state.message;
     copyText(url).catch(function () { });
@@ -537,8 +561,15 @@
     } else {
       toast('링크를 복사했어요');
     }
+  }
+
+  $('#shareBtn').addEventListener('click', function () {
+    if (!draft.message.trim()) { toast('메시지를 먼저 적어주세요'); input.focus(); return; }
+    applyDraft(false);
+    doShare();
     relock();
     closeSheet();
+    setPreviewMode(true);          /* 보낸 뒤에도 [다시 수정]·[비밀 링크 복사]가 남는다 */
     SL.Audio.ui();
   });
 

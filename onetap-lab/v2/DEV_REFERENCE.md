@@ -133,6 +133,53 @@ function siteUrl(rel){ return new URL(rel, ROOT).href; }
 
 > **하지 말 것** — 열 때 `+1`, 닫을 때 `-1` 하는 카운터 방식. 모달 위에 모달을 겹쳐 열면 세는 횟수가 어긋나 잠금이 남고, 그 상태에서 창을 닫으면 PC 화면 전체가 움직이지 않습니다(2026-12-03 제보된 증상).
 
+### 4.3 body 스크롤 규칙 — `overflow-x: clip` (2026-12-03 4차 수정 · PC 카톡 "나도 만들기" 증상)
+
+**증상** — PC 카톡으로 받은 TypoPop 링크(`?m=...`)를 열고 `나도 만들어 보기`를 누르면 제작 화면이 최상단이 아니라 아래쪽에서 열리고, 마우스 휠로 위로 올라오지 않으며 오른쪽 스크롤바를 끌어야만 움직였습니다. (사용자·회사 직원 동일 재현)
+
+**원인 (2가지가 겹침)**
+
+| # | 원인 | 결과 |
+|---|---|---|
+| 1 | `apps/typopop/styles.css` 의 `body{overflow-x:hidden}` | 한 축이 `visible` 이 아니면 다른 축이 **`auto` 로 계산**되어 `body` 가 별도 스크롤 컨테이너가 됩니다. Chromium·Edge에서 휠 이벤트가 `window` 에 닿지 않아 문서가 휠로 움직이지 않고, 오른쪽 스크롤바(문서 스크롤러)로만 움직였습니다 |
+| 2 | `openShare()` 의 `document.body.style.overflow='hidden'` + `banban-app.js` 의 `allowVerticalScrollIfClipped()` 가 `body.style.overflowY='auto'` 로 되살림 | `body` 가 `overflow: hidden auto`(=스크롤 컨테이너)로 남은 채 문서 높이는 1,600px 이상 → 받는 사람 화면이 떠 있는 동안 스크롤바로 문서를 내릴 수 있었고, `closeShare()` 는 스크롤 위치를 되돌리지 않아 제작 화면이 아래쪽에서 열렸습니다 |
+
+**수정**
+
+| 파일 | 수정 |
+|---|---|
+| `apps/typopop/styles.css` · `apps/big-word/styles.css` | `body{overflow-x:hidden}` → **`overflow-x:clip`** (`@supports not (overflow:clip)` 폴백은 기존 `banban-site.css` 와 동일하게 `body{overflow-x:hidden}`) |
+| `apps/typopop/styles.css` | `#shareview` 를 **자체 스크롤 영역**(`overflow-y:auto`·`overscroll-behavior:contain`, `.sv-inner{min-height:100%;margin:auto}`)으로. 화면이 작아 카드가 넘칠 때 잘리지 않고 이 안에서 스크롤됩니다 |
+| `apps/typopop/app.js` | 받는 사람 화면 잠금을 `body` 인라인 스타일 → **`html.tp-share-open`**(루트 잠금)으로 교체. `closeShare()` 에 **`resetScroll()`** 추가 — `window.scrollTo(0,0)` + `documentElement.scrollTop=0` + `body.scrollTop=0` 을 즉시·`rAF` 2회·120ms 뒤 다시 맞추고, 남은 `body` 인라인 overflow 를 풉니다 |
+| `assets/banban-app.js` | `allowVerticalScrollIfClipped()` — `body` 가 화면 높이에 맞춰진 전체화면 앱일 때만 `body{overflow-y:auto}` 를 주고, **문서 스크롤 페이지에서는 `body` 잠금을 풀어 문서 스크롤로 돌려줍니다**(죽은 휠 상태 방지) |
+
+**규칙 (개발팀이 지켜야 할 것)**
+
+- `body` 에 **`overflow-x:hidden` 을 쓰지 않습니다.** 가로 넘침을 잘라야 할 때는 `overflow-x:clip`.
+- 오버레이(모달·시트·받는 사람 화면)를 띄우며 페이지를 잠글 때는 **`html`(루트)에만** 잠금을 겁니다. `body` 에 `overflow:hidden` 을 걸면 body 가 스크롤 컨테이너가 되어 휠이 죽습니다.
+- 화면 전환(받는 사람 → 만들기) 뒤에는 **항상 `scrollY = 0`** 으로 맞춥니다(`rAF` 로 한 번 더 보정).
+- 전체화면 고정 플레이 5종(`birthday-domino`·`spin-flip`·`spiral-mind`·`star-letter`·`zoom-letter`)은 `body{overflow:hidden}` + `height:100dvh` 가 **의도된 사양**입니다(내부 시트가 각자 스크롤). 문서 스크롤 페이지에만 위 규칙을 적용하세요.
+
+**검수 (Chromium 159 · Playwright · 2026-12-03)**
+
+- 메인 + 13개 플레이 + 약관·개인정보·FAQ를 **1280×800 · 1280×600** 두 창 크기로 전수 검사: 진입 `scrollY=0`, 본문 중앙·오른쪽 여백·하단 세 지점에서 `wheel(0,600)` → `wheel(0,-4000)` 로 `scrollY=0` 복귀, `body`/`html` 에 `overflow-x:hidden` 잔존 0건, 콘솔 에러 0건.
+- 받는 사람 화면 → 제작 화면 전환 8개 경로를 실제 클릭으로 확인: TypoPop `나도 만들어 보기`(문서를 900px 내린 상태 포함)·글자 블록 탑 `나도 글자 블록 탑 만들기`·별빛 편지 `나만의 편지 만들기`·겉과 속 `나도 만들기`·무한 줌인 편지 `나도 편지 보내기`·도미노 데이 `나도 도미노 보내기`·고민 블랙홀 `나도 각인하기` — 전환 직후 **`scrollY=0`·`body.scrollTop=0`·휠 정상**.
+
+### 4.4 미리보기 → 바로 공유 흐름 (겉과 속 · 별빛 편지 · 2026-12-03 5차 수정)
+
+**증상** — `직접 쓰기` 시트 안에 `[미리보기]`와 `[비밀 링크 복사]`가 나란히 있는데, `[미리보기]`를 누르면 시트가 닫히면서 공유 버튼도 같이 사라져 다시 시트를 열어야 링크를 보낼 수 있었습니다. (미리보기를 본 뒤 바로 보낼 수 있어야 함)
+
+| 앱 | 미리보기 진입 후 하단 | 비고 |
+|---|---|---|
+| `apps/spin-flip` (겉과 속) | **`[뒤집기] [✏️ 다시 수정] [🔗 비밀 링크 복사]`** — `#dockActions.preview` 로 `[나도 만들기]` 자리에 공유 버튼 | `#editBtn` → 시트 재진입(입력값 유지) · 390px·360px까지 한 줄(좁으면 `뒤집기`만 위 줄) |
+| `apps/star-letter` (별빛 편지) | 잠긴 화면: 상단 독에 **`[다시 수정] [비밀 링크 복사]`**(`#dockPreview`) · 편지를 열면 편지 아래 같은 두 버튼(이때 `다시 돌리기`·`나만의 편지 만들기`는 숨김) | `#againBtn`·`#makeBtn` ↔ `.pv-edit`·`.pv-share` 교체 |
+
+- 시트의 `[비밀 링크 복사]`와 하단 `[비밀 링크 복사]`는 **같은 `doShare()`** 를 씁니다(링크 규칙·토스트 동일).
+- 시트에서 바로 공유한 뒤에도 미리보기 상태를 유지해 `[다시 수정]`·`[비밀 링크 복사]`가 남습니다.
+- 미리보기 모드에서만 안내 토스트를 액션 바 위로 올립니다(`body[data-preview="1"] .toast` · `body.pv-on .toast`).
+- 같은 패턴 전수 확인: `zoom-letter`(만든 뒤 하단 바가 계속 `만든 편지 공유하기`)·`birthday-domino`(하단 CTA `만든 도미노 공유하기` 유지)·`orbit-story`(`이 궤적 링크 복사` 상시)·`wedding-invite`(미리보기 뒤 `수정`·`링크 공유` 둘 다)·`typopop`·`big-word` — **공유 수단이 사라지는 곳 없음(수정 불필요)**.
+- 검수: `직접 쓰기 → 미리보기 → 90° 확인 → 비밀 링크 복사` 와 `공유 링크 → 나도 만들기` 를 Playwright로 실제 클릭 — PC 1280×800 · 모바일 390×844에서 버튼 노출·클립보드 링크(`?s=…&f=…&b=…`, `?s=…&m=…`)·`다시 수정` 재진입·콘솔 에러 0건 확인.
+
 ---
 
 ## 5. 데이터 모델

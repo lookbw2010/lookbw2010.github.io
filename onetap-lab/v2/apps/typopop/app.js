@@ -410,7 +410,10 @@
     shareview.setAttribute('data-theme', state.theme);
     svStage.appendChild(svg);
     shareview.hidden = false;
-    document.body.style.overflow = 'hidden';
+    /* 화면 잠금은 html(루트)에 건다. body에 overflow:hidden을 걸면 body가 별도 스크롤
+       컨테이너가 되어(overflow-y가 auto로 계산) Chromium·Edge에서 마우스 휠이 window에
+       닿지 않고 오른쪽 스크롤바를 끌어야만 움직이는 상태가 됐다. */
+    document.documentElement.classList.add('tp-share-open');
     replay();
     document.title = 'TypoPop — ' + (current.word || '') + ' | 반반 BANBAN';
     if (push) {
@@ -418,12 +421,35 @@
     }
   }
 
+  /* 제작 화면으로 돌아올 때는 항상 최상단에서 시작한다.
+     PC 카톡으로 받은 링크(?m=...)에서 '나도 만들기'(#sv-cta)를 누르면 받는 사람 화면이 닫히는데,
+     그때 남아 있던 스크롤 위치·body 스크롤 잠금 때문에 제작 화면이 아래쪽에서 열렸다.
+     즉시 한 번 + 레이아웃이 다시 잡힌 뒤 requestAnimationFrame으로 한 번 더 0으로 맞춘다. */
+  function resetScroll() {
+    var snap = function () {
+      try { window.scrollTo(0, 0); } catch (e) { }
+      try { document.documentElement.scrollTop = 0; } catch (e) { }
+      try { document.body.scrollTop = 0; } catch (e) { }
+    };
+    /* 남아 있을 수 있는 body 인라인 잠금을 푼다(스크롤바·휠이 다시 살아나도록) */
+    try {
+      document.body.style.overflow = '';
+      document.body.style.overflowX = '';
+      document.body.style.overflowY = '';
+      document.documentElement.style.overflowY = '';
+    } catch (e) { }
+    snap();
+    requestAnimationFrame(function () { snap(); requestAnimationFrame(snap); });
+    setTimeout(snap, 120);
+  }
+
   function closeShare(fromPop) {
     shareview.hidden = true;
     stage.appendChild(svg);
-    document.body.style.overflow = '';
+    document.documentElement.classList.remove('tp-share-open');
     apply({ keepPlayhead: true });
     replay();
+    resetScroll();
     if (pushed && !fromPop) {
       pushed = false;
       try { history.pushState({ tp: 0 }, '', location.pathname); } catch (e) { }

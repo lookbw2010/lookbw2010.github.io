@@ -241,6 +241,15 @@ body {
 }
 .dock-actions.show { display: flex; }
 .dock-actions > button { flex: 1 1 0; }
+/* 미리보기 모드 — [뒤집기] [다시 수정] [비밀 링크 복사] 세 버튼이 한 줄에 들어가도록
+   3번째(공유)에 폭을 더 준다. 좁은 화면(390px)에서도 '비밀 링크 복사'가 잘리지 않는다. */
+.dock-actions.preview > #dockShareBtn { flex: 1.7 1 0; }
+.dock-actions.preview > button { padding-left: 12px; padding-right: 12px; }
+@media (max-width: 360px) {
+  .dock-actions.preview { flex-wrap: wrap; }
+  .dock-actions.preview > #flipBtn { flex: 1 1 100%; }
+  .dock-actions.preview > #dockShareBtn { flex: 1.7 1 0; }
+}
 
 .primary-btn, .ghost-btn {
   appearance: none;
@@ -452,6 +461,8 @@ body {
   text-align: center;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* 미리보기 모드에서는 하단 액션 바([뒤집기] [다시 수정] [비밀 링크 복사])를 가리지 않도록 위로 */
+body[data-preview="1"] .toast { bottom: calc(175px + env(safe-area-inset-bottom)); }
 
 /* ---------- desktop ---------- */
 @media (min-width: 760px) {
