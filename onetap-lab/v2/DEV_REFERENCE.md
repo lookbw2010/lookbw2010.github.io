@@ -117,6 +117,22 @@ function siteUrl(rel){ return new URL(rel, ROOT).href; }
 
 팝업이 아니면(휴대폰·직접 연 탭) 아무것도 가로채지 않습니다. Edge는 팝업 안의 `window.open(..., '_blank')`을 다시 팝업으로 띄우기 때문에, 이 분기는 `window.open`을 쓰지 않는 방식으로 바뀌었습니다.
 
+### 4.2 모달·팝업 스크롤 잠금 규칙 (2026-12-03 수정 — 화면 잠김 버그 대응)
+
+모달을 띄우는 동안 배경이 스크롤되지 않도록 `html.bb-scroll-lock` + `body{position:fixed}` 로 잠급니다(iOS 사파리에서 `body{overflow:hidden}` 만으로는 스크롤이 멈추지 않는 경우가 있어 고정 방식을 씁니다).
+
+| 항목 | 사양 |
+|---|---|
+| 잠금 판단 | **"지금 무엇이 열려 있는지"를 id로 기억**합니다(`modal`·`contact`·`promo`). 같은 id는 몇 번 잠가도 한 번으로 치고, **열린 것이 하나도 없을 때만** 풉니다 |
+| 공개 API | `window.BANBAN_SCROLL.lock(id)` / `.unlock(id)` / `.release()` / `.sync()` / `.isLocked()` — `assets/banban-app-core.js` |
+| 문의 팝업 | `assets/banban-contact.js` 가 같은 장치를 `'contact'` 로 사용. 공용 장치가 없는 페이지(플레이·약관)에서는 `body.bbc-lock` 클래스로 대체 |
+| ESC | 가장 위에 뜬 것만 닫습니다. 문의 팝업은 `stopPropagation()` 으로 아래 모달·시트의 ESC 처리를 막습니다 |
+| 스크롤 복귀 | 잠글 때 `scrollY` 를 기억했다가, 풀 때 `rAF` 로 한 번 더 맞춥니다(스타일 반영 전 `scrollTo` 는 몇십 px 어긋남) |
+| bfcache | `pageshow` 는 **첫 로드에도 발생**하므로 `e.persisted` 일 때만 잔여 잠금을 풉니다 |
+| 어드민 | `admin.html` 은 `.modal-back` 의 `hidden` 속성을 `MutationObserver` 로 감시해 잠금/해제(`html.adm-lock`). 닫힘 경로(취소·배경·ESC·저장 후 자동 닫힘)와 무관하게 남지 않습니다 |
+
+> **하지 말 것** — 열 때 `+1`, 닫을 때 `-1` 하는 카운터 방식. 모달 위에 모달을 겹쳐 열면 세는 횟수가 어긋나 잠금이 남고, 그 상태에서 창을 닫으면 PC 화면 전체가 움직이지 않습니다(2026-12-03 제보된 증상).
+
 ---
 
 ## 5. 데이터 모델
