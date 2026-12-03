@@ -2,1368 +2,1551 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBF6EA">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#FBF8F2">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="모래를 쓸거나 핀을 밀어 올리면 숨겨 둔 숫자·문구가 모래 알갱이와 금빛 핀으로 새겨지는 인터랙티브 넘버보드. 생일·기념일·행운의 숫자를 새기고 링크로 보내 보세요. 설치도 회원가입도 없습니다.">
-<title>샌드 &amp; 핀아트 넘버보드 — 쓸면 새겨지는 숫자판 | 반반 BANBAN</title>
+<title>샌드&amp;핀아트 넘버보드 — 쓱 쓸어내리면 숫자가 흘러내려요 | 반반 BANBAN</title>
+<meta name="description" content="유리판 위 금빛 모래로 새겨진 생년월일. 쓱 쓸어내리면 모래가 와르르 흘러내리며 태어난 지 며칠째인지 별과 함께 나타납니다. 설치도 회원가입도 없이 1초, 링크로 보내면 받은 사람도 같은 보드로 열려요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="반반 BANBAN">
-<meta property="og:title" content="샌드 &amp; 핀아트 넘버보드 — 쓸면 새겨지는 숫자판">
-<meta property="og:description" content="모래를 쓸거나 핀을 밀어 올리면 숨겨 둔 숫자·문구가 모래 알갱이와 금빛 핀으로 새겨집니다. 설치 없이 1초, 링크로 보내면 받은 사람도 같은 보드로 열어요.">
+<meta property="og:title" content="샌드 &amp; 핀아트 넘버보드 — 쓱 쓸어내리면 숫자가 흘러내려요">
+<meta property="og:description" content="유리판 위 금빛 모래 구슬로 새겨진 숫자를 쓸어내리면, 모래가 흘러내리며 '태어난 지 며칠째'를 별과 함께 보여 줍니다. 링크 하나로 보내는 무저장 카드.">
 <meta name="twitter:card" content="summary">
 <style>
 :root{
-  --cream:#FBF6EA; --cream2:#F3E8D3; --ink:#2A2118; --ink2:#5A4A34; --muted:#86735A;
-  --gold:#C08A2E; --gold2:#D9B36A; --gold3:#7E5C1E; --line:#EADCC2; --card:#FFFCF6;
-  --coral:#E2683F;
+  --page:#EFEAE2;
+  --cream:#FBF8F2;
+  --ink:#4A3823;
+  --ink2:#6B5844;
+  --muted:#9C8A70;
+  --gold:#B07C2A;
+  --gold-lt:#D8B77C;
+  --gold-dk:#7A5726;
+  --card-shadow:0 12px 26px -14px rgba(112,86,50,.38), 0 3px 8px -4px rgba(112,86,50,.16);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
 html,body{height:100%;margin:0}
 body{
-  position:fixed;inset:0;overflow:hidden;
-  background:radial-gradient(120% 85% at 50% -12%,#FFF9EC 0%,#FBF3E4 46%,#F3E7D2 100%);
+  background:var(--page);
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  -webkit-tap-highlight-color:transparent;
-  -webkit-user-select:none;user-select:none;
-  overscroll-behavior:none;touch-action:manipulation;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
 }
-button{font-family:inherit}
-.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:10px 14px 12px;max-width:1120px;margin:0 auto}
+button{font-family:inherit;color:inherit}
+
+/* ── phone frame ── */
+.app{
+  position:relative;
+  width:100%;height:100%;
+  max-width:470px;
+  background:var(--cream);
+  display:flex;flex-direction:column;
+  padding:14px 8px calc(14px + env(safe-area-inset-bottom));
+  overflow:hidden;
+}
+@media (min-width:720px){
+  .app{
+    height:min(860px,100%);
+    border-radius:34px;
+    box-shadow:0 50px 90px -40px rgba(90,68,38,.45), 0 12px 30px -18px rgba(90,68,38,.25), 0 0 0 1px rgba(255,255,255,.7);
+    padding:20px 26px 22px;
+  }
+}
 
 /* ── header ── */
-.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;padding:0 2px}
-.brand{display:flex;align-items:center;gap:8px;min-width:0}
-.brand .mk{width:27px;height:27px;border-radius:9px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(150deg,#F0D79B,#C08A2E 55%,#A97520);
-  box-shadow:0 4px 10px rgba(160,115,40,.28),inset 0 1px 0 rgba(255,255,255,.6)}
-.brand b{font-size:13px;letter-spacing:.16em;font-weight:900;color:#3A2C18}
-.brand em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted);padding-left:9px;margin-left:1px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top .note{font-size:12.5px;font-weight:600;color:#9A866A;white-space:nowrap}
-@media (max-width:380px){.top .note{display:none}}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 8px 0}
+.top .ico{
+  flex:none;width:40px;height:40px;margin:-8px;
+  display:grid;place-items:center;border:0;background:none;cursor:pointer;
+  color:#6A5236;transition:transform .16s,color .16s;
+}
+.top .ico:active{transform:scale(.9)}
+.top .ico svg{width:23px;height:23px;display:block}
+.head{flex:1;text-align:center;min-width:0}
+.head h1{
+  margin:0;font-size:18.5px;font-weight:800;letter-spacing:-.045em;color:#4E3922;line-height:1.2;
+  white-space:nowrap;
+}
+.head p{
+  margin:5px 0 0;font-size:12px;font-weight:700;letter-spacing:.05em;color:#BE9459;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.head p i{font-style:normal;font-size:9px;color:#D5B27C;transform:translateY(-.5px)}
 
 /* ── stage ── */
-.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
-.board-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;justify-content:center}
-.board-fit{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:0 auto}
-.board{position:relative;border-radius:26px;padding:9px;
-  background:linear-gradient(155deg,#FFFDF8 0%,#F8EFDD 52%,#EFE1C6 100%);
-  border:1px solid rgba(255,255,255,.85);
-  box-shadow:0 20px 38px rgba(120,88,36,.20),0 2px 6px rgba(120,88,36,.10),inset 0 1px 0 #fff;
-  transition:box-shadow .3s}
-.glass{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden;background:#F6ECDA;
-  box-shadow:inset 0 0 0 1px rgba(150,110,50,.20),inset 0 2px 7px rgba(120,88,36,.24),inset 0 -8px 18px rgba(120,88,36,.12)}
-canvas#cvs{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-canvas#cvs:active{cursor:grabbing}
-.screw{position:absolute;width:9px;height:9px;border-radius:50%;z-index:3;pointer-events:none;
-  background:radial-gradient(circle at 34% 28%,#FFF6D8,#DDB96C 42%,#9A7229 78%,#7A5718 100%);
-  box-shadow:0 1px 2px rgba(90,60,20,.45),inset 0 0 1px rgba(255,255,255,.9)}
-.screw::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:rgba(92,62,18,.55);border-radius:1px}
-.screw.s1{left:4px;top:4px}.screw.s2{right:4px;top:4px}.screw.s3{left:4px;bottom:4px}.screw.s4{right:4px;bottom:4px}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding-top:12px}
+.boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 
-/* hint */
-.hint{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);z-index:2;pointer-events:none;word-break:keep-all;
-  display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:84%;
-  color:#6B4F2A;font-size:14.5px;font-weight:800;letter-spacing:-.01em;text-align:center;
-  background:rgba(255,251,242,.78);border:1px solid rgba(255,255,255,.6);border-radius:16px;
-  padding:8px 14px 9px;box-shadow:0 6px 18px rgba(120,88,36,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  text-shadow:0 1px 0 rgba(255,255,255,.75);transition:opacity .45s,transform .45s}
-.hint.dark{color:#FFF2D6;background:rgba(30,23,15,.62);border-color:rgba(255,240,205,.18);text-shadow:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.hint .fin{width:40px;height:40px;animation:sweep 2.1s ease-in-out infinite}
-.hint .fin svg{width:100%;height:100%;display:block}
-.hint.off{opacity:0;transform:translate(-50%,8px)}
-.hint.coming{bottom:auto;top:7%;color:#8A5A18;font-size:13.5px;padding:7px 13px}
-.hint.coming.dark{color:#FFE9B8}
-@keyframes sweep{0%,100%{transform:translateY(-7px);opacity:.65}50%{transform:translateY(9px);opacity:1}}
-.board.shake{animation:shake .62s cubic-bezier(.36,.07,.19,.97)}
-@keyframes shake{
-  10%,90%{transform:translate(-1px,0) rotate(-.35deg)}
-  20%,80%{transform:translate(3px,1px) rotate(.5deg)}
-  30%,50%,70%{transform:translate(-5px,-1px) rotate(-.7deg)}
-  40%,60%{transform:translate(5px,1px) rotate(.7deg)}
+/* ── acrylic board ── */
+.board{
+  position:relative;
+  width:300px;height:395px;
+  padding:8px;
+  border-radius:11.5% / 8.6%;
+  background:
+    linear-gradient(152deg,#FFFFFF 0%,#F4F0E8 10%,#E2DBCE 30%,#F2EEE6 48%,#FDFBF7 62%,#EAE3D7 84%,#FAF6EF 100%);
+  box-shadow:
+    0 26px 40px -20px rgba(108,84,48,.55),
+    0 8px 16px -10px rgba(108,84,48,.32),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(255,255,255,.8);
+}
+.board::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:linear-gradient(158deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 24%,rgba(255,255,255,0) 76%,rgba(255,255,255,.7) 100%);
+  mix-blend-mode:screen;opacity:.85;
+}
+.glass{
+  position:relative;width:100%;height:100%;border-radius:8.4% / 6.4%;overflow:hidden;
+  background:#F7F1E4;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.9),
+    inset 0 0 0 2px rgba(255,255,255,.32),
+    inset 0 10px 16px -8px rgba(255,255,255,.95),
+    inset 0 -18px 24px -16px rgba(120,90,45,.38),
+    inset 8px 0 16px -14px rgba(120,90,45,.3),
+    inset -8px 0 16px -14px rgba(120,90,45,.3);
+  touch-action:none;
+}
+#cvs{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#cvs:active{cursor:grabbing}
+.sheen{
+  position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    linear-gradient(118deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.10) 15%,rgba(255,255,255,0) 28%),
+    linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 7%),
+    linear-gradient(0deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 5%);
+  mix-blend-mode:screen;opacity:.5;
+}
+.bolt{
+  position:absolute;z-index:4;width:6.4%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 34% 26%,#FFFCEB 0%,#F8E7B6 16%,#E3BE78 38%,#B98B41 66%,#8A6425 86%,#6E4E18 100%);
+  box-shadow:
+    0 3px 6px rgba(92,64,22,.42),
+    0 1px 1px rgba(92,64,22,.3),
+    inset -2px -3px 6px rgba(112,74,18,.42),
+    inset 2px 3px 5px rgba(255,250,225,.9);
+}
+.bolt::after{
+  content:"";position:absolute;left:22%;top:16%;width:34%;height:26%;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(.4px);
+}
+.bolt.b1{left:4.6%;top:5.2%}
+.bolt.b2{right:4.6%;top:5.2%}
+
+/* ── reveal text (stage 2) ── */
+.reveal{
+  position:absolute;left:0;right:0;top:54.5%;text-align:center;z-index:3;pointer-events:none;
+  opacity:0;transform:translateY(10px);transition:opacity .85s ease .12s,transform .95s cubic-bezier(.2,.8,.2,1) .12s;
+}
+.reveal.on{opacity:1;transform:none}
+.rv-kicker{
+  font-size:calc(var(--bw,340px) * .058);font-weight:800;color:#7C5A30;
+  letter-spacing:-.02em;line-height:1.1;
+}
+.rv-line{display:flex;align-items:baseline;justify-content:center;gap:calc(var(--bw,340px) * .016);margin-top:calc(var(--bw,340px) * .018)}
+.rv-big{
+  font-size:calc(var(--bw,340px) * .215);font-weight:900;line-height:.94;color:#7A5726;
+  letter-spacing:-.045em;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(255,255,255,.55), 0 3px 0 rgba(150,110,50,.12), 0 6px 14px rgba(150,110,50,.16);
+}
+.rv-suffix{
+  font-size:calc(var(--bw,340px) * .098);font-weight:900;color:#7C5A2C;letter-spacing:-.04em;
+  transform:translateY(calc(var(--bw,340px) * -.018));
 }
 
-/* meter */
-.meter{flex:none;display:flex;align-items:center;gap:8px;padding:0 8px;height:15px;opacity:.55;transition:opacity .3s}
-.meter.live{opacity:1}
-.meter .track{flex:1;height:4px;border-radius:99px;background:#EADDC5;overflow:hidden}
-.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E6C88B,#C08A2E);transition:width .16s ease-out}
-.meter span{font-size:12.5px;font-weight:800;color:#8B7455;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+/* ── footer: hint / result ── */
+.foot{flex:none;position:relative;padding:0 8px}
+.hint{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  border:0;background:none;padding:2px 0 4px;cursor:pointer;width:100%;
+  transition:opacity .4s,transform .4s;
+}
+.hint.off{opacity:0;transform:translateY(6px);pointer-events:none;height:0;padding:0;overflow:hidden}
+.hint-ico{color:#6E5B43;width:86px;height:56px;display:block}
+.hint-ico svg{width:100%;height:100%;display:block;overflow:visible}
+.hint-ico .arw{animation:sweep 2.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep{0%,100%{transform:translateY(-5px);opacity:.6}50%{transform:translateY(7px);opacity:1}}
+.hint span{
+  display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;color:#5C4A33;
+}
+.hint small{display:block;font-size:12px;font-weight:600;color:#A08A6C;margin-top:2px;letter-spacing:-.01em}
 
-/* ── panel ── */
-.panel{flex:none;display:flex;flex-direction:column;gap:6px}
-.ttl h1{margin:0;font-size:20px;line-height:1.22;font-weight:900;letter-spacing:-.035em}
-.ttl p{margin:2px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted);font-weight:600;letter-spacing:-.01em}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F2E7D2;border:1px solid #E9DBBF;border-radius:14px;padding:4px}
-.seg button{height:38px;border:0;background:transparent;border-radius:11px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  font-size:15px;font-weight:800;color:#8A7452;letter-spacing:-.02em;transition:.18s}
-.seg button svg{width:18px;height:18px}
-.seg button[aria-pressed="true"]{background:#FFFDF8;color:#3A2C18;box-shadow:0 2px 8px rgba(140,100,40,.18),inset 0 0 0 1px #EEE0C6}
-.field{display:flex;flex-direction:column;gap:3px}
-.field label{font-size:13px;font-weight:800;color:#7C6747;padding-left:2px;letter-spacing:-.01em}
-.field .row{display:flex;gap:6px}
-.field input{flex:1;min-width:0;height:43px;border-radius:12px;border:1px solid #E6D7BC;background:#FFFDF8;
-  padding:0 12px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:.01em;font-family:inherit}
-.field input::placeholder{font-weight:600;color:#B3A087}
-.field input:focus{outline:none;border-color:#D9B36A;box-shadow:0 0 0 3px rgba(217,179,106,.24)}
-.field .apply{height:43px;padding:0 15px;border-radius:12px;border:1px solid #E3CCA0;cursor:pointer;
-  background:linear-gradient(180deg,#FFF8E6,#F3E1B9);font-size:15px;font-weight:900;color:#6B4E1C;letter-spacing:-.02em}
-.field .apply:active{transform:translateY(1px)}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 2px}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;height:31px;padding:0 12px;border-radius:99px;border:1px solid #EADCC2;background:#FBF4E5;
-  font-size:14px;font-weight:800;color:#836B49;cursor:pointer;white-space:nowrap;letter-spacing:-.02em}
-.chips button:active{transform:scale(.97)}
-.chips button:hover{background:#FFF9EC;border-color:#E1CFA9}
+.result{display:none}
+.result.on{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{
+  position:relative;display:flex;align-items:center;gap:8px;
+  background:#fff;border-radius:20px;padding:13px 12px 13px 16px;
+  box-shadow:var(--card-shadow),0 0 0 1px rgba(255,255,255,.9);
+}
+.card .txt{flex:1;min-width:0;padding-right:34px}
+.card h2{
+  margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.035em;color:#AC7A2B;
+  display:flex;align-items:center;gap:6px;
+}
+.card h2 .ck{font-size:17px;filter:saturate(.9);transform:translateY(-.5px)}
+.card p{
+  margin:5px 0 0;font-size:13.8px;line-height:1.55;color:#7E6C56;font-weight:500;
+  letter-spacing:-.015em;white-space:pre-line;word-break:keep-all;
+}
+.heart{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:42px;height:42px;border:0;background:none;cursor:pointer;
+  display:grid;place-items:center;color:#C9A063;transition:transform .18s,color .2s;
+}
+.heart svg{width:25px;height:25px;display:block}
+.heart:active{transform:translateY(-50%) scale(.86)}
+.heart.on{color:#D2683E}
+.heart.on svg{fill:currentColor;fill-opacity:.18}
+.share{
+  width:100%;height:58px;margin-top:11px;border:0;border-radius:999px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-size:17.5px;font-weight:800;letter-spacing:-.02em;color:#fff;
+  background:linear-gradient(180deg,#D6AA59 0%,#C4943B 46%,#AE7C29 100%);
+  box-shadow:
+    0 14px 24px -12px rgba(170,120,40,.75),
+    0 2px 4px -1px rgba(140,96,25,.35),
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -2px 5px rgba(120,78,16,.28);
+  transition:transform .14s,filter .2s;
+}
+.share svg{width:19px;height:19px}
+.share:active{transform:translateY(1px) scale(.995);filter:brightness(.97)}
 
-/* result card */
-.res{display:flex;align-items:center;gap:10px;min-height:70px;padding:9px 11px;border-radius:16px;
-  background:linear-gradient(180deg,#FFFDF8,#FAF2E1);border:1px solid #EDE0C8;transition:.3s;opacity:.62}
-.res .ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#F6EAD0;color:#B0842F}
-.res .ico svg{width:20px;height:20px}
-.res .tx{flex:1;min-width:0}
-.res h2{margin:0;font-size:16px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.res p{margin:2px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted);font-weight:600;letter-spacing:-.01em;word-break:keep-all;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.res .heart{flex:none;color:#D9B36A;opacity:0;transform:scale(.6);transition:.4s}
-.res .heart svg{width:22px;height:22px}
-.res.on{opacity:1;border-color:#E7C888;box-shadow:0 10px 24px rgba(190,145,70,.20)}
-.res.on .heart{opacity:1;transform:none}
-.res.juston{animation:pop .5s ease-out}
-@keyframes pop{0%{transform:scale(.985)}55%{transform:scale(1.012)}100%{transform:scale(1)}}
+/* ── drawer ── */
+.scrim{
+  position:fixed;inset:0;background:rgba(52,38,20,.34);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;transition:opacity .34s;z-index:40;
+}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;left:0;top:0;bottom:0;width:min(370px,88vw);z-index:41;
+  background:#FFFDF9;border-radius:0 26px 26px 0;
+  box-shadow:24px 0 60px -30px rgba(70,50,25,.5);
+  transform:translateX(-102%);transition:transform .38s cubic-bezier(.3,.85,.25,1);
+  display:flex;flex-direction:column;
+  padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.dh h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.04em;color:#4A3823}
+.dh button{width:40px;height:40px;margin-right:-10px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:#8A7355}
+.dh button svg{width:20px;height:20px}
+.dp{margin:6px 0 16px;font-size:13.5px;line-height:1.55;color:#93805F;font-weight:600;letter-spacing:-.01em;word-break:keep-all}
+.kind{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:#F4ECE0;border-radius:14px;padding:4px;margin-bottom:14px}
+.kind button{
+  height:40px;border:0;border-radius:11px;background:transparent;cursor:pointer;
+  font-size:15px;font-weight:800;color:#8C7550;letter-spacing:-.02em;transition:.18s;
+}
+.kind button.on{background:#fff;color:#4A3823;box-shadow:0 2px 8px rgba(140,105,50,.16),inset 0 0 0 1px #EFE3CF}
+.fld{display:block;margin-bottom:13px}
+.fld span{display:block;font-size:13px;font-weight:800;color:#8A7350;margin-bottom:6px;letter-spacing:-.01em}
+.fld input{
+  width:100%;height:52px;border-radius:13px;border:1px solid #E7D9C0;background:#FFFDF9;
+  padding:0 14px;font-size:17px;font-weight:700;color:#3F3020;font-family:inherit;letter-spacing:-.01em;
+  -webkit-appearance:none;appearance:none;
+}
+.fld input:focus{outline:none;border-color:#D9B77C;box-shadow:0 0 0 3px rgba(217,183,124,.25)}
+.presets{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-3px -20px 16px;padding:3px 20px 4px}
+.presets::-webkit-scrollbar{display:none}
+.presets button{
+  flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid #EADCC4;background:#FBF5E9;
+  font-size:14px;font-weight:800;color:#8A7050;cursor:pointer;letter-spacing:-.02em;
+}
+.presets button:active{transform:scale(.97)}
+.make{
+  width:100%;height:56px;border:0;border-radius:999px;cursor:pointer;color:#fff;
+  font-size:17px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#D6AA59,#B9852E);
+  box-shadow:0 12px 22px -12px rgba(170,120,40,.7),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.make:active{transform:translateY(1px)}
+.sep{height:1px;background:#F0E6D6;margin:18px 0 12px}
+.rowbtn{
+  width:100%;display:flex;align-items:center;gap:10px;height:50px;padding:0 4px;
+  border:0;background:none;cursor:pointer;font-size:15.5px;font-weight:700;color:#5C4A33;letter-spacing:-.02em;
+}
+.rowbtn svg{width:19px;height:19px;color:#A98A56}
+.rowbtn .sw{
+  margin-left:auto;width:50px;height:29px;border-radius:999px;background:#E3D8C6;position:relative;transition:.2s;flex:none;
+}
+.rowbtn .sw::after{
+  content:"";position:absolute;left:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(90,66,30,.3);transition:.2s;
+}
+.rowbtn .sw[aria-pressed="true"]{background:#CFA45B}
+.rowbtn .sw[aria-pressed="true"]::after{transform:translateX(21px)}
+.fine{margin:14px 0 0;font-size:12px;line-height:1.6;color:#A9957A;font-weight:600;letter-spacing:-.01em}
 
-/* actions */
-.actions{display:grid;grid-template-columns:.92fr 1.08fr;gap:8px}
-.btn{height:47px;border-radius:14px;border:1px solid #E6D6B8;background:#FFFDF8;color:#5C4728;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  font-size:16px;font-weight:900;letter-spacing:-.03em;box-shadow:0 2px 6px rgba(140,100,40,.08)}
-.btn svg{width:18px;height:18px}
-.btn:active{transform:translateY(1px)}
-.btn.gold{border:0;color:#fff;background:linear-gradient(180deg,#D9B269,#BC862B);
-  box-shadow:0 8px 18px rgba(178,126,44,.30),inset 0 1px 0 rgba(255,255,255,.28)}
-.btn.gold.ready{animation:pulse 1.9s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 8px 18px rgba(178,126,44,.30),0 0 0 0 rgba(217,179,106,.45)}50%{box-shadow:0 8px 18px rgba(178,126,44,.30),0 0 0 9px rgba(217,179,106,0)}}
-
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:60;max-width:86vw;
-  background:#2A2118;color:#FFF6E2;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:700;
-  text-align:center;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 28px rgba(0,0,0,.24)}
+/* ── toast ── */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:60;
+  background:rgba(46,34,20,.94);color:#FFF6E4;border-radius:13px;padding:12px 18px;
+  font-size:14px;font-weight:700;letter-spacing:-.02em;text-align:center;max-width:86vw;
+  opacity:0;pointer-events:none;transition:.28s;
+}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (min-width:900px){
-  .app{padding:20px 30px 24px;gap:14px;max-width:1060px}
-  .stage{flex-direction:row;align-items:stretch;gap:34px;justify-content:center}
-  .board-wrap{flex:0 0 auto;width:min(46vw,460px);height:100%}
-  .panel{width:384px;justify-content:center;gap:9px}
-  .ttl h1{font-size:27px}
-  .ttl p{font-size:14.5px;margin-top:4px}
-  .seg button{height:44px;font-size:16px}
-  .field input{height:50px;font-size:18px}
-  .field .apply{height:50px;font-size:16px;padding:0 18px}
-  .chips button{height:34px;font-size:14.5px}
-  .res{min-height:94px;padding:14px 15px;gap:13px}
-  .res .ico{width:44px;height:44px;border-radius:13px}
-  .res .ico svg{width:23px;height:23px}
-  .res h2{font-size:18px}
-  .res p{font-size:14.5px}
-  .btn{height:54px;font-size:17px}
-  .hint{font-size:16px;bottom:13%}
-  .hint .fin{width:46px;height:46px}
-  .meter span{font-size:13px}
+/* floating hearts */
+.fh{position:fixed;z-index:55;pointer-events:none;font-size:22px;animation:fup 1.15s ease-out forwards}
+@keyframes fup{
+  0%{opacity:0;transform:translate(-50%,0) scale(.6)}
+  22%{opacity:1;transform:translate(-50%,-14px) scale(1.08)}
+  100%{opacity:0;transform:translate(-50%,-88px) scale(.9)}
 }
-@media (max-width:380px){.hint{font-size:13px;padding:7px 11px}.hint .fin{width:32px;height:32px}}
-@media (max-height:720px) and (max-width:899px){
-  .app{padding:8px 12px 10px;gap:6px}
-  .ttl p{display:none}
-  .top{min-height:28px}
-  .field input,.field .apply{height:40px}
-  .seg button{height:35px}
-  .res{min-height:62px;padding:8px 10px}
-  .res p{-webkit-line-clamp:1}
-  .btn{height:43px}
-  .chips{display:none}
-}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
-  .hint .fin{animation:none}
-  .board.shake{animation:none}
-  .btn.gold.ready{animation:none}
-  .res.juston{animation:none}
+  .hint-ico .arw{animation:none}
+  .result.on{animation:none}
+  .reveal{transition:none}
 }
 </style>
 </head>
 <body>
+
 <div class="app" id="app">
 
   <header class="top">
-    <div class="brand">
-      <span class="mk" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#5A3F0F" stroke-width="1.9" stroke-linecap="round">
-          <path d="M3 16c2.4-2 4-2 6.4 0s4 2 6.4 0 3.6-2 5.2-1"/><path d="M3 20c2.4-2 4-2 6.4 0s4 2 6.4 0 3.6-2 5.2-1"/>
-          <circle cx="12" cy="7" r="3.2" fill="#FFF3D2" stroke="#5A3F0F" stroke-width="1.6"/>
-        </svg>
-      </span>
-      <b>BANBAN</b><em>넘버보드</em>
+    <button class="ico" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.6 6.6h16.8M3.6 12h16.8M3.6 17.4h16.8"/></svg>
+    </button>
+    <div class="head">
+      <h1>샌드&amp;핀아트 넘버보드</h1>
+      <p><i>✦</i> 당신만의 특별한 숫자 <i>✦</i></p>
     </div>
-    <span class="note">쓸어서 새기는 숫자판</span>
+    <button class="ico" id="makeBtn" type="button" aria-label="나도 만들어 보내기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.2" y="8.4" width="17.6" height="4.6" rx="1.2"/>
+        <path d="M4.6 13v6.4c0 .9.7 1.6 1.6 1.6h11.6c.9 0 1.6-.7 1.6-1.6V13"/>
+        <path d="M12 8.2v12.8"/>
+        <path d="M12 8.2S9.6 3.2 7.3 4.1c-2.2.9-1.2 4.1 1.1 4.1H12zM12 8.2s2.4-5 4.7-4.1c2.2.9 1.2 4.1-1.1 4.1H12z"/>
+      </svg>
+    </button>
   </header>
 
   <div class="stage">
-    <div class="board-wrap">
-      <div class="board-fit" id="boardFit">
-        <div class="board" id="boardShell">
-          <div class="glass" id="glass">
-            <canvas id="cvs" role="img" aria-label="모래와 핀으로 숫자를 새기는 인터랙티브 보드. 손가락이나 마우스로 쓸어 내리면 숨은 숫자가 나타납니다."></canvas>
-            <div class="hint" id="hint">
-              <span class="fin" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M32 8v24" stroke-width="3" opacity=".38"/>
-                  <path d="M21 27l11 11 11-11" stroke-width="3.4"/>
-                  <path d="M16 47c9 7 23 7 32 0" stroke-width="3" opacity=".45"/>
-                  <circle cx="32" cy="55" r="2.2" fill="currentColor" stroke="none" opacity=".45"/>
-                </svg>
-              </span>
-              <span id="hintTxt">쓸어 내리면 숫자가 새겨져요</span>
-            </div>
+    <div class="boardWrap" id="boardWrap">
+      <div class="board" id="board">
+        <div class="glass" id="glass">
+          <canvas id="cvs" role="img" aria-label="유리판 위에 금빛 모래 구슬로 숫자가 새겨진 보드. 위에서 아래로 쓸어내리면 모래가 흘러내리며 결과가 나타납니다."></canvas>
+          <div class="reveal" id="reveal" aria-live="polite">
+            <div class="rv-kicker" id="rvKicker">태어난 지</div>
+            <div class="rv-line"><span class="rv-big" id="rvBig">11,529</span><span class="rv-suffix" id="rvSuffix">일째!</span></div>
           </div>
-          <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+          <div class="sheen"></div>
         </div>
-      </div>
-      <div class="meter" id="meter">
-        <div class="track"><i id="bar"></i></div>
-        <span id="pct">0%</span>
+        <span class="bolt b1" aria-hidden="true"></span>
+        <span class="bolt b2" aria-hidden="true"></span>
       </div>
     </div>
 
-    <section class="panel">
-      <div class="ttl">
-        <h1>샌드 &amp; 핀아트 넘버보드</h1>
-        <p>모래를 쓸거나 핀을 밀어 올리면 숨겨 둔 숫자가 새겨집니다</p>
-      </div>
+    <div class="foot">
+      <button class="hint" id="hint" type="button" aria-label="쓱 쓸어내려 결과 보기">
+        <span class="hint-ico" aria-hidden="true">
+          <svg viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <g class="arw">
+              <path d="M27 5v50" stroke-width="2.2" opacity=".9"/>
+              <path d="M18.5 46.5 27 56l8.5-9.5" stroke-width="2.6"/>
+            </g>
+            <g stroke-width="2.2" opacity=".92">
+              <path d="M75.5 14.5c-3.9 0-7 3.1-7 7v23.2h-3.2c-2.5 0-4.5 2-4.5 4.5 0 .8.2 1.6.6 2.4l8.4 15.4c1.3 2.4 3.9 3.9 6.7 3.9h13.3c4.8 0 8.7-3.9 8.7-8.7V37.4c0-3-2.4-5.4-5.4-5.4h-2.4V21.5c0-3.9-3.1-7-7-7z" stroke-linejoin="round"/>
+              <path d="M86.5 26.5v15" opacity=".55"/>
+              <path d="M93.5 30.5v11" opacity=".55"/>
+            </g>
+            <path d="M58.5 20.5a17 17 0 0 1 7.5-6.5" stroke-width="2" opacity=".35"/>
+          </svg>
+        </span>
+        <span id="hintTxt">쓱 쓸어내리기</span>
+        <small>유리판 위를 위에서 아래로</small>
+      </button>
 
-      <div class="seg" role="group" aria-label="보드 종류">
-        <button type="button" data-mode="sand" aria-pressed="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 16c2.4-2 4.2-2 6.6 0s4.2 2 6.6 0 3.6-2 4.8-1.2"/><path d="M3 20c2.4-2 4.2-2 6.6 0s4.2 2 6.6 0 3.6-2 4.8-1.2"/><circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="17" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
-          모래 보드
-        </button>
-        <button type="button" data-mode="pin" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="6" r="1.7"/><circle cx="18" cy="12" r="1.7"/><circle cx="12" cy="18" r="1.7"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
-          핀아트 보드
-        </button>
-      </div>
-
-      <div class="field">
-        <label for="txt">새길 숫자 · 문구</label>
-        <div class="row">
-          <input id="txt" type="text" inputmode="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="예: 2000.01.01">
-          <button type="button" class="apply" id="apply">새기기</button>
+      <div class="result" id="result">
+        <div class="card">
+          <div class="txt">
+            <h2><span class="ck" id="cardEmoji">🎂</span><span id="cardTitle">생일 축하해요!</span></h2>
+            <p id="cardBody">하루하루가 모여 반짝이는 오늘이 되었어요.
+앞으로의 날들도 빛나길 응원할게요!</p>
+          </div>
+          <button class="heart" id="heartBtn" type="button" aria-label="마음 보내기" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20.2s-7.4-4.6-7.4-9.6A4.2 4.2 0 0 1 12 8.1a4.2 4.2 0 0 1 7.4 2.5c0 5-7.4 9.6-7.4 9.6z"/>
+            </svg>
+          </button>
         </div>
-      </div>
-
-      <div class="chips" id="chips">
-        <button type="button" data-p="birth">생일</button>
-        <button type="button" data-p="anniv">기념일</button>
-        <button type="button" data-p="lucky">행운</button>
-        <button type="button" data-p="cheer">응원</button>
-        <button type="button" data-p="star">별 모양</button>
-      </div>
-
-      <div class="res" id="res" aria-live="polite">
-        <span class="ico" id="resIco" aria-hidden="true"></span>
-        <span class="tx"><h2 id="resTitle">결과 카드</h2><p id="resBody">보드를 다 새기면 결과가 열려요.</p></span>
-        <span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg></span>
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn" id="reset">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M4.6 14a7.6 7.6 0 1 0 1.6-6.2"/></svg>
-          흔들어 초기화
-        </button>
-        <button type="button" class="btn gold" id="share">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>
+        <button class="share" id="shareBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-3.9M8.3 13.3l7.4 3.9"/></svg>
           결과 공유하기
         </button>
       </div>
-    </section>
+    </div>
   </div>
 </div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="나만의 보드 만들기" aria-hidden="true">
+  <div class="dh">
+    <h2>나만의 보드 만들기</h2>
+    <button id="drawerClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="dp">생일이나 기념일을 넣으면 모래 구슬이 그 날짜를 새기고, 쓸어내리면 태어난 지 며칠째인지 세어 드려요.</p>
+
+  <div class="kind" id="kindSeg">
+    <button type="button" data-k="birth" class="on">생일</button>
+    <button type="button" data-k="anniv">기념일</button>
+    <button type="button" data-k="msg">문구</button>
+  </div>
+
+  <label class="fld" id="dateFld"><span>날짜</span><input type="date" id="dateIn" value="1995-05-12" min="1900-01-01"></label>
+  <label class="fld" id="textFld" hidden><span>새길 문구</span><input type="text" id="textIn" maxlength="14" placeholder="예: 오늘도 최고" autocomplete="off"></label>
+
+  <div class="presets" id="presets">
+    <button type="button" data-p="birth">생일 예시</button>
+    <button type="button" data-p="anniv1000">함께한 1000일</button>
+    <button type="button" data-p="dday">D-100</button>
+    <button type="button" data-p="cheer">응원 문구</button>
+    <button type="button" data-p="thanks">감사 문구</button>
+  </div>
+
+  <button class="make" id="makeGo" type="button">이 보드로 만들기</button>
+
+  <div class="sep"></div>
+  <button class="rowbtn" id="resetBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M4.7 14a7.6 7.6 0 1 0 1.5-6.3"/></svg>
+    모래 다시 채우기
+  </button>
+  <button class="rowbtn" id="soundRow" type="button" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+    효과음
+    <span class="sw" aria-hidden="true"></span>
+  </button>
+  <p class="fine">보드는 서버에 저장하지 않아요. 공유 링크 안에만 담겨 전달되고, 받은 사람도 같은 보드로 열립니다.</p>
+</aside>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-(function () {
+(function(){
   'use strict';
 
-  /* ══════════════════════ dom ══════════════════════ */
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  /* ════════ util ════════ */
+  var $ = function(s){ return document.querySelector(s); };
+  var clamp = function(v,a,b){ return v<a?a:(v>b?b:v); };
+  var lerp = function(a,b,t){ return a+(b-a)*t; };
+  var hash = function(i,j){ var n=Math.sin(i*127.1+j*311.7)*43758.5453; return n-Math.floor(n); };
+  var FONT = '-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic","Noto Sans KR",sans-serif';
+  var DPR = Math.min(2, window.devicePixelRatio||1);
 
-  var fit = $('#boardFit'), shell = $('#boardShell'), glass = $('#glass');
-  var cvs = $('#cvs'), ctx = cvs.getContext('2d');
-  var hint = $('#hint'), hintTxt = $('#hintTxt');
-  var bar = $('#bar'), pct = $('#pct'), meter = $('#meter');
-  var input = $('#txt'), applyBtn = $('#apply'), chips = $('#chips');
-  var resCard = $('#res'), resTitle = $('#resTitle'), resBody = $('#resBody'), resIco = $('#resIco');
-  var resetBtn = $('#reset'), shareBtn = $('#share');
-  var toastEl = $('#toast');
-  var modeBtns = [].slice.call(document.querySelectorAll('.seg button'));
+  var app=$('#app'), wrap=$('#boardWrap'), boardEl=$('#board'), glassEl=$('#glass');
+  var cvs=$('#cvs'), ctx=cvs.getContext('2d');
+  var hintEl=$('#hint'), hintTxt=$('#hintTxt'), resultEl=$('#result');
+  var cardTitle=$('#cardTitle'), cardBody=$('#cardBody'), heartBtn=$('#heartBtn'), shareBtn=$('#shareBtn');
+  var revealEl=$('#reveal'), rvKicker=$('#rvKicker'), rvBig=$('#rvBig'), rvSuffix=$('#rvSuffix');
+  var drawer=$('#drawer'), scrim=$('#scrim'), toastEl=$('#toast');
 
-  var FONT = '"Arial Black","Helvetica Neue","Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif';
-
-  /* ══════════════════════ state ══════════════════════ */
+  /* ════════ state ════════ */
+  var AR = 0.800;                      // board width / height
   var S = {
-    mode: 'sand',
-    text: '2000.01.01',
-    layout: null,
-    W: 0, H: 0, DPR: 1,
-    cell: 4, cols: 0, rows: 0,
-    mask: null, glyphN: 0, glyphDone: 0,
-    rev: null,
-    progress: 0, done: false, started: false,
-    pin: null,
-    floorCv: null, sandOrig: null, sandCv: null,
-    sprites: null,
-    particles: [],
-    refillT: 1, refillStart: 0,
-    raf: 0, needs: false, lastT: 0,
-    pointerDown: false, lx: 0, ly: 0, strokes: 0,
-    received: false
+    W:0, H:0,
+    stage:1,
+    grow:0,                            // 0 = untouched pile, 1 = settled after the avalanche
+    bump:null, colN:0,
+    paper:null, pileTex:null, glyphCv:null, starCv:null,
+    cell:5.4, cols:0, rows:0, mask:null, glyphN:0,
+    layout:null,
+    parts:[], pour:[],
+    af:null,                           // avalanche state
+    revealT:0,
+    dirty:true, raf:0, lastT:0,
+    drag:false, lastY:0, front:-1, sweep:0,
+    received:false,
+    payload:{ k:'birth', d:'1995-05-12', t:'' },
+    sound:true,
+    hearted:false
   };
 
-  /* ══════════════════════ canvas helpers ══════════════════════ */
-  function mkCanvas(w, h) {
-    var c = document.createElement('canvas');
-    c.width = Math.max(1, Math.round(w * S.DPR));
-    c.height = Math.max(1, Math.round(h * S.DPR));
+  /* ════════ bead sprites ════════ */
+  var SP=null;
+  function beadSprite(c1,c2,c3,c4,sz){
+    sz = sz||26;
+    var c=document.createElement('canvas');
+    c.width=c.height=Math.round(sz*DPR);
+    var g=c.getContext('2d');
+    g.setTransform(DPR,0,0,DPR,0,0);
+    var r=sz/2;
+    var rg=g.createRadialGradient(r*0.60,r*0.52,r*0.04, r*0.98,r*0.98,r*1.04);
+    rg.addColorStop(0,c1); rg.addColorStop(0.30,c2); rg.addColorStop(0.66,c3); rg.addColorStop(0.90,c4);
+    rg.addColorStop(1,'rgba(60,40,8,.92)');
+    g.fillStyle=rg;
+    g.beginPath(); g.arc(r,r,r-0.6,0,6.2832); g.fill();
+    g.fillStyle='rgba(255,255,255,.55)';
+    g.beginPath(); g.arc(r*0.66,r*0.56,r*0.155,0,6.2832); g.fill();
     return c;
   }
-  function ctxOf(c) {
-    var g = c.getContext('2d');
-    g.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
-    return g;
+  function buildSprites(){
+    SP=[
+      beadSprite('#FFFAE8','#EFD5A1','#C0924E','#7A5820'),
+      beadSprite('#FFF7DE','#E8C98D','#B7894A','#73521C'),
+      beadSprite('#FFFDEF','#F4DFB4','#C9A05E','#806024'),
+      beadSprite('#FBEECB','#DFC089','#AC8244','#6A4C18')
+    ];
   }
-  function copyCanvas(src) {
-    var c = mkCanvas(S.W, S.H);
-    c.getContext('2d').drawImage(src, 0, 0);
+  function bead(g,sp,x,y,r,a){
+    if(a!=null) g.globalAlpha=a;
+    var d=r*2;
+    g.drawImage(sp,x-r,y-r,d,d);
+    if(a!=null) g.globalAlpha=1;
+  }
+
+  /* ════════ canvas helpers ════════ */
+  function mk(w,h){
+    var c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(w*DPR));
+    c.height=Math.max(1,Math.round(h*DPR));
+    var g=c.getContext('2d');
+    g.setTransform(DPR,0,0,DPR,0,0);
+    return c;
+  }
+  function mkRaw(w,h){
+    var c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(w));
+    c.height=Math.max(1,Math.round(h));
     return c;
   }
 
-  /* ══════════════════════ beads ══════════════════════ */
-  function beadSprite(c1, c2, c3, c4) {
-    var SZ = 20, c = document.createElement('canvas');
-    c.width = c.height = Math.ceil(SZ * S.DPR);
-    var g = c.getContext('2d');
-    g.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
-    var r = SZ / 2;
-    var rg = g.createRadialGradient(r * 0.64, r * 0.58, r * 0.08, r, r, r);
-    rg.addColorStop(0, c1); rg.addColorStop(0.42, c2); rg.addColorStop(0.82, c3); rg.addColorStop(1, c4);
-    g.fillStyle = rg;
-    g.beginPath(); g.arc(r, r, r - 0.4, 0, Math.PI * 2); g.fill();
-    g.fillStyle = 'rgba(255,255,255,.42)';
-    g.beginPath(); g.arc(r * 0.66, r * 0.58, r * 0.17, 0, Math.PI * 2); g.fill();
-    return c;
+  /* ════════ text layout ════════ */
+  var measCv=document.createElement('canvas').getContext('2d');
+  function setFont(g,size){
+    g.font='900 '+size+'px '+FONT;
+    try{ if('letterSpacing' in g) g.letterSpacing=(-size*0.02)+'px'; }catch(e){}
   }
-  function buildSprites() {
-    S.sprites = {
-      bed: [
-        beadSprite('#FFF1CE', '#E8CB91', '#CBA567', '#A9853F'),
-        beadSprite('#F9E7BC', '#DCBB7C', '#BE9655', '#9C7836'),
-        beadSprite('#FFF8E2', '#EBD39C', '#D2AE6C', '#B08A46')
-      ],
-      top: [
-        beadSprite('#FFF7DC', '#EED49C', '#D0AA66', '#AC8644'),
-        beadSprite('#FFFDF0', '#F3DDAE', '#DBB878', '#B8914B')
-      ]
-    };
-  }
-  function bead(g, sp, x, y, r, a) {
-    if (a != null) g.globalAlpha = a;
-    g.drawImage(sp, x - r, y - r, r * 2, r * 2);
-    if (a != null) g.globalAlpha = 1;
-  }
-  function hash(i, j) {
-    var n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
-    return n - Math.floor(n);
-  }
+  function measure(s,size){ setFont(measCv,size); return measCv.measureText(s).width; }
 
-  /* ══════════════════════ layout ══════════════════════ */
-  var meas = document.createElement('canvas').getContext('2d');
-  function isStar(t) { return t === '★' || t === '☆' || t === '별'; }
-  function fontStr(size) { return '900 ' + size + 'px ' + FONT; }
-  function setFont(g, size) {
-    g.font = fontStr(size);
-    if ('letterSpacing' in g) g.letterSpacing = (-size * 0.02) + 'px';
-  }
-  function mWidth(s, size) {
-    setFont(meas, size);
-    return meas.measureText(s).width;
-  }
-
-  function splitWords(text) {
-    return text.trim().split(/\s+/).filter(Boolean);
-  }
-  function candidates(text) {
-    var t = text.trim(), out = [[t]];
-    var ws = splitWords(t);
-    if (ws.length >= 2) {
-      for (var k = 1; k < ws.length; k++) {
-        out.push([ws.slice(0, k).join(' '), ws.slice(k).join(' ')]);
-      }
-      if (ws.length >= 3) {
-        var a = Math.ceil(ws.length / 2);
-        out.push([ws.slice(0, a - 1).join(' '), ws[a - 1], ws.slice(a).join(' ')]);
-      }
-    } else if (t.length >= 5) {
-      var mid = Math.ceil(t.length / 2);
-      var cut = mid;
-      var seps = ['.', '-', '/', '·', ':'];
-      for (var i = 0; i < seps.length; i++) {
-        var idx = t.indexOf(seps[i], Math.max(1, mid - 3));
-        if (idx > 1 && idx < t.length - 1) { cut = idx + 1; break; }
-      }
-      out.push([t.slice(0, cut).trim(), t.slice(cut).trim()]);
-      out.push([t.slice(0, mid).trim(), t.slice(mid).trim()]);
+  function makeLayout(text){
+    var t=String(text||'').trim()||' ';
+    var cands=[[t]];
+    var ws=t.split(/\s+/);
+    if(ws.length>1){
+      for(var k=1;k<ws.length;k++) cands.push([ws.slice(0,k).join(' '),ws.slice(k).join(' ')]);
     }
-    return out.filter(function (lines) {
-      return lines.length && lines.every(function (l) { return l.length > 0; });
-    });
-  }
-
-  function makeLayout(text) {
-    var areaW = S.W - 54;
-    var areaH = S.H * 0.60;
-    var best = null;
-    var cands = candidates(text);
-    // dates and D-day reads best on a single line, like the reference board
-    var t = text.trim();
-    if (/^\d{4}[.\-\/]\d{1,2}[.\-\/]\d{1,2}$/.test(t) || /^D\s*[+-]\s*\d{1,4}$/i.test(t)) cands = [[t]];
-    for (var c = 0; c < cands.length; c++) {
-      var lines = cands[c];
-      if (lines.length > 3) continue;
-      var bw = 0;
-      for (var i = 0; i < lines.length; i++) bw = Math.max(bw, mWidth(lines[i], 100));
-      var bh = lines.length * 106;
-      var scale = Math.min(areaW / Math.max(bw, 1), areaH / bh, 1.7);
-      var score = scale * (lines.length === 1 ? 1.16 : 1 - 0.035 * (lines.length - 1));
-      if (!best || score > best.score) best = { lines: lines, scale: scale, score: score };
+    var best=null;
+    for(var i=0;i<cands.length;i++){
+      var L=cands[i], bw=0;
+      for(var j=0;j<L.length;j++) bw=Math.max(bw,measure(L[j],100));
+      var sizeH=S.H*0.195/(L.length>1?1.85:1);      // tall, reference-like numerals
+      var sizeW=bw>0?S.W*0.945/bw*100:sizeH;
+      var size=sizeH, sx=1;
+      if(sizeW<sizeH){
+        sx=S.W*0.945/(bw*size/100);
+        if(sx<0.64){ sx=1; size=sizeW; }
+      }
+      var score=size*(sx*0.5+0.5)*(L.length===1?1.06:1);
+      if(!best||score>best.score) best={lines:L,size:size,sx:sx,score:score};
     }
-    if (!best) best = { lines: [text], scale: 1, score: 0 };
-    var size = 100 * best.scale;
-    return { lines: best.lines, size: size, cx: S.W / 2, cy: S.H * 0.44, lh: size * 1.06 };
+    return { lines:best.lines, size:best.size, sx:best.sx, cx:S.W/2, cy:S.H*0.556, lh:best.size*1.12 };
   }
 
-  function paintStar(g, color) {
-    var R = Math.min(S.W - 70, S.H * 0.60) * 0.455;
-    var cx = S.W / 2, cy = S.H * 0.435;
-    var r2 = R * 0.43, pts = [];
-    for (var i = 0; i < 10; i++) {
-      var ang = -Math.PI / 2 + i * Math.PI / 5;
-      var rr = i % 2 ? r2 : R;
-      pts.push([cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr]);
-    }
-    g.beginPath();
-    g.moveTo(pts[0][0], pts[0][1]);
-    for (var k = 1; k < pts.length; k++) g.lineTo(pts[k][0], pts[k][1]);
-    g.closePath();
-    g.fillStyle = color;
-    g.fill();
-    return { cx: cx, cy: cy, R: R };
-  }
-
-  function paintText(g, color, thick) {
-    if (isStar(S.text)) { paintStar(g, color); return; }
-    var L = S.layout;
-    if (!L) return;
+  function paintText(g,color,thick){
+    var L=S.layout; if(!L) return;
     g.save();
-    g.fillStyle = color;
-    g.strokeStyle = color;
-    g.lineJoin = 'round';
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    setFont(g, L.size);
-    if (thick) g.lineWidth = L.size * thick;
-    var totalH = L.lines.length * L.lh;
-    var y = L.cy - totalH / 2 + L.lh / 2;
-    for (var i = 0; i < L.lines.length; i++) {
-      g.fillText(L.lines[i], L.cx, y);
-      if (thick) g.strokeText(L.lines[i], L.cx, y);
-      y += L.lh;
+    if(L.sx&&Math.abs(L.sx-1)>0.001){
+      g.translate(L.cx,0); g.scale(L.sx,1); g.translate(-L.cx,0);
+    }
+    g.fillStyle=color; g.strokeStyle=color;
+    g.lineJoin='round'; g.lineCap='round';
+    g.textAlign='center'; g.textBaseline='middle';
+    setFont(g,L.size);
+    if(thick) g.lineWidth=L.size*thick;
+    var totalH=L.lines.length*L.lh;
+    var y=L.cy-totalH/2+L.lh/2;
+    for(var i=0;i<L.lines.length;i++){
+      g.fillText(L.lines[i],L.cx,y);
+      if(thick) g.strokeText(L.lines[i],L.cx,y);
+      y+=L.lh;
     }
     g.restore();
   }
 
-  /* ══════════════════════ mask ══════════════════════ */
-  function buildMask(cols, rows, sx, sy, ox, oy, ss, thick) {
-    ss = ss || 1;
-    var mc = document.createElement('canvas');
-    mc.width = cols * ss; mc.height = rows * ss;
-    var g = mc.getContext('2d');
-    var k = ss / sx, ky = ss / sy;
-    g.setTransform(k, 0, 0, ky, -(ox || 0) * k, -(oy || 0) * ky);
-    paintText(g, '#000', thick);
-    var data = g.getImageData(0, 0, cols * ss, rows * ss).data;
-    var m = new Uint8Array(cols * rows), n = 0;
-    var need = ss * ss * 255 * 0.34;
-    for (var j = 0; j < rows; j++) {
-      for (var i = 0; i < cols; i++) {
-        var sum = 0;
-        for (var v = 0; v < ss; v++) {
-          var rowOff = ((j * ss + v) * cols * ss) * 4;
-          for (var u = 0; u < ss; u++) sum += data[rowOff + (i * ss + u) * 4 + 3];
-        }
-        if (sum >= need) { m[j * cols + i] = 1; n++; }
+  /* seamless-ish tile of packed grains — guarantees a solid beaded surface */
+  function beadTile(cell,s){
+    var n=4, side=cell*n;
+    s=s||1;
+    var c=mkRaw(Math.round(side*s),Math.round(side*s));
+    var g=c.getContext('2d');
+    g.setTransform(s,0,0,s,0,0);
+    for(var j=-1;j<=n;j++){
+      for(var i=-1;i<=n;i++){
+        var h1=hash(i*3.1+7,j*4.7+2);
+        bead(g,SP[((Math.abs(i)+Math.abs(j))%4)],
+          (i+0.5+(j%2)*0.5)*cell+(h1-0.5)*cell*0.10,
+          (j+0.5)*cell+(hash(j,i)-0.5)*cell*0.10,
+          cell*(0.60+h1*0.05));
       }
     }
-    return { mask: m, count: n };
+    return c;
+  }
+  function beadPattern(g,cell){
+    var s=(DPR>1.01)?DPR:1;
+    var pat;
+    try{ pat=g.createPattern(beadTile(cell,s),'repeat'); }catch(e){ return null; }
+    if(!pat) return null;
+    if(s!==1){
+      if(pat.setTransform && typeof DOMMatrix!=='undefined'){
+        try{ pat.setTransform(new DOMMatrix().scale(1/s)); }catch(e){}
+      }else{
+        try{ pat=g.createPattern(beadTile(cell,1),'repeat'); }catch(e){ return null; }
+      }
+    }
+    return pat;
   }
 
-  /* ══════════════════════ floor ══════════════════════ */
-  function renderSandFloor() {
-    var c = mkCanvas(S.W, S.H), g = ctxOf(c);
-    var bg = g.createLinearGradient(0, 0, S.W * 0.4, S.H);
-    bg.addColorStop(0, '#FCF4E4'); bg.addColorStop(0.5, '#F7EDDA'); bg.addColorStop(1, '#EFE0C6');
-    g.fillStyle = bg; g.fillRect(0, 0, S.W, S.H);
+  function buildMask(){
+    var cols=S.cols, rows=S.rows, ss=2;
+    var c=mkRaw(cols*ss,rows*ss);
+    var g=c.getContext('2d');
+    var k=(cols*ss)/S.W;
+    g.setTransform(k,0,0,k,0,0);
+    paintText(g,'#000',0.038);
+    var data=g.getImageData(0,0,cols*ss,rows*ss).data;
+    var m=new Uint8Array(cols*rows), n=0;
+    var need=ss*ss*255*0.30;
+    for(var j=0;j<rows;j++){
+      for(var i=0;i<cols;i++){
+        var sum=0;
+        for(var v=0;v<ss;v++){
+          var off=((j*ss+v)*cols*ss)*4;
+          for(var u=0;u<ss;u++) sum+=data[off+(i*ss+u)*4+3];
+        }
+        if(sum>=need){ m[j*cols+i]=1; n++; }
+      }
+    }
+    return {mask:m,count:n};
+  }
+
+  /* ════════ paper ════════ */
+  function renderPaper(){
+    var c=mk(S.W,S.H), g=c.getContext('2d');
+    var bg=g.createLinearGradient(0,0,S.W*0.35,S.H);
+    bg.addColorStop(0,'#FEFBF3'); bg.addColorStop(0.42,'#FAF2E2'); bg.addColorStop(1,'#F3E8D1');
+    g.fillStyle=bg; g.fillRect(0,0,S.W,S.H);
 
     // paper grain
-    g.fillStyle = 'rgba(150,115,60,.055)';
-    for (var i = 0; i < 420; i++) {
-      var x = hash(i, 7) * S.W, y = hash(i, 13) * S.H, r = 0.4 + hash(i, 19) * 1.1;
-      g.beginPath(); g.arc(x, y, r, 0, 6.284); g.fill();
+    g.fillStyle='rgba(150,116,62,.055)';
+    for(var i=0;i<640;i++){
+      var x=hash(i,7)*S.W, y=hash(i,13)*S.H, r=0.35+hash(i,19)*1.1;
+      g.beginPath(); g.arc(x,y,r,0,6.2832); g.fill();
     }
-    // soft light pool
-    var vg = g.createRadialGradient(S.W * 0.5, S.H * 0.40, S.W * 0.06, S.W * 0.5, S.H * 0.46, S.W * 0.92);
-    vg.addColorStop(0, 'rgba(255,255,255,.55)'); vg.addColorStop(1, 'rgba(176,138,76,.12)');
-    g.fillStyle = vg; g.fillRect(0, 0, S.W, S.H);
+    // soft light pool top-centre
+    var vg=g.createRadialGradient(S.W*0.5,S.H*0.28,S.W*0.05,S.W*0.5,S.H*0.5,S.W*1.0);
+    vg.addColorStop(0,'rgba(255,255,255,.7)');
+    vg.addColorStop(0.55,'rgba(255,255,255,.18)');
+    vg.addColorStop(1,'rgba(176,140,78,.13)');
+    g.fillStyle=vg; g.fillRect(0,0,S.W,S.H);
+    return c;
+  }
 
-    if (isStar(S.text)) {
-      // rays like the reference sketch
-      var cx = S.W / 2, cy = S.H * 0.435, R = Math.min(S.W - 70, S.H * 0.60) * 0.455;
-      g.strokeStyle = 'rgba(190,150,80,.42)'; g.lineWidth = 2.4; g.lineCap = 'round';
-      for (var k = 0; k < 12; k++) {
-        var a = (k / 12) * Math.PI * 2 + 0.08;
-        var r1 = R * 1.16, r2 = R * (1.28 + (k % 2) * 0.07);
-        g.beginPath();
-        g.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-        g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
-        g.stroke();
+  /* ════════ sand pile texture ════════ */
+  function renderPile(){
+    var c=mk(S.W,S.H), g=c.getContext('2d');
+    var cell=S.cell*0.50;
+    var y0=Math.max(0,S.H*0.40);
+    var base=g.createLinearGradient(0,y0,S.W,S.H);
+    base.addColorStop(0,'#E4CB98'); base.addColorStop(0.45,'#D9B97F'); base.addColorStop(1,'#C7A268');
+    g.fillStyle=base; g.fillRect(0,y0,S.W,S.H);
+
+    var cols=Math.ceil(S.W/cell)+1, rows=Math.ceil(S.H/cell)+1;
+    for(var j=0;j<rows;j++){
+      var y=(j+0.5)*cell;
+      if(y<y0-cell) continue;
+      for(var i=0;i<cols;i++){
+        var h1=hash(i*1.7,j*2.3), h2=hash(j*3.1+5,i*5.7+2);
+        if(h1<0.035) continue;
+        var x=(i+0.5)*cell+(h1-0.5)*cell*0.55;
+        var yy=y+(h2-0.5)*cell*0.55;
+        var r=cell*(0.56+h2*0.12);
+        bead(g,SP[(i+j*2)%4],x,yy,r,1);
+        if(h2>0.72) bead(g,SP[(i+2)%4],x+cell*0.40,yy+cell*0.16,cell*0.30,0.85);
       }
     }
+    // deepen the shadow lower down so the pile reads as a thick layer
+    var sh=g.createLinearGradient(0,S.H*0.55,0,S.H);
+    sh.addColorStop(0,'rgba(255,250,232,.14)');
+    sh.addColorStop(1,'rgba(120,86,34,.12)');
+    g.fillStyle=sh; g.fillRect(0,S.H*0.55,S.W,S.H*0.45);
+    return c;
+  }
 
-    // glyph body (compacted sand under the beads) + its cast shadow
+  /* ════════ glyph ════════ */
+  function renderGlyph(){
+    var c=mk(S.W,S.H), g=c.getContext('2d');
+    // cast shadow + extrusion behind the beads
     g.save();
-    g.shadowColor = 'rgba(112,78,26,.55)';
-    g.shadowBlur = 8 * S.DPR; g.shadowOffsetY = 3 * S.DPR;
-    paintText(g, '#7A5A24');
+    g.shadowColor='rgba(110,76,24,.46)';
+    g.shadowBlur=S.cell*2.2; g.shadowOffsetY=S.cell*1.7;
+    paintText(g,'#8B6626',0.038);
     g.restore();
-    paintText(g, '#7A5A24');
+    g.save();
+    g.translate(0,S.cell*0.95);
+    paintText(g,'#B27F31',0.038);
+    g.restore();
+    // solid sand body so no paper shows between the grains
+    paintText(g,'#B98F4C',0.038);
 
-    // bead relief on top of the glyph
-    var cell = S.cell;
-    for (var j = 0; j < S.rows; j++) {
-      for (var ii = 0; ii < S.cols; ii++) {
-        var idx = j * S.cols + ii;
-        if (!S.mask[idx]) continue;
-        var bx = (ii + 0.5) * cell + (hash(ii, j) - 0.5) * cell * 0.30;
-        var by = (j + 0.5) * cell + (hash(j, ii) - 0.5) * cell * 0.30;
-        var sp = S.sprites.top[(ii + j) % 2];
-        bead(g, sp, bx, by, cell * 0.66, 1);
-        if (hash(ii + 3, j + 5) > 0.72) {
-          bead(g, S.sprites.top[(ii + j + 1) % 2], bx + cell * 0.34, by + cell * 0.2, cell * 0.36, 0.9);
-        }
+    // packed-grain surface across the whole glyph
+    var pat=beadPattern(g,S.cell);
+    if(pat) paintText(g,pat,0.038);
+
+    // bumpy bead edge along the silhouette
+    var cell=S.cell;
+    for(var j=1;j<S.rows-1;j++){
+      for(var i=1;i<S.cols-1;i++){
+        if(!S.mask[j*S.cols+i]) continue;
+        var edge=!S.mask[(j-1)*S.cols+i]||!S.mask[(j+1)*S.cols+i]||!S.mask[j*S.cols+i-1]||!S.mask[j*S.cols+i+1];
+        if(!edge) continue;
+        var h1=hash(i,j);
+        bead(g,SP[(i+j)%3],
+          (i+0.5+(j%2)*0.5)*cell+(h1-0.5)*cell*0.26,
+          (j+0.5)*cell+(hash(j,i)-0.5)*cell*0.26,
+          cell*(0.46+h1*0.08),1);
       }
     }
-
-    // brand micro-mark
+    // directional light so the gilded numerals look sculpted, not flat
     g.save();
-    g.fillStyle = 'rgba(140,105,55,.22)';
-    g.font = '800 8px ' + FONT;
-    g.textAlign = 'right'; g.textBaseline = 'bottom';
-    g.fillText('BANBAN · NUMBER BOARD', S.W - 12, S.H - 10);
+    g.globalCompositeOperation='source-atop';
+    var L0cy=S.layout.cy;
+    var lg=g.createLinearGradient(0,L0cy-S.layout.size*0.75,S.W,L0cy+S.layout.size*1.0);
+    lg.addColorStop(0,'rgba(255,250,226,.10)');
+    lg.addColorStop(0.42,'rgba(255,255,255,0)');
+    lg.addColorStop(1,'rgba(88,58,10,.34)');
+    g.fillStyle=lg; g.fillRect(0,0,S.W,S.H);
+    g.fillStyle='rgba(96,62,12,.22)'; g.fillRect(0,0,S.W,S.H);
     g.restore();
     return c;
   }
 
-  function renderSandBed() {
-    var c = mkCanvas(S.W, S.H), g = ctxOf(c);
-    g.clearRect(0, 0, S.W, S.H);
-    // opaque sand base so the lettering underneath cannot show through bead gaps
-    var base = g.createLinearGradient(0, 0, S.W * 0.5, S.H);
-    base.addColorStop(0, '#DCC189');
-    base.addColorStop(0.45, '#D3B478');
-    base.addColorStop(1, '#C6A468');
-    g.fillStyle = base; g.fillRect(0, 0, S.W, S.H);
-    g.fillStyle = 'rgba(120,88,38,.16)';
-    for (var n = 0; n < 700; n++) {
+  /* ════════ star ════════ */
+  function starPts(cx,cy,R,inner,sqx){
+    var pts=[];
+    for(var i=0;i<10;i++){
+      var a=-Math.PI/2+i*Math.PI/5;
+      var rr=i%2?R*inner:R;
+      pts.push([cx+Math.cos(a)*rr, cy+Math.sin(a)*rr*(sqx||1)]);
+    }
+    return pts;
+  }
+  function expandPts(pts,cx,cy,k){
+    return pts.map(function(p){ return [cx+(p[0]-cx)*k, cy+(p[1]-cy)*k]; });
+  }
+  function starPath(g,pts){
+    g.beginPath();
+    g.moveTo(pts[0][0],pts[0][1]);
+    for(var i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]);
+    g.closePath();
+  }
+  function renderStar(){
+    var c=mk(S.W,S.H), g=c.getContext('2d');
+    var cx=S.W/2, cy=S.H*0.292, R=S.W*0.262;
+    var pts=starPts(cx,cy,R,0.445,1.04);
+    var edge=expandPts(pts,cx,cy,1+(S.cell*0.62)/R);
+
+    // 10 radial light strokes
+    g.save();
+    for(var k=0;k<10;k++){
+      var a=-Math.PI/2+k*Math.PI/5+0.06;
+      var r1=R*1.24, r2=R*(1.46+(k%2?0.05:0));
+      var w=S.W*0.0058;
       g.beginPath();
-      g.arc(hash(n, 41) * S.W, hash(n, 67) * S.H, 0.6 + hash(n, 83) * 1.5, 0, 6.284);
+      g.moveTo(cx+Math.cos(a)*r1-Math.sin(a)*w, cy+Math.sin(a)*r1+Math.cos(a)*w*1.04);
+      g.lineTo(cx+Math.cos(a)*r2, cy+Math.sin(a)*r2*1.04);
+      g.lineTo(cx+Math.cos(a)*r1+Math.sin(a)*w, cy+Math.sin(a)*r1-Math.cos(a)*w*1.04);
+      g.closePath();
+      g.fillStyle='rgba(214,180,122,.72)';
       g.fill();
     }
-    var cell = S.cell;
-    for (var j = 0; j < S.rows; j++) {
-      for (var i = 0; i < S.cols; i++) {
-        var h1 = hash(i, j), h2 = hash(j * 3 + 1, i * 5 + 2);
-        if (h1 < 0.045) continue;
-        var x = (i + 0.5) * cell + (h1 - 0.5) * cell * 0.34;
-        var y = (j + 0.5) * cell + (h2 - 0.5) * cell * 0.34;
-        var r = cell * (0.50 + h2 * 0.12);
-        var sp = S.sprites.bed[(i + j * 2) % 3];
-        bead(g, sp, x, y, r, 1);
-        if (h2 > 0.62) {
-          bead(g, S.sprites.bed[(i + 1) % 3], x + cell * 0.42, y + cell * 0.18, cell * 0.32, 0.9);
-        }
-      }
-    }
-    // gentle sheen + edge falloff so the bed reads as a thick layer
-    var sh = g.createLinearGradient(0, 0, S.W, S.H);
-    sh.addColorStop(0, 'rgba(255,255,255,.16)');
-    sh.addColorStop(0.55, 'rgba(255,246,222,.02)');
-    sh.addColorStop(1, 'rgba(120,86,32,.10)');
-    g.fillStyle = sh; g.fillRect(0, 0, S.W, S.H);
-    var edge = g.createRadialGradient(S.W / 2, S.H / 2, Math.min(S.W, S.H) * 0.30, S.W / 2, S.H / 2, Math.max(S.W, S.H) * 0.72);
-    edge.addColorStop(0, 'rgba(0,0,0,0)'); edge.addColorStop(1, 'rgba(104,70,22,.16)');
-    g.fillStyle = edge; g.fillRect(0, 0, S.W, S.H);
-    return c;
-  }
+    g.restore();
 
-  /* ══════════════════════ pin board ══════════════════════ */
-  function renderPinBase() {
-    var c = mkCanvas(S.W, S.H), g = ctxOf(c);
-    var P = S.pin;
-    var bg = g.createRadialGradient(S.W * 0.44, S.H * 0.34, S.W * 0.08, S.W * 0.5, S.H * 0.5, S.W * 0.95);
-    bg.addColorStop(0, '#3A2D1C');
-    bg.addColorStop(0.55, '#271E13');
-    bg.addColorStop(1, '#171009');
-    g.fillStyle = bg; g.fillRect(0, 0, S.W, S.H);
-
-    // brushed metal streaks
-    g.globalAlpha = 0.06;
-    for (var s = 0; s < 60; s++) {
-      g.strokeStyle = s % 2 ? '#D9B36A' : '#000';
-      g.lineWidth = 1;
-      var y = hash(s, 3) * S.H;
-      g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(S.W * .3, y + 6, S.W * .6, y - 6, S.W, y + 2); g.stroke();
-    }
-    g.globalAlpha = 1;
-
-    // pin holes + resting pin tips
-    for (var j = 0; j < P.rows; j++) {
-      for (var i = 0; i < P.cols; i++) {
-        var x = P.ox + i * P.sp, y = P.oy + j * P.sp;
-        g.fillStyle = 'rgba(0,0,0,.55)';
-        g.beginPath(); g.arc(x, y + 0.9, P.r * 1.02, 0, 6.284); g.fill();
-        g.fillStyle = '#4B3B24';
-        g.beginPath(); g.arc(x, y, P.r * 0.92, 0, 6.284); g.fill();
-        g.fillStyle = 'rgba(255,225,168,.16)';
-        g.beginPath(); g.arc(x - P.r * 0.26, y - P.r * 0.26, P.r * 0.42, 0, 6.284); g.fill();
-      }
-    }
-    // vignette + inner shadow
-    var vig = g.createRadialGradient(S.W / 2, S.H / 2, Math.min(S.W, S.H) * 0.34, S.W / 2, S.H / 2, Math.max(S.W, S.H) * 0.70);
-    vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(0,0,0,.42)');
-    g.fillStyle = vig; g.fillRect(0, 0, S.W, S.H);
+    // soft shadow, then a body in the bead colour so no dark shape shows through
     g.save();
-    g.fillStyle = 'rgba(232,196,124,.18)';
-    g.font = '800 8px ' + FONT; g.textAlign = 'right'; g.textBaseline = 'bottom';
-    g.fillText('BANBAN · PIN BOARD', S.W - 12, S.H - 10);
+    g.shadowColor='rgba(118,84,32,.30)';
+    g.shadowBlur=S.cell*3.0; g.shadowOffsetY=S.cell*2.4;
+    starPath(g,edge); g.fillStyle='#D2AC68'; g.fill();
+    g.restore();
+    g.save();
+    g.translate(0,S.cell*1.1);
+    starPath(g,edge); g.fillStyle='#C79C57'; g.fill();
+    g.restore();
+    starPath(g,edge); g.fillStyle='#D6B173'; g.fill();
+
+    // bead fill (hex packed) on the star
+    var cell=S.cell*0.94;
+    var i0=Math.floor((cx-R*1.06)/cell), i1=Math.ceil((cx+R*1.06)/cell);
+    var j0=Math.floor((cy-R*1.12)/cell), j1=Math.ceil((cy+R*1.06)/cell);
+    var SW=Math.round(S.W), SH=Math.round(S.H);
+    var inset=mkRaw(SW,SH);
+    var ig=inset.getContext('2d');
+    starPath(ig,edge); ig.fillStyle='#000'; ig.fill();
+    var id=ig.getImageData(0,0,SW,SH).data;
+    for(var j=j0;j<=j1;j++){
+      for(var i=i0;i<=i1;i++){
+        var px=(i+0.5+(j%2)*0.5)*cell, py=(j+0.5)*cell;
+        if(px<0||py<0||px>=S.W||py>=S.H) continue;
+        var idx=(((py)|0)*SW+((px)|0))*4;
+        if(id[idx+3]<110) continue;
+        var h1=hash(i,j), h2=hash(j+31,i+7);
+        bead(g,SP[(i+j)%3],
+          px+(h1-0.5)*cell*0.22, py+(h2-0.5)*cell*0.22,
+          cell*(0.55+h1*0.09),1);
+      }
+    }
+
+    // bead the outline itself so the silhouette edge is grains, not a cut shape
+    for(var e=0;e<10;e++){
+      var a1=edge[e], a2=edge[(e+1)%10];
+      var len=Math.hypot(a2[0]-a1[0],a2[1]-a1[1]);
+      var steps=Math.max(1,Math.round(len/(cell*0.62)));
+      for(var s=0;s<=steps;s++){
+        var t=s/steps;
+        var bx=a1[0]+(a2[0]-a1[0])*t, by=a1[1]+(a2[1]-a1[1])*t;
+        var k1=hash(e*7+s,3.3);
+        bead(g,SP[(e+s)%3],
+          bx+(k1-0.5)*cell*0.30, by+(hash(s,e+9)-0.5)*cell*0.30,
+          cell*(0.50+k1*0.10),1);
+      }
+    }
+
+    // sculpted light across the whole star
+    g.save();
+    g.globalCompositeOperation='source-atop';
+    var sg=g.createLinearGradient(cx-R*1.1,cy-R*1.2,cx+R*1.0,cy+R*1.0);
+    sg.addColorStop(0,'rgba(255,250,228,.38)');
+    sg.addColorStop(0.45,'rgba(255,255,255,0)');
+    sg.addColorStop(1,'rgba(112,76,20,.26)');
+    g.fillStyle=sg; g.fillRect(cx-R*1.3,cy-R*1.4,R*2.6,R*2.8);
     g.restore();
     return c;
   }
 
-  function pinTipSprite() {
-    var SZ = 22, c = document.createElement('canvas');
-    c.width = c.height = Math.ceil(SZ * S.DPR);
-    var g = c.getContext('2d');
-    g.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
-    var r = SZ / 2 - 1;
-    var rg = g.createRadialGradient(r * 1.05, r * 0.95, r * 0.05, r, r, r);
-    rg.addColorStop(0, '#FFFDF1');
-    rg.addColorStop(0.28, '#F0D9A4');
-    rg.addColorStop(0.62, '#C9A45C');
-    rg.addColorStop(0.9, '#8A672A');
-    rg.addColorStop(1, '#5E430F');
-    g.fillStyle = rg;
-    g.beginPath(); g.arc(r, r, r, 0, 6.284); g.fill();
-    return c;
+  /* ════════ geometry ════════ */
+  function pileTop(x){
+    var u=x/Math.max(1,S.W);
+    // stage1: tall heap; stage2: low wavy band
+    var base=S.H*(0.300-0.172*S.grow);
+    var h=base
+      + S.H*(0.030+0.016*S.grow)*Math.sin(u*5.2+0.75)
+      + S.H*(0.014+0.008*S.grow)*Math.sin(u*11.4+2.3)
+      + S.H*0.010*Math.sin(u*19.1+1.1)*S.grow
+      + S.H*0.070*(1-S.grow)*Math.exp(-Math.pow((u-0.36)/0.48,2));
+    var i=clamp(Math.round(x/S.cell),0,S.colN-1);
+    h+=S.bump[i]||0;
+    return S.H-h;
   }
 
-  /* ══════════════════════ build ══════════════════════ */
-  function sizeBoard() {
-    var wrap = fit.parentElement;
-    var availW = wrap.clientWidth || 320;
-    var availH = (wrap.clientHeight || 420) - 22;
-    var AR = 0.84;
-    var w = Math.min(availW, availH * AR);
-    var h = w / AR;
-    if (h > availH) { h = availH; w = h * AR; }
-    w = Math.max(180, Math.floor(w));
-    h = Math.max(200, Math.floor(h));
-    fit.style.flex = '0 0 auto';
-    fit.style.width = w + 'px';
-    fit.style.height = h + 'px';
-    shell.style.width = w + 'px';
-    shell.style.height = h + 'px';
-    var g = glass.getBoundingClientRect();
-    var W = Math.max(180, Math.round(g.width));
-    var H = Math.max(200, Math.round(g.height));
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var changed = W !== S.W || H !== S.H || Math.abs(dpr - S.DPR) > 0.01;
-    S.W = W; S.H = H;
-    if (changed || cvs.width !== Math.round(W * dpr)) {
-      S.DPR = dpr;
-      cvs.width = Math.round(W * dpr);
-      cvs.height = Math.round(H * dpr);
-      buildSprites();
-    }
-    return changed;
+  /* ════════ sizing ════════ */
+  function sizeBoard(){
+    var aw=wrap.clientWidth, ah=wrap.clientHeight;
+    if(!aw||!ah) return false;
+    var W=Math.floor(Math.min(aw-2, ah*AR));
+    W=Math.max(210,W);
+    var H=Math.round(W/AR);
+    if(W===S.W&&H===S.H) return false;
+    S.W=W; S.H=H;
+    boardEl.style.width=W+'px';
+    boardEl.style.height=H+'px';
+    boardEl.style.setProperty('--bw',W+'px');
+    cvs.width=Math.round(W*DPR);
+    cvs.height=Math.round(H*DPR);
+    return true;
   }
 
-  function build(opts) {
-    S.layout = makeLayout(S.text);
-    S.particles.length = 0;
-    S.refillT = 1;
-    S.done = false;
-    S.progress = 0;
-    S.glyphDone = 0;
-    S.started = false;
-    if (S.mode === 'sand') {
-      S.cell = clamp(S.W / 88, 3.6, 4.8);
-      S.cols = Math.ceil(S.W / S.cell);
-      S.rows = Math.ceil(S.H / S.cell);
-      var m = buildMask(S.cols, S.rows, S.cell, S.cell, 0, 0, 2);
-      S.mask = m.mask; S.glyphN = m.count;
-      S.rev = new Float32Array(S.cols * S.rows);
-      S.pin = null;
-      S.floorCv = renderSandFloor();
-      S.sandOrig = renderSandBed();
-      S.sandCv = copyCanvas(S.sandOrig);
-    } else {
-      var sp = clamp(S.W / 118, 2.6, 3.4);
-      var cols = Math.max(8, Math.floor((S.W - 22) / sp));
-      var rows = Math.max(8, Math.floor((S.H - 22) / sp));
-      var ox = (S.W - (cols - 1) * sp) / 2;
-      var oy = (S.H - (rows - 1) * sp) / 2;
-      S.pin = {
-        sp: sp, cols: cols, rows: rows, ox: ox, oy: oy, r: Math.min(1.7, sp * 0.60),
-        h: new Float32Array(cols * rows),
-        v: new Float32Array(cols * rows),
-        push: new Float32Array(cols * rows)
-      };
-      var pm = buildMask(cols, rows, sp, sp, ox - sp * 0.5, oy - sp * 0.5, 3, 0.05);
-      S.mask = pm.mask; S.glyphN = pm.count;
-      S.rev = new Float32Array(cols * rows);
-      S.cell = sp; S.cols = cols; S.rows = rows;
-      S.floorCv = renderPinBase();
-      S.sandOrig = S.sandCv = null;
-      S.tip = S.tip || pinTipSprite();
-    }
-    // re-apply a previously received/shared reveal? (fresh board always)
-    updateUI();
-    markDirty();
-    if (!opts || !opts.silent) {
-      hint.classList.remove('off');
-      hint.classList.toggle('dark', S.mode === 'pin');
-      if (S.received) {
-        hint.classList.add('coming');
-        hintTxt.textContent = '보내온 보드예요 · 쓸어서 확인해 보세요';
-      } else {
-        hint.classList.remove('coming');
-        hintTxt.textContent = S.mode === 'sand' ? '쓸어 내리면 숫자가 새겨져요' : '핀을 밀어 올리면 숫자가 나타나요';
-      }
-      hint.classList.remove('off');
-    }
+  function buildAll(){
+    S.cell=clamp(S.W/70,4.1,6.2);
+    S.cols=Math.ceil(S.W/S.cell)+1;
+    S.rows=Math.ceil(S.H/S.cell)+1;
+    S.colN=S.cols;
+    S.bump=new Float32Array(S.cols);
+    S.layout=makeLayout(boardText());
+    var m=buildMask();
+    S.mask=m.mask; S.glyphN=m.count;
+    S.paper=renderPaper();
+    S.pileTex=renderPile();
+    S.glyphCv=renderGlyph();
+    S.starCv=renderStar();
+    S.parts.length=0;
+    S.pour.length=0;
+    mark();
   }
 
-  /* ══════════════════════ render loop ══════════════════════ */
-  function markDirty() { S.needs = true; kick(); }
-  function kick() {
-    if (S.raf) return;
-    S.lastT = 0;
-    S.raf = requestAnimationFrame(tick);
+  /* ════════ render loop ════════ */
+  function mark(){ S.dirty=true; kick(); }
+  function kick(){
+    if(S.raf) return;
+    S.lastT=0;
+    S.raf=requestAnimationFrame(frame);
   }
-  function tick(t) {
-    S.raf = 0;
-    var dt = S.lastT ? Math.min(0.05, (t - S.lastT) / 1000) : 1 / 60;
-    S.lastT = t;
-    var alive = update(dt);
-    if (S.needs || alive) {
-      S.needs = false;
-      draw();
-      if (alive) S.raf = requestAnimationFrame(tick);
-    }
+  function frame(t){
+    S.raf=0;
+    var dt=S.lastT?Math.min(0.05,(t-S.lastT)/1000):1/60;
+    S.lastT=t;
+    var now=(window.performance&&performance.now)?performance.now():t;
+    var alive=update(dt,now);
+    draw(now);
+    S.dirty=false;
+    if(alive||S.dirtyDummy) S.raf=requestAnimationFrame(frame);
   }
 
-  function update(dt) {
-    var alive = false;
+  function update(dt,now){
+    var alive=false;
 
-    if (S.refillT < 1) {
-      S.refillT = Math.min(1, (performance.now() - S.refillStart) / 760);
-      dunePhase = S.refillT;
-      alive = true;
-      if (S.refillT >= 1) {
-        S.rev.fill(0);
-        S.glyphDone = 0;
-        S.progress = 0;
-        S.sandCv = copyCanvas(S.sandOrig);
-        updateUI();
+    // ── pour stream (stage 1 only) ──
+    if(S.stage===1 && !S.drag && !S.af){
+      var n=16+(Math.random()<0.5?3:0);
+      for(var p=0;p<n;p++){
+        S.pour.push({
+          x:S.W*(0.38+Math.random()*0.24),
+          y:-8-Math.random()*18,
+          vx:(Math.random()-0.5)*210,
+          vy:20+Math.random()*70,
+          r:S.cell*(0.085+Math.random()*0.15),
+          life:1,
+          dy:S.H*(0.14+Math.random()*0.46),
+          c:(Math.random()*4)|0
+        });
       }
     }
+    for(var i=S.pour.length-1;i>=0;i--){
+      var q=S.pour[i];
+      q.vy+=340*dt; q.vx+=Math.sin(q.y*0.02)*10*dt;
+      q.x+=q.vx*dt; q.y+=q.vy*dt;
+      if(q.y>(q.dy||S.H*0.26)||q.x<-6||q.x>S.W+6) S.pour.splice(i,1);
+      alive=true;
+    }
+    if(S.pour.length>520) S.pour.splice(0,S.pour.length-520);
 
-    if (S.pin) {
-      var P = S.pin, n = P.cols * P.rows;
-      for (var i = 0; i < n; i++) {
-        var target = (S.mask[i] && S.rev[i] >= 0.5 ? 1 : 0) + P.push[i] * 0.38;
-        if (target > 1.12) target = 1.12;
-        var h = P.h[i], v = P.v[i];
-        v += (target - h) * 300 * dt;
-        v *= Math.pow(0.10, dt); // damping
-        h += v * dt;
-        if (h < 0) { h = 0; if (v < 0) v = 0; }
-        P.h[i] = h; P.v[i] = v;
-        if (Math.abs(h - target) > 0.004 || Math.abs(v) > 0.012) alive = true;
-        if (P.push[i] > 0.002) { P.push[i] *= Math.pow(0.004, dt); if (P.push[i] > 0.002) alive = true; }
-        else if (P.push[i]) P.push[i] = 0;
+    // ── avalanche front ──
+    if(S.af && S.af.phase==='fall'){
+      var p=clamp((now-S.af.t0)/900,0,1);
+      var f=Math.pow(p,1.45)*(S.H+50)-10;
+      clearGlyphAbove(f);
+      if(S.grow<1) S.grow=Math.min(1,S.grow+dt*1.15);
+      // spawn a curtain of grains along the front
+      var per=26;
+      for(var s=0;s<per;s++){
+        var x=Math.random()*S.W;
+        S.parts.push({
+          x:x, y:f+Math.random()*12,
+          vx:(Math.random()-0.5)*22,
+          vy:60+Math.random()*300,
+          r:S.cell*(0.26+Math.random()*0.26),
+          life:3.4, c:(Math.random()*4)|0
+        });
       }
+      S.parts.push({x:S.W*0.5+Math.sin(now*0.01)*S.W*0.2,y:f,vx:0,vy:0,r:0,life:0.01,c:0});
+      alive=true;
+      if(p>=1){ S.af.phase='reveal'; onFrontDone(now); }
+    }
+    if(S.af && S.af.phase==='reveal'){
+      if(S.grow<1){ S.grow=Math.min(1,S.grow+dt*3.0); alive=true; }
+      else if(S.grow!==1){ S.grow=1; }
     }
 
-    if (S.particles.length) {
-      alive = true;
-      for (var k = S.particles.length - 1; k >= 0; k--) {
-        var p = S.particles[k];
-        p.vy += 1400 * dt;
-        p.vx *= Math.pow(0.3, dt);
-        p.x += p.vx * dt; p.y += p.vy * dt;
-        p.life -= dt;
-        if (p.life <= 0 || p.y > S.H + 12) S.particles.splice(k, 1);
+    // ── grains ──
+    if(S.parts.length){
+      alive=true;
+      for(var k=S.parts.length-1;k>=0;k--){
+        var b=S.parts[k];
+        b.vy+=1250*dt;
+        b.x+=b.vx*dt; b.y+=b.vy*dt;
+        b.life-=dt;
+        var top=pileTop(b.x);
+        if(b.y>top-2){
+          var ci=clamp(Math.round(b.x/S.cell),0,S.colN-1);
+          if(S.bump) S.bump[ci]=Math.min(S.H*0.05,(S.bump[ci]||0)+S.cell*0.50);
+          S.parts.splice(k,1); continue;
+        }
+        if(b.life<=0||b.y>S.H+20) S.parts.splice(k,1);
       }
+    }
+    if(S.parts.length>900) S.parts.splice(0,S.parts.length-900);
+
+    // ── bump relaxation ──
+    if(S.bump){
+      var mv=false;
+      for(var z=0;z<S.colN;z++){
+        if(S.bump[z]>0.05){ S.bump[z]*=Math.pow(0.55,dt); mv=true; }
+        else if(S.bump[z]) S.bump[z]=0;
+      }
+      if(mv) alive=true;
     }
     return alive;
   }
 
-  var dunePhase = 0;
+  var dunePhase=0;
 
-  function draw() {
-    var g = ctx;
-    g.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
-    g.clearRect(0, 0, S.W, S.H);
+  function draw(now){
+    var g=ctx;
+    g.setTransform(DPR,0,0,DPR,0,0);
+    g.clearRect(0,0,S.W,S.H);
+    if(!S.paper) return;
+    g.drawImage(S.paper,0,0,S.W,S.H);
 
-    if (S.mode === 'sand') {
-      g.drawImage(S.floorCv, 0, 0, S.W, S.H);
-      if (S.refillT < 1) {
-        var yy = S.H * (1 - S.refillT);
-        g.save();
-        g.beginPath();
-        g.moveTo(0, S.H);
-        for (var x = 0; x <= S.W; x += 10) {
-          g.lineTo(x, yy + Math.sin(x * 0.03 + 6) * 5 + Math.sin(x * 0.011) * 6);
-        }
-        g.lineTo(S.W, S.H); g.closePath(); g.clip();
-        g.drawImage(S.sandOrig, 0, 0, S.W, S.H);
-        g.restore();
-      } else {
-        g.drawImage(S.sandCv, 0, 0, S.W, S.H);
-        drawDune(g);
-        drawParticles(g);
+    // glyph
+    if(S.stage===1 && S.glyphCv) g.drawImage(S.glyphCv,0,0,S.W,S.H);
+
+    // star
+    if(S.revealT && S.starCv){
+      var p=clamp((now-S.revealT)/950,0,1);
+      var e=1-Math.pow(1-p,3);
+      g.save();
+      g.globalAlpha=e;
+      var cx=S.W/2, cy=S.H*0.305, sc=0.86+0.14*e;
+      g.translate(cx,cy); g.scale(sc,sc); g.translate(-cx,-cy);
+      g.drawImage(S.starCv,0,0,S.W,S.H);
+      g.restore();
+      g.globalAlpha=1;
+    }
+
+    // pile
+    drawPile(g);
+
+    // falling grains
+    for(var i=0;i<S.parts.length;i++){
+      var b=S.parts[i];
+      if(!b.r) continue;
+      var a=b.life>0.35?1:Math.max(0,b.life/0.35);
+      bead(g,SP[b.c%4],b.x,b.y,b.r,a);
+    }
+    // pour grains
+    if(S.pour.length){
+      for(var q=0;q<S.pour.length;q++){
+        var d=S.pour[q];
+        bead(g,SP[d.c%4],d.x,d.y,d.r,0.92);
       }
-    } else {
-      g.drawImage(S.floorCv, 0, 0, S.W, S.H);
-      drawPins(g);
     }
   }
 
-  function duneHeight() {
-    return Math.min(S.H * 0.13, S.H * 0.13 * S.progress * 1.15 + 2);
-  }
-  function dunePath(g, h) {
-    var base = S.H - h;
+  function drawPile(g){
+    if(!S.pileTex) return;
+    g.save();
     g.beginPath();
-    g.moveTo(0, S.H);
-    for (var x = 0; x <= S.W; x += 8) {
-      var y = base + Math.sin(x * 0.021 + 1.2) * (h * 0.16) + Math.sin(x * 0.0085 + 0.4) * (h * 0.12);
-      g.lineTo(x, y);
-    }
-    g.lineTo(S.W, S.H);
+    g.moveTo(0,S.H+2);
+    for(var x=0;x<=S.W;x+=5) g.lineTo(x,pileTop(x));
+    g.lineTo(S.W,S.H+2);
     g.closePath();
-  }
-  function drawDune(g) {
-    var h = duneHeight();
-    if (h < 3) return;
-    g.save();
-    dunePath(g, h);
     g.clip();
-    g.drawImage(S.sandOrig, 0, 0, S.W, S.H);
+    g.drawImage(S.pileTex,0,0,S.W,S.H);
     g.restore();
-    // soft crest so the piled sand blends into the swept floor
+
+    // crest: soft shadow + loose grains so the edge never looks cut
     g.save();
-    g.shadowColor = 'rgba(96,66,20,.34)';
-    g.shadowBlur = 7 * S.DPR;
-    g.shadowOffsetY = 2 * S.DPR;
-    g.strokeStyle = 'rgba(140,104,48,.30)';
-    g.lineWidth = 1.2;
-    dunePath(g, h);
+    g.beginPath();
+    g.moveTo(0,S.H+2);
+    for(var x2=0;x2<=S.W;x2+=5) g.lineTo(x2,pileTop(x2));
+    g.lineTo(S.W,S.H+2); g.closePath();
+    g.shadowColor='rgba(120,86,34,.30)';
+    g.shadowBlur=S.cell*1.8;
+    g.strokeStyle='rgba(150,112,52,.22)';
+    g.lineWidth=1.1;
     g.stroke();
     g.restore();
-  }
 
-  function drawParticles(g) {
-    for (var i = 0; i < S.particles.length; i++) {
-      var p = S.particles[i];
-      var a = Math.min(1, p.life * 2.2);
-      bead(g, S.sprites.bed[p.c % 3], p.x, p.y, p.r, a);
+    var cell=S.cell;
+    for(var x3=0;x3<S.W;x3+=cell*0.72){
+      var h1=hash(x3*0.37,3.1);
+      var yy=pileTop(x3)+(h1-0.5)*cell*1.5;
+      bead(g,SP[(x3/cell|0)%4], x3+(h1-0.5)*cell*0.6, yy, cell*(0.34+h1*0.16), 0.9);
     }
   }
 
-  function drawPins(g) {
-    var P = S.pin, n = P.cols * P.rows, tip = S.tip;
-    for (var i = 0; i < n; i++) {
-      var h = P.h[i];
-      if (h < 0.012) continue;
-      var col = i % P.cols, row = (i / P.cols) | 0;
-      var x = P.ox + col * P.sp, y = P.oy + row * P.sp;
-      var lift = h * P.sp * 2.1;
-      var ty = y - lift;
-      // shadow on the plate
-      g.fillStyle = 'rgba(0,0,0,.34)';
-      g.beginPath(); g.ellipse(x + lift * 0.10, y + 1.4, P.r * 1.05, P.r * 0.72, 0, 0, 6.284); g.fill();
-      // stem
-      g.strokeStyle = '#6B5021'; g.lineWidth = P.r * 1.02; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x, ty + P.r * 0.4); g.stroke();
-      g.strokeStyle = 'rgba(255,225,165,.45)'; g.lineWidth = P.r * 0.32;
-      g.beginPath(); g.moveTo(x - P.r * 0.30, y); g.lineTo(x - P.r * 0.30, ty + P.r * 0.5); g.stroke();
-      // tip
-      var r = P.r * (1 + h * 0.10);
-      g.drawImage(tip, x - r * 1.18, ty - r * 1.18, r * 2.36, r * 2.36);
-    }
-  }
-
-  /* ══════════════════════ interaction ══════════════════════ */
-  function pos(e) {
-    var r = cvs.getBoundingClientRect();
-    return { x: (e.clientX - r.left) * (S.W / r.width), y: (e.clientY - r.top) * (S.H / r.height) };
-  }
-
-  function firstTouch() {
-    if (S.started) return;
-    S.started = true;
-    hint.classList.add('off');
-    meter.classList.add('live');
-  }
-
-  function strokeSand(x0, y0, x1, y1, dt) {
-    var cell = S.cell, R = Math.max(20, S.W * 0.075), R2 = R * R;
-    var dist = Math.hypot(x1 - x0, y1 - y0);
-    var steps = Math.max(1, Math.ceil(dist / 5));
-    var sg = S.sandCv.getContext('2d');
-    sg.setTransform(S.DPR, 0, 0, S.DPR, 0, 0);
-    sg.globalCompositeOperation = 'destination-out';
-    for (var s = 0; s <= steps; s++) {
-      var t = s / steps;
-      var x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-      var rg = sg.createRadialGradient(x, y, 0, x, y, R);
-      rg.addColorStop(0, 'rgba(0,0,0,.62)');
-      rg.addColorStop(0.55, 'rgba(0,0,0,.5)');
-      rg.addColorStop(0.82, 'rgba(0,0,0,.18)');
-      rg.addColorStop(1, 'rgba(0,0,0,0)');
-      sg.fillStyle = rg;
-      sg.beginPath(); sg.arc(x, y, R, 0, 6.284); sg.fill();
-
-      // reveal bookkeeping
-      var i0 = clamp(Math.floor((x - R) / cell), 0, S.cols - 1);
-      var i1 = clamp(Math.ceil((x + R) / cell), 0, S.cols - 1);
-      var j0 = clamp(Math.floor((y - R) / cell), 0, S.rows - 1);
-      var j1 = clamp(Math.ceil((y + R) / cell), 0, S.rows - 1);
-      for (var j = j0; j <= j1; j++) {
-        for (var i = i0; i <= i1; i++) {
-          var dx = (i + 0.5) * cell - x, dy = (j + 0.5) * cell - y;
-          var d2 = dx * dx + dy * dy;
-          if (d2 > R2) continue;
-          var f = 1 - Math.sqrt(d2) / R;
-          var idx = j * S.cols + i;
-          var nv = Math.min(1, f * 1.55);
-          if (nv > S.rev[idx]) {
-            if (S.mask[idx] && S.rev[idx] < 0.5 && nv >= 0.5) S.glyphDone++;
-            S.rev[idx] = nv;
-          }
-        }
+  /* ════════ avalanche ════════ */
+  function clearGlyphAbove(f){
+    if(!S.glyphCv) return;
+    var g=S.glyphCv.getContext('2d');
+    var top=Math.max(0,f+S.cell*0.5);
+    if(top>0) g.clearRect(0,0,S.W,top);
+    if(f>-20&&f<S.H){
+      // ragged, wavy front so the swept edge never looks like a straight cut
+      var band=S.cell*4.6;
+      var fy=f+S.cell*0.5;
+      g.globalCompositeOperation='destination-out';
+      g.save();
+      g.beginPath();
+      g.moveTo(0,fy+band);
+      for(var x=S.W;x>=0;x-=7){
+        g.lineTo(x,fy+Math.sin(x*0.055+1.7)*S.cell*1.1+Math.sin(x*0.019)*S.cell*0.9);
       }
+      g.lineTo(0,fy+band);
+      g.closePath();
+      g.clip();
+      var grd=g.createLinearGradient(0,fy-S.cell*2.0,0,fy+S.cell*2.2);
+      grd.addColorStop(0,'rgba(0,0,0,1)');
+      grd.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=grd;
+      g.fillRect(0,fy-S.cell*2.4,S.W,band+S.cell*3);
+      g.restore();
+      g.globalCompositeOperation='source-over';
     }
-    sg.globalCompositeOperation = 'source-over';
-
-    // beads flying from the edge
-    if (S.particles.length < 150 && steps > 0) {
-      var vx = (x1 - x0) / Math.max(dt, 0.008), vy = (y1 - y0) / Math.max(dt, 0.008);
-      for (var p = 0; p < 2; p++) {
-        var ang = Math.random() * 6.284, rad = R * (0.7 + Math.random() * 0.45);
-        S.particles.push({
-          x: x1 + Math.cos(ang) * rad, y: y1 + Math.sin(ang) * rad,
-          vx: vx * 0.10 + Math.cos(ang) * 70 + (Math.random() - .5) * 90,
-          vy: vy * 0.10 + Math.sin(ang) * 90 - 40 - Math.random() * 60,
-          r: 1.4 + Math.random() * 2.2, life: 0.55 + Math.random() * 0.4, c: (Math.random() * 3) | 0
-        });
-      }
-    }
-    recomputeProgress();
   }
 
-  function strokePin(x0, y0, x1, y1) {
-    var P = S.pin, R = Math.max(24, S.W * 0.085), R2 = R * R;
-    var dist = Math.hypot(x1 - x0, y1 - y0);
-    var steps = Math.max(1, Math.ceil(dist / (P.sp * 0.8)));
-    for (var s = 0; s <= steps; s++) {
-      var t = s / steps, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-      for (var j = 0; j < P.rows; j++) {
-        var dy = P.oy + j * P.sp - y;
-        if (dy * dy > R2) continue;
-        for (var i = 0; i < P.cols; i++) {
-          var dx = P.ox + i * P.sp - x;
-          var d2 = dx * dx + dy * dy;
-          if (d2 > R2) continue;
-          var f = 1 - Math.sqrt(d2) / R;
-          var idx = j * P.cols + i;
-          if (f > P.push[idx]) P.push[idx] = f;
-          if (S.mask[idx]) {
-            var nv = Math.min(1, f * 1.5);
-            if (nv > S.rev[idx]) {
-              if (S.rev[idx] < 0.5 && nv >= 0.5) S.glyphDone++;
-              S.rev[idx] = nv;
-            }
-          }
-        }
-      }
-    }
-    recomputeProgress();
+  function startAvalanche(){
+    if(S.stage!==1||S.af) return;
+    S.af={t0:(performance.now?performance.now():Date.now()),phase:'fall'};
+    S.drag=false;
+    hintEl.classList.add('off');
+    sfxWhoosh();
+    mark();
   }
 
-  function recomputeProgress() {
-    var p = S.glyphN ? S.glyphDone / S.glyphN : 0;
-    p = clamp(p, 0, 1);
-    if (p !== S.progress) {
-      S.progress = p;
-      updateUI();
-      if (p >= 0.86 && !S.done) {
-        S.done = true;
-        celebrate();
-      }
-    }
-    markDirty();
+  function onFrontDone(now){
+    S.revealT=now;
+    S.glyphCv=null;
+    setStage2(true);
+    sfxChime();
+    mark();
   }
 
-  function celebrate() {
-    var n = S.mode === 'sand' ? 26 : 0;
-    for (var i = 0; i < n; i++) {
-      S.particles.push({
-        x: S.W * (0.2 + Math.random() * 0.6), y: S.H * (0.25 + Math.random() * 0.4),
-        vx: (Math.random() - .5) * 220, vy: -120 - Math.random() * 220,
-        r: 1.6 + Math.random() * 2.4, life: 0.7 + Math.random() * 0.6, c: (Math.random() * 3) | 0
-      });
-    }
-    toast('보드가 완성됐어요 · 링크로 공유해 보세요');
-    shareBtn.classList.add('ready');
-    markDirty();
+  /* ════════ pointer ════════ */
+  function pos(e){
+    var r=cvs.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*(S.W/r.width), y:(e.clientY-r.top)*(S.H/r.height)};
   }
-
-  /* pointer */
-  function onDown(e) {
-    if (S.refillT < 1) return;
-    firstTouch();
-    S.pointerDown = true;
-    try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
-    var p = pos(e);
-    S.lx = p.x; S.ly = p.y; S.prevT = performance.now();
-    apply(p.x, p.y, p.x, p.y);
+  cvs.addEventListener('pointerdown',function(e){
+    if(S.stage!==1||S.af) return;
+    S.drag=true;
+    S.lastY=pos(e).y;
+    try{ cvs.setPointerCapture(e.pointerId); }catch(err){}
+    if(S.front<0) S.front=S.lastY;
     e.preventDefault();
-  }
-  function onMove(e) {
-    if (!S.pointerDown) return;
-    var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-    var now = performance.now();
-    var dt = Math.max(0.008, (now - (S.prevT || now)) / 1000);
-    for (var i = 0; i < evs.length; i++) {
-      var p = pos(evs[i]);
-      apply(S.lx, S.ly, p.x, p.y, dt);
-      S.lx = p.x; S.ly = p.y;
-    }
-    S.prevT = now;
-    e.preventDefault();
-  }
-  function onUp(e) {
-    S.pointerDown = false;
-    try { cvs.releasePointerCapture(e.pointerId); } catch (err) {}
-  }
-  function apply(x0, y0, x1, y1, dt) {
-    if (S.mode === 'sand') strokeSand(x0, y0, x1, y1, dt || 0.016);
-    else strokePin(x0, y0, x1, y1);
-  }
-  cvs.addEventListener('pointerdown', onDown, { passive: false });
-  cvs.addEventListener('pointermove', onMove, { passive: false });
-  cvs.addEventListener('pointerup', onUp);
-  cvs.addEventListener('pointercancel', onUp);
-  cvs.addEventListener('pointerleave', function () { if (S.pointerDown) S.pointerDown = false; });
+  },{passive:false});
 
-  /* ══════════════════════ UI ══════════════════════ */
-  var lastCaption = null;
-  function captionFor(text) {
-    var t = String(text || '').trim();
-    if (isStar(t)) return { kind: 'star', title: '빛나는 하루', body: '오늘도 당신의 하루가 반짝이길.' };
-    var m = t.match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})$/);
-    if (m) {
-      var y = +m[1], mo = +m[2], d = +m[3];
-      var dt = new Date(y, mo - 1, d);
-      if (dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d) {
-        var today = new Date(); today.setHours(0, 0, 0, 0);
-        var days = Math.floor((today - dt) / 86400000) + 1;
-        if (days > 0) {
-          var isBday = (today.getMonth() === mo - 1 && today.getDate() === d);
-          return {
-            kind: 'cake',
-            title: '태어난 지 ' + days.toLocaleString('ko-KR') + '일째',
-            body: isBday ? '생일 축하해요! 오늘 하루가 가장 반짝이길.' : '당신의 하루하루가 모여 반짝이는 오늘이 되었어요.'
-          };
+  cvs.addEventListener('pointermove',function(e){
+    if(!S.drag||S.stage!==1||S.af) return;
+    var y=pos(e).y;
+    var dy=y-S.lastY;
+    if(dy>0){
+      S.sweep+=dy;
+      var nf=Math.max(S.front,y);
+      if(nf>S.front+1){
+        // grains peel off the whole swept band
+        var per=Math.min(14,Math.max(3,Math.round(dy/6)));
+        for(var i=0;i<per;i++){
+          S.parts.push({
+            x:Math.random()*S.W, y:nf-S.cell*(1+Math.random()*5),
+            vx:(Math.random()-0.5)*46, vy:40+Math.random()*220,
+            r:S.cell*(0.22+Math.random()*0.26), life:2.6, c:(Math.random()*4)|0
+          });
         }
-        return { kind: 'calendar', title: '그날까지 ' + (1 - days) + '일', body: '기다리는 날도 설레는 하루가 되길.' };
+        S.front=nf;
+        clearGlyphAbove(S.front);
       }
     }
-    var dd = t.match(/^D\s*([+-])\s*(\d{1,4})$/i);
-    if (dd) {
-      var n = parseInt(dd[2], 10);
-      return dd[1] === '-'
-        ? { kind: 'calendar', title: '그날까지 ' + n + '일', body: '기다리는 날도 설레는 하루가 되길.' }
-        : { kind: 'calendar', title: '그날로부터 ' + n + '일', body: '그날의 마음이 오래 남아 있기를.' };
-    }
-    if (/^[\d\s.,:~·-]+$/.test(t) && /\d/.test(t)) {
-      return { kind: 'star', title: '오늘의 행운 숫자', body: '이 숫자가 오늘 당신 곁에 머물기를.' };
-    }
-    if (t.length <= 8) return { kind: 'heart', title: '당신을 위한 한마디', body: '그 한마디가 오늘 하루를 지켜 줄 거예요.' };
-    return { kind: 'heart', title: '오늘의 문장', body: '새겨 둔 마음이 하루를 지켜 줄 거예요.' };
+    S.lastY=y;
+    if(S.sweep>S.H*0.55) startAvalanche();
+    mark();
+    e.preventDefault();
+  },{passive:false});
+
+  function endDrag(e){
+    if(!S.drag) return;
+    S.drag=false;
+    try{ cvs.releasePointerCapture(e.pointerId); }catch(err){}
+    if(S.stage===1&&!S.af&&S.sweep>S.H*0.30) startAvalanche();
+  }
+  cvs.addEventListener('pointerup',endDrag);
+  cvs.addEventListener('pointercancel',endDrag);
+  window.addEventListener('pointerup',function(){ S.drag=false; });
+
+  /* keyboard / fallback */
+  hintEl.addEventListener('click',function(){ startAvalanche(); });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&S.stage===1&&document.activeElement===hintEl){ e.preventDefault(); startAvalanche(); }
+  });
+
+  /* ════════ dates & captions ════════ */
+  function parseYMD(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));
+    if(!m) return null;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    if(d.getFullYear()!==+m[1]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[3]) return null;
+    return d;
+  }
+  function ymd(d){
+    var m=d.getMonth()+1, dd=d.getDate();
+    return d.getFullYear()+'.'+(m<10?'0':'')+m+'.'+(dd<10?'0':'')+dd;
+  }
+  function today0(){
+    var t=new Date(); t.setHours(0,0,0,0); return t;
+  }
+  function daysDiff(a,b){ return Math.round((b-a)/86400000); }
+
+  function boardText(){
+    var p=S.payload;
+    if(p.k==='msg') return p.t||'고마워요';
+    var d=parseYMD(p.d);
+    return d?ymd(d):'1995.05.12';
   }
 
-  var ICONS = {
-    cake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M4.5 20v-5.5c0-1 .8-1.8 1.8-1.8h11.4c1 0 1.8.8 1.8 1.8V20"/><path d="M4.5 16.4c1.4 1 3 1 4.4 0 1.4 1 3 1 4.4 0 1.4 1 3 1 4.4 0"/><path d="M8 12.7V9.6M12 12.7V8.8M16 12.7V9.6"/><path d="M8 6.4c.6-.7.6-1.5 0-2.2M12 5.2c.6-.8.6-1.7 0-2.5M16 6.4c.6-.7.6-1.5 0-2.2"/></svg>',
-    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
-    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14.5h3M8 17.5h6"/></svg>'
-  };
-
-  function updateUI() {
-    var p = Math.round(S.progress * 100);
-    bar.style.width = p + '%';
-    pct.textContent = p + '%';
-    var open = S.progress >= 0.45;
-    resCard.classList.toggle('on', open);
-    if (open) {
-      var cap = captionFor(S.text);
-      if (lastCaption !== cap.title) {
-        resIco.innerHTML = ICONS[cap.kind] || ICONS.star;
-        resTitle.textContent = cap.title;
-        resBody.textContent = cap.body;
-        lastCaption = cap.title;
-        resCard.classList.remove('juston');
-        void resCard.offsetWidth;
-        resCard.classList.add('juston');
+  function describe(){
+    var p=S.payload, t0=today0();
+    if(p.k==='msg'){
+      return {kicker:'당신에게', big:(p.t||'고마워요'), suffix:'',
+              title:'💌 마음을 담아', emoji:'💌', head:'마음을 담아',
+              body:'새겨 둔 마음이 오늘 하루를\n따뜻하게 감싸 주길 바라요.'};
+    }
+    var d=parseYMD(p.d)||new Date(1995,4,12);
+    var diff=daysDiff(d,t0);
+    if(p.k==='anniv'){
+      if(diff>=0){
+        return {kicker:'함께한 지', big:(diff+1).toLocaleString('ko-KR'), suffix:'일째!',
+                title:'기념일 축하해요!', emoji:'🎉', head:'기념일 축하해요!',
+                body:'함께한 시간이 모여 오늘이 되었어요.\n그 마음이 오래도록 이어지길 바라요.'};
       }
-    } else {
-      lastCaption = null;
-      resIco.innerHTML = ICONS.star;
-      resTitle.textContent = '결과 카드';
-      resBody.textContent = S.progress > 0 ? '조금만 더 쓸면 결과가 열려요.' : '보드를 다 새기면 결과가 열려요.';
+      return {kicker:'그날까지', big:(-diff).toLocaleString('ko-KR'), suffix:'일',
+              title:'기다리는 날', emoji:'💛', head:'기다리는 날',
+              body:'기다리는 날도 설레는 하루가 되길.\n그날이 가장 반짝이길 바라요.'};
     }
-    if (S.done) shareBtn.classList.add('ready');
-    else shareBtn.classList.remove('ready');
+    var days=diff+1; if(days<1) days=1;
+    var isBday=(t0.getMonth()===d.getMonth()&&t0.getDate()===d.getDate());
+    return {
+      kicker:'태어난 지', big:days.toLocaleString('ko-KR'), suffix:'일째!',
+      title:'생일 축하해요!', emoji:'🎂', head:'생일 축하해요!',
+      body: isBday
+        ? '오늘 하루가 가장 반짝이는 날이 되길.\n태어나 줘서 고마워요!'
+        : '하루하루가 모여 반짝이는 오늘이 되었어요.\n앞으로의 날들도 빛나길 응원할게요!'
+    };
   }
 
-  var toastTimer = 0;
-  function toast(msg) {
-    toastEl.textContent = msg;
+  function fitReveal(info){
+    rvKicker.textContent=info.kicker;
+    rvBig.textContent=info.big;
+    rvSuffix.textContent=info.suffix;
+    rvSuffix.style.display = info.suffix?'':'none';
+    rvBig.style.fontSize='';
+    if(info.k==='msg'||!info.suffix){
+      rvBig.style.whiteSpace='normal';
+      rvBig.style.lineHeight='1.02';
+    }
+    // shrink long numbers/messages to fit 82% of the board
+    var base=parseFloat(getComputedStyle(rvBig).fontSize)||60;
+    var maxW=S.W*0.82;
+    var w=rvBig.getBoundingClientRect().width;
+    if(w>maxW&&w>0){
+      rvBig.style.fontSize=(base*maxW/w*0.99)+'px';
+    }
+  }
+
+  function setStage2(on){
+    S.stage=on?2:1;
+    app.classList.toggle('s2',on);
+    if(on){
+      var info=describe();
+      fitReveal(info);
+      cardTitle.textContent=info.head;
+      $('#cardEmoji').textContent=info.emoji||'🎂';
+      cardBody.textContent=info.body;
+      resultEl.classList.add('on');
+      hintEl.classList.add('off');
+      revealEl.classList.add('on');
+      setTimeout(function(){ layoutBoard(); },30);
+    }else{
+      resultEl.classList.remove('on');
+      revealEl.classList.remove('on');
+      hintEl.classList.remove('off');
+    }
+    // the results card grows, so the board may need a new measure
+    setTimeout(function(){ if(sizeBoard()) rebuildKeep(); },40);
+  }
+
+  function rebuildKeep(){
+    buildAll();
+    if(S.stage===2){ S.grow=1; }
+  }
+
+  /* ════════ sound ════════ */
+  var AC=null;
+  function actx(){
+    if(!AC){
+      var C=window.AudioContext||window.webkitAudioContext;
+      if(!C) return null;
+      try{ AC=new C(); }catch(e){ return null; }
+    }
+    if(AC.state==='suspended'){ try{ AC.resume(); }catch(e){} }
+    return AC;
+  }
+  function sfxWhoosh(){
+    if(!S.sound) return;
+    var a=actx(); if(!a) return;
+    var dur=0.95, sr=a.sampleRate, buf=a.createBuffer(1,Math.floor(sr*dur),sr);
+    var d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++){
+      var t=i/d.length;
+      d[i]=(Math.random()*2-1)*Math.pow(1-t,2.1)*(0.35+0.65*t);
+    }
+    var src=a.createBufferSource(); src.buffer=buf;
+    var bp=a.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=0.9;
+    bp.frequency.setValueAtTime(1500,a.currentTime);
+    bp.frequency.exponentialRampToValueAtTime(320,a.currentTime+dur);
+    var g=a.createGain();
+    g.gain.setValueAtTime(0.0001,a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.09,a.currentTime+0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+dur);
+    src.connect(bp); bp.connect(g); g.connect(a.destination);
+    src.start();
+  }
+  function sfxChime(){
+    if(!S.sound) return;
+    var a=actx(); if(!a) return;
+    var t0=a.currentTime;
+    [880,1108.7,1318.5].forEach(function(f,i){
+      var o=a.createOscillator(), g=a.createGain();
+      o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t0+i*0.09);
+      g.gain.exponentialRampToValueAtTime(0.055,t0+i*0.09+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.09+1.1);
+      o.connect(g); g.connect(a.destination);
+      o.start(t0+i*0.09); o.stop(t0+i*0.09+1.2);
+    });
+  }
+
+  /* ════════ toast ════════ */
+  var tTimer=0;
+  function toast(msg){
+    toastEl.textContent=msg;
     toastEl.classList.add('on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
+    clearTimeout(tTimer);
+    tTimer=setTimeout(function(){ toastEl.classList.remove('on'); },2300);
   }
 
-  /* ══════════════════════ actions ══════════════════════ */
-  function applyText() {
-    var v = input.value.replace(/\s+/g, ' ').trim();
-    if (!v) { toast('새길 숫자나 문구를 입력해 주세요'); input.focus(); return; }
-    S.text = v.slice(0, 16);
-    input.value = S.text;
-    S.received = false;
-    build();
-    shareBtn.classList.remove('ready');
-    toast('새 보드를 준비했어요 · 쓸어서 새겨 보세요');
+  /* ════════ drawer ════════ */
+  function openDrawer(){
+    drawer.classList.add('on'); scrim.classList.add('on');
+    drawer.setAttribute('aria-hidden','false');
+    $('#menuBtn').setAttribute('aria-expanded','true');
+    syncDrawer();
+  }
+  function closeDrawer(){
+    drawer.classList.remove('on'); scrim.classList.remove('on');
+    drawer.setAttribute('aria-hidden','true');
+    $('#menuBtn').setAttribute('aria-expanded','false');
+  }
+  $('#menuBtn').addEventListener('click',openDrawer);
+  $('#makeBtn').addEventListener('click',openDrawer);
+  $('#drawerClose').addEventListener('click',closeDrawer);
+  scrim.addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDrawer(); });
+
+  var kind='birth';
+  function syncDrawer(){
+    $('#dateFld').hidden = kind==='msg';
+    $('#textFld').hidden = kind!=='msg';
+    [].forEach.call($('#kindSeg').children,function(b){ b.classList.toggle('on',b.dataset.k===kind); });
+  }
+  $('#kindSeg').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-k]'); if(!b) return;
+    kind=b.dataset.k; syncDrawer();
+  });
+
+  $('#presets').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-p]'); if(!b) return;
+    var t=today0();
+    if(b.dataset.p==='birth'){ kind='birth'; $('#dateIn').value='1995-05-12'; }
+    else if(b.dataset.p==='anniv1000'){
+      kind='anniv';
+      var d=new Date(t.getTime()); d.setDate(d.getDate()-999);
+      $('#dateIn').value=isoDate(d);
+    }else if(b.dataset.p==='dday'){
+      kind='anniv';
+      var d2=new Date(t.getTime()); d2.setDate(d2.getDate()+100);
+      $('#dateIn').value=isoDate(d2);
+    }else if(b.dataset.p==='cheer'){ kind='msg'; $('#textIn').value='오늘도 최고'; }
+    else if(b.dataset.p==='thanks'){ kind='msg'; $('#textIn').value='고마워요, 당신'; }
+    syncDrawer();
+    apply();
+  });
+  function isoDate(d){
+    var m=d.getMonth()+1, dd=d.getDate();
+    return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;
   }
 
-  function setMode(mode) {
-    if (S.mode === mode) return;
-    S.mode = mode;
-    hint.classList.toggle('dark', mode === 'pin');
-    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
-    build();
-    toast(mode === 'sand' ? '모래 보드로 바꿨어요' : '핀아트 보드로 바꿨어요');
-  }
-
-  function resetBoard() {
-    if (S.refillT < 1) return;
-    shell.classList.remove('shake');
-    void shell.offsetWidth;
-    shell.classList.add('shake');
-    hint.classList.add('off');
-    shareBtn.classList.remove('ready');
-    S.done = false;
-    lastCaption = null;
-    resCard.classList.remove('on');
-    if (S.mode === 'sand') {
-      S.refillStart = performance.now();
-      S.refillT = 0;
-      S.progress = 0;
-      S.glyphDone = 0;
-      updateUI();
-      markDirty();
-      toast('모래를 다시 채웠어요');
-    } else {
-      S.rev.fill(0);
-      if (S.pin) S.pin.push.fill(0);
-      S.progress = 0; S.glyphDone = 0;
-      updateUI();
-      markDirty();
-      toast('핀을 다시 눕혔어요');
+  function apply(){
+    if(kind==='msg'){
+      var v=($('#textIn').value||'').replace(/\s+/g,' ').trim();
+      if(!v){ toast('새길 문구를 입력해 주세요'); $('#textIn').focus(); return; }
+      S.payload={k:'msg',d:S.payload.d||'1995-05-12',t:v.slice(0,14)};
+    }else{
+      var dv=$('#dateIn').value;
+      if(!parseYMD(dv)){ toast('날짜를 선택해 주세요'); return; }
+      S.payload={k:kind,d:dv,t:''};
     }
+    S.received=false;
+    resetBoard(true);
+    closeDrawer();
+    toast('새 보드를 준비했어요 · 쓱 쓸어내려 보세요');
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   }
+  $('#makeGo').addEventListener('click',apply);
+  $('#makeBtn').addEventListener('click',function(){ setTimeout(function(){ $('#makeGo').focus({preventScroll:true}); },380); });
 
-  var CANON = 'https://lookbw2010.github.io/sand-pinart-numberboard/';
-  function baseUrl() {
-    // 반반 어드민 ZIP 등록본은 blob: 주소에서 열리므로, 공유 링크는 배포 주소로 만든다.
-    if (location.protocol === 'blob:' || location.protocol === 'file:') return CANON;
+  /* reset */
+  function resetBoard(silent){
+    S.af=null; S.revealT=0; S.grow=0; S.sweep=0; S.front=-1; S.drag=false;
+    S.parts.length=0;
+    setStage2(false);
+    buildAll();
+    if(!silent) toast('모래를 다시 채웠어요');
+  }
+  $('#resetBtn').addEventListener('click',function(){ resetBoard(false); closeDrawer(); });
+
+  /* sound toggle */
+  function syncSound(){
+    var row=$('#soundRow');
+    row.setAttribute('aria-pressed',S.sound?'true':'false');
+    row.querySelector('.sw').setAttribute('aria-pressed',S.sound?'true':'false');
+  }
+  $('#soundRow').addEventListener('click',function(){
+    S.sound=!S.sound; syncSound();
+    toast(S.sound?'효과음을 켰어요':'효과음을 껐어요');
+  });
+
+  /* heart */
+  heartBtn.addEventListener('click',function(){
+    S.hearted=!S.hearted;
+    heartBtn.classList.toggle('on',S.hearted);
+    heartBtn.setAttribute('aria-pressed',S.hearted?'true':'false');
+    if(S.hearted){
+      for(var i=0;i<5;i++){
+        var s=document.createElement('span');
+        s.className='fh'; s.textContent=i%2?'♥':'♡';
+        var r=heartBtn.getBoundingClientRect();
+        s.style.left=(r.left+r.width/2+(Math.random()-0.5)*36)+'px';
+        s.style.top=(r.top+4)+'px';
+        s.style.color=i%2?'#D2683E':'#C9A063';
+        s.style.animationDelay=(i*70)+'ms';
+        document.body.appendChild(s);
+        (function(el){ setTimeout(function(){ el.remove(); },1500); })(s);
+      }
+      toast('마음을 보냈어요');
+    }
+  });
+
+  /* ════════ share ════════ */
+  var CANON='https://lookbw2010.github.io/sand-pinart-numberboard/';
+  function baseUrl(){
+    if(location.protocol==='blob:'||location.protocol==='file:') return CANON;
     return location.href.split('#')[0];
   }
-  function shareUrl() {
-    return baseUrl() + '#t=' + encodeURIComponent(S.text) + '&m=' + S.mode;
+  function b64e(str){
+    var bytes=new TextEncoder().encode(str);
+    var bin='';
+    for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
-  function copyText(t) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(t).catch(function () { return fallbackCopy(t); });
+  function b64d(str){
+    try{
+      var s=str.replace(/-/g,'+').replace(/_/g,'/');
+      while(s.length%4) s+='=';
+      var bin=atob(s), bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }catch(e){ return null; }
+  }
+  function shareUrl(){
+    var p={k:S.payload.k,d:S.payload.d||'1995-05-12'};
+    if(S.payload.k==='msg') p.t=S.payload.t||'';
+    return baseUrl()+'#c='+b64e(JSON.stringify(p));
+  }
+  function copy(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(t).catch(function(){ return legacyCopy(t); });
     }
-    return Promise.resolve(fallbackCopy(t));
+    return Promise.resolve(legacyCopy(t));
   }
-  function fallbackCopy(t) {
-    var ta = document.createElement('textarea');
-    ta.value = t;
-    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
+  function legacyCopy(t){
+    var ta=document.createElement('textarea');
+    ta.value=t; ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
     document.body.removeChild(ta);
   }
-  function doShare() {
-    var url = shareUrl();
-    try { history.replaceState(null, '', url); } catch (e) {}
-    var title = '샌드 & 핀아트 넘버보드 — ' + S.text;
-    var text = '모래를 쓸어서 확인해 보세요. "' + S.text + '"';
-    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
-      navigator.share({ title: title, text: text, url: url }).then(function () {
-        toast('공유 창을 열었어요');
-      }).catch(function (err) {
-        if (err && err.name === 'AbortError') return;
-        copyText(url).then(function () { toast('공유 링크를 복사했어요'); });
-      });
+  shareBtn.addEventListener('click',function(){
+    var url=shareUrl();
+    try{ history.replaceState(null,'',url); }catch(e){}
+    var info=describe();
+    var text='모래를 쓱 쓸어내려 확인해 보세요 — '+info.kicker+' '+info.big+(info.suffix||'');
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+      navigator.share({title:'샌드 & 핀아트 넘버보드',text:text,url:url})
+        .then(function(){ toast('공유 창을 열었어요'); })
+        .catch(function(err){
+          if(err&&err.name==='AbortError') return;
+          copy(url).then(function(){ toast('공유 링크를 복사했어요'); });
+        });
       return;
     }
-    copyText(url).then(function () { toast('공유 링크를 복사했어요'); });
-  }
-
-  modeBtns.forEach(function (b) {
-    b.addEventListener('click', function () { setMode(b.dataset.mode); });
+    copy(url).then(function(){ toast('공유 링크를 복사했어요'); });
   });
-  applyBtn.addEventListener('click', applyText);
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); applyText(); }
-  });
-  chips.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-p]');
-    if (!b) return;
-    var p = b.dataset.p, v = '';
-    if (p === 'birth') v = '1990.05.05';
-    else if (p === 'anniv') v = 'D-100';
-    else if (p === 'lucky') v = String(1000 + Math.floor(Math.random() * 9000));
-    else if (p === 'cheer') v = '오늘도 최고';
-    else if (p === 'star') v = '★';
-    input.value = v;
-    applyText();
-  });
-  resetBtn.addEventListener('click', resetBoard);
-  shareBtn.addEventListener('click', doShare);
 
-  /* device shake (where the browser allows it without a prompt) */
-  var shakeLast = 0, sx = 0, sy = 0, sz = 0;
-  function onMotion(e) {
-    var a = e.accelerationIncludingGravity;
-    if (!a) return;
-    var now = Date.now();
-    if (now - shakeLast < 140) return;
-    var dx = Math.abs((a.x || 0) - sx), dy = Math.abs((a.y || 0) - sy), dz = Math.abs((a.z || 0) - sz);
-    sx = a.x || 0; sy = a.y || 0; sz = a.z || 0;
-    if (dx + dy + dz > 26) {
-      shakeLast = now;
-      if (S.pointerDown) return;
-      resetBoard();
-    }
-  }
-  try { window.addEventListener('devicemotion', onMotion); } catch (e) {}
-
-  /* received board via hash */
-  (function readHash() {
-    var h = location.hash.replace(/^#/, '');
-    if (!h) return;
-    var q = {};
-    h.split('&').forEach(function (kv) {
-      var i = kv.indexOf('=');
-      if (i > 0) q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+  /* ════════ hash payload ════════ */
+  (function readHash(){
+    var h=location.hash.replace(/^#/,'');
+    if(!h) return;
+    var q={};
+    h.split('&').forEach(function(kv){
+      var i=kv.indexOf('=');
+      if(i>0) q[kv.slice(0,i)]=kv.slice(i+1);
     });
-    if (!q.t) return;
-    S.text = q.t.slice(0, 16);
-    S.received = true;
-    if (q.m === 'pin') S.mode = 'pin';
-    input.value = S.text;
-    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)); });
+    if(!q.c) return;
+    var p=b64d(decodeURIComponent(q.c));
+    if(!p||!p.k) return;
+    if(p.k!=='msg'&&!parseYMD(p.d)) return;
+    S.payload={k:p.k,d:p.d||'1995-05-12',t:(p.t||'').slice(0,14)};
+    S.received=true;
   })();
 
-  /* ══════════════════════ boot ══════════════════════ */
-  function boot() {
-    S.DPR = Math.min(2, window.devicePixelRatio || 1);
-    buildSprites();
-    sizeBoard();
-    input.value = S.text;
-    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)); });
-    build({ silent: true });
-    hint.classList.toggle('dark', S.mode === 'pin');
-    if (S.received) {
-      hint.classList.add('coming');
-      hintTxt.textContent = '보내온 보드예요 · 쓸어서 확인해 보세요';
-      hint.classList.remove('off');
-    }
-    markDirty();
+  /* ════════ boot ════════ */
+  function layoutBoard(){
+    if(sizeBoard()){ buildAll(); }
+    else mark();
   }
 
-  var rzTimer = 0, lastW = 0, lastH = 0;
-  function onResize() {
-    clearTimeout(rzTimer);
-    rzTimer = setTimeout(function () {
-      if (document.activeElement === input) return; // 키보드가 올라온 동안은 보드를 유지
-      var r = fit.getBoundingClientRect();
-      if (Math.abs(r.width - lastW) < 2 && Math.abs(r.height - lastH) < 2) return;
-      lastW = r.width; lastH = r.height;
-      var changed = sizeBoard();
-      if (changed) build({ silent: true });
-      else markDirty();
-    }, 120);
+  function boot(){
+    buildSprites();
+    syncSound(); syncDrawer();
+    // seed the drawer inputs from the payload
+    $('#dateIn').value=S.payload.d||'1995-05-12';
+    if(S.payload.k==='msg'){ kind='msg'; $('#textIn').value=S.payload.t||''; }
+    else kind=S.payload.k;
+    syncDrawer();
+
+    sizeBoard();
+    buildAll();
+    if(S.received){
+      hintTxt.textContent='보내온 보드예요 · 쓱 쓸어내려 확인해 보세요';
+    }
+    mark();
+    setTimeout(function(){ layoutBoard(); },300);
   }
-  window.addEventListener('resize', onResize);
-  window.addEventListener('orientationchange', function () { setTimeout(onResize, 220); });
+
+  var rzT=0;
+  function onResize(){
+    clearTimeout(rzT);
+    rzT=setTimeout(function(){
+      var changed=sizeBoard();
+      if(changed){ buildAll(); if(S.stage===2){ S.grow=1; S.revealT=S.revealT||(performance.now()); } }
+      else mark();
+    },140);
+  }
+  window.addEventListener('resize',onResize);
+  window.addEventListener('orientationchange',function(){ setTimeout(onResize,260); });
+  if(window.ResizeObserver){
+    try{ new ResizeObserver(onResize).observe(wrap); }catch(e){}
+  }
 
   boot();
-  // first layout can settle after fonts load
-  setTimeout(function () {
-    var changed = sizeBoard();
-    if (changed) build({ silent: true });
-  }, 350);
-
 })();
 </script>
 </body>

@@ -1,0 +1,12 @@
+{
+  "title": "샌드 & 핀아트 넘버보드",
+  "slug": "sand-pinart-numberboard",
+  "description": "유리판 위에 금빛 모래 구슬로 새겨진 생년월일. 위에서 아래로 쓱 쓸어내리면 모래가 와르르 흘러내리며 별과 함께 '태어난 지 며칠째'가 나타납니다. 나만의 날짜·문구로 만들고 링크로 보내 보세요 — 설치도 회원가입도, 서버 저장도 없습니다.",
+  "category": "game",
+  "sub": "샌드·핀아트",
+  "entry": "index.html",
+  "thumbnail": "thumb.svg",
+  "version": "2.0.0",
+  "author": "BANBAN",
+  "tags": ["넘버보드", "샌드아트", "생일", "기념일", "인터랙션", "무저장"]
+}
