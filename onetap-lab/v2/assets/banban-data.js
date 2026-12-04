@@ -178,11 +178,22 @@
     popup: { on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '' }
   };
 
+  /* 카테고리 — 어드민 [플레이 관리 → 카테고리 관리]에서 추가·이름 수정·순서·삭제가 가능하다.
+     key 는 카드의 data-cat/필터 주소에 쓰이므로 영문 소문자로 두고, label 만 바꿔도 된다.
+     special 은 스페셜 컬렉션 전용이라 삭제를 막는다(banban-app-core.js·banban-admin.js 공통). */
+  var CATEGORIES = [
+    { key: 'game', label: '게임' },
+    { key: 'letter', label: '편지·치유' },
+    { key: 'life', label: '생활·유틸' },
+    { key: 'special', label: '스페셜' }
+  ];
+
   window.BANBAN_DEFAULTS = {
-    version: 2,
+    version: 3,
     brand: '반반 BANBAN',
     updatedAt: 0,
     plays: PLAYS,
+    categories: CATEGORIES,
     promo: PROMO
   };
 })();

@@ -117,7 +117,7 @@ exception when duplicate_object then null; end $$;
 2. `HTTP 401 · 42501 permission denied` → **2단계 SQL을 다시 실행**하세요(`grant ... to anon` 두 줄이 들어 있습니다). 테이블은 이미 있어도 `create table if not exists`라 안전합니다.
 3. `연결 실패 (네트워크·도메인 응답 없음)` → **Project URL 오타** 또는 무료 플랜 자동 일시정지입니다. 대시보드 `Connect`의 주소와 대조하고, `Paused`면 `Resume project`(2~3분, 데이터 그대로).
 4. `테이블 없음` → 2단계 SQL 실행
-5. 캐시가 의심되면 `Ctrl+Shift+R`(강력 새로고침) — 정적 파일에는 `?v=20261204e`가 붙어 있어 일반 새로고침으로도 새 파일을 받습니다
+5. 캐시가 의심되면 `Ctrl+Shift+R`(강력 새로고침) — 정적 파일에는 `?v=20261204f`가 붙어 있어 일반 새로고침으로도 새 파일을 받습니다
 
 ### Q4. 비공개 플레이를 미리 보여주려면?
 - 어드민 플레이 행의 **`[새 창 미리보기]`** 또는 **`[미리보기 주소 복사]`**

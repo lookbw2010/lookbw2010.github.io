@@ -13,6 +13,26 @@
   var PAGE = 12;
   var SB = window.BANBAN_SB;
   var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', special: '스페셜 컬렉션' };
+  /* 카테고리는 STORE.categories 가 원본 — 아래 catList()/catLabel() 로 항상 현재 값을 읽는다 */
+  function catList() {
+    var c = STORE && STORE.categories;
+    return Array.isArray(c) && c.length ? c : clone((window.BANBAN_DEFAULTS && window.BANBAN_DEFAULTS.categories) || []);
+  }
+  function catLabel(key) {
+    var hit = catList().filter(function (c) { return c.key === key; })[0];
+    return hit ? hit.label : (CAT[key] || key || '');
+  }
+  /* 어드민 안의 모든 카테고리 <select> 를 현재 목록으로 다시 채운다(선택값 유지) */
+  function fillCatSelects() {
+    $$('select[name="cat"]').forEach(function (sel) {
+      var cur = sel.value;
+      sel.innerHTML = catList().map(function (c) {
+        var label = c.key === 'special' ? (c.label || '스페셜') + ' 컬렉션' : c.label;
+        return '<option value="' + esc(c.key) + '">' + esc(label) + '</option>';
+      }).join('');
+      if (cur && catList().some(function (c) { return c.key === cur; })) sel.value = cur;
+    });
+  }
   var LIC = { proposal: '제안 시안', contracted: '계약 진행', licensed: '라이선스 완료', expired: '라이선스 만료' };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -144,6 +164,9 @@
       return st;
     }
     if (!st.promo) st.promo = clone(window.BANBAN_DEFAULTS.promo);
+    if (!Array.isArray(st.categories) || !st.categories.length) {
+      st.categories = clone((window.BANBAN_DEFAULTS && window.BANBAN_DEFAULTS.categories) || []);
+    }
     var have = {};
     st.plays.forEach(function (p) { have[p.slug] = true; });
     var added = false;
@@ -283,8 +306,141 @@
     return esc((p.title || '?').slice(0, 2));
   }
   function renderAll() {
-    renderPlays(); renderSpecial(); renderAdmins(); paintPromo(); renderLegal(false); renderSnaps(); meta();
+    renderPlays(); renderSpecial(); renderAdmins(); paintPromo(); renderLegal(false); renderSnaps(); meta(); renderCats(); fillCatSelects();
   }
+
+  /* ══════════ 카테고리 관리 ══════════ */
+  var catRowsEl = $('#catRows'), catAddForm = $('#catAddForm'), catAddBtn = $('#catAddBtn');
+
+  function catSelectHTML(cur, enabled) {
+    var opts = catList().map(function (c) {
+      var label = c.key === 'special' ? (c.label || '스페셜') + ' 컬렉션' : c.label;
+      return '<option value="' + esc(c.key) + '"' + (c.key === cur ? ' selected' : '') + '>' + esc(label) + '</option>';
+    }).join('');
+    /* 저장본에 없는 카테고리(예: 예전 값)를 쓰는 플레이는 그 값을 그대로 남겨 둔다 */
+    if (cur && !catList().some(function (c) { return c.key === cur; })) {
+      opts = '<option value="' + esc(cur) + '" selected>' + esc(cur) + ' (없는 카테고리)</option>' + opts;
+    }
+    return '<select data-f="cat" class="cat-inline"' + (enabled ? '' : ' disabled') + ' aria-label="카테고리">' + opts + '</select>';
+  }
+  function catPlayCount(key) { return STORE.plays.filter(function (p) { return p.cat === key; }).length; }
+
+  function renderCats() {
+    if (!catRowsEl) return;
+    catRowsEl.innerHTML = catList().map(function (c) {
+      var locked = c.key === 'special';
+      return '<div class="cat-row' + (locked ? ' locked' : '') + '" data-key="' + esc(c.key) + '">' +
+        '<span class="ord-btns">' +
+          '<button type="button" data-cup aria-label="위로 이동" title="위로">▲</button>' +
+          '<button type="button" data-cdown aria-label="아래로 이동" title="아래로">▼</button>' +
+        '</span>' +
+        '<input class="cat-label" data-f="label" value="' + esc(c.label) + '" maxlength="12" aria-label="카테고리 이름">' +
+        '<code>' + esc(c.key) + '</code>' +
+        '<span class="cnt">플레이 ' + catPlayCount(c.key) + '개</span>' +
+        '<span class="acts">' +
+          (locked ? '<span class="mini-badge special">컬렉션 전용 · 삭제 불가</span>'
+                  : '<button type="button" class="btn small danger" data-catdel>삭제</button>') +
+        '</span>' +
+      '</div>';
+    }).join('');
+  }
+
+  function autoCatKey(label) {
+    var base = String(label || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!base) base = 'cat';
+    var key = base, i = 2;
+    while (catList().some(function (c) { return c.key === key; })) key = base + '-' + (i++);
+    return key;
+  }
+
+  if (catRowsEl) {
+    catRowsEl.addEventListener('change', function (e) {
+      var inp = e.target.closest('input[data-f="label"]');
+      if (!inp) return;
+      if (ROLE === 'viewer') { inp.value = inp.defaultValue; flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
+      var row = inp.closest('.cat-row');
+      var key = row.getAttribute('data-key');
+      var c = catList().filter(function (x) { return x.key === key; })[0];
+      if (!c) return;
+      var label = inp.value.trim();
+      if (!label) { inp.value = c.label; flashSave('카테고리 이름을 입력하세요'); return; }
+      if (label === c.label) return;
+      c.label = label;
+      commit('카테고리 이름 변경 · ' + label);
+      renderAll();
+    });
+
+    catRowsEl.addEventListener('click', function (e) {
+      var row = e.target.closest('.cat-row');
+      if (!row) return;
+      var key = row.getAttribute('data-key');
+      var list = catList();
+      var idx = list.map(function (c) { return c.key; }).indexOf(key);
+      if (idx < 0) return;
+      if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
+
+      if (e.target.closest('[data-cup]') || e.target.closest('[data-cdown]')) {
+        var to = e.target.closest('[data-cup]') ? idx - 1 : idx + 1;
+        if (to < 0 || to >= list.length) return;
+        var moved = list.splice(idx, 1)[0];
+        list.splice(to, 0, moved);
+        STORE.categories = list;
+        commit('카테고리 순서 변경 · ' + moved.label);
+        renderAll();
+        return;
+      }
+      if (e.target.closest('[data-catdel]')) {
+        if (key === 'special') { flashSave('‘스페셜’은 컬렉션 전용이라 삭제할 수 없습니다'); return; }
+        var rest = list.filter(function (c) { return c.key !== key; });
+        if (!rest.length) { flashSave('카테고리는 최소 1개는 남겨야 합니다'); return; }
+        var target = rest.filter(function (c) { return c.key !== 'special'; })[0] || rest[0];
+        var mine = list.filter(function (c) { return c.key === key; })[0];
+        var n = catPlayCount(key);
+        var msg = '‘' + mine.label + '’ 카테고리를 삭제할까요?';
+        if (n) msg += '\n이 카테고리의 플레이 ' + n + '개는 ‘' + target.label + '’(으)로 옮겨집니다.';
+        if (!confirm(msg)) return;
+        snapshot('카테고리 삭제 · ' + mine.label);
+        STORE.categories = rest;
+        STORE.plays.forEach(function (p) { if (p.cat === key) p.cat = target.key; });
+        commit('카테고리 삭제 · 플레이 ' + n + '개 → ' + target.label);
+        renderAll();
+      }
+    });
+  }
+
+  if (catAddBtn) {
+    catAddBtn.addEventListener('click', function () {
+      if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
+      catAddForm.hidden = !catAddForm.hidden;
+      if (!catAddForm.hidden) catAddForm.elements.label.focus();
+    });
+  }
+  var catAddCancel = $('#catAddCancel');
+  if (catAddCancel) catAddCancel.addEventListener('click', function () { catAddForm.reset(); catAddForm.hidden = true; });
+
+  if (catAddForm) {
+    catAddForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
+      var label = catAddForm.elements.label.value.trim();
+      if (!label) { catAddForm.elements.label.focus(); return; }
+      var key = (catAddForm.elements.key.value || '').trim().toLowerCase();
+      if (key && !/^[a-z0-9\-]+$/.test(key)) { flashSave('영문 주소는 소문자·숫자·- 만 쓸 수 있습니다'); return; }
+      if (!key) key = autoCatKey(label);
+      if (catList().some(function (c) { return c.key === key; })) { flashSave('이미 쓰는 영문 주소입니다: ' + key); return; }
+      var list = catList().slice();
+      var specialIdx = list.map(function (c) { return c.key; }).indexOf('special');
+      var item = { key: key, label: label };
+      if (specialIdx >= 0) list.splice(specialIdx, 0, item); else list.push(item);
+      STORE.categories = list;
+      snapshot('카테고리 추가 · ' + label + ' (' + key + ')');
+      commit('카테고리 추가 · ' + label);
+      catAddForm.reset();
+      catAddForm.hidden = true;
+      renderAll();
+    });
+  }
+
 
   /* ══════════ 플레이 목록 ══════════ */
   var PFILTER = 'all', PSEARCH = '', PSHOWN = PAGE;
@@ -322,6 +478,7 @@
           '<span>고유 주소명 <code>' + esc(p.slug) + '</code></span>' +
           '<span>실행 주소 <code>' + esc(p.url || '미지정') + '</code></span>' +
           (isSp ? '<span>라이선스 ' + lic + '</span>' : '') +
+          '<span class="cat-pick">카테고리 ' + catSelectHTML(p.cat, canEdit) + '</span>' +
         '</div>' +
       '</div>' +
       '<div class="switch pub"><button type="button" data-toggle="published" aria-pressed="' + !!p.published + '" aria-label="공개"></button>공개</div>' +
@@ -379,6 +536,18 @@
   });
   document.addEventListener('change', function (e) {
     var f = e.target.getAttribute && e.target.getAttribute('data-f');
+    if (f === 'cat') {
+      var r2 = e.target.closest('.prow');
+      if (!r2) return;
+      if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
+      var p2 = findPlay(r2.dataset.slug);
+      if (!p2 || p2.cat === e.target.value) return;
+      snapshot('카테고리 변경 · ' + p2.title);
+      p2.cat = e.target.value;
+      commit('카테고리 변경 · ' + catLabel(p2.cat));
+      renderAll();
+      return;
+    }
     if (f !== 'order') return;
     var row = e.target.closest('.prow');
     if (!row) return;
@@ -561,7 +730,9 @@
     f.slug.value = p.slug || '';
     f.sub.value = p.sub || '';
     f.desc.value = p.desc || '';
-    f.cat.value = p.cat || 'game';
+    fillCatSelects();
+    if (p.cat && catList().some(function (c) { return c.key === p.cat; })) f.cat.value = p.cat;
+    else f.cat.value = (catList()[0] || { key: 'game' }).key;
     f.url.value = p.url || '';
     f.thumb.value = /^data:/.test(p.thumb || '') ? '' : (p.thumb || '');
     f.order.value = p.order || '';
@@ -691,7 +862,7 @@
       var np = {
         slug: slug, title: title, sub: f.sub.value.trim(), cat: cat,
         desc: f.desc.value.trim() || '새로 등록된 플레이입니다.',
-        tags: [[CAT[cat], 't-mint'], ['NEW', 't-peach']],
+        tags: [[catLabel(cat), 't-mint'], ['NEW', 't-peach']],
         cap: title, url: url, thumb: EDIT_THUMB || '',
         tint: tint.tint, accent: tint.accent, cta1: tint.cta1, cta2: tint.cta2,
         art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,' + tint.tint + ',' + tint.accent + '22);font:900 30px/1 sans-serif;color:' + tint.accent + '">NEW</span>',
@@ -928,7 +1099,8 @@
       form.title.value = LAST_PKG.title;
       form.slug.value = LAST_PKG.slug;
       form.desc.value = LAST_PKG.desc;
-      form.cat.value = LAST_PKG.cat;
+      fillCatSelects();
+      form.cat.value = catList().some(function (c) { return c.key === LAST_PKG.cat; }) ? LAST_PKG.cat : (catList()[0] || { key: 'game' }).key;
       form.published.value = '1';
       $('#registerBox').hidden = false;
       $('#registerBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1052,7 +1224,7 @@
     STORE.plays.forEach(function (x) { x.order = (x.order || 0) + 1; });
     STORE.plays.push({
       slug: slug, title: f.title.value.trim(), sub: LAST_PKG.sub || '', cat: f.cat.value,
-      desc: f.desc.value.trim(), tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']],
+      desc: f.desc.value.trim(), tags: [[catLabel(f.cat.value), 't-mint'], ['NEW', 't-peach']],
       cap: '새로 등록된 플레이', url: 'apps/' + slug + '/', pkg: slug,
       tint: '#FBF1E2', accent: '#B0813A', cta1: '#D9B36A', cta2: '#8F6A1B',
       art: art, thumb: LAST_PKG.thumb, published: f.published.value === '1', pinned: false,
@@ -1080,7 +1252,7 @@
     STORE.plays.push({
       slug: slug, title: f.title.value.trim(), sub: '', cat: f.cat.value,
       desc: f.desc.value.trim() || '새로 등록된 플레이입니다.',
-      tags: [[CAT[f.cat.value], 't-mint'], ['NEW', 't-peach']], cap: '새로 등록된 플레이',
+      tags: [[catLabel(f.cat.value), 't-mint'], ['NEW', 't-peach']], cap: '새로 등록된 플레이',
       url: f.url.value.trim(), tint: '#EFF7F2', accent: '#2E8F6E', cta1: '#54B98F', cta2: '#1F7E60',
       art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#EFF8F2,#DFF1E8);font:900 26px/1 sans-serif;color:#2E8F6E">NEW</span>',
       published: true, pinned: false, order: 1

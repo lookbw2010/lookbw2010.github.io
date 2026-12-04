@@ -13,6 +13,35 @@
   /* 내부 키는 'special'. 예전 'b2b' 값은 아래 migrate()에서 자동 변환한다. */
   var CAT = { game: '게임', letter: '편지·치유', life: '생활·유틸', special: '스페셜' };
 
+  /* ── 카테고리(어드민에서 추가·이름 수정·순서·삭제) ──
+     STORE.categories 가 진짜 원본이고, 없거나 비었을 때만 기본값을 쓴다.
+     special 은 스페셜 컬렉션 전용이라 항상 존재하도록 보증한다. */
+  function defaultCategories() { return clone((window.BANBAN_DEFAULTS && window.BANBAN_DEFAULTS.categories) || []);
+  }
+  function normalizeCategories(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (c) {
+      if (!c) return;
+      var key = String(c.key || '').trim();
+      var label = String(c.label || '').trim();
+      if (!key || !label) return;
+      if (out.some(function (x) { return x.key === key; })) return;
+      out.push({ key: key, label: label });
+    });
+    if (!out.some(function (x) { return x.key === 'special'; })) {
+      out.push({ key: 'special', label: (CAT.special || '스페셜') });
+    }
+    return out;
+  }
+  function categories() {
+    var c = STORE && STORE.categories;
+    return Array.isArray(c) && c.length ? c : normalizeCategories(defaultCategories());
+  }
+  function catLabel(key) {
+    var hit = categories().filter(function (c) { return c.key === key; })[0];
+    return hit ? hit.label : (CAT[key] || key || '');
+  }
+
   /* ── 사이트 루트: assets/banban-app-core.js 기준 한 단계 위 ── */
   var SELF = document.currentScript;
   function siteRoot() {
@@ -43,6 +72,7 @@
     });
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   /* ── 저장소 ── */
   function migrate(store) {
@@ -67,6 +97,14 @@
       return store;
     }
     if (!store.promo) { store.promo = clone(window.BANBAN_DEFAULTS.promo); saveStore(store, true); }
+    /* 카테고리: 예전 저장본에는 없으므로 기본값을 한 번 깔아 준다(이후 어드민에서 자유롭게 수정) */
+    if (!Array.isArray(store.categories) || !store.categories.length) {
+      store.categories = normalizeCategories(defaultCategories());
+      saveStore(store, true);
+    } else {
+      var norm = normalizeCategories(store.categories);
+      if (JSON.stringify(norm) !== JSON.stringify(store.categories)) { store.categories = norm; saveStore(store, true); }
+    }
     /* 새 기본 플레이가 추가된 경우 병합 (수정 시각은 건드리지 않는다) */
     var have = {};
     store.plays.forEach(function (p) { have[p.slug] = true; });
@@ -188,7 +226,7 @@
           '<span class="cap">' + CAP + esc(p.cap || '') + '</span>' +
         visualClose +
         '<div class="card-body">' +
-          '<span class="m-badge' + (isSpecial ? ' special' : '') + '">' + (isSpecial ? '✦ SPECIAL' : (CAT[p.cat] || p.cat)) + '</span>' +
+          '<span class="m-badge' + (isSpecial ? ' special' : '') + '">' + (isSpecial ? '✦ SPECIAL' : catLabel(p.cat)) + '</span>' +
           '<h3>' + titleOpen + esc(p.title) + sub + titleClose + '</h3>' +
           '<p>' + esc(p.desc) + '</p>' +
           '<div class="tags">' + tags + '</div>' +
@@ -219,9 +257,39 @@
   var scWrap = document.getElementById('b2bShowcase');
   var scGrid = document.getElementById('scGrid');
   var pillSpecial = document.getElementById('pillSpecial');
+  var pillsWrap = document.querySelector('.pills');
   var moreBtn = document.getElementById('moreBtn');
 
+  /* ── 카테고리 필터 알약: 어드민에서 바뀐 카테고리를 그대로 다시 그린다 ──
+     매 렌더마다 innerHTML 을 갈아 버리면 필터 줄 가로 스크롤 위치가 초기화되므로
+     구성(키·라벨·개수)이 바뀔 때만 다시 그리고, 나머지는 상태만 갱신한다. */
+  var lastPillSig = '';
+  function renderPills(n, specialVisible) {
+    if (!pillsWrap) return;
+    var cats = categories().filter(function (c) { return c.key !== 'special' || specialVisible; });
+    var sig = cats.map(function (c) { return c.key + ':' + c.label; }).join('|') + '#' + n + '#' + FILTER;
+    if (sig === lastPillSig) return;
+    lastPillSig = sig;
+    var html = '<button type="button" class="pill" data-cat="all">전체 ' + n + '</button>';
+    cats.forEach(function (c) {
+      html += '<button type="button" class="pill" data-cat="' + esc(c.key) + '">' + esc(c.label) + '</button>';
+    });
+    pillsWrap.innerHTML = html;
+    if (pillSpecial) pillSpecial = document.getElementById('pillSpecial');
+    $$('.pill', pillsWrap).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === FILTER));
+      b.addEventListener('click', function () {
+        FILTER = b.getAttribute('data-cat');
+        SHOWN = PAGE_SIZE;
+        render();
+        track('filter', { slug: FILTER });
+      });
+    });
+  }
+
   function render() {
+    /* 선택된 필터의 카테고리가 어드민에서 삭제됐으면 '전체'로 되돌린다 */
+    if (FILTER !== 'all' && !categories().some(function (c) { return c.key === FILTER; })) FILTER = 'all';
     var pub = publishedList();
     var publicPlays = sorted(pub.filter(function (p) { return p.cat !== 'special'; }));
     var specialPub = pub.filter(function (p) { return p.cat === 'special'; });
@@ -235,8 +303,6 @@
       scWrap.hidden = true;
       scGrid.innerHTML = '';
     }
-
-    if (pillSpecial) pillSpecial.hidden = specialPub.length === 0;
 
     var list = publicPlays.concat(specialPub.filter(function (p) { return !p.pinned || PREVIEW === '1'; }));
     if (PREVIEW && PREVIEW !== '1') list = pub.filter(function (p) { return p.slug === PREVIEW; });
@@ -257,20 +323,9 @@
     countNote.innerHTML = isPreview()
       ? '미리보기 <b>' + n + '</b>개 · 비공개 포함'
       : '지금 공개 <b>' + n + '</b>개 · 계속 추가 중';
-    document.querySelectorAll('.pill').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === FILTER));
-      if (b.getAttribute('data-cat') === 'all') b.textContent = '전체 ' + n;
-    });
+    renderPills(n, specialPub.length > 0);
   }
 
-  document.querySelectorAll('.pill').forEach(function (b) {
-    b.addEventListener('click', function () {
-      FILTER = b.getAttribute('data-cat');
-      SHOWN = PAGE_SIZE;
-      render();
-      track('filter', { slug: FILTER });
-    });
-  });
   if (moreBtn) moreBtn.addEventListener('click', function () {
     SHOWN += PAGE_SIZE;
     render();
@@ -760,6 +815,7 @@
     if (!remote || !Array.isArray(remote.plays) || !remote.plays.length) return;
     if ((remote.updatedAt || 0) <= (STORE.updatedAt || 0)) return;
     STORE = migrate(clone(remote));
+    if (!Array.isArray(STORE.categories) || !STORE.categories.length) STORE.categories = normalizeCategories(defaultCategories());
     saveStore(STORE, true);
     render();
     renderPromo();

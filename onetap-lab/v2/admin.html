@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>반반 BANBAN — 어드민 (플레이 · 스페셜 · 통계)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FAF8F4'/%3E%3Cpath d='M32 2a30 30 0 0 0 0 60z' fill='%2317161B'/%3E%3Ccircle cx='32' cy='32' r='30' fill='none' stroke='%2317161B' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/banban-art.css?v=20261204e">
+<link rel="stylesheet" href="assets/banban-art.css?v=20261204f">
 <style>
   :root{
     --ink:#17161B; --body:#4C4F58; --muted:#8E9099; --line:#E8E3D8; --line2:#DBD4C5;
@@ -77,6 +77,44 @@
   .chip{appearance:none;border:1.5px solid var(--line2);background:#fff;color:#4C4F58;min-height:38px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:800}
   .chip[aria-pressed="true"]{background:#17161B;border-color:#17161B;color:#fff}
   .search{margin-left:auto;min-height:40px;padding:0 14px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;min-width:200px}
+
+  /* ── 카테고리 관리 ── */
+  .cat-box{margin:0 0 16px}
+  .cat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 4px}
+  .cat-row{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:10px 0;border-top:1px solid #F1ECE2;
+  }
+  .cat-row:first-child{border-top:0}
+  .cat-row .ord-btns{display:flex;flex-direction:column;gap:2px}
+  .cat-row .ord-btns button{
+    width:26px;height:18px;border:1px solid var(--line2);background:#fff;border-radius:6px;
+    font-size:10px;line-height:1;color:#6E727B;cursor:pointer;padding:0;
+  }
+  .cat-row .ord-btns button:hover{border-color:#C7BFB0;color:#17161B}
+  .cat-row input.cat-label{
+    min-height:42px;padding:0 12px;border:1.5px solid var(--line2);border-radius:10px;
+    background:#fff;color:var(--ink);font-size:15px;font-weight:700;width:190px;
+  }
+  .cat-row input.cat-label:focus{outline:none;border-color:var(--ink)}
+  .cat-row code{background:#F4F1EA;color:#6E685C;border-radius:6px;padding:4px 8px;font-size:12.5px}
+  .cat-row .cnt{font-size:12.5px;color:#9A968C;font-weight:700}
+  .cat-row .acts{margin-left:auto;display:flex;gap:6px}
+  select.cat-inline{
+    min-height:34px;padding:0 8px;border:1.5px solid var(--line2);border-radius:8px;
+    background:#fff;color:var(--ink);font-size:13px;font-weight:700;
+  }
+  .cat-row.locked code{background:#FBF3E0;color:#8A6A2A}
+  #catAddForm{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:12px;padding-top:12px;border-top:1px dashed #E2DBCC}
+  #catAddForm[hidden]{display:none!important}
+  #catAddForm .field{margin:0}
+  .cat-add-acts{display:flex;gap:6px}
+  @media (max-width:768px){
+    .cat-head{flex-direction:column;align-items:stretch}
+    .cat-row input.cat-label{width:100%;flex:1 1 140px}
+    .cat-row .acts{margin-left:0;width:100%}
+    #catAddForm{grid-template-columns:1fr}
+  }
 
   .prow{
     display:grid;grid-template-columns:76px 64px minmax(0,1fr) 150px 92px 92px;
@@ -500,7 +538,7 @@
   }
 
 </style>
-<link rel="stylesheet" href="assets/banban-art.css?v=20261204e">
+<link rel="stylesheet" href="assets/banban-art.css?v=20261204f">
 </head>
 <body>
 
@@ -583,6 +621,26 @@
       <button class="chip" data-pfilter="off" aria-pressed="false">비공개</button>
       <button class="chip" data-pfilter="pinned" aria-pressed="false">상단 고정</button>
       <input class="search" id="playSearch" type="search" placeholder="제목 · 고유 주소명 검색" aria-label="플레이 검색">
+    </div>
+
+    <!-- 카테고리 관리 -->
+    <div class="card-block cat-box" id="catBox">
+      <div class="cat-head">
+        <div>
+          <h2 style="margin:0">카테고리 관리</h2>
+          <p class="desc" style="margin:4px 0 0">메인 상단 필터 탭과 카드 배지에 그대로 나타납니다. 이름을 바꾸면 즉시 반영되고, <b>삭제하면 그 카테고리의 플레이가 첫 번째 카테고리로 옮겨집니다.</b> ‘스페셜’은 컬렉션 전용이라 이름만 바꿀 수 있고 삭제는 막혀 있습니다.</p>
+        </div>
+        <button class="btn small dark" id="catAddBtn" type="button">+ 카테고리 추가</button>
+      </div>
+      <div id="catRows"></div>
+      <form id="catAddForm" hidden>
+        <label class="field"><span>이름 (한글 가능)</span><input name="label" maxlength="12" placeholder="예: 이벤트" required></label>
+        <label class="field"><span>영문 주소 (선택)</span><input name="key" maxlength="20" pattern="[a-z0-9\-]*" placeholder="비우면 자동"></label>
+        <div class="cat-add-acts">
+          <button class="btn dark" type="submit">추가</button>
+          <button class="btn" type="button" id="catAddCancel">취소</button>
+        </div>
+      </form>
     </div>
     <div id="playRows"></div>
     <div class="more-wrap-admin"><button class="btn" id="playMore" type="button" hidden>더보기</button></div>
@@ -1053,10 +1111,10 @@
   </div>
 </div>
 
-<script src="assets/banban-data.js?v=20261204e"></script>
-<script src="assets/banban-legal-defaults.js?v=20261204e"></script>
-<script src="assets/banban-supabase.js?v=20261204e"></script>
-<script src="assets/banban-admin.js?v=20261204e"></script>
+<script src="assets/banban-data.js?v=20261204f"></script>
+<script src="assets/banban-legal-defaults.js?v=20261204f"></script>
+<script src="assets/banban-supabase.js?v=20261204f"></script>
+<script src="assets/banban-admin.js?v=20261204f"></script>
 
 </body>
 </html>

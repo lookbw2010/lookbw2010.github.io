@@ -229,7 +229,7 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
   "slug": "big-number",              // URL: /apps/{slug}/ (고유)
   "title": "큰 수를 찾아라",
   "sub": "1분 두뇌 게임",
-  "cat": "game",                     // game | letter | life | special
+  "cat": "game",                     // STORE.categories[].key (기본: game | letter | life | special)
   "desc": "카드/메타 설명",
   "tags": [["두뇌","t-peach"], ["숫자","t-butter"]],
   "cap": "카드 비주얼 캡션",
@@ -277,10 +277,33 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 }
 ```
 
+### 5.1 카테고리(`STORE.categories`) — 2026-12-04 신설
+
+메인 상단 필터 탭과 카드 배지에 쓰이는 카테고리를 **어드민에서 직접 추가·이름 수정·순서 변경·삭제**할 수 있습니다.
+
+```jsonc
+// store.categories  (순서 = 필터 탭 순서)
+[
+  { "key": "game",    "label": "게임"      },   // key: 영문 소문자·숫자·-  (URL·data-cat 에 쓰임, 변경 불가)
+  { "key": "letter",  "label": "편지·치유" },   // label: 화면에 보이는 이름 (자유롭게 수정 가능)
+  { "key": "life",    "label": "생활·유틸" },
+  { "key": "special", "label": "스페셜"    }    // 컬렉션 전용 — 삭제 불가(이름만 수정)
+]
+```
+
+| 규칙 | 내용 |
+|---|---|
+| 저장 위치 | `store:v2`(Supabase) 와 `localStorage['banban_v2_store'].categories` — PC·모바일 실시간 동기화 |
+| 기본값 보충 | 저장본에 `categories` 가 없으면 기본 4종을 한 번 깔아 준다(기존 데이터 마이그레이션). `special` 은 항상 존재하도록 보증 |
+| 삭제 시 | 그 카테고리의 플레이를 **첫 번째 카테고리**(special 제외)로 옮긴 뒤 카테고리를 제거. 옮길 곳이 없으면 삭제 거부 |
+| `special` | 스페셜 컬렉션 전용 — 어드민에서 삭제 버튼 자체를 숨기고, 이름 수정만 허용 |
+| 프론트 반영 | `banban-app-core.js` 가 `STORE.categories` 로 필터 알약과 카드 배지(`catLabel()`)를 그린다. 선택된 필터가 삭제되면 자동으로 `전체` 로 복귀 |
+| 상용 이관 | 서버 API 가 `store` 객체를 그대로 저장·반환하면 추가 작업 없음. `categories` 필드만 있으면 된다 |
+
 ### 저장 키
 | 키 | 위치 | 내용 |
 |---|---|---|
-| `banban_v2_store` | localStorage | `{version, brand, updatedAt, plays[], promo{}}` |
+| `banban_v2_store` | localStorage | `{version, brand, updatedAt, plays[], categories[], promo{}}` |
 | `banban_v2_stats` | localStorage | `{v, createdAt, events[]}` (최근 3,000건) |
 | `banban_v2_vid` | localStorage | 익명 방문자 ID |
 | `banban_v2_pkgs` | IndexedDB | 업로드 패키지 `index.html` 문자열 |
@@ -586,7 +609,7 @@ https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
   Cache-Control: public, max-age=3600
 ```
 6. KV 바인딩: `BANBAN_KV` (plays, stats, ref, role, promo) · R2: `BANBAN_R2` (업로드 패키지·청첩장 사진)
-7. **정적 자산 버전** — 모든 HTML의 `<script src>`·`<link href>`에 `?v=20261204e`가 붙어 있습니다. 자산을 고치면 이 값을 올려 주세요(`/assets/*`에 `immutable`을 걸 때는 같을 값이면 브라우저가 옛 파일을 계속 사용)
+7. **정적 자산 버전** — 모든 HTML의 `<script src>`·`<link href>`에 `?v=20261204f`가 붙어 있습니다. 자산을 고치면 이 값을 올려 주세요(`/assets/*`에 `immutable`을 걸 때는 같을 값이면 브라우저가 옛 파일을 계속 사용)
 
 ### Supabase 스키마 (기획단 테스트 = `banban_kv` 1개)
 
