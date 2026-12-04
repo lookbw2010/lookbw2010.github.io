@@ -4,11 +4,23 @@
 > 지금 연결된 Cloudflare Pages + Supabase는 **기획단이 서로 다른 PC·휴대폰에서 실시간으로 확인하기 위한 테스트 환경**입니다.
 > 화면·기능은 상용에서도 그대로 쓰고, **저장소 주소(`assets/banban-supabase.js`)만 회사 API로 바꾸면** 됩니다.
 
-최종 갱신: 2026-12-04 (6차 수정 반영) · 상세 내역은 [`DEV_REFERENCE.md`](./DEV_REFERENCE.md)
+최종 갱신: 2026-12-04 (7차 수정 반영) · 상세 내역은 [`DEV_REFERENCE.md`](./DEV_REFERENCE.md)
 
 ---
 
 ## 0. 이번(12/04) 반영 요약
+
+### 7차 (12/04 오후 · 어드민이 계속 `오프라인`으로 뜨던 문제)
+
+| # | 제보 | 원인 | 반영 |
+|---|---|---|---|
+| 1 | "PC 엣지 어드민 상단이 여전히 `● 오프라인 · 이 기기 저장소로만 동작`" | **정적 스크립트에 버전 파라미터가 없어** 브라우저가 예전 `banban-supabase.js`를 캐시로 물고 있을 수 있음 | `admin.html`·`index.html`·`faq/privacy/terms/setup.html`·13개 플레이의 `<script src>`·`<link href>` **전부에 `?v=20261204b`** 부여. 앞으로 자산을 고칠 때는 이 값을 올리면 됩니다 |
+| 2 | (같은 제보) 원인을 화면에서 바로 알 수 없음 | `fetchJson`의 `.catch`가 **모든 실패를 `오프라인 · 이 기기 저장소로만 동작`으로 뭉갬** | 실패 사유를 문구에 표시 — `연결 실패 (네트워크·도메인 응답 없음) · 이 기기 저장소로만 동작`. 8초 타임아웃(`AbortController`) 추가, `401/403 권한 오류`, `404/PGRST205 테이블 없음`, **`540 프로젝트 일시정지`** 를 따로 구분 |
+| 3 | (같은 제보) "원인 확인이 안 된다" | — | 어드민 **설정 → Supabase 실시간 연동 → `[연결 테스트]`** 버튼 신설. `HTTP 상태 · 코드 · 사유 · 응답시간 · 실제 요청 URL`을 한 줄로 표시(`BANBAN_SB.diagnose()`) |
+| 4 | (같은 제보) CORS preflight 점검 | `pull()`이 `cache:'no-store'`를 쓰고 있었음 — 실측해 보니 브라우저가 `Cache-Control`/`Pragma` 요청 헤더를 붙이지만 Supabase CORS는 그대로 허용함 | **`cache:'no-store'` 유지**(GET 캐시 우회, 200/401 정상). 대신 URL에 임의 파라미터(`_=timestamp`)를 붙이는 방식은 **PostgREST가 `400 PGRST100`으로 거절**하므로 사요하지 않습니다. 헤더는 `apikey` 하나만 유지(`Authorization` 없음) |
+| 5 | "모바일은 왜 순서 바꾼 게 적용이 안 되냐" | **프런트 `index.html`이 `banban-supabase.js`를 아예 로드하지 않아** `window.BANBAN_SB`가 없었음 → 앱 코어의 `if (SB)` 블록이 통째로 건너뛰어져 프런트는 영원히 localStorage만 사용 | `index.html`에 `banban-supabase.js` 로드 추가(→ 이제 프런트도 `store:v2`·`legal:v1`을 클라우드에서 받아옴) |
+| 6 | (진단 결과) 오프라인의 **실제 원인 ①** | 코드에 박혀 있던 Project URL의 철자가 틀렸습니다 — `dptvyzqpkgae**p x m**fmfwn`(m) → 실제 `dptvyzqpkgae**p x n**fmfwn`(n). 호스트가 아예 없어(NXDOMAIN) 매 요청이 실패했습니다 | 주소를 전부 정정(`banban-supabase.js`·`DEV_HANDOFF.md`·`SETUP_GUIDE.md`). 정정 후 DNS 정상(`172.64.149.246`), REST 응답 확인됨 |
+| 7 | (진단 결과) 오프라인의 **실제 원인 ②** | 주소를 고쳐도 `HTTP 401 · code 42501 permission denied for table banban_kv` — 테이블은 있지만 `anon` 역할 테이블 권한이 없습니다(아래 SQL의 `grant ... to anon` 두 줄 누락) | 본문 §2 SQL에 `grant usage on schema public to anon;`·`grant select, insert, update, delete on public.banban_kv to anon;` 추가(어드민 `[테이블 생성 SQL 복사]`에도 반영). **SQL Editor에서 한 번 다시 Run해야 동기화됩니다** |
 
 ### 6차 (12/04 · 아이폰에서 아래로 스크롤하면 카드가 갑자기 커지며 버벅이던 문제)
 
@@ -92,7 +104,7 @@
 
 ## 2. Supabase — 기획단 실시간 테스트용 (1회만)
 
-**Project URL**: `https://dptvyzqpkgaepxmfmfwn.supabase.co`
+**Project URL**: `https://dptvyzqpkgaepxnfmfwn.supabase.co`
 **Publishable key**: `sb_publishable_6nmvPsRR9khDj9tp26RXzg_tP-x5_ma` (`assets/banban-supabase.js`에 내장)
 
 Supabase 대시보드 → **SQL Editor** → 아래를 **한 번만** 붙여넣고 Run:
@@ -105,6 +117,9 @@ create table if not exists public.banban_kv (
   updated_at timestamptz not null default now()
 );
 alter table public.banban_kv enable row level security;
+-- ★ 필수: 401 permission denied (42501)가 날 때 이 두 줄이 빠진 것입니다
+grant usage on schema public to anon;
+grant select, insert, update, delete on public.banban_kv to anon;
 
 drop policy if exists banban_kv_read on public.banban_kv;
 create policy banban_kv_read on public.banban_kv for select using (true);
@@ -139,10 +154,13 @@ exception when duplicate_object then null; end $$;
 | `history:v1` | 플레이·배너 변경 스냅샷(최근 10개) |
 
 - 저장하지 않는 것: **하객 이름·연락처·참석 여부, 청첩장 내용, 통계 원본** (청첩장은 `#c=`만, 통계는 각 기기 localStorage만)
-- 상태 확인: 어드민 우측 상단 배지 또는 **설정 → Supabase 실시간 연동**
+- 상태 확인: 어드민 우측 상단 배지 또는 **설정 → Supabase 실시간 연동 → `[연결 테스트]`**
   - `Supabase 실시간 연결` = 정상
   - `테이블 없음 · SQL 1회 실행 필요` = 위 SQL 미실행
-  - `오프라인 · 이 기기 저장소로만 동작` = 네트워크/키 문제 → localStorage로 계속 동작
+  - `권한 오류 · 키/정책 확인 필요 (401/403)` = 키 오타 또는 RLS 정책 누락
+  - `프로젝트 일시정지 · 대시보드에서 Resume 필요 (540)` = 유료 전환/수동 일시정지
+  - `연결 실패 (네트워크·도메인 응답 없음)` = 도메인이 DNS에 없거나 네트워크 차단 — **무료 플랜 자동 일시정지 시 주소 자체가 사라집니다**(대시보드 Resume)
+  - 어느 경우든 localStorage로 계속 동작(데이터 유실 없음)
 
 ---
 

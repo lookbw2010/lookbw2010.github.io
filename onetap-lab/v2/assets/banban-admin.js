@@ -1667,6 +1667,9 @@
     '  updated_at timestamptz not null default now()',
     ');',
     'alter table public.banban_kv enable row level security;',
+    '-- ★ 필수: 401 permission denied (42501)가 날 때 이 두 줄이 빠진 것입니다',
+    'grant usage on schema public to anon;',
+    'grant select, insert, update, delete on public.banban_kv to anon;',
     'drop policy if exists banban_kv_read on public.banban_kv;',
     'create policy banban_kv_read on public.banban_kv for select using (true);',
     'drop policy if exists banban_kv_insert on public.banban_kv;',
@@ -1695,6 +1698,7 @@
     if (lt) lt.textContent = txt;
     if (pill) {
       pill.className = 'sb-pill' + (st.mode === 'cloud' ? ' ok' : (st.table === 'missing' ? ' warn' : ''));
+      pill.title = st.note || '';
     }
     if ($('#sbState')) $('#sbState').value = txt;
     var banner = $('#sbBanner');
@@ -1740,6 +1744,25 @@
         flashSave(ok1 || ok2 ? 'Supabase에 올렸습니다 · 다른 기기에 반영됩니다' : '올리지 못했습니다 · 테이블/연결 상태를 확인하세요');
         updateSbStatus();
       });
+    });
+  });
+  var sbTestBtn = $('#sbTest');
+  if (sbTestBtn) sbTestBtn.addEventListener('click', function () {
+    var out = $('#sbDiag');
+    if (!SB || !SB.diagnose) {
+      if (out) out.textContent = '❌ Supabase 스크립트를 불러오지 못했습니다 · 새로고침(Ctrl+Shift+R) 후 다시 시도하세요';
+      flashSave('Supabase 스크립트 없음 · 강력 새로고침 필요');
+      return;
+    }
+    if (out) out.textContent = '연결 확인 중…';
+    SB.diagnose().then(function (d) {
+      var line = d.ok
+        ? '✅ 연결 정상 · ' + d.message
+        : '❌ 연결 실패 · 사유: ' + (d.detail || d.note || '알 수 없음') + ' · ' + (d.message || '');
+      line += ' · 주소 ' + d.url;
+      if (out) out.textContent = line;
+      flashSave(d.ok ? 'Supabase 연결 정상 (' + d.ms + 'ms)' : 'Supabase 연결 실패 · 사유를 화면에 표시했습니다');
+      updateSbStatus();
     });
   });
 

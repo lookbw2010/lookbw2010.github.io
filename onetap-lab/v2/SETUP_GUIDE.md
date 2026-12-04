@@ -3,7 +3,7 @@
 > 대상: 따거(김보원 대표님) · 김근호 기획 차장님
 > 환경: PC 브라우저 (웨일 · 크롬 · 사파리 · 엣지 모두 가능)
 > 비용: **해외결제 카드 등록 0번 · 100% 무료 플랜**
-> 최종 갱신: 2026-12-03
+> 최종 갱신: 2026-12-04
 
 ---
 
@@ -29,7 +29,7 @@
 5. **[Project Settings] → [Data API]** 에서 **Project URL**과 **Publishable key(`sb_publishable_...`)** 복사
 
 > 이미 만들어 둔 테스트 프로젝트가 있습니다:
-> - URL `https://dptvyzqpkgaepxmfmfwn.supabase.co`
+> - URL `https://dptvyzqpkgaepxnfmfwn.supabase.co`
 > - 키 `sb_publishable_6nmvPsRR9khDj9tp26RXzg_tP-x5_ma`
 > → 새로 만들 필요 없이 **2단계(SQL)** 만 하면 됩니다.
 
@@ -47,6 +47,9 @@ create table if not exists public.banban_kv (
   updated_at timestamptz not null default now()
 );
 alter table public.banban_kv enable row level security;
+-- ★ 필수: 401 permission denied (42501)가 날 때 이 두 줄이 빠진 것입니다
+grant usage on schema public to anon;
+grant select, insert, update, delete on public.banban_kv to anon;
 
 drop policy if exists banban_kv_read on public.banban_kv;
 create policy banban_kv_read on public.banban_kv for select using (true);
@@ -88,7 +91,10 @@ exception when duplicate_object then null; end $$;
 2. 어드민: `.../admin.html` → 비밀번호 `ncl2026`
 3. 우측 상단 배지가 **`Supabase 실시간 연결`** 인지 확인
    - `테이블 없음` → 2단계 SQL을 다시 실행
-   - `오프라인` → 인터넷/키 확인 (이 상태에서도 이 기기 저장은 정상 동작)
+   - `권한 오류 (401/403)` → 키 오타·RLS 정책 확인
+   - `프로젝트 일시정지 (540)` → 대시보드에서 `Resume project`
+   - `연결 실패 (네트워크·도메인 응답 없음)` → **대부분 프로젝트 자동 일시정지**입니다(아래 Q5). 이 상태에서도 이 기기 저장은 정상 동작합니다
+   - 정확한 원인은 **[설정] → [연결 테스트]** 버튼을 누르면 `HTTP 상태 · 코드 · 응답시간 · 요청 URL`로 한 줄에 나옵니다
 4. **설정 → 지금 올리기** 한 번 → 다른 휴대폰에서 프론트를 새로고침해 같은 목록인지 확인
 
 ---
@@ -105,6 +111,13 @@ exception when duplicate_object then null; end $$;
 
 ### Q3. 약관·FAQ는 어디서 고치나요?
 - 어드민 **`[약관·FAQ 관리]`** 탭에서 고치고 **저장** → `terms.html` · `privacy.html` · `faq.html`에 즉시 반영. 최근 10회 되돌리기 가능.
+
+### Q5. 어드민이 `오프라인` / `권한 없음`으로 뜨면?
+1. **[설정] → [연결 테스트]** 를 먼저 누르세요 — `HTTP 상태 · 코드 · 사유`가 한 줄로 나옵니다.
+2. `HTTP 401 · 42501 permission denied` → **2단계 SQL을 다시 실행**하세요(`grant ... to anon` 두 줄이 들어 있습니다). 테이블은 이미 있어도 `create table if not exists`라 안전합니다.
+3. `연결 실패 (네트워크·도메인 응답 없음)` → **Project URL 오타** 또는 무료 플랜 자동 일시정지입니다. 대시보드 `Connect`의 주소와 대조하고, `Paused`면 `Resume project`(2~3분, 데이터 그대로).
+4. `테이블 없음` → 2단계 SQL 실행
+5. 캐시가 의심되면 `Ctrl+Shift+R`(강력 새로고침) — 정적 파일에는 `?v=20261204b`가 붙어 있어 일반 새로고침으로도 새 파일을 받습니다
 
 ### Q4. 비공개 플레이를 미리 보여주려면?
 - 어드민 플레이 행의 **`[새 창 미리보기]`** 또는 **`[미리보기 주소 복사]`**
