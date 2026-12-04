@@ -315,9 +315,21 @@
       var t = (now - startAt) % CYCLE;
       var b = Math.min(1, t / ACTIVE);
       if (scene) scene.frame(b, now);
-      if (document.hidden) { raf = null; return; }
+      if (document.hidden || !stageOnScreen) { raf = null; return; }
       raf = requestAnimationFrame(tick);
     });
+  }
+
+  /* 무대가 화면 밖으로 완전히 벗어나면 애니메이션을 멈춘다.
+     아래 안내문을 스크롤로 내리는 동안 계속 도는 SVG 애니메이션이
+     스크롤을 잡아먹지 않게 한다. 다시 보이면 시간 축 그대로 이어서 돈다. */
+  var stageOnScreen = true;
+  if (stage && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      stageOnScreen = !!entries[0].isIntersecting;
+      if (stageOnScreen) { if (!raf && !reduce) loop(); }
+      else if (raf) { cancelAnimationFrame(raf); raf = null; }
+    }, { rootMargin: '120px' }).observe(stage);
   }
 
   document.addEventListener('visibilitychange', function () {

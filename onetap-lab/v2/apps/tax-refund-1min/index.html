@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="연말정산 테스트">
 
 <meta property="og:type" content="website">
+<script src="../../assets/app-height.js"></script>
 <style>
   :root{
     color-scheme:light;
@@ -56,7 +57,9 @@
     text-rendering:optimizeLegibility;
   }
   .app{
-    min-height:100dvh;
+    /* 주소창 접힘 때 dvh가 커지며 화면이 출렁이지 않도록 고정 높이를 쓴다. */
+    min-height:100vh;
+    min-height:var(--app-h, 100vh);
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -387,11 +390,10 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
-  @media (max-height:700px){
-    /* 뒤로가기 줄이 생겨도 시작 화면이 한 화면에 들어오도록 여백 압축 */
-    .app{padding:14px 18px 22px}
-    .hub-nav{padding-bottom:8px}
-  }
+  /* 세로가 짧은 기기(뒤로가기 줄 포함)에서 시작 화면이 한 화면에 들어오도록 여백 압축
+     — app-height.js가 잰 고정 높이 기준 */
+  html.h-lt700 .app{padding:14px 18px 22px}
+  html.h-lt700 .hub-nav{padding-bottom:8px}
   @media (min-width:520px){
     .app{padding:40px 18px}
     .start-card{padding:42px 32px 34px}

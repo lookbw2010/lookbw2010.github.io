@@ -17,7 +17,7 @@ html,body{margin:0;padding:0}
 html{background:var(--navy-1)}
 body{
   min-height:100vh;
-  min-height:100dvh;
+  min-height:var(--app-h, 100vh);
   color:var(--silver);
   font-family:var(--sans);
   -webkit-text-size-adjust:100%;
@@ -36,7 +36,7 @@ body::after{
 .app{
   position:relative;
   min-height:100vh;
-  min-height:100dvh;
+  min-height:var(--app-h, 100vh);
   display:flex;
   flex-direction:column;
   padding:max(10px, env(safe-area-inset-top)) 22px max(14px, env(safe-area-inset-bottom));
@@ -224,16 +224,14 @@ h1{
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- small screens ---------- */
-@media (max-height:720px){
-  .field{height:56px}
-  .btn.primary{height:56px}
-  .btn.ghost{height:52px}
-  .brand{padding-top:0}
-  h1{font-size:clamp(26px,7.6vw,34px)}
-  .stage{min-height:200px}
-  .foot-note{display:none}
-}
+/* ---------- small screens (고정 높이 기준 · app-height.js) ---------- */
+html.h-lt720 .field{height:56px}
+  html.h-lt720 .btn.primary{height:56px}
+  html.h-lt720 .btn.ghost{height:52px}
+  html.h-lt720 .brand{padding-top:0}
+  html.h-lt720 h1{font-size:clamp(26px,7.6vw,34px)}
+  html.h-lt720 .stage{min-height:200px}
+  html.h-lt720 .foot-note{display:none}
 @media (max-width:360px){
   .app{padding-left:16px;padding-right:16px}
   .field input{font-size:19px;padding-left:62px}

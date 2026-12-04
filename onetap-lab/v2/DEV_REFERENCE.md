@@ -180,6 +180,44 @@ function siteUrl(rel){ return new URL(rel, ROOT).href; }
 - 같은 패턴 전수 확인: `zoom-letter`(만든 뒤 하단 바가 계속 `만든 편지 공유하기`)·`birthday-domino`(하단 CTA `만든 도미노 공유하기` 유지)·`orbit-story`(`이 궤적 링크 복사` 상시)·`wedding-invite`(미리보기 뒤 `수정`·`링크 공유` 둘 다)·`typopop`·`big-word` — **공유 수단이 사라지는 곳 없음(수정 불필요)**.
 - 검수: `직접 쓰기 → 미리보기 → 90° 확인 → 비밀 링크 복사` 와 `공유 링크 → 나도 만들기` 를 Playwright로 실제 클릭 — PC 1280×800 · 모바일 390×844에서 버튼 노출·클립보드 링크(`?s=…&f=…&b=…`, `?s=…&m=…`)·`다시 수정` 재진입·콘솔 에러 0건 확인.
 
+### 4.5 뷰포트 높이 규칙 — 스크롤할 때 카드가 커지던 문제 (2026-12-04 6차 수정)
+
+**증상** — 아이폰 사파리·카카오톡 인앱에서 TypoPop을 아래로 스크롤하면 크리스마스 카드가 갑자기 커지고 그 아래 칩·버튼이 밀려 화면이 버벅였습니다. (390×664 → 390×748: 카드 **244.8×306 → 312×390px**, 칩 줄 **+84px**, 문서 높이 2,071 → 2,155px)
+
+**원인** — `apps/typopop/styles.css` 의 `.stage{width:min(100%, calc((100dvh - 358px) * .8))}`.
+`dvh`(dynamic viewport height)는 브라우저 툴바가 펼쳐졌을 때를 기준으로 하는데, **스크롤로 툴바가 접히면 값이 실시간으로 커집니다.** 카드 크기가 그 값을 따라가니 스크롤 프레임마다 리레이아웃이 일어납니다.
+같은 뿌리의 문제가 6곳 더 있었습니다 — ① 컨테이너 `min-height:100dvh`(`big-word`·`big-number`·`orbit-story`·`same-picture`·`tax-refund-1min`·`spot-difference`) 때문에 그 안의 `flex:1` 무대·히어로가 함께 늘어남 ② **`@media (max-height:700~740px)` 압축 스타일**이 툴바 접힘에 같이 뒤집혀 글자 크기·여백이 바뀜(예: `big-number` 제목 36 → 40.9px).
+
+**수정** — `assets/app-height.js` (새 파일)
+
+```js
+// 처음 한 번 잰 높이를 --app-h 로 고정. 가로 폭이 바뀔 때(기기 회전)만 다시 잰다.
+document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 'px');
+// 화면 높이 분기는 클래스로: h-lt700 / h-lt720 / h-lt740 / h-ge900
+```
+
+| 파일 | 수정 |
+|---|---|
+| `assets/app-height.js` | **신규**. `--app-h` 고정 + `html.h-lt700`·`h-lt720`·`h-lt740`·`h-ge900` 클래스. `<head>`에서 CSS보다 먼저 로드(첫 페인트부터 고정값 적용) |
+| `apps/typopop` | `.stage` 카드 폭 `calc((var(--app-h, 100vh) - 358px) * .8)` · `#studio` `min-height:var(--app-h, 100vh)` · 받는 사람 화면 `.sv-stage` `calc(var(--app-h,100vh) * .72)` · 세로 긴 기기 규칙 `@media (min-height:900px)` → `html.h-ge900` · `app.js`에 **무대가 화면 밖이면 애니메이션 정지**(IntersectionObserver, 다시 보이면 시간 축 그대로 재생) |
+| `apps/big-word` · `orbit-story` · `big-number` · `same-picture` · `tax-refund-1min` | 컨테이너 `min-height` → `var(--app-h, 100vh)` (100vh·100dvh·100svh 3중 선언 제거) |
+| `apps/spot-difference` | `.app{height:var(--app-h, 100vh)}`, 인트로 시트 `max-height:calc(var(--app-h,100vh) * .88)` |
+| `apps/big-number`(`h-lt700`) · `same-picture`(`h-lt740`·`h-lt700`) · `tax-refund-1min`(`h-lt700`) · `orbit-story`(`h-lt720`) | `@media (max-height:…)` 블록 → `html.h-lt700 .bng-hero{…}` 처럼 **고정 클래스 선택자**로 변환(규칙 내용은 동일) |
+| 수정 없음 | `index.html`(메인)·`wedding-invite`(vh만 사용·안정) · 전체화면 고정 5종(`birthday-domino`·`spin-flip`·`spiral-mind`·`star-letter`·`zoom-letter`) — 스크롤이 없어 툴바가 접히지 않으므로 `height:100dvh` 유지 |
+
+**규칙 (개발팀이 지켜야 할 것)**
+
+- **문서가 스크롤되는 페이지**에서 카드·무대·컨테이너 높이는 `dvh`가 아니라 **`height:var(--app-h, 100vh)`**. `--app-h`가 없으면(JS 미실행) `100vh`(큰 뷰포트, 고정값)로 떨어져도 스크롤 중에는 변하지 않습니다.
+- 화면 높이에 따라 스타일을 바꿔야 하면 **`@media (max-height:…)` 금지** → `html.h-lt700` 처럼 고정값 클래스를 쓰세요. 클래스는 `app-height.js`가 첫 로드·기기 회전 때만 갱신합니다.
+- **전체화면 고정(스크롤 없음)** 앱은 지금처럼 `100dvh`를 쓰세요. 그쪽은 툴바에 맞춰 화면을 꽉 채우는 게 맞습니다(내부 시트  `max-height:dvh`도 그대로).
+- 스크롤 중 카드 크기·글자 크기가 바뀌는 변경은 넣지 않습니다(살아 움직이는 느낌이 아니라 버벅임으로 보입니다).
+
+**검수 (Chromium 159 · Playwright · 2026-12-04)**
+
+- 메인 + 13개 플레이 × **아이폰(390×664, 사파리 툴바 펼침과 동일)** · **PC(1280×800)**: 주소창 접힘 시뮬레이션(뷰포트 높이 +84px)에서 크기가 변하는 카드·무대 **0개**(전체화면 고정 5종의 풀스크린 캔버스 제외) · 실제 스크롤(위→아래) 중 크기 변화 **0개** · 가로 넘침 0 · 콘솔 에러 **0건**.
+- TypoPop 전후: 문서 높이 2,071 → 2,071px · 카드 244.8×306px 상수 · 칩 줄 y=456px 상수(수정 전 456 → 540). 받는 사람 화면 390×488px 정상, 공유 → 닫기 `scrollY=0`.
+- 무대 밖 스크롤 시 애니메이션 정지 / 복귀 시 재생 확인. 크리스마스 씬 카드 안 클리핑 없음(`getBBox` 14개 모션 전수), 씬 1프레임 갱신 0.008ms.
+
 ---
 
 ## 5. 데이터 모델

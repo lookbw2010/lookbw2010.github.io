@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="틀린 그림 찾기">
 
 <meta property="og:type" content="website">
+<script src="../../assets/app-height.js"></script>
 <style>
   :root{
     color-scheme:light;
@@ -32,7 +33,7 @@
     overscroll-behavior:none;
   }
   .app{
-    height:100vh; height:100dvh; max-width:480px; margin:0 auto;
+    height:100vh; height:var(--app-h, 100vh); max-width:480px; margin:0 auto;
     display:flex; flex-direction:column;
     padding:10px 12px calc(10px + env(safe-area-inset-bottom));
     gap:7px;
@@ -107,7 +108,7 @@
   }
   .overlay[hidden]{display:none}
   .sheet{
-    width:100%;max-width:330px;max-height:88dvh;overflow:auto;background:var(--card);
+    width:100%;max-width:330px;max-height:88vh;max-height:calc(var(--app-h, 100vh) * .88);overflow:auto;background:var(--card);
     border-radius:22px;padding:26px 22px 22px;text-align:center;
     box-shadow:0 24px 60px rgba(124,45,18,.24);border:1px solid var(--line);
   }

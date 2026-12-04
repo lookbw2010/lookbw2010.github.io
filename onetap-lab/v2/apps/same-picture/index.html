@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="같은 그림 찾기">
 <meta property="og:type" content="website">
+<script src="../../assets/app-height.js"></script>
 <style>
   :root{
     --cream:#F4FAFF;
@@ -41,7 +42,7 @@
       radial-gradient(circle at 96% 6%, #F0F9FF 0%, rgba(240,249,255,0) 48%),
       var(--cream);
     min-height:100vh;
-    min-height:100dvh;
+    min-height:var(--app-h, 100vh);
     color:var(--text);
     font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "NanumGothic", "Segoe UI", sans-serif;
     -webkit-text-size-adjust:100%;
@@ -53,8 +54,9 @@
   #sp{
     max-width:440px;
     margin:0 auto;
+    /* 주소창 접힘 때 dvh가 커지면 히어로 카드가 같이 커져 스크롤이 버벅인다. */
     min-height:100vh;
-    min-height:100dvh;
+    min-height:var(--app-h, 100vh);
     padding:14px 18px calc(22px + env(safe-area-inset-bottom));
     display:flex;
     flex-direction:column;
@@ -290,45 +292,43 @@
   }
   .sp-toast.show{opacity:1;transform:translate(-50%,0)}
 
-  @media (max-height:740px){
-    h1.sp-title{font-size:28px}
-    .sp-sub{font-size:16.5px;margin-bottom:12px}
-    .sp-chips{margin-bottom:14px}
-    .sp-sample{padding:10px 12px;margin-bottom:14px}
-    .sp-best{padding:11px 14px;margin-bottom:14px}
-  }
+  /* 세로가 짧은 기기용 압축 — app-height.js가 잰 고정 높이 기준 */
+  html.h-lt740 h1.sp-title{font-size:28px}
+  html.h-lt740 .sp-sub{font-size:16.5px;margin-bottom:12px}
+  html.h-lt740 .sp-chips{margin-bottom:14px}
+  html.h-lt740 .sp-sample{padding:10px 12px;margin-bottom:14px}
+  html.h-lt740 .sp-best{padding:11px 14px;margin-bottom:14px}
   /* 5단계(12·16장)까지 스크롤 없이 한 화면에 담기 위한 세로 압축 */
-  @media (max-height:700px){
-    #sp{padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-    .hub-nav{padding-bottom:6px}
-    .hub-back{min-height:40px;font-size:14px}
-    .sp-topbar{margin-bottom:6px}
-    .sp-tool{padding:6px 10px;font-size:14px}
-    .sp-status{margin-bottom:5px}
-    .sp-pips{margin-bottom:7px;gap:4px}
-    .sp-praise{min-height:22px;margin-bottom:5px;font-size:15.5px;line-height:1.35}
-    .sp-praise.count{font-size:19px}
-    .sp-playfoot{margin-top:8px;font-size:13.5px}
-    .sp-result h2{font-size:24.5px;margin-bottom:4px}
-    .sp-result .lead{margin-bottom:12px;font-size:15px}
-    .sp-time{padding:12px 12px;margin-bottom:10px}
-    .sp-time .big{font-size:38px}
-    .sp-stats{gap:7px;margin-bottom:10px}
-    .sp-cond{padding:11px 12px;margin-bottom:12px;font-size:15px}
-    .sp-btn{padding:15px 14px;border-radius:14px}
-    .sp-pill{margin-bottom:7px;padding:5px 11px;font-size:14px}
-    h1.sp-title{font-size:27px;margin-bottom:7px}
-    .sp-sub{font-size:16px;margin-bottom:9px}
-    .sp-chips{gap:6px;margin-bottom:9px}
-    .sp-chip{padding:6px 11px}
-    .sp-sample{padding:9px 11px;margin-bottom:8px}
-    .sp-sample .mini{width:38px;height:38px}
-    .sp-sample .mini svg{width:26px;height:26px}
-    .sp-best{padding:9px 12px;margin-bottom:9px}
-    .sp-btn-xl{font-size:20px;padding:17px 14px}
-    .sp-note{font-size:13.5px;margin-top:7px}
-    .sp-footer-link{margin-top:5px;font-size:13.5px}
-  }
+  
+  html.h-lt700 #sp{padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  html.h-lt700 .hub-nav{padding-bottom:6px}
+  html.h-lt700 .hub-back{min-height:40px;font-size:14px}
+  html.h-lt700 .sp-topbar{margin-bottom:6px}
+  html.h-lt700 .sp-tool{padding:6px 10px;font-size:14px}
+  html.h-lt700 .sp-status{margin-bottom:5px}
+  html.h-lt700 .sp-pips{margin-bottom:7px;gap:4px}
+  html.h-lt700 .sp-praise{min-height:22px;margin-bottom:5px;font-size:15.5px;line-height:1.35}
+  html.h-lt700 .sp-praise.count{font-size:19px}
+  html.h-lt700 .sp-playfoot{margin-top:8px;font-size:13.5px}
+  html.h-lt700 .sp-result h2{font-size:24.5px;margin-bottom:4px}
+  html.h-lt700 .sp-result .lead{margin-bottom:12px;font-size:15px}
+  html.h-lt700 .sp-time{padding:12px 12px;margin-bottom:10px}
+  html.h-lt700 .sp-time .big{font-size:38px}
+  html.h-lt700 .sp-stats{gap:7px;margin-bottom:10px}
+  html.h-lt700 .sp-cond{padding:11px 12px;margin-bottom:12px;font-size:15px}
+  html.h-lt700 .sp-btn{padding:15px 14px;border-radius:14px}
+  html.h-lt700 .sp-pill{margin-bottom:7px;padding:5px 11px;font-size:14px}
+  html.h-lt700 h1.sp-title{font-size:27px;margin-bottom:7px}
+  html.h-lt700 .sp-sub{font-size:16px;margin-bottom:9px}
+  html.h-lt700 .sp-chips{gap:6px;margin-bottom:9px}
+  html.h-lt700 .sp-chip{padding:6px 11px}
+  html.h-lt700 .sp-sample{padding:9px 11px;margin-bottom:8px}
+  html.h-lt700 .sp-sample .mini{width:38px;height:38px}
+  html.h-lt700 .sp-sample .mini svg{width:26px;height:26px}
+  html.h-lt700 .sp-best{padding:9px 12px;margin-bottom:9px}
+  html.h-lt700 .sp-btn-xl{font-size:20px;padding:17px 14px}
+  html.h-lt700 .sp-note{font-size:13.5px;margin-top:7px}
+  html.h-lt700 .sp-footer-link{margin-top:5px;font-size:13.5px}
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important}
   }

@@ -46,7 +46,9 @@ button{font-family:inherit;color:inherit;-webkit-user-select:none;user-select:no
 
 #studio{
   max-width:432px;margin:0 auto;
-  min-height:100vh;min-height:100dvh;min-height:100svh;
+  /* 100dvh를 쓰면 모바일에서 주소창이 접힐 때 높이가 커져 아래 UI가 밀린다.
+     assets/app-height.js가 잡아 주는 고정 높이(--app-h)를 쓴다. */
+  min-height:100vh;min-height:var(--app-h, 100vh);
   padding:0 16px calc(14px + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;
 }
@@ -138,7 +140,8 @@ html[lang="en"] .field.has-text #input{padding-right:116px}
 /* ---------- stage ---------- */
 .stage{
   position:relative;
-  width:min(100%, calc((100dvh - 358px) * .8));
+  /* 카드 크기는 '화면 높이'가 아니라 '고정된 앱 높이' 기준 — 스크롤해도 변하지 않는다. */
+  width:min(100%, calc((var(--app-h, 100vh) - 358px) * .8));
   min-width:236px;
   aspect-ratio:4 / 5;
   margin:3px auto 2px;
@@ -214,7 +217,7 @@ html.tp-share-open{overflow:hidden}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:calc(12px + 1.6vh);
 }
-.sv-stage{width:min(100%, 72vh);aspect-ratio:4/5;display:block;margin:0 auto}
+.sv-stage{width:min(100%, calc(var(--app-h, 100vh) * .72));aspect-ratio:4/5;display:block;margin:0 auto}
 .sv-stage svg{display:block;width:100%;height:100%}
 .sv-foot{display:flex;flex-direction:column;align-items:center;gap:14px}
 .sv-cta{
@@ -254,6 +257,6 @@ svg .rnd{stroke-linecap:round;stroke-linejoin:round}
   .chip{font-size:12px;padding:7px 10px 6px}
   .brand span{font-size:19px}
 }
-@media (min-height:900px){
-  .stage{width:min(100%, calc((100dvh - 420px) * .8))}
-}
+
+/* 앱 높이가 충분히 큰 기기(세로로 긴 폰·태블릿·PC)에서만 카드를 조금 더 크게 */
+html.h-ge900 .stage{width:min(100%, calc((var(--app-h, 100vh) - 420px) * .8))}
