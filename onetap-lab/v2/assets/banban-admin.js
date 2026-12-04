@@ -948,6 +948,9 @@
 
   var drop = $('#dropZone');
   $('#zipInput').addEventListener('change', function (e) { handleZip(e.target.files[0]); e.target.value = ''; });
+  /* [파일 탐색기에서 .zip 선택] 버튼 — 숨김 file input 대신 이 버튼으로도 파일 창을 연다 */
+  var zipPick = $('#zipPickBtn');
+  if (zipPick) zipPick.addEventListener('click', function (e) { e.preventDefault(); $('#zipInput').click(); });
   ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
   ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
   drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) handleZip(e.dataTransfer.files[0]); });

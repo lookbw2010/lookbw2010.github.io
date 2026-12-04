@@ -495,11 +495,13 @@
     .grid{grid-template-columns:1fr;gap:16px;margin:16px 0 44px}
 
     /* 모바일 가로형 대형 카드 */
+    /* 12-04 모바일 피드백: 카드 톤이 페이지 바탕(#FAF8F4)과 붙어 윤곽이 흐려 보임 →
+       모바일에서만 테두리를 웜톤으로 진하게(1.5px) + 그림자를 한 단계 보강. PC는 그대로. */
     .card{
       flex-direction:row-reverse;padding:0;border-radius:24px;
-      border:1px solid #E8E3DA;
+      border:1.5px solid #D6CEC0;
       background:var(--tint,#fff);
-      box-shadow:0 2px 8px rgba(0,0,0,.04), 0 12px 28px rgba(23,22,27,.05);
+      box-shadow:0 2px 6px rgba(23,22,27,.06), 0 10px 24px rgba(23,22,27,.08);
     }
     .card:hover{transform:none}
     .card-body{width:56%;flex:0 0 56%;padding:15px 12px 15px 18px}

@@ -14,7 +14,7 @@
 
 | # | 제보 | 원인 | 반영 |
 |---|---|---|---|
-| 1 | "PC 엣지 어드민 상단이 여전히 `● 오프라인 · 이 기기 저장소로만 동작`" | **정적 스크립트에 버전 파라미터가 없어** 브라우저가 예전 `banban-supabase.js`를 캐시로 물고 있을 수 있음 | `admin.html`·`index.html`·`faq/privacy/terms/setup.html`·13개 플레이의 `<script src>`·`<link href>` **전부에 `?v=20261204b`** 부여. 앞으로 자산을 고칠 때는 이 값을 올리면 됩니다 |
+| 1 | "PC 엣지 어드민 상단이 여전히 `● 오프라인 · 이 기기 저장소로만 동작`" | **정적 스크립트에 버전 파라미터가 없어** 브라우저가 예전 `banban-supabase.js`를 캐시로 물고 있을 수 있음 | `admin.html`·`index.html`·`faq/privacy/terms/setup.html`·13개 플레이의 `<script src>`·`<link href>` **전부에 `?v=20261204d`** 부여. 앞으로 자산을 고칠 때는 이 값을 올리면 됩니다 |
 | 2 | (같은 제보) 원인을 화면에서 바로 알 수 없음 | `fetchJson`의 `.catch`가 **모든 실패를 `오프라인 · 이 기기 저장소로만 동작`으로 뭉갬** | 실패 사유를 문구에 표시 — `연결 실패 (네트워크·도메인 응답 없음) · 이 기기 저장소로만 동작`. 8초 타임아웃(`AbortController`) 추가, `401/403 권한 오류`, `404/PGRST205 테이블 없음`, **`540 프로젝트 일시정지`** 를 따로 구분 |
 | 3 | (같은 제보) "원인 확인이 안 된다" | — | 어드민 **설정 → Supabase 실시간 연동 → `[연결 테스트]`** 버튼 신설. `HTTP 상태 · 코드 · 사유 · 응답시간 · 실제 요청 URL`을 한 줄로 표시(`BANBAN_SB.diagnose()`) |
 | 4 | (같은 제보) CORS preflight 점검 | `pull()`이 `cache:'no-store'`를 쓰고 있었음 — 실측해 보니 브라우저가 `Cache-Control`/`Pragma` 요청 헤더를 붙이지만 Supabase CORS는 그대로 허용함 | **`cache:'no-store'` 유지**(GET 캐시 우회, 200/401 정상). 대신 URL에 임의 파라미터(`_=timestamp`)를 붙이는 방식은 **PostgREST가 `400 PGRST100`으로 거절**하므로 사요하지 않습니다. 헤더는 `apikey` 하나만 유지(`Authorization` 없음) |
