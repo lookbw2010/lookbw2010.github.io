@@ -77,10 +77,12 @@
   display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px;
 }
 .bb-foot .bb-links a,.bb-foot .bb-links button{
-  display:inline-flex;align-items:center;gap:6px;
-  min-height:44px;padding:0 16px;border-radius:11px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:0 13px;border-radius:11px;
   background:#17161B;color:#fff;border:0;cursor:pointer;
-  font:800 14.5px/1 inherit;text-decoration:none;letter-spacing:-.01em;
+  /* font 축약에 inherit를 섮으면 선언 전체가 무효가 되어 버튼만 브라우저 기본 13px로 떨어졌다 → 개별 속성으로 */
+  font-family:inherit;font-size:15px;font-weight:800;line-height:1;
+  text-decoration:none;letter-spacing:-.01em;white-space:nowrap;
 }
 .bb-foot .bb-links a.bb-ghost,.bb-foot .bb-links button.bb-ghost{
   background:#fff;color:#17161B;border:1.5px solid #E2DBCC;
@@ -90,6 +92,24 @@
   font-size:12.5px;line-height:1.7;color:#9A968C;
 }
 .bb-foot .bb-copy b{color:#6E6A61}
+/* 푸터 링크는 브라우저 기본 파랑 밑줄 대신 차분한 웜그레이 */
+.bb-foot a{color:inherit}
+.bb-foot .bb-copy-nav{
+  display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;
+  margin:6px 0 0;font-size:12.5px;line-height:1.9;color:#CFC7B8;
+}
+.bb-foot .bb-copy-nav a{
+  padding:3px 0;color:#6E727B;text-decoration:none;
+  border-bottom:1px solid transparent;transition:color .15s,border-color .15s;
+}
+.bb-foot .bb-copy-nav a:hover{color:#17161B;border-bottom-color:#C9C1B1}
+.bb-foot .bb-copy-nav span{margin:0 7px;color:#CFC7B8}
+.bb-foot .bb-copy-contact{margin:3px 0 0;font-size:12.5px;line-height:1.9;color:#9A968C;white-space:nowrap}
+.bb-foot .bb-copy-contact .bb-copy-link{
+  padding:0;border:0;background:none;cursor:pointer;color:#6E727B;
+  font:inherit;font-size:inherit;font-weight:800;text-decoration:none;
+}
+.bb-foot .bb-copy-contact .bb-copy-link:hover{color:#17161B;text-decoration:underline}
 .bb-foot .bb-copy-link{
   padding:0;border:0;background:none;cursor:pointer;color:#17161B;
   font:inherit;font-size:inherit;font-weight:800;text-decoration:underline;

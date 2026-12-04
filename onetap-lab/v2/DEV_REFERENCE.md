@@ -586,7 +586,7 @@ https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
   Cache-Control: public, max-age=3600
 ```
 6. KV 바인딩: `BANBAN_KV` (plays, stats, ref, role, promo) · R2: `BANBAN_R2` (업로드 패키지·청첩장 사진)
-7. **정적 자산 버전** — 모든 HTML의 `<script src>`·`<link href>`에 `?v=20261204d`가 붙어 있습니다. 자산을 고치면 이 값을 올려 주세요(`/assets/*`에 `immutable`을 걸 때는 같을 값이면 브라우저가 옛 파일을 계속 사용)
+7. **정적 자산 버전** — 모든 HTML의 `<script src>`·`<link href>`에 `?v=20261204e`가 붙어 있습니다. 자산을 고치면 이 값을 올려 주세요(`/assets/*`에 `immutable`을 걸 때는 같을 값이면 브라우저가 옛 파일을 계속 사용)
 
 ### Supabase 스키마 (기획단 테스트 = `banban_kv` 1개)
 
