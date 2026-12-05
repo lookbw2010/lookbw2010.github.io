@@ -416,7 +416,9 @@
   }
   /* 이 기기에 쌓인 증가분을 서버 값에 더해 올린다. 다른 기기와 겹치면 한 번 더 확인해 메운다. */
   function cntFlush() {
-    if (cntFlushing || !SLUG) return;
+    if (!SLUG) return;
+    /* 이미 올리는 중이면 끝난 뒤 다시 시도한다(그냥 return 하면 그 증가분이 묶여 버린다) */
+    if (cntFlushing) { cntSchedule(1200); return; }
     var pend = cntPendRead();
     var keys = Object.keys(pend);
     if (!keys.length) return;
@@ -440,7 +442,8 @@
           });
           cntPendWrite(remain);
           cntFlushing = false;
-          if (Object.keys(remain).length) cntSchedule(5000);
+          /* 쌓여 있는 증가분(올리는 동안 들어온 것 포함)이 있으면 이어서 올린다 */
+          if (Object.keys(cntPendRead()).length) cntSchedule(Object.keys(remain).length ? 5000 : 1000);
         });
       });
     }).catch(function () { cntFlushing = false; });
