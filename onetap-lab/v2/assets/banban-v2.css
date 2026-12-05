@@ -218,7 +218,8 @@ html.bb-preview-on .fab{top:calc(20px + var(--bb-preview-h, 44px) + var(--bb-rib
    · 어드민에서 OFF면 html.bb-count-off 로 두 곳 모두 흔적 없이 숨긴다. */
 .hero-count{
   display:inline-flex;align-items:center;gap:7px;
-  margin:14px 0 0;padding:7px 15px 7px 12px;
+  /* 12-05: 배지와 아래 CTA 버튼이 붙어 보인다는 지적 → 아래 여백 16px (배지가 숨겨지면 여백도 사라짐) */
+  margin:14px 0 16px;padding:7px 15px 7px 12px;
   border-radius:999px;background:#fff;border:1px solid #EFE8DC;
   box-shadow:0 4px 14px rgba(23,22,27,.05);
   font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#5D616A;
@@ -248,6 +249,6 @@ html.bb-count-off .card-count,
 html.bb-count-off .hero-count{display:none!important}
 
 @media (max-width:768px){
-  .hero-count{font-size:13px;margin:12px 0 0;padding:7px 13px 7px 11px;gap:6px}
+  .hero-count{font-size:13px;margin:12px 0 8px;padding:7px 13px 7px 11px;gap:6px}
   .card-count{font-size:12.5px;height:19px;margin:0 0 8px}
 }
