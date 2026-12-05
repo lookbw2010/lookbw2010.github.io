@@ -736,6 +736,7 @@
     state.shareText = buildShareText(state.score, state.correct, avg, cond);
     ui.shareBox.hidden = true;
 
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) {}
     showScreen('result');
   }
 
@@ -777,6 +778,7 @@
   function copyResult(){
     var text = state && state.shareText ? state.shareText : '';
     if (!text) return;
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) {}
 
     ui.shareBox.hidden = false;
     ui.shareText.value = text;
@@ -874,6 +876,6 @@
   </div>
 </section>
 <script src="../../assets/banban-contact.js?v=20261204f"></script>
-<script src="../../assets/banban-app.js?v=20261204f"></script>
+<script src="../../assets/banban-app.js?v=20261205a"></script>
 </body>
 </html>

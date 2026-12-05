@@ -1925,6 +1925,7 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
     CFG.greet = (B.greet.value || '').trim() || DEFAULT_CFG.greet;
     CFG.gBank = B.gBank.value.trim(); CFG.gNum = B.gNum.value.trim();
     CFG.bBank = B.bBank.value.trim(); CFG.bNum = B.bNum.value.trim();
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) {}
     showInvite(true);
     toast('청첩장이 완성되었습니다 · 링크로 초대해 보세요');
   });
@@ -1949,6 +1950,7 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
     return base + '#c=' + encodeCfg(CFG);
   }
   function shareInvite(){
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) {}
     var url = inviteUrl();
     if(window.BANBAN && BANBAN.share){
       BANBAN.share({ title: CFG.groom + ' · ' + CFG.bride + ' 결혼식 초대장', text: dateNum() + ' ' + timeKo() + ' · ' + CFG.venue, url: url });
@@ -1998,6 +2000,6 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 </script>
 
 <!-- 하객 화면에는 반반 브랜드 푸터·광고를 넣지 않습니다 (순수 청첩장 화면) -->
-<script src="../../assets/banban-app.js?v=20261204f"></script>
+<script src="../../assets/banban-app.js?v=20261205a"></script>
 </body>
 </html>

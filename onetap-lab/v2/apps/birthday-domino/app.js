@@ -1317,6 +1317,7 @@ function camTweenToReveal() {
 
 function revealCard() {
   if (state.phase !== 'falling') return;
+  try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
   state.phase = 'revealed';
   paintCta();
   cardMesh.visible = true;
@@ -1859,6 +1860,7 @@ async function copyLink() {
 
 /* 세운 직후 메인 화면에서 바로 공유 — 모바일은 공유 시트, 아니면 링크 복사 */
 async function shareOrCopy() {
+  try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
   const url = shareUrl();
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches;
   if (navigator.share && mobile) {

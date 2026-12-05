@@ -102,8 +102,10 @@
     inPopup: IN_POPUP,
     slug: SLUG,
     appUrl: function (slug) { return abs('apps/' + (slug || SLUG) + '/'); },
-    share: share,
-    copy: copy,
+    /* 공유·복사는 여기서 한 번만 세고 그대로 실행한다(각 플레이의 공유 버튼 공통) */
+    share: function (o) { count('share'); return share(o); },
+    copy: function (t) { count('share'); return copy(t); },
+    count: count,
     toast: toast
   };
 
@@ -112,6 +114,7 @@
     var b = e.target.closest && e.target.closest('[data-bb-share]');
     if (!b) return;
     e.preventDefault();
+    count('share');
     share({
       title: (document.title || '반반').replace(/\s*\|.*$/, '') + ' | 반반',
       text: '설치 없이 링크 하나로 즐기는 반반 인터랙티브 플레이',
@@ -325,5 +328,156 @@
         ch.close();
       } catch (e) {}
     } catch (e) {}
+  }
+
+  /* ── 11) '반했어요' 카운터 ───────────────────────────────────────────────
+     · 결과 완성(done) · 공유(share) · 공유 링크로 결과 열람(view)을
+       Supabase banban_kv 의 counts:v2 한 행에 모아 센다. (서버 비용 0원)
+     · 이 파일은 숫자를 화면에 그리지 않는다. 표시는 메인 페이지(banban-app-core.js)만 한다.
+     · 같은 세션에서 같은 이유로는 한 번만 올린다(새로고침 연타 폭증 방지).
+     · 네트워크가 없으면 이 기기에 쌓아 두었다가 다음 방문에 합쳐 올린다. */
+  var CNT_ROW = 'counts:v2';
+  var CNT_PEND = 'banban_v2_count_pending';
+  var CNT_BASE = 'https://dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv';
+  var CNT_KEY = 'sb_publishable_6nmvPsRR9khDj9tp26RXzg_tP-x5_ma';
+  var cntFlushing = false, cntTimer = 0;
+
+  function cntPendRead() {
+    var out = {};
+    try {
+      var o = JSON.parse(localStorage.getItem(CNT_PEND) || 'null');
+      if (o && typeof o === 'object') {
+        Object.keys(o).forEach(function (k) {
+          var n = Math.round(+o[k]);
+          if (k && n > 0) out[k] = n;
+        });
+      }
+    } catch (e) { }
+    return out;
+  }
+  function cntPendWrite(o) {
+    try {
+      if (o && Object.keys(o).length) localStorage.setItem(CNT_PEND, JSON.stringify(o));
+      else localStorage.removeItem(CNT_PEND);
+    } catch (e) { }
+  }
+  function cntNorm(v) {
+    var by = {}, total = 0;
+    if (v && typeof v === 'object' && v.by && typeof v.by === 'object') {
+      Object.keys(v.by).forEach(function (k) {
+        var n = Math.round(+v.by[k]);
+        if (n > 0) { by[k] = n; total += n; }
+      });
+    }
+    return { v: 2, by: by, total: total };
+  }
+  function cntApi(qsStr, opts) {
+    if (!window.fetch) return Promise.resolve(null);
+    opts = opts || {};
+    var ctrl = null, t = 0;
+    try {
+      if (window.AbortController) { ctrl = new AbortController(); opts.signal = ctrl.signal; }
+    } catch (e) { ctrl = null; }
+    if (ctrl) t = setTimeout(function () { try { ctrl.abort(); } catch (e) { } }, 8000);
+    opts.cache = 'no-store';
+    opts.headers = opts.headers || {};
+    return fetch(CNT_BASE + qsStr, opts).then(function (res) {
+      return res.text().then(function (txt) {
+        var body = null;
+        try { body = txt ? JSON.parse(txt) : null; } catch (e) { body = null; }
+        return { ok: !!res.ok, body: body };
+      });
+    }).catch(function () { return null; }).then(function (out) {
+      if (t) clearTimeout(t);
+      return out;
+    });
+  }
+  function cntPull() {
+    return cntApi('?select=value&key=eq.' + encodeURIComponent(CNT_ROW) + '&limit=1');
+  }
+  function cntPush(val) {
+    return cntApi('?on_conflict=key', {
+      method: 'POST',
+      headers: {
+        'apikey': CNT_KEY,
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify([{ key: CNT_ROW, value: val, updated_at: new Date().toISOString() }])
+    });
+  }
+  function cntSchedule(ms) {
+    if (cntTimer) clearTimeout(cntTimer);
+    cntTimer = setTimeout(function () { cntTimer = 0; cntFlush(); }, ms || 1200);
+  }
+  /* 이 기기에 쌓인 증가분을 서버 값에 더해 올린다. 다른 기기와 겹치면 한 번 더 확인해 메운다. */
+  function cntFlush() {
+    if (cntFlushing || !SLUG) return;
+    var pend = cntPendRead();
+    var keys = Object.keys(pend);
+    if (!keys.length) return;
+    cntFlushing = true;
+    cntPull().then(function (r) {
+      /* 읽기에 실패하면(오프라인) 지금 올리지 않는다 — 남의 숫자를 덮어쓸 수 있기 때문 */
+      if (!r || !r.ok) { cntFlushing = false; cntSchedule(20000); return; }
+      var row = Array.isArray(r.body) ? r.body[0] : null;
+      var base = cntNorm(row && row.value);
+      var want = cntNorm(base);
+      keys.forEach(function (k) { want.by[k] = (want.by[k] || 0) + pend[k]; });
+      want.total = 0;
+      Object.keys(want.by).forEach(function (k) { want.total += want.by[k]; });
+      cntPush(want).then(function (w) {
+        if (!w || !w.ok) { cntFlushing = false; cntSchedule(20000); return; }
+        cntPull().then(function (r2) {
+          var after = cntNorm(r2 && r2.ok && Array.isArray(r2.body) && r2.body[0] ? r2.body[0].value : null);
+          var remain = {};
+          keys.forEach(function (k) {
+            if ((after.by[k] || 0) < (base.by[k] || 0) + pend[k]) remain[k] = pend[k];
+          });
+          cntPendWrite(remain);
+          cntFlushing = false;
+          if (Object.keys(remain).length) cntSchedule(5000);
+        });
+      });
+    }).catch(function () { cntFlushing = false; });
+  }
+  /* 같은 세션·같은 이유로는 한 번만 */
+  function count(reason) {
+    if (!SLUG || qs.get('preview')) return;
+    var r = String(reason || 'done');
+    var k = 'bbcnt:' + SLUG + ':' + r;
+    try {
+      if (sessionStorage.getItem(k) === '1') return;
+      sessionStorage.setItem(k, '1');
+    } catch (e) { }
+    var p = cntPendRead();
+    p[SLUG] = (p[SLUG] || 0) + 1;
+    cntPendWrite(p);
+    cntSchedule(1000);
+  }
+  /* 공유 링크로 결과를 열었는지 — 주소에 결과 값이 담겨 있으면 '열람'으로 센다 */
+  function cntSharedOpen() {
+    try {
+      var h = location.hash || '';
+      if (h.length > 2 && h.toLowerCase() !== '#bbfoot' && /^#(c=|m=|[A-Za-z0-9_-]{8,})/.test(h)) return true;
+      var skip = {
+        preview: 1, ref: 1, mode: 1, ad: 1, debug: 1,
+        utm_source: 1, utm_medium: 1, utm_campaign: 1, fbclid: 1, gclid: 1
+      };
+      var found = false;
+      qs.forEach(function (v, k) { if (!skip[k]) found = true; });
+      return found;
+    } catch (e) { return false; }
+  }
+  if (SLUG && !qs.get('preview')) {
+    if (cntSharedOpen()) count('view');
+    if (Object.keys(cntPendRead()).length) cntSchedule(1500);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && Object.keys(cntPendRead()).length) cntFlush();
+    });
+    window.addEventListener('pagehide', function () {
+      if (Object.keys(cntPendRead()).length) cntFlush();
+    });
   }
 })();

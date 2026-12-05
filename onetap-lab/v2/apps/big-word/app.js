@@ -1259,6 +1259,7 @@
     rcv = new Stage($('#gl'), {});
     if (!rcv.ok) { rcv = null; noGL(); return; }
     rcv.onDone = function (model) {
+      try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
       showLetter(model || current);
       $('#brandSub').textContent = '블록이 정리됐어요';
       $('#stageGlow').classList.add('on');
@@ -1565,6 +1566,7 @@
       var url = makeLink();
       linkOut.value = url;
       linkBox.hidden = false;
+      try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
       copyText(url).then(function (ok) {
         if (ok) { Sfx.ui(); toast('링크를 복사했어요. 붙여넣기만 하면 돼요 ✓'); }
         else { toast('자동 복사가 막혀 있어요. 아래 링크를 길게 눌러 복사해 주세요'); }
@@ -1581,6 +1583,7 @@
         var url = makeLink();
         linkOut.value = url;
         linkBox.hidden = false;
+        try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
         navigator.share({
           title: '오늘의 한 줄 — 3D 글자 블록 탑',
           text: (toInput.value ? toInput.value + ' 님에게 ' : '') + '글자 블록 탑이 도착했어요. 눌러서 정리해봐요!',

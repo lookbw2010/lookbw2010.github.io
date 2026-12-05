@@ -615,6 +615,20 @@
         <button class="btn small dark" id="addPlayBtn" type="button">+ 새 플레이</button>
       </div>
     </div>
+
+    <!-- '반했어요' 카운터 노출 ON/OFF — 기본값 ON -->
+    <div class="card-block" id="counterBox" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="flex:1 1 300px;min-width:0">
+        <h2 style="margin:0">‘반했어요’ 카운터 노출</h2>
+        <p class="desc" style="margin:6px 0 0">메인 상단 <b>지금까지 N번 반했어요</b>와 각 플레이 카드 아래 카운트를 함께 켜고 끕니다. 끄면 숫자만 숨고 집계는 계속 쌓입니다. <b>기본값 ON</b>.</p>
+        <p class="hint" id="cntMeta" aria-live="polite">불러오는 중…</p>
+      </div>
+      <div class="switch" style="flex-direction:row;gap:9px;align-items:center;font-size:12.5px">
+        <button type="button" id="cntSwitch" aria-pressed="true" aria-label="카운터 노출" style="cursor:pointer"></button>
+        <span id="cntSwitchLabel">ON</span>
+      </div>
+    </div>
+
     <div class="toolbar">
       <button class="chip" data-pfilter="all" aria-pressed="true">전체</button>
       <button class="chip" data-pfilter="pub" aria-pressed="false">공개</button>
@@ -1111,10 +1125,10 @@
   </div>
 </div>
 
-<script src="assets/banban-data.js?v=20261204f"></script>
-<script src="assets/banban-legal-defaults.js?v=20261204f"></script>
-<script src="assets/banban-supabase.js?v=20261204f"></script>
-<script src="assets/banban-admin.js?v=20261204f"></script>
+<script src="assets/banban-data.js?v=20261205a"></script>
+<script src="assets/banban-legal-defaults.js?v=20261205a"></script>
+<script src="assets/banban-supabase.js?v=20261205a"></script>
+<script src="assets/banban-admin.js?v=20261205a"></script>
 
 </body>
 </html>

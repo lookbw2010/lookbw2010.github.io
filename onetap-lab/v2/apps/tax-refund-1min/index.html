@@ -845,6 +845,7 @@
   }
 
   function showResult() {
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) {}
     var r = computeResult();
     state.result = r;
 
@@ -972,6 +973,7 @@
   function copyShare() {
     var text = buildShareText();
     if (!text) return;
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) {}
 
     function done(ok) {
       toast(ok
@@ -1066,6 +1068,6 @@
   </div>
 </section>
 <script src="../../assets/banban-contact.js?v=20261204f"></script>
-<script src="../../assets/banban-app.js?v=20261204f"></script>
+<script src="../../assets/banban-app.js?v=20261205a"></script>
 </body>
 </html>

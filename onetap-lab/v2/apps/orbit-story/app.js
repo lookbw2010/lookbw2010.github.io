@@ -959,6 +959,7 @@
   }
 
   function saveCard() {
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
     if (!state.spec) return;
     var previewWin = null;
     if (isIOS()) {
@@ -1045,12 +1046,14 @@
 
     Sound.boot();
     start(analyze(a, b), true);
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
 
     var qs = '?a=' + encodeURIComponent(a) + '&b=' + encodeURIComponent(b);
     try { history.replaceState(null, '', location.pathname + qs); } catch (e) { /* noop */ }
   }
 
   function copyLink() {
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
     var a = (document.getElementById('inA').value || '').trim();
     var b = (document.getElementById('inB').value || '').trim();
     if (!a || !b) { toast('먼저 두 칸을 채워 주세요'); return; }

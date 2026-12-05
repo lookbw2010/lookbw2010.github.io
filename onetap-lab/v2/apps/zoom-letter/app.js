@@ -1077,6 +1077,7 @@ function renderLetter() {
 
 function openLetter() {
   if (view.revealed) return;
+  try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
   releaseHold();
   view.revealed = true;
   view.pt = 1;
@@ -1250,6 +1251,7 @@ function paintCta() {
 }
 
 async function shareOrCopy() {
+  try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
   var url = shareUrl();
   var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches;
   if (navigator.share && mobile) {

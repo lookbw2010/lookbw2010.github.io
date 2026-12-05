@@ -307,7 +307,57 @@
   }
   function renderAll() {
     renderPlays(); renderSpecial(); renderAdmins(); paintPromo(); renderLegal(false); renderSnaps(); meta(); renderCats(); fillCatSelects();
+    paintCounterSwitch(); refreshCounterMeta();
   }
+
+  /* ══════════ '반했어요' 카운터 노출 ON/OFF (기본 ON) ══════════
+     · STORE.counters.on 하나로 메인 상단·카드 아래 카운트를 함께 숨긴다.
+     · 집계 데이터(counts:v2)는 건드리지 않는다 — 끄면 보이지만 않는다. */
+  function countersOn() {
+    var c = STORE.counters;
+    return !(c && c.on === false);
+  }
+  function paintCounterSwitch() {
+    var sw = $('#cntSwitch');
+    if (!sw) return;
+    var on = countersOn();
+    sw.setAttribute('aria-pressed', String(on));
+    var lb = $('#cntSwitchLabel');
+    if (lb) lb.textContent = on ? 'ON' : 'OFF';
+  }
+  function fmtCnt(n) {
+    n = Math.max(0, Math.floor(Number(n) || 0));
+    if (n < 10000) return n.toLocaleString('en-US');
+    var trim = function (s) { return String(s).replace(/\.0$/, ''); };
+    if (n < 100000000) {
+      var man = n / 10000;
+      if (Math.round(man) < 10000) return (man >= 100 ? String(Math.round(man)) : trim(man.toFixed(1))) + '만';
+    }
+    var eok = n / 100000000;
+    return (eok >= 100 ? String(Math.round(eok)) : trim(eok.toFixed(1))) + '억';
+  }
+  function refreshCounterMeta() {
+    var el = $('#cntMeta');
+    if (!el) return;
+    if (!SB) { el.textContent = 'Supabase 스크립트를 불러오지 못했습니다.'; return; }
+    SB.pull('counts:v2').then(function (row) {
+      var v = row && row.value;
+      if (!v || !v.by) { el.textContent = '아직 집계된 ‘반했어요’가 없습니다. 첫 플레이가 완성되면 여기에 표시됩니다.'; return; }
+      var sum = 0, kinds = 0;
+      Object.keys(v.by).forEach(function (k) { var n = +v.by[k] || 0; if (n > 0) { sum += n; kinds++; } });
+      el.textContent = '지금 누적 ' + fmtCnt(sum) + '번 반했어요 · ' + kinds + '종 플레이 집계 중 (실시간)';
+    });
+  }
+  var cntSwitchEl = $('#cntSwitch');
+  if (cntSwitchEl) cntSwitchEl.addEventListener('click', function () {
+    var on = !countersOn();
+    var c = {};
+    Object.keys(STORE.counters || {}).forEach(function (k) { c[k] = STORE.counters[k]; });
+    c.on = on;
+    STORE.counters = c;
+    commit(on ? '카운터 노출 ON · 메인에 표시됩니다' : '카운터 노출 OFF · 메인에서 숨겼습니다');
+    paintCounterSwitch();
+  });
 
   /* ══════════ 카테고리 관리 ══════════ */
   var catRowsEl = $('#catRows'), catAddForm = $('#catAddForm'), catAddBtn = $('#catAddBtn');
@@ -1884,7 +1934,7 @@
     if ((v.updatedAt || 0) <= (STORE.updatedAt || 0)) return;
     STORE = clone(v);
     try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
-    renderPlays(); renderSpecial(); flashSave('다른 PC의 변경을 불러왔습니다');
+    renderPlays(); renderSpecial(); paintCounterSwitch(); flashSave('다른 PC의 변경을 불러왔습니다');
   }
   function adoptCloudLegal(v) {
     if (!v || !v.docs) return;

@@ -211,3 +211,43 @@ html.bb-preview-on .fab{top:calc(20px + var(--bb-preview-h, 44px) + var(--bb-rib
 @media (max-width:768px){
   html.bb-preview-on .fab{height:56px}
 }
+
+/* ── '반했어요' 카운터 — ① 히어로 상단 누적 ② 카드 아래 한 줄 ──
+   · 카드 줄은 높이를 18px로 고정해 카드마다 높이가 들썩이지 않게 한다(2열·4열 공통).
+   · 숫자가 만/억으로 커져도 줄바꿈이 없도록 nowrap + tabular-nums.
+   · 어드민에서 OFF면 html.bb-count-off 로 두 곳 모두 흔적 없이 숨긴다. */
+.hero-count{
+  display:inline-flex;align-items:center;gap:7px;
+  margin:14px 0 0;padding:7px 15px 7px 12px;
+  border-radius:999px;background:#fff;border:1px solid #EFE8DC;
+  box-shadow:0 4px 14px rgba(23,22,27,.05);
+  font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#5D616A;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+  max-width:100%;overflow:hidden;
+}
+.hero-count[hidden]{display:none!important}
+.hero-count .hc-dot{width:7px;height:7px;border-radius:50%;background:#EE6A4B;box-shadow:0 0 0 3px rgba(238,106,75,.14);flex:0 0 auto}
+.hero-count .hc-tx{display:inline-block}
+.hero-count .hc-lbl{color:#8B8E96;font-weight:700}
+.hero-count b{color:#17161B;font-weight:900}
+
+.card-count{
+  display:flex;align-items:center;gap:5px;
+  height:18px;margin:0 0 7px;
+  font-size:12px;font-weight:800;letter-spacing:-.015em;color:#8E8078;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.card-count .cc-ic{display:inline-flex;flex:0 0 auto;width:11px;height:11px;color:#EE6A4B}
+.card-count .cc-ic svg{width:11px;height:11px;display:block}
+.card-count .cc-tx{display:inline-block}
+.card-count b{color:#3A3840;font-weight:900}
+.card-count.is-zero{visibility:hidden}
+
+html.bb-count-off .card-count,
+html.bb-count-off .hero-count{display:none!important}
+
+@media (max-width:768px){
+  .hero-count{font-size:13px;margin:12px 0 0;padding:7px 13px 7px 11px;gap:6px}
+  .card-count{font-size:12.5px;height:19px;margin:0 0 8px}
+}

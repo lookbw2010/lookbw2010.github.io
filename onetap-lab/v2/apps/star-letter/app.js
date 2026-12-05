@@ -176,6 +176,7 @@
   var lastPct = -1;
 
   function unlockNow() {
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
     state.unlocked = true;
     state.snap = null;
     state.vyaw = 0; state.vpitch = 0;
@@ -551,6 +552,7 @@
 
   function doShare() {
     if (!state.message.trim()) { toast('메시지를 먼저 적어주세요'); openSheet(); return; }
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
     var url = shareUrl();
     var msg = state.message;
     copyText(url).catch(function () { });

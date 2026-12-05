@@ -1198,6 +1198,7 @@
   }
 
   function finalCard(){
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) {}
     var total = 0, spots = 0, rows = '';
     for (var i=0;i<STAGES.length;i++){
       var t = S.times[i] || 0;
@@ -1222,6 +1223,7 @@
   }
 
   function shareGame(){
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) {}
     var spots = 0, total = 0;
     for (var i=0;i<STAGES.length;i++){ spots += STAGES[i].diffs.length; total += (S.times[i] || 0); }
     var text = '오늘의 틀린 그림 찾기 — 5분이면 끝나는 두뇌 건강 게임. 나는 ' +
@@ -1333,6 +1335,6 @@
   </div>
 </section>
 <script src="../../assets/banban-contact.js?v=20261204f"></script>
-<script src="../../assets/banban-app.js?v=20261204f"></script>
+<script src="../../assets/banban-app.js?v=20261205a"></script>
 </body>
 </html>

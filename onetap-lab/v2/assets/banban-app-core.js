@@ -136,6 +136,90 @@
     return LEGAL.docs[key].updatedAt || LEGAL.updatedAt || 0;
   }
 
+  /* ── '반했어요' 카운터 (표시 전용) ──
+     · 집계는 각 플레이의 assets/banban-app.js 가 Supabase counts:v2 에 쌓는다.
+     · 여기서는 그 값을 읽어 ① 히어로 상단 누적 ② 각 카드 아래 한 줄로만 보여 준다.
+     · 어드민에서 끄면(STORE.counters.on === false) 두 곳 모두 숨긴다. 기본값은 ON. */
+  var COUNTS_KEY = 'banban_v2_counts';
+  var COUNTS = { by: {}, total: 0 };
+  try {
+    var cntCache = JSON.parse(localStorage.getItem(COUNTS_KEY) || 'null');
+    if (cntCache && cntCache.by && typeof cntCache.by === 'object') COUNTS = { by: cntCache.by, total: +cntCache.total || 0 };
+  } catch (e) { }
+  function countersOn() {
+    var c = STORE && STORE.counters;
+    return !(c && c.on === false);
+  }
+  function trimZero(s) { return String(s).replace(/\.0$/, ''); }
+  /* 0~9,999 → 1,240 / 10,000~99,999,999 → 1.2만 / 100,000,000~ → 1.2억 */
+  function fmtCount(n) {
+    n = Math.max(0, Math.floor(Number(n) || 0));
+    if (n < 10000) return n.toLocaleString('en-US');
+    if (n < 100000000) {
+      var man = n / 10000;
+      var m = man >= 100 ? String(Math.round(man)) : trimZero(man.toFixed(1));
+      if (Math.round(man) < 10000) return m + '만';
+    }
+    var eok = n / 100000000;
+    return (eok >= 100 ? String(Math.round(eok)) : trimZero(eok.toFixed(1))) + '억';
+  }
+  function countOf(slug) {
+    var v = COUNTS && COUNTS.by ? +COUNTS.by[slug] : 0;
+    return v > 0 ? v : 0;
+  }
+  /* 지금 화면에 있는(=공개된 비스페셜) 플레이만 합산한다 */
+  function visibleTotal() {
+    var sum = 0;
+    (STORE.plays || []).forEach(function (p) {
+      if (!p.published || p.cat === 'special') return;
+      sum += countOf(p.slug);
+    });
+    return sum;
+  }
+  var HEART = '<span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12c-1.8 4.3-9.3 9-9.3 9z"/></svg></span>';
+  /* 카드 한 줄 — 높이를 고정해 카드마다 카드 높이가 들썩이지 않게 한다 */
+  function countLine(p) {
+    if (!countersOn() || p.cat === 'special') return '';
+    var n = countOf(p.slug);
+    return '<div class="card-count' + (n ? '' : ' is-zero') + '" data-count="' + esc(p.slug) + '"' +
+      (n ? '' : ' aria-hidden="true"') + '>' + HEART + '<span class="cc-tx"><b>' + fmtCount(n) + '</b>번 반했어요</span></div>';
+  }
+  function paintCounts() {
+    document.documentElement.classList.toggle('bb-count-off', !countersOn());
+    var on = countersOn();
+    var hero = document.getElementById('heroCount');
+    if (hero) {
+      var total = visibleTotal();
+      var show = on && total > 0;
+      hero.hidden = !show;
+      if (show) {
+        var num = document.getElementById('heroCountNum');
+        if (num) num.textContent = fmtCount(total);
+        hero.setAttribute('aria-label', '지금까지 ' + total.toLocaleString('ko-KR') + '번 반했어요');
+      }
+    }
+    $$('.card-count[data-count]').forEach(function (el) {
+      var n = countOf(el.getAttribute('data-count'));
+      var b = el.querySelector('b');
+      if (b) b.textContent = fmtCount(n);
+      el.classList.toggle('is-zero', !n);
+      if (n) el.removeAttribute('aria-hidden');
+      else el.setAttribute('aria-hidden', 'true');
+    });
+  }
+  function adoptCounts(v) {
+    var by = {}, sum = 0;
+    if (v && v.by && typeof v.by === 'object') {
+      Object.keys(v.by).forEach(function (k) {
+        var n = Math.round(+v.by[k]);
+        if (n > 0) { by[k] = n; sum += n; }
+      });
+    }
+    COUNTS = { by: by, total: sum };
+    try { localStorage.setItem(COUNTS_KEY, JSON.stringify(COUNTS)); } catch (e) { }
+    paintCounts();
+  }
+
   /* ── 방문/유입 추적 ── */
   function sourceLabel() {
     var utm = qs.get('utm_source');
@@ -226,6 +310,7 @@
           '<span class="cap">' + CAP + esc(p.cap || '') + '</span>' +
         visualClose +
         '<div class="card-body">' +
+          countLine(p) +
           '<span class="m-badge' + (isSpecial ? ' special' : '') + '">' + (isSpecial ? '✦ SPECIAL' : catLabel(p.cat)) + '</span>' +
           '<h3>' + titleOpen + esc(p.title) + sub + titleClose + '</h3>' +
           '<p>' + esc(p.desc) + '</p>' +
@@ -324,6 +409,7 @@
       ? '미리보기 <b>' + n + '</b>개 · 비공개 포함'
       : '지금 공개 <b>' + n + '</b>개 · 계속 추가 중';
     renderPills(n, specialPub.length > 0);
+    paintCounts();
   }
 
   if (moreBtn) moreBtn.addEventListener('click', function () {
@@ -857,6 +943,8 @@
     SB.subscribe('store:v2', function (row) { adoptStore(row.value); });
     SB.pull('legal:v1').then(function (row) { if (row) adoptLegal(row.value); });
     SB.subscribe('legal:v1', function (row) { adoptLegal(row.value); });
+    SB.pull('counts:v2').then(function (row) { if (row && row.value) adoptCounts(row.value); });
+    SB.subscribe('counts:v2', function (row) { if (row && row.value) adoptCounts(row.value); });
   }
 
   /* ── 해시로 정책 모달 바로 열기 ── */

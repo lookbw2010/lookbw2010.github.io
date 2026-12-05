@@ -1096,6 +1096,7 @@
       syncCount();
       writeScreen.classList.remove('sinking');
       S.busy = false;
+      try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
       if (S.mode === 'write') showDone();
     }, 3180));
   }
@@ -1109,6 +1110,7 @@
     closeAllSheets();
 
     var item = { id: uid(), text: text, date: todayStr(), ts: Date.now() };
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
     S.items.unshift(item);
     if (S.items.length > 200) S.items.length = 200;
     saveItems();
@@ -1157,6 +1159,7 @@
   }
   function shareOrCopy() {
     if (!S.current) return;
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
     var url = shareURL(S.current);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () {
@@ -1220,6 +1223,7 @@
   }
 
   function shareBlow() {
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
     var url = blowURL();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () {

@@ -419,6 +419,7 @@
   var pushed = false;
 
   function openShare(push) {
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
     shareview.setAttribute('data-theme', state.theme);
     svStage.appendChild(svg);
     shareview.hidden = false;
@@ -481,6 +482,7 @@
   }
 
   function doCopy() {
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
     var url = shareURL();
     function done() { copyText.textContent = T[state.lang].copied; toast(T[state.lang].copied); setTimeout(function () { copyText.textContent = T[state.lang].copy; }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {

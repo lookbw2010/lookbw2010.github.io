@@ -1018,6 +1018,7 @@
     ];
     ui.shareText.value = lines.join('\n');
 
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) {}
     showScreen('result');
     sfx('end');
   }
@@ -1046,6 +1047,7 @@
 
   function share(){
     var text = ui.shareText.value;
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) {}
     ui.shareBox.hidden = false;
     if (navigator.share && window.BANBAN && BANBAN.mobile){
       navigator.share({ title: '오늘의 같은 그림 찾기 | 반반', text: text, url: LIVE_URL })
@@ -1138,6 +1140,6 @@
   </div>
 </section>
 <script src="../../assets/banban-contact.js?v=20261204f"></script>
-<script src="../../assets/banban-app.js?v=20261204f"></script>
+<script src="../../assets/banban-app.js?v=20261205a"></script>
 </body>
 </html>

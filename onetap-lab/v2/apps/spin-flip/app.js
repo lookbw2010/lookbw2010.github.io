@@ -185,6 +185,7 @@
       fbText.textContent = '속마음';
       if (!state.revealed) {
         state.revealed = true;
+        try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
         dockActions.classList.add('show');
         $('#hintLine').style.display = 'none';
       }
@@ -463,6 +464,7 @@
       return;
     }
     var url = shareUrl();
+    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('share'); } catch (e) { }
     copyText(url).catch(function () { });
     if (navigator.share && window.BANBAN && BANBAN.mobile) {   /* PC에서는 OS 공유창 대신 링크 복사 */
       navigator.share({ title: '겉과 속', text: '90도 돌리면 속마음이 나옵니다', url: url })
