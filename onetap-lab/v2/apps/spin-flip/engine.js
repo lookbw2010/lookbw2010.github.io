@@ -105,6 +105,7 @@
         color: p.color || PALETTE[(Math.random() * PALETTE.length) | 0],
         size: p.size || rand(1.5, 3.0),
         sharp: !!p.sharp,
+        fo: !!p.fo, bo: !!p.bo,
         phase: rand(0, TAU),
         spd: rand(0.06, 0.22) * (Math.random() < 0.5 ? -1 : 1),
         bph: rand(0, TAU),
@@ -168,6 +169,9 @@
     var ps = field.list, n = field.count, sprites = field.sprites;
     var depth = view.depthAlpha == null ? 0.55 : view.depthAlpha;
     var glow = view.glow == null ? 1 : view.glow;
+    // rows of ink that only one face has (the other face is blank at that height) fade
+    // out as that face turns away, so they fill the front shape without streaking the text
+    var facing = clamp((Math.abs(Math.sin(view.yaw)) - 0.30) / 0.45, 0, 1);
     ctx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < n; i++) {
       var p = ps[i];
@@ -175,6 +179,8 @@
       p.sx = s.x; p.sy = s.y;
       var near = clamp(1 - (s.z + 2) / 4, 0, 1); // 0 far .. 1 near
       var al = p.a * lerp(1 - depth * 0.5, 1, near);
+      if (p.fo) al *= (1 - facing);
+      else if (p.bo) al *= facing;
       if (al <= 0.012) continue;
       var rad = p.size * (0.55 + 0.45 * s.k) * glow;
       if (rad < 0.4) continue;
@@ -500,6 +506,7 @@
         x: pts[i].x, y: pts[i].y, z: pts[i].z || 0,
         color: c,
         sharp: !!opt.sharp,
+        fo: !!pts[i].fo, bo: !!pts[i].bo,
         size: rand(sizeMin, sizeMax) * (opt.sizeScale || 1)
       };
     }
@@ -538,18 +545,28 @@
     for (var li = 0; li < list.length; li++) {
       var key = list[li];
       var ownA = ma[key], ownB = mb[key];
-      // only rows where both faces have ink: keeps both shapes crisp
-      if (!ownA || !ownB) continue;
+      // rows where only one face has ink keep that face at its own y, and borrow the
+      // other face's x from the nearest ink row (same x order). Skipping these rows
+      // tore a horizontal band out of the front shape wherever the back text has a
+      // blank row - e.g. the gap between two lines of the hidden message.
+      if (!ownA || !ownB) {
+        var lead = ownA || ownB;
+        var side = ownA ? nearest(mb, key) : nearest(ma, key);
+        if (!lead || !side) continue;
+        for (var io = 0; io < lead.length; io++) {
+          var so = Math.min(side.length - 1, Math.floor(io * side.length / lead.length));
+          out.push(ownA
+            ? { x: lead[io].x, y: lead[io].y, z: side[so].x, fo: 1 }
+            : { x: side[so].x, y: lead[io].y, z: lead[io].x, bo: 1 });
+        }
+        continue;
+      }
       var a = ownA, c = ownB;
       var n = Math.max(a.length, c.length);
       for (var i = 0; i < n; i++) {
         var ia = Math.min(a.length - 1, Math.floor(i * a.length / n));
         var ib = Math.min(c.length - 1, Math.floor(i * c.length / n));
-        var y;
-        if (ownA && ownB) y = (a[ia].y + c[ib].y) * 0.5;
-        else if (ownA) y = a[ia].y;
-        else y = c[ib].y;
-        out.push({ x: a[ia].x, y: y, z: c[ib].x });
+        out.push({ x: a[ia].x, y: (a[ia].y + c[ib].y) * 0.5, z: c[ib].x });
       }
     }
     return out;

@@ -84,7 +84,7 @@
 
     var paired = SL.pairSides(A, B, 96);
     var pts = new Array(paired.length);
-    for (i = 0; i < paired.length; i++) pts[i] = { x: paired[i].x, y: paired[i].y, z: paired[i].z };
+    for (i = 0; i < paired.length; i++) pts[i] = { x: paired[i].x, y: paired[i].y, z: paired[i].z, fo: paired[i].fo, bo: paired[i].bo };
 
     var dz = Math.pow(dn, 0.5);
     field = new SL.Field(SL.colourise(pts, {
