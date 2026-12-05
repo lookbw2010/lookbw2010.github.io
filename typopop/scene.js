@@ -1109,16 +1109,9 @@
     el('stop', { offset: '1', style: 'stop-color:var(--acc);stop-opacity:0' }, grad);
     var glow = el('ellipse', { cx: 0, cy: sunY0, rx: R * 2.6, ry: R * 2.2, fill: 'url(#' + c.uid + 'ny)' }, c.back);
 
-    /* ---- light rays (behind the type) ---- */
-    var rayD = '';
-    for (var i = 0; i < 9; i++) {
-      var a = -Math.PI + 0.34 + i * ((Math.PI - 0.68) / 8);
-      var r1 = R * 1.12, r2 = R * (1.55 + (i % 3) * 0.16);
-      rayD += 'M' + (Math.cos(a) * r1).toFixed(1) + ' ' + (Math.sin(a) * r1).toFixed(1) +
-        ' L' + (Math.cos(a) * r2).toFixed(1) + ' ' + (Math.sin(a) * r2).toFixed(1) + ' ';
-    }
-    var rays = el('path', { d: rayD, 'stroke-width': 2.6, class: 'k-acc rnd' }, c.back);
-
+    /* ---- 해 주변 방사형 빛줄기는 두지 않는다 ----
+       12-05: 둥근 해를 중심으로 뻗은 직선 광선이 욱일기(전범기)를 연상시킨다는 지적.
+       해·후광·동심원 링·물결선만으로 새해 일출을 표현한다. */
     var sun = el('circle', { cx: 0, cy: sunY0, r: R, class: 's-acc' }, c.back);
     var ring = el('circle', { cx: 0, cy: sunY0, r: R * 1.02, fill: 'none', 'stroke-width': 1.6, class: 'k-acc' }, c.back);
 
@@ -1137,11 +1130,6 @@
       var f = sunFrame(n, t, ms);
       n.setAttribute('cy', f.cy.toFixed(2));
       n.setAttribute('opacity', (c.seg(t, 0.05, 0.5) * (0.8 + 0.2 * c.sin(ms / 1700))).toFixed(3));
-    });
-    c.part(rays, function (n, t, ms) {
-      var f = sunFrame(n, t, ms);
-      n.setAttribute('transform', 'translate(0 ' + f.cy.toFixed(2) + ') rotate(' + (4 * c.sin(ms / 2600)).toFixed(2) + ')');
-      n.setAttribute('opacity', (c.seg(t, 0.2, 0.6) * 0.34).toFixed(3));
     });
     c.part(ring, function (n, t, ms) {
       var f = sunFrame(n, t, ms);
@@ -1165,6 +1153,24 @@
         var sc = 0.94 + 0.06 * p;
         c.setT(n, L.base, { dy: LIFT + (1 - p) * 62 + float, sx: sc, sy: sc });
         n.setAttribute('opacity', c.c01(p * 1.7).toFixed(3));
+      });
+    });
+
+    /* ---- 작은 별·빛 알갱이를 하늘 위쪽에 몇 개만 (방사형 광선 없이) ---- */
+    var STARS = [
+      { x: -122, y: -CH - 46, s: 0.92, ph: 0 },
+      { x: -46, y: -CH - 66, s: 0.62, ph: 1.7 },
+      { x: 84, y: -CH - 52, s: 0.8, ph: 3.1 },
+      { x: 146, y: -CH - 72, s: 0.54, ph: 4.4 }
+    ];
+    STARS.forEach(function (sp) {
+      var host = el('g', {}, c.back);
+      el('path', { d: starPath(9 * sp.s, 2.2 * sp.s), class: 's-acc' }, host);
+      c.part(host, function (n, t, ms) {
+        var on = c.seg(t, 0.28, 0.62);
+        var tw = 0.5 + 0.5 * c.sin(ms / 620 + sp.ph);
+        n.setAttribute('opacity', (on * (0.3 + 0.55 * tw)).toFixed(3));
+        n.setAttribute('transform', 'translate(' + sp.x + ' ' + sp.y + ') scale(' + (0.72 + 0.36 * tw).toFixed(2) + ')');
       });
     });
 
