@@ -4,7 +4,7 @@
  * 배포 후 구버전이 캐시에 갇히지 않도록 VERSION만 올리면 이전 캐시는 모두 삭제됩니다.
  */
 const VERSION = 'v6';
-const CACHE = `lookbw-hub-${VERSION}`;
+const CACHE = `banban-hub-${VERSION}`;
 const PRECACHE = [
   '/manifest.json',
   '/icons/icon-192.png',

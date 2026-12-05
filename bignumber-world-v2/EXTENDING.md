@@ -199,7 +199,7 @@ BNW.modes.register({
 ## 5. 배포
 
 ```bash
-cd work/lookbw-hub
+cd <저장소 폴더>
 git add bignumber-world-v2
 git commit -m "빅넘버월드 V2: 크로스오버·줄세우기·연승전·확장 구조"
 git push origin main
