@@ -118,7 +118,8 @@
     share({
       title: (document.title || '반반').replace(/\s*\|.*$/, '') + ' | 반반',
       text: '설치 없이 링크 하나로 즐기는 반반 인터랙티브 플레이',
-      url: abs('apps/' + SLUG + '/')
+      /* 공유 링크에는 ?s=1 을 붙인다 — 받은 사람이 열면 '열람'으로 집계된다(cntSharedOpen) */
+      url: abs('apps/' + SLUG + '/') + '?s=1'
     });
   });
 
