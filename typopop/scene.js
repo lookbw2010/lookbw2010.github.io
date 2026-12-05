@@ -450,10 +450,16 @@
   };
 
   /* ---------- 3. kick ---------- */
+  /* 12-05: 날아가던 단색 붉은 공(circle)이 테마에 따라 일장기처럼 보인다는 지적을 받아
+     붉은 원을 완전히 없애고, K 다리에서 차여 날아가는 종이비행기(s-ink 실루엣 + k-acc 접힘선)로 교체. */
   SCENES.kick = function (c) {
     var info = c.info, CH = info.CH, size = info.size;
     var ki = firstIdx(info.letters, ['K']);
-    var ball = el('circle', { r: 10, class: 's-acc' }, c.front);
+    var plane = el('g', {}, c.front);
+    el('path', { d: 'M15 0 L-13 9 L-3.2 0 L-13 -9 Z', class: 's-ink' }, plane);
+    el('path', { d: 'M15 0 L-3.2 0', 'stroke-width': 1.7, class: 'k-acc rnd', opacity: '.9' }, plane);
+    el('path', { d: 'M-13 9 L-3.2 0 L-13 -9', 'stroke-width': 1.2, class: 'k-ink rnd', opacity: '.32' }, plane);
+    hide(plane);
     var lines = el('g', {}, c.front);
     var lk = 0;
     for (var s = 0; s < 3; s++) {
@@ -502,19 +508,26 @@
     }
 
     var br = Math.max(9, size * 0.135);
-    ball.setAttribute('r', br);
+    var pk = (br / 12) * 1.12;                    /* 종이비행기 크기 (공 반지름 기준 환산) */
 
-    c.part(ball, function (n, t) {
+    c.part(plane, function (n, t, ms) {
       var hit = c.seg(t, 0.34, 0.4);
       var p = c.E.outQuart(c.seg(t, 0.38, 0.92));
-      var x = c.lerp(startX, endX, p);
-      var y = c.lerp(startY, endY, p) - Math.sin(p * Math.PI) * (CH * 0.22);
-      if (t >= 0.92) y = endY - 3 - 2.4 * Math.sin((t - 0.92) * 22);
-      n.setAttribute('opacity', hit > 0 ? 1 : 0.001);
-      n.setAttribute('cx', x.toFixed(2));
-      n.setAttribute('cy', y.toFixed(2));
-      n.setAttribute('opacity', hit > 0 ? 1 : 0.001);
-      n.setAttribute('r', (br * (1 + 0.22 * bump(t, 0.42, 0.09))).toFixed(2));
+      function at(q) {
+        return {
+          x: c.lerp(startX, endX, q),
+          y: c.lerp(startY, endY, q) - Math.sin(q * Math.PI) * (CH * 0.22)
+        };
+      }
+      var here = at(p);
+      var pa = at(p < 0.02 ? 0 : p - 0.02), pb = at(p > 0.98 ? 1 : p + 0.02);
+      if (t >= 0.92) here.y = endY - 3 - 2.4 * Math.sin((t - 0.92) * 22);
+      var ang = Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180 / Math.PI;
+      var sc = pk * (1 + 0.22 * bump(t, 0.42, 0.09));
+      var roll = 6 * c.sin(ms / 320 + 0.4);       /* 활공하며 살짝 흔들리는 기울기 */
+      n.setAttribute('opacity', hit > 0 ? '1' : '0');
+      n.setAttribute('transform', 'translate(' + here.x.toFixed(2) + ' ' + here.y.toFixed(2) + ') rotate(' +
+        (ang + roll).toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
     });
 
     c.part(lines, function (n, t) {
