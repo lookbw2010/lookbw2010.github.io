@@ -381,6 +381,9 @@
     if (ctrl) t = setTimeout(function () { try { ctrl.abort(); } catch (e) { } }, 8000);
     opts.cache = 'no-store';
     opts.headers = opts.headers || {};
+    /* sb_publishable 키는 JWT가 아니므로 apikey 헤더로만 보낸다(Authorization 금지) */
+    if (!opts.headers.apikey) opts.headers.apikey = CNT_KEY;
+    if (!opts.headers.Accept) opts.headers.Accept = 'application/json';
     return fetch(CNT_BASE + qsStr, opts).then(function (res) {
       return res.text().then(function (txt) {
         var body = null;
