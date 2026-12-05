@@ -1093,12 +1093,14 @@
     });
   };
   /* ============================================================
-     12. newyear — 새벽 하늘의 불꽃·별빛, 행운 복주머니
+     12. newyear — 새벽 하늘의 불꽃·별빛과 언덕 실루엣으로 맞는 새해
        12-05: 둥근 해(붉은 원)·원형 후광·방사형 빛줄기가 욱일기/일장기를 연상시킨다는 지적을 받아
        큰 원과 광선을 모두 덮어 버리고, 별·불꽃·언덕 실루엣만으로 새해를 표현한다.
+       12-05(2): 오른쪽 아래 복주머니도 둥근 붉은 덩어리가 일장기처럼 보인다는 지적에 따라
+       복주머니와 그 위로 흩날리던 반짝임까지 완전히 삭제했다.
      ============================================================ */
   SCENES.newyear = function (c) {
-    var info = c.info, CH = info.CH, W = info.W;
+    var info = c.info, CH = info.CH;
     var hy = 76;                                        /* horizon (local y) */
     var LIFT = -(30 + Math.max(0, 96 - CH) * 0.62);      /* the type sits above the skyline */
 
@@ -1231,44 +1233,6 @@
         var tw = 0.5 + 0.5 * c.sin(ms / 500 + bi * 2);
         twinkle.setAttribute('opacity', (tg * tw * 0.95).toFixed(3));
         twinkle.setAttribute('transform', 'translate(' + b.x + ' ' + b.y + ') scale(' + (0.6 + 0.5 * tw).toFixed(2) + ') rotate(' + ((ms / 40) % 360).toFixed(0) + ')');
-      });
-    });
-
-    /* ---- luck pouch on the ground, right of the word ---- */
-    var px = clamp(W / 2 - 2, 44, 146);
-    var pouch = el('g', {}, c.front);
-    el('path', {
-      d: 'M0 0 C-15 2 -25 15 -25 29 C-25 43 -13 51 0 51 C13 51 25 43 25 29 C25 15 15 2 0 0 Z',
-      class: 's-acc', stroke: 'currentColor', 'stroke-opacity': '.5', 'stroke-width': 1.6
-    }, pouch);
-    el('rect', { x: -10, y: -12, width: 20, height: 15, rx: 5, class: 's-acc' }, pouch);
-    el('rect', { x: -13, y: -3.5, width: 26, height: 5.4, rx: 2.7, class: 's-ink' }, pouch);
-    el('path', { d: 'M-13 -1 C-21 -9 -26 1 -15 3 Z', class: 's-ink' }, pouch);
-    el('path', { d: 'M13 -1 C21 -9 26 1 15 3 Z', class: 's-ink' }, pouch);
-    el('path', { d: 'M-13 21 C-17 27 -15 35 -8 39', 'stroke-width': 2.6, style: 'stroke:var(--stage-bg);opacity:.75', fill: 'none', 'stroke-linecap': 'round' }, pouch);
-    c.part(pouch, function (n, t, ms) {
-      var p = c.E.outBack(c.seg(t, 0.48, 0.76), 1.9);
-      var bob = (t > 0.8 ? 1 : 0) * 1.3 * c.sin(ms / 900);
-      n.setAttribute('opacity', p > 0.02 ? '1' : '0');
-      n.setAttribute('transform', 'translate(' + px.toFixed(1) + ' ' + (hy - 2 + (1 - c.c01(p)) * 30 + bob).toFixed(1) + ')' +
-        ' scale(' + (0.7 + 0.3 * c.c01(p)).toFixed(2) + ') rotate(' + ((1 - c.c01(p)) * -10).toFixed(1) + ')');
-    });
-
-    /* sparkles drifting up out of the pouch mouth */
-    var sh = [];
-    for (var i2 = 0; i2 < 5; i2++) {
-      var node = el('path', { d: starPath(3.4 + (i2 % 2), 1.1), class: 's-acc' }, c.front);
-      sh.push({ n: node, ph: i2 * 0.21, x: px + (i2 - 2) * 5 });
-      hide(node);
-    }
-    c.part(c.front, function (n, t, ms) {
-      var on = c.seg(t, 0.64, 0.84);
-      sh.forEach(function (s2, i) {
-        var p = ((ms / 2400) + s2.ph) % 1;
-        var edge = Math.min(1, p < 0.15 ? p / 0.15 : (p > 0.7 ? (1 - p) / 0.3 : 1));
-        s2.n.setAttribute('opacity', (on * edge * 0.95).toFixed(3));
-        s2.n.setAttribute('transform', 'translate(' + (s2.x + c.sin(p * 6 + i) * 6).toFixed(1) + ' ' +
-          (hy + 4 - p * 86).toFixed(1) + ') scale(' + (0.7 + 0.5 * p).toFixed(2) + ')');
       });
     });
   };
