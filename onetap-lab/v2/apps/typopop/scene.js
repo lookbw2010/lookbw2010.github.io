@@ -1093,52 +1093,71 @@
     });
   };
   /* ============================================================
-     12. newyear — first sunrise behind the word, fireworks, luck pouch
+     12. newyear — 새벽 하늘의 불꽃·별빛, 행운 복주머니
+       12-05: 둥근 해(붉은 원)·원형 후광·방사형 빛줄기가 욱일기/일장기를 연상시킨다는 지적을 받아
+       큰 원과 광선을 모두 덮어 버리고, 별·불꽃·언덕 실루엣만으로 새해를 표현한다.
      ============================================================ */
   SCENES.newyear = function (c) {
     var info = c.info, CH = info.CH, W = info.W;
     var hy = 76;                                        /* horizon (local y) */
-    var LIFT = -(30 + Math.max(0, 96 - CH) * 0.62);      /* the type sits above the sunrise */
-    var R = clamp(CH * 0.58, 46, 66);
-    var sunY0 = hy + R * 1.2, sunY1 = hy - R * 0.98;
+    var LIFT = -(30 + Math.max(0, 96 - CH) * 0.62);      /* the type sits above the skyline */
 
-    /* ---- glow ---- */
-    var grad = el('radialGradient', { id: c.uid + 'ny' }, c.defs);
-    el('stop', { offset: '0', style: 'stop-color:var(--acc);stop-opacity:.4' }, grad);
-    el('stop', { offset: '.48', style: 'stop-color:var(--acc);stop-opacity:.16' }, grad);
-    el('stop', { offset: '1', style: 'stop-color:var(--acc);stop-opacity:0' }, grad);
-    var glow = el('ellipse', { cx: 0, cy: sunY0, rx: R * 2.6, ry: R * 2.2, fill: 'url(#' + c.uid + 'ny)' }, c.back);
+    /* ---- 잔잔한 언덕 실루엣 (해·원 없음) ---- */
+    el('path', {
+      d: 'M-200 ' + hy + ' Q-150 ' + (hy - 10) + ' -96 ' + hy +
+        ' Q-66 ' + (hy - 16) + ' -34 ' + hy + ' Z',
+      class: 's-ink', opacity: '.05'
+    }, c.back);
+    el('path', {
+      d: 'M-16 ' + hy + ' Q26 ' + (hy - 8) + ' 62 ' + hy +
+        ' Q96 ' + (hy - 13) + ' 128 ' + hy + ' Z',
+      class: 's-ink', opacity: '.038'
+    }, c.back);
 
-    /* ---- 해 주변 방사형 빛줄기는 두지 않는다 ----
-       12-05: 둥근 해를 중심으로 뻗은 직선 광선이 욱일기(전범기)를 연상시킨다는 지적.
-       해·후광·동심원 링·물결선만으로 새해 일출을 표현한다. */
-    var sun = el('circle', { cx: 0, cy: sunY0, r: R, class: 's-acc' }, c.back);
-    var ring = el('circle', { cx: 0, cy: sunY0, r: R * 1.02, fill: 'none', 'stroke-width': 1.6, class: 'k-acc' }, c.back);
+    /* ---- 반짝이는 4각 별 6개 (✦) ---- */
+    var STARS = [
+      { x: -140, y: -CH - 58, s: 0.86, ph: 0.0, acc: 1 },
+      { x: -92, y: -CH - 86, s: 0.52, ph: 1.2, acc: 0 },
+      { x: -28, y: -CH - 64, s: 0.70, ph: 2.4, acc: 1 },
+      { x: 34, y: -CH - 94, s: 0.48, ph: 3.3, acc: 0 },
+      { x: 96, y: -CH - 56, s: 0.80, ph: 4.1, acc: 1 },
+      { x: 146, y: -CH - 80, s: 0.58, ph: 5.2, acc: 0 }
+    ];
+    STARS.forEach(function (sp) {
+      var host = el('g', {}, c.back);
+      el('path', { d: starPath(9 * sp.s, 1.9 * sp.s), class: sp.acc ? 's-acc' : 's-ink' }, host);
+      c.part(host, function (n, t, ms) {
+        var on = c.seg(t, 0.24, 0.6);
+        var tw = 0.5 + 0.5 * c.sin(ms / (620 + sp.ph * 90) + sp.ph);
+        n.setAttribute('opacity', (on * (sp.acc ? 0.35 + 0.6 * tw : 0.18 + 0.4 * tw)).toFixed(3));
+        n.setAttribute('transform', 'translate(' + sp.x + ' ' + sp.y + ') scale(' + (0.7 + 0.42 * tw).toFixed(2) + ')');
+      });
+    });
 
-    function sunFrame(n, t, ms) {
-      var p = c.E.outCubic(c.seg(t, 0.03, 0.64));
-      var cy = c.lerp(sunY0, sunY1, p) + ((t >= 1) ? 1.6 * c.sin(ms / 1500) : 0);
-      return { cy: cy, p: p };
+    /* ---- 수평선에서 부드럽게 떠오르는 작은 빛 알갱이 ---- */
+    var MOTES = [];
+    for (var mi = 0; mi < 16; mi++) {
+      var dot = el('circle', { r: (1.3 + (mi % 3) * 0.6).toFixed(1), class: mi % 4 === 0 ? 's-ink' : 's-acc' }, c.back);
+      MOTES.push({
+        n: dot, x: -138 + (mi / 15) * 276 + ((mi % 3) - 1) * 7,
+        sp: 0.42 + (mi % 5) * 0.11, ph: mi * 0.093, sway: 5 + (mi % 4) * 3.5
+      });
     }
-    c.part(sun, function (n, t, ms) {
-      var f = sunFrame(n, t, ms);
-      n.setAttribute('cy', f.cy.toFixed(2));
-      n.setAttribute('r', (R * (0.9 + 0.1 * f.p)).toFixed(2));
-      n.setAttribute('opacity', c.seg(t, 0.02, 0.16).toFixed(3));
-    });
-    c.part(glow, function (n, t, ms) {
-      var f = sunFrame(n, t, ms);
-      n.setAttribute('cy', f.cy.toFixed(2));
-      n.setAttribute('opacity', (c.seg(t, 0.05, 0.5) * (0.8 + 0.2 * c.sin(ms / 1700))).toFixed(3));
-    });
-    c.part(ring, function (n, t, ms) {
-      var f = sunFrame(n, t, ms);
-      n.setAttribute('cy', f.cy.toFixed(2));
-      n.setAttribute('r', (R * (1.04 + 0.02 * c.sin(ms / 2100))).toFixed(2));
-      n.setAttribute('opacity', (c.seg(t, 0.16, 0.55) * 0.16).toFixed(3));
+    c.part(c.back, function (n, t, ms) {
+      var on = c.seg(t, 0.2, 0.5);
+      MOTES.forEach(function (d) {
+        var p = ((ms / 2800) * d.sp + d.ph) % 1;
+        var y = hy - 4 - p * (104 + (d.sp - 0.4) * 150);
+        var xx = d.x + c.sin(p * Math.PI * 2 + d.ph * 6) * d.sway * p;
+        var op = on * Math.min(1, p < 0.1 ? p / 0.1 : (p > 0.74 ? (1 - p) / 0.26 : 1)) * 0.8;
+        d.n.setAttribute('cx', xx.toFixed(1));
+        d.n.setAttribute('cy', y.toFixed(1));
+        d.n.setAttribute('opacity', op.toFixed(3));
+      });
     });
 
-    /* ---- ground swallows the lower half of the sun, then the horizon ---- */
+
+    /* ---- 수평선과 아래 잔잔한 물결선 ---- */
     el('rect', { x: -200, y: hy, width: 400, height: 240, class: 's-bg' }, c.back);
     el('rect', { x: -196, y: hy - 0.9, width: 392, height: 1.8, class: 's-ink', opacity: '.6' }, c.back);
     el('rect', { x: -52, y: hy + 9, width: 104, height: 1.6, class: 's-acc', opacity: '.4', rx: .8 }, c.back);
