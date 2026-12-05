@@ -19,7 +19,7 @@
 ## 1단계: 슈파베이스(Supabase) 가입 및 프로젝트 생성 (2분)
 
 1. **[https://supabase.com](https://supabase.com)** → **[Start your project]** / **[Sign in]**
-2. **[Continue with GitHub]** → `@lookbw2010` 로그인 → **[Authorize supabase]**
+2. **[Continue with GitHub]** → GitHub 계정 로그인 → **[Authorize supabase]**
 3. **[New Project]**
    - **Name**: `banban`
    - **Database Password**: `Generate a password`로 자동 생성 (메모)
