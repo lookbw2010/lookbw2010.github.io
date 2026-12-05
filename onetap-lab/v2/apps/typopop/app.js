@@ -418,8 +418,9 @@
 
   var pushed = false;
 
-  function openShare(push) {
-    try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { }
+  function openShare(push, sharedOpen) {
+    /* 공유 링크(?m=)로 들어와 카드가 그대로 열린 경우는 '열람'으로만 센다 */
+    if (!sharedOpen) { try { window.BANBAN && window.BANBAN.count && window.BANBAN.count('done'); } catch (e) { } }
     shareview.setAttribute('data-theme', state.theme);
     svStage.appendChild(svg);
     shareview.hidden = false;
@@ -687,7 +688,7 @@
 
   function boot() {
     apply();
-    if (params.get('m')) { openShare(false); }
+    if (params.get('m')) { openShare(false, true); }
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(boot);
