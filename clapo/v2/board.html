@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAPO · 마음을 모으는 중</title>
+<meta name="description" content="링크 하나로 사진과 10초 음성, 축하 메시지를 모읍니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23FFF3EC'/%3E%3Cpath d='M13 26c-2.4-2.2-3.6-5-3.2-8 .3-2.6 2-4.4 4.6-4.6 2.2-.2 4.6 1 7 3.2' stroke='%23FF5A36' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 26c2.4-2.2 3.6-5 3.2-8-.3-2.6-2-4.4-4.6-4.6-2.2-.2-4.6 1-7 3.2' stroke='%23FFB29B' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='28' r='3' fill='%23FF5A36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/clapo.css">
+<link rel="stylesheet" href="assets/clapo-v2.css">
+</head>
+<body>
+<div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="board-top">
+  <div class="wrap">
+    <div class="board-bar">
+      <a class="brand" href="index.html" aria-label="CLAPO home"><!--logo--></a>
+      <div class="progress-chip" id="progress" aria-live="polite">
+        <span class="people"><!--users--> <span id="progress-text">0명 참여 · 무료 구간 10명</span></span>
+        <span class="gauge" aria-hidden="true"><i id="progress-bar" style="width:0%"></i></span>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-sm btn-ghost" type="button" id="btn-add"><!--photo--> <span class="lbl-full" data-i18n="p3.addCard">사진·음성 남기기</span><span class="lbl-short" data-i18n="p3.addShort">마음 남기기</span></button>
+      <button class="btn btn-sm" type="button" id="btn-pack" style="display:none"><!--gift--> <span class="lbl-full" data-i18n="p3.pack">선물 포장해서 전달하기</span><span class="lbl-short" data-i18n="p3.packShort">포장하기</span></button>
+      <div class="mini-menu" id="org-menu" style="display:none">
+        <button class="round-btn" type="button" id="btn-share" aria-label="공유" data-i18n-aria="common.share"><!--share--></button>
+        <button class="round-btn" type="button" id="btn-menu" aria-label="보드 메뉴" aria-haspopup="true" data-i18n-aria="p3.organizerMenu"><!--dots--></button>
+        <div class="menu-pop" role="menu">
+          <button type="button" data-menu="share"><!--link--> <span data-i18n="p3.copyShare">참여 링크 복사</span></button>
+          <button type="button" data-menu="manage"><!--lock--> <span data-i18n="p3.copyManage">관리자 링크 복사</span></button>
+          <button type="button" data-menu="openmanage"><!--eye--> <span data-i18n="p3.openManage">관리 화면 열기</span></button>
+          <button type="button" data-menu="reveal"><!--gift--> <span data-i18n="p3.openReveal">선물 열기</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="board-head">
+      <h1 class="board-title" id="board-title"></h1>
+      <p class="board-sub" id="board-sub"></p>
+    </div>
+    <div id="notice-area"></div>
+    <div class="cards-grid" id="cards" aria-live="polite"></div>
+    <p class="board-hint"><!--spark--> <span data-i18n="p3.hint">카드를 눌러 크게 볼 수 있어요</span></p>
+  </div>
+</main>
+
+<!-- P4 카드 작성 -->
+<div class="modal" id="modal-card" data-modal="card" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="card-title">
+  <div class="overlay" data-close></div>
+  <div class="dialog">
+    <div class="modal-head">
+      <div>
+        <h2 id="card-title" data-i18n="p4.title">마음을 남겨 주세요</h2>
+        <p data-i18n="p4.sub">이름과 메시지만 있으면 충분해요. 사진과 10초 음성은 선택!</p>
+      </div>
+      <button class="x" type="button" data-close aria-label="닫기"><!--close--></button>
+    </div>
+
+    <div class="field" data-field="name">
+      <label for="c-name"><span data-i18n="p4.name">이름</span><span class="hint" data-i18n="p4.nameHint">20자까지</span></label>
+      <input type="text" id="c-name" maxlength="20" autocomplete="name" data-i18n-ph="p4.namePh" placeholder="카드에 표시될 이름">
+      <p class="err" id="e-name" data-i18n="p4.errName">이름을 입력해 주세요.</p>
+    </div>
+
+    <div class="field" data-field="msg">
+      <label for="c-msg"><span data-i18n="p4.msg">축하 메시지</span><span class="counter" id="msg-count">0 / 300</span></label>
+      <textarea id="c-msg" maxlength="300" rows="4" data-i18n-ph="p4.msgPh" placeholder="따뜻한 한마디를 적어 주세요"></textarea>
+      <p class="err" id="e-msg" data-i18n="p4.errMsg">메시지를 입력해 주세요.</p>
+    </div>
+
+    <div class="field">
+      <span class="field-label"><span data-i18n="p4.photo">사진</span><span class="hint" data-i18n="p4.photoHint">선택 · 1장</span></span>
+      <div class="photo-drop">
+        <div id="photo-slot" class="photo-empty">＋</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="icon-btn" type="button" id="btn-photo"><!--photo--> <span id="photo-btn-label" data-i18n="p4.photoAdd">사진 선택</span></button>
+          <span class="rec-note" id="photo-filename" style="display:none"></span>
+        </div>
+        <input type="file" id="file-photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" class="sr" tabindex="-1">
+      </div>
+      <div class="uploading" id="photo-loading"><span class="spinner"></span><span data-i18n="p4.slow">사진을 다듬는 중이에요…</span></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label"><span data-i18n="p4.voice">10초 음성</span><span class="hint" data-i18n="p4.voiceHint">선택 · 최대 10초</span><span class="pill coral" id="mic-badge" style="display:none;margin-left:8px" data-i18n="p4.micBlockedBadge">사진+글 모드</span></span>
+      <div class="rec-box" id="rec-box">
+        <div class="rec-head">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span id="rec-state" data-i18n="p4.voice">10초 음성</span>
+          <span class="timer" id="rec-timer">0:00 / 0:10</span>
+        </div>
+
+        <div class="rec-body" id="rec-idle">
+          <div class="rec-idle">
+            <button class="rec-btn" type="button" id="btn-record"><!--mic--> <span data-i18n="p4.record">녹음 시작</span></button>
+            <span class="rec-note" data-i18n="p4.recNote">녹음은 10초에 자동으로 끝나요.</span>
+          </div>
+        </div>
+
+        <div class="rec-body" id="rec-live" style="display:none">
+          <div class="wave-live" id="wave-live" aria-hidden="true"></div>
+          <div class="rec-idle">
+            <button class="rec-btn stop" type="button" id="btn-stop"><!--pause--> <span data-i18n="p4.stop">녹음 끝내기</span></button>
+            <span class="rec-note" aria-live="polite" id="rec-live-note"></span>
+          </div>
+        </div>
+
+        <div class="rec-body" id="rec-done" style="display:none">
+          <div class="wave-static" id="wave-static" aria-hidden="true"></div>
+          <div class="rec-done" style="margin-top:10px">
+            <button class="icon-btn" type="button" id="btn-preview"><!--play--> <span data-i18n="p4.preview">미리듣기</span></button>
+            <button class="icon-btn" type="button" id="btn-again"><!--mic--> <span data-i18n="p4.again">다시 녹음</span></button>
+            <button class="icon-btn danger" type="button" id="btn-audio-del"><!--trash--> <span data-i18n="p4.removeAudio">음성 삭제</span></button>
+            <span class="pill ok" style="margin-left:auto"><span data-i18n="p4.recDone">음성 준비 완료</span></span>
+          </div>
+        </div>
+
+      </div>
+      <div class="mic-fallback" id="mic-fallback">
+        <span style="font-size:18px">🎙️</span>
+        <span><b id="mic-fallback-title" data-i18n="p4.micDenied">마이크를 쓸 수 없어 사진+글 모드로 바꿨어요.</b><br><span data-i18n="p4.micDeniedSub">사파리·크롬에서 열면 음성도 남길 수 있어요.</span></span>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close data-i18n="common.cancel">취소</button>
+      <button class="btn" type="button" id="btn-upload"><span data-i18n="p4.upload">카드 올리기</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- P5 포장·결제 -->
+<div class="modal paywall" id="modal-pay" data-modal="pay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+  <div class="overlay" data-close></div>
+  <div class="dialog">
+    <div class="modal-head" style="margin-bottom:0">
+      <span></span>
+      <button class="x" type="button" data-close aria-label="닫기"><!--close--></button>
+    </div>
+    <div id="pay-body"></div>
+  </div>
+</div>
+
+<!-- 사진 라이트박스 -->
+<div class="modal" id="modal-photo" data-modal="photo" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="overlay" data-close></div>
+  <div class="dialog" style="max-width:900px;padding:12px;background:#141118">
+    <img id="lightbox-img" src="" alt="" style="width:100%;max-height:82dvh;object-fit:contain;border-radius:18px">
+    <div class="modal-foot" style="margin-top:10px">
+      <a class="btn btn-ghost" id="lightbox-open" href="#" target="_blank" rel="noopener" data-i18n="p6.full">전체화면</a>
+      <button class="btn" type="button" data-close data-i18n="common.close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" aria-live="polite"></div>
+
+<script src="assets/clapo-i18n.js"></script>
+<script src="assets/clapo-store.js"></script>
+<script src="assets/clapo-common.js"></script>
+<script src="assets/clapo-v2.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CLAPO, I = window.CLAPO_I18N, S = window.CLAPO_STORE;
+  var LIM = S.limits;
+
+  document.querySelectorAll('.brand').forEach(function (b) { if (!b.querySelector('svg')) b.innerHTML = C.logoMark() + 'clapo.'; });
+  document.querySelectorAll('.modal-head .x').forEach(function (b) { if (!b.querySelector('svg')) b.innerHTML = C.icon('x'); });
+  C.qs('#btn-add').insertAdjacentHTML('afterbegin', C.icon('photo'));
+  C.qs('#btn-pack').insertAdjacentHTML('afterbegin', C.icon('gift'));
+  C.qs('#btn-share').innerHTML = C.icon('share');
+  C.qs('#btn-menu').innerHTML = C.icon('dots');
+  C.qs('#progress .people').insertAdjacentHTML('afterbegin', C.icon('users'));
+  C.qs('.board-hint').insertAdjacentHTML('afterbegin', C.icon('spark'));
+  C.qs('#btn-photo').insertAdjacentHTML('afterbegin', C.icon('photo'));
+  C.qs('#btn-record').insertAdjacentHTML('afterbegin', C.icon('mic'));
+  C.qs('#btn-stop').insertAdjacentHTML('afterbegin', C.icon('pause'));
+  C.qs('#btn-preview').insertAdjacentHTML('afterbegin', C.icon('play'));
+  C.qs('#btn-again').insertAdjacentHTML('afterbegin', C.icon('mic'));
+  C.qs('#btn-audio-del').insertAdjacentHTML('afterbegin', C.icon('trash'));
+  C.qsa('#org-menu .menu-pop button').forEach(function (b) {
+    var map = { share: 'link', manage: 'lock', openmanage: 'eye', reveal: 'gift' };
+    b.insertAdjacentHTML('afterbegin', C.icon(map[b.dataset.menu]));
+  });
+  C.initLang();
+  C.initModals();
+  if (window.CLAPO_V2) window.CLAPO_V2.mountBadge();
+
+  var share = C.param('b') || '';
+  var forceAdmin = C.param('admin') === '1';
+  var board = null;
+  var isOrganizer = false;
+  var mySecret = null;
+  var lastPostedId = null;
+
+  /* ---------- 로드 ---------- */
+  async function load() {
+    var res = await S.getBoardByShare(share);
+    if (!res.ok) {
+      C.renderError({
+        emoji: res.error === 'deleted' ? '🗑️' : '🔗',
+        title: I.t(res.error === 'deleted' ? 'err.deletedTitle' : 'err.boardTitle'),
+        desc: I.t(res.error === 'deleted' ? 'err.deletedDesc' : 'err.boardDesc')
+      });
+      return false;
+    }
+    board = res.board;
+    var mb = await S.listMyBoards();
+    var mine = (mb.boards || []).filter(function (b) { return b.id === board.id; })[0];
+    isOrganizer = !!(mine || forceAdmin);
+    mySecret = mine ? mine.secret : (board.demo ? S.demo.secret : null);
+    if (forceAdmin && !mySecret) mySecret = null;
+    render();
+    return true;
+  }
+
+  function occasionHeadline() {
+    return C.purposeOf(board).head;
+  }
+
+  /* V2: 한국어판은 인원 무제한·전면 무료 */
+  function koFree() { return !!board && board.locale === 'ko'; }
+
+  function render() {
+    var n = board.count;
+    var free = koFree();
+    var full = !free && board.plan === 'free' && n >= LIM.freePeople;
+    var over = !free && n > LIM.freePeople;
+
+    /* 제목 */
+    var purpose = C.purposeOf(board);
+    var title = I.t('p3.headline', { name: board.recipient, occasion: purpose.head });
+    C.qs('#board-title').innerHTML = C.esc(title) + ' <span class="em">' + C.esc(purpose.emoji) + '</span>';
+    C.qs('#board-sub').innerHTML =
+      '<span>' + C.esc(I.t('p3.sub', { organizer: board.organizer, date: C.today(board.createdAt) })) + '</span>' +
+      '<span class="dot-sep"></span><span>' + C.esc(purpose.label) + '</span>';
+
+    /* 진행 칩 */
+    var chip = C.qs('#progress');
+    chip.classList.toggle('full', full || over);
+    C.qs('#progress .gauge').style.display = free ? 'none' : '';
+    C.qs('#progress-text').textContent = free
+      ? (n + '명 참여 · 인원 무제한 무료')
+      : (over ? I.t('p3.progressFull', { n: n }) : I.t('p3.progress', { n: n }));
+    C.qs('#progress-bar').style.width = free ? '100%' : Math.min(100, Math.round(n / LIM.freePeople * 100)) + '%';
+
+    /* 주선자 UI */
+    C.qs('#btn-pack').style.display = isOrganizer ? '' : 'none';
+    C.qs('#org-menu').style.display = isOrganizer ? 'flex' : 'none';
+    C.qs('#org-menu').style.alignItems = 'center';
+    C.qs('#org-menu').style.gap = '8px';
+
+
+    /* 배너 */
+    var notice = '';
+    if (free && board.status !== 'collecting') {
+      notice = '<div class="notice-banner"><span class="nb-icon">🎁</span><span>선물 포장이 끝났어요. 받는 분께 선물 열기 링크를 보내 주세요.</span>' +
+        '<a class="btn btn-sm" href="' + C.esc(S.revealUrl(board.id)) + '">' + C.esc(I.t('p3.openReveal')) + '</a></div>';
+    } else if (board.plan !== 'free') {
+      notice = '<div class="notice-banner"><span class="nb-icon">🎁</span><span>' + C.esc(I.t('p3.noticePaid')) + '</span>' +
+        '<a class="btn btn-sm" href="' + C.esc(S.revealUrl(board.id)) + '">' + C.esc(I.t('p3.openReveal')) + '</a></div>';
+    } else if (full || over) {
+      notice = '<div class="notice-banner"><span class="nb-icon">🎁</span><span>' + C.esc(I.t('p3.noticeFull')) +
+        '<br><small style="font-weight:600;opacity:.8">' + C.esc(I.t('p3.noticeFullSub')) + '</small></span>' +
+        (isOrganizer ? '<button class="btn btn-sm" type="button" id="banner-pack">' + C.esc(I.t('p3.pack')) + '</button>' : '') + '</div>';
+    } else if (board.expired) {
+      notice = '<div class="notice-banner"><span class="nb-icon">⏳</span><span>' + C.esc(I.t('p7.expiry')) + '</span></div>';
+    }
+    C.qs('#notice-area').innerHTML = notice;
+    var bp = C.qs('#banner-pack');
+    if (bp) bp.addEventListener('click', openPay);
+
+    /* 카드 */
+    var grid = C.qs('#cards');
+    grid.innerHTML = '';
+    if (!board.cards.length) {
+      grid.innerHTML = '<div class="empty-board" style="grid-column:1/-1">' + C.esc(I.t('p3.empty')) + '</div>';
+    }
+    board.cards.forEach(function (card) { grid.appendChild(cardEl(card)); });
+
+    /* 마지막 타일 */
+    var tile = C.el('button', 'kcard k-add');
+    tile.type = 'button';
+    tile.id = 'tile-add';
+    tile.innerHTML = '<span class="plus">＋</span><b>' + C.esc(I.t('p3.addTile')) + '</b><small>' + C.esc(I.t('p3.addTileSub')) + '</small>';
+    tile.addEventListener('click', openComposer);
+    grid.appendChild(tile);
+
+    S.hydrateMedia(grid);
+
+    if (lastPostedId) {
+      var posted = grid.querySelector('[data-card="' + lastPostedId + '"]');
+      if (posted) {
+        posted.style.outline = '3px solid rgba(255,90,54,.55)';
+        posted.style.outlineOffset = '3px';
+        setTimeout(function () { posted.scrollIntoView({ behavior: C.reducedMotion() ? 'auto' : 'smooth', block: 'center' }); }, 80);
+      }
+      lastPostedId = null;
+    }
+  }
+
+  function waveBars(n, seed, maxPx) {
+    var max = maxPx || 72;
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      var v = Math.abs(Math.sin(i * 0.9 + seed) * 0.55 + Math.sin(i * 0.31 + seed * 2) * 0.45);
+      html += '<i style="height:' + Math.round(6 + v * (max - 6)) + 'px"></i>';
+    }
+    return html;
+  }
+
+  function cardEl(card) {
+    var el;
+    var initial = C.initials(card.author);
+    if (card.photo) {
+      el = C.el('article', 'kcard');
+      el.setAttribute('data-card', card.id);
+      el.innerHTML =
+        '<div class="kc-photo"><img loading="lazy" data-media="' + C.esc(card.photo) + '" alt="' + C.esc(I.t('p3.photoAlt', { name: card.author })) + '"></div>' +
+        '<div class="kc-cap"><div class="who"><span class="av">' + C.esc(initial) + '</span>' + C.esc(card.author) + '</div>' +
+        '<div class="msg">' + C.esc(card.message) + '</div></div>' +
+        (card.audio ? '<button class="kc-flag" type="button" data-play="' + C.esc(card.id) + '">▶ ' + C.duration(card.audioMs) + '</button>' : '');
+      el.querySelector('.kc-photo').addEventListener('click', function () { openLightbox(card); });
+      if (card.audio) {
+        el.querySelector('[data-play]').addEventListener('click', function (e) {
+          e.stopPropagation();
+          playAudio(card, this);
+        });
+      }
+    } else if (card.audio) {
+      el = C.el('article', 'kcard k-voice');
+      el.setAttribute('data-card', card.id);
+      el.innerHTML =
+        '<div class="kv-top"><span class="av">' + C.esc(initial) + '</span><span>' + C.duration(card.audioMs) + ' · ' + C.esc(I.t('p3.cardVoice', { name: card.author })) + '</span></div>' +
+        '<div class="kv-wave" aria-hidden="true">' + waveBars(34, 1.4) + '</div>' +
+        '<div class="kv-msg">' + C.esc(card.message) + '</div>' +
+        '<div class="kv-bottom" style="margin-top:auto;padding-top:12px">' +
+        '<button class="kv-play" type="button" aria-label="' + C.esc(I.t('p4.preview')) + '">' + C.icon('play') + '</button>' +
+        '<span class="kv-track"><i></i></span><span style="font-size:12.5px;color:rgba(255,255,255,.7)">' + C.duration(card.audioMs) + '</span></div>';
+      var btn = el.querySelector('.kv-play');
+      btn.addEventListener('click', function () { playAudio(card, btn, el); });
+      el.querySelector('.kv-wave').addEventListener('click', function () { playAudio(card, btn, el); });
+    } else {
+      el = C.el('article', 'kcard k-text');
+      el.setAttribute('data-card', card.id);
+      el.innerHTML =
+        '<span class="quote" aria-hidden="true">“</span>' +
+        '<div class="tmsg">' + C.esc(card.message) + '</div>' +
+        '<div class="tfoot">' + C.esc(card.author) + '</div>';
+    }
+    return el;
+  }
+
+  /* ---------- 음성 재생 ---------- */
+  var currentAudio = null, currentBtn = null;
+  async function playAudio(card, btn, scope) {
+    if (currentAudio) { currentAudio.pause(); if (currentBtn) currentBtn.classList.remove('playing'); }
+    var src = await S.mediaUrl(card.audio);
+    if (!src) { C.toast(I.t('p3.playError')); return; }
+    var a = new Audio(src);
+    currentAudio = a;
+    currentBtn = btn;
+    var track = scope ? scope.querySelector('.kv-track i') : null;
+    a.addEventListener('timeupdate', function () {
+      if (track && a.duration) track.style.width = Math.min(100, a.currentTime / a.duration * 100) + '%';
+    });
+    a.addEventListener('ended', function () {
+      btn.classList.remove('playing');
+      btn.innerHTML = C.icon('play');
+      if (track) track.style.width = '0%';
+    });
+    a.addEventListener('error', function () { C.toast(I.t('p3.playError')); });
+    a.play().then(function () {
+      btn.classList.add('playing');
+      btn.innerHTML = C.icon('pause');
+    }).catch(function () { C.toast(I.t('p3.playError')); });
+  }
+
+  /* ---------- 라이트박스 ---------- */
+  async function openLightbox(card) {
+    var img = C.qs('#lightbox-img');
+    var url = await S.mediaUrl(card.photo);
+    img.src = url;
+    img.alt = I.t('p3.photoAlt', { name: card.author });
+    C.qs('#lightbox-open').href = url;
+    C.openModal('photo');
+  }
+
+  /* ---------- 주선자 메뉴 ---------- */
+  var menu = C.qs('#org-menu');
+  C.qs('#btn-menu').addEventListener('click', function (e) {
+    e.stopPropagation();
+    menu.setAttribute('data-open', menu.getAttribute('data-open') === 'true' ? 'false' : 'true');
+  });
+  document.addEventListener('click', function (e) {
+    if (menu && !menu.contains(e.target)) menu.setAttribute('data-open', 'false');
+  });
+  C.qsa('#org-menu .menu-pop button').forEach(function (b) {
+    b.addEventListener('click', async function () {
+      menu.setAttribute('data-open', 'false');
+      var act = b.dataset.menu;
+      if (act === 'share') C.copy(S.shareUrl(board.id));
+      else if (act === 'manage') {
+        if (mySecret) C.copy(S.manageUrl(mySecret));
+        else C.toast(I.t('p3.manageOnly'));
+      } else if (act === 'openmanage') {
+        if (mySecret) location.href = 'manage.html?m=' + encodeURIComponent(mySecret);
+        else C.toast(I.t('p3.manageOnly'));
+      } else if (act === 'reveal') {
+        location.href = S.revealUrl(board.id);
+      }
+    });
+  });
+  C.qs('#btn-share').addEventListener('click', function () {
+    C.share({
+      title: 'CLAPO',
+      text: I.t('p2.shareText', { recipient: board.recipient }),
+      url: S.shareUrl(board.id)
+    });
+  });
+
+  /* ---------- 참여 차단 ---------- */
+  function blockedReason() {
+    if (board.expired) return I.t('p7.expiry');
+    if (!koFree() && board.plan === 'free' && board.count >= LIM.freePeople) return I.t('p3.noticeWaitBody');
+    return '';
+  }
+
+  function openComposer() {
+    var reason = blockedReason();
+    if (reason) {
+      C.confirm({
+        title: I.t('p3.noticeWaitTitle'),
+        body: reason,
+        okText: isOrganizer ? I.t('p3.pack') : I.t('common.close'),
+        cancelText: isOrganizer ? I.t('common.close') : '',
+        hideCancel: !isOrganizer
+      }).then(function (yes) { if (yes && isOrganizer) openPay(); });
+      return;
+    }
+    resetComposer();
+    C.qs('#c-name').value = lastName();
+    if (C.syncClearButtons) C.syncClearButtons(document);
+    updateCounter();
+    C.openModal('card');
+  }
+  C.qs('#btn-add').addEventListener('click', openComposer);
+
+  /* ---------- P4 작성기 ---------- */
+  var st = {
+    photo: null, photoUrl: null, audio: null, audioUrl: null, audioMs: 0, dirty: false,
+    recording: false, mediaRecorder: null, stream: null, chunks: [],
+    audioCtx: null, analyser: null, raf: 0, startAt: 0, fallback: false,
+    submitId: null, submitting: false, previewEl: null
+  };
+
+  function lastName() {
+    try { return localStorage.getItem('clapo.lastName') || ''; } catch (e) { return ''; }
+  }
+  function saveLastName(v) { try { localStorage.setItem('clapo.lastName', v); } catch (e) {} }
+
+  function setErrField(sel, key) {
+    var f = C.qs(sel).closest('.field');
+    f.classList.add('invalid');
+    var e = f.querySelector('.err');
+    e.setAttribute('data-i18n', key);
+    e.textContent = I.t(key);
+  }
+  function clearErrField(sel) {
+    var f = C.qs(sel).closest('.field');
+    f.classList.remove('invalid');
+  }
+
+  function resetComposer() {
+    st.photo = null; st.audio = null; st.audioMs = 0; st.dirty = false;
+    if (st.photoUrl) { try { URL.revokeObjectURL(st.photoUrl); } catch (e) {} st.photoUrl = null; }
+    if (st.audioUrl) { try { URL.revokeObjectURL(st.audioUrl); } catch (e) {} st.audioUrl = null; }
+    st.submitId = S.uid('sub_');
+    st.previewEl = null;
+    C.qs('#c-msg').value = '';
+    C.qs('#c-name').value = '';
+    if (C.syncClearButtons) C.syncClearButtons(document);
+    C.qs('#photo-slot').className = 'photo-empty';
+    C.qs('#photo-slot').innerHTML = '＋';
+    C.qs('#photo-btn-label').textContent = I.t('p4.photoAdd');
+    C.qs('#photo-filename').style.display = 'none';
+    C.qs('#photo-loading').style.display = 'none';
+    C.qs('#file-photo').value = '';
+    clearErrField('#c-name'); clearErrField('#c-msg');
+    stopPreview();
+    setRecUI('idle');
+    detectMic();
+  }
+
+  function updateCounter() {
+    var ta = C.qs('#c-msg');
+    var len = ta.value.length;
+    var c = C.qs('#msg-count');
+    c.textContent = len + ' / 300';
+    c.classList.toggle('over', len >= 300);
+  }
+  C.qs('#c-msg').addEventListener('input', function () {
+    if (this.value.length > 300) this.value = this.value.slice(0, 300);
+    updateCounter();
+    st.dirty = true;
+    clearErrField('#c-msg');
+  });
+  C.qs('#c-name').addEventListener('input', function () { st.dirty = true; clearErrField('#c-name'); });
+
+  /* 사진 */
+  C.qs('#btn-photo').addEventListener('click', function () { C.qs('#file-photo').click(); });
+  C.qs('#photo-slot').addEventListener('click', function () { C.qs('#file-photo').click(); });
+
+  function loadImage(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('read')); };
+      img.src = url;
+    });
+  }
+
+  function canvasToBlob(canvas, type, q) {
+    return new Promise(function (resolve) {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (b) { resolve(b); }, type, q);
+      } else {
+        try {
+          var d = canvas.toDataURL(type, q);
+          resolve(d.indexOf('data:') === 0 && d.length > 30 ? dataUrlBlob(d) : null);
+        } catch (e) { resolve(null); }
+      }
+    });
+  }
+  function dataUrlBlob(dataUrl) {
+    var parts = dataUrl.split(',');
+    var mime = (parts[0].match(/data:([^;]+)/) || [])[1] || 'image/jpeg';
+    var bin = atob(parts[1] || '');
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  async function compressImage(file) {
+    if (file.size > 10 * 1024 * 1024) throw new Error('size');
+    var okType = !file.type || /image\/(jpeg|jpg|png|webp|heic|heif)/i.test(file.type);
+    if (!okType) throw new Error('type');
+    var url = URL.createObjectURL(file);
+    var img = null, bmp = null;
+    if (window.createImageBitmap) {
+      try { bmp = await createImageBitmap(file); } catch (e) { bmp = null; }
+    }
+    if (!bmp) {
+      try { img = await loadImage(url); }
+      catch (e) { URL.revokeObjectURL(url); throw new Error('read'); }
+    }
+    var w = bmp ? bmp.width : img.naturalWidth;
+    var h = bmp ? bmp.height : img.naturalHeight;
+    var scale = Math.min(1, 1200 / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = cw; canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(bmp || img, 0, 0, cw, ch);
+    if (bmp && bmp.close) { try { bmp.close(); } catch (e) {} }
+    /* Canvas 재인코딩 = EXIF(GPS 등) 제거 */
+    var q = 0.82;
+    /* WebP 를 우선 시도 (용량 40% 절감). 인코더가 없으면 JPEG 로 폴백. */
+    var blob = await canvasToBlob(canvas, 'image/webp', q);
+    if (!blob || (blob.type && blob.type.indexOf('webp') < 0)) {
+      blob = await canvasToBlob(canvas, 'image/jpeg', q);
+    }
+    if (!blob) {
+      /* 캔버스 인코딩 실패 → 원본을 그대로 사용(용량 제한 내) */
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 0);
+      if (file.size <= 1600 * 1024) return file;
+      throw new Error('size');
+    }
+    while (blob.size > 500 * 1024 && q > 0.4) {
+      q -= 0.12;
+      blob = await canvasToBlob(canvas, blob.type || 'image/jpeg', q);
+      if (!blob) break;
+    }
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 0);
+    if (!blob || blob.size > 520 * 1024) {
+      if (file.size <= 1600 * 1024) return file;
+      throw new Error('size');
+    }
+    return blob;
+  }
+
+  C.qs('#file-photo').addEventListener('change', async function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    C.qs('#photo-loading').style.display = 'flex';
+    try {
+      var blob = await compressImage(file);
+      if (st.photoUrl) { try { URL.revokeObjectURL(st.photoUrl); } catch (e) {} }
+      st.photo = blob;
+      st.photoUrl = URL.createObjectURL(blob);
+      st.dirty = true;
+      var slot = C.qs('#photo-slot');
+      slot.className = 'photo-thumb';
+      slot.innerHTML = '<img src="' + st.photoUrl + '" alt=""><button class="del" type="button" aria-label="' + I.t('p4.photoRemove') + '">' + C.icon('x') + '</button>';
+      slot.querySelector('.del').addEventListener('click', function (e) {
+        e.stopPropagation();
+        st.photo = null;
+        if (st.photoUrl) { try { URL.revokeObjectURL(st.photoUrl); } catch (e2) {} st.photoUrl = null; }
+        slot.className = 'photo-empty';
+        slot.innerHTML = '＋';
+        C.qs('#file-photo').value = '';
+        C.qs('#photo-btn-label').textContent = I.t('p4.photoAdd');
+        C.qs('#photo-filename').style.display = 'none';
+      });
+      C.qs('#photo-btn-label').textContent = I.t('p4.photoChange');
+      var fn = C.qs('#photo-filename');
+      fn.textContent = (file.name || '') + ' · ' + Math.max(1, Math.round(blob.size / 1024)) + 'KB';
+      fn.style.display = '';
+    } catch (err) {
+      var key = err.message === 'size' ? 'p4.photoErrSize' : err.message === 'type' ? 'p4.photoErrType' : 'p4.photoErrRead';
+      C.toast(I.t(key), 3200);
+      this.value = '';
+    } finally {
+      C.qs('#photo-loading').style.display = 'none';
+    }
+  });
+
+  /* 음성 */
+  function detectMic() {
+    var hasGUM = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    var hasRec = typeof window.MediaRecorder !== 'undefined';
+    st.fallback = !hasGUM || !hasRec;
+    C.qs('#rec-box').style.display = st.fallback ? 'none' : '';
+    C.qs('#mic-fallback').style.display = st.fallback ? 'flex' : 'none';
+    C.qs('#mic-badge').style.display = st.fallback ? 'inline-flex' : 'none';
+    if (st.fallback) {
+      C.qs('#mic-fallback-title').setAttribute('data-i18n', hasGUM ? 'p4.micUnsupported' : 'p4.micUnsupported');
+      C.qs('#mic-fallback-title').textContent = I.t('p4.micUnsupported');
+    }
+  }
+  function micBlockedUI() {
+    st.fallback = true;
+    C.qs('#rec-box').style.display = 'none';
+    C.qs('#mic-fallback').style.display = 'flex';
+    C.qs('#mic-badge').style.display = 'inline-flex';
+    C.qs('#mic-fallback-title').textContent = I.t('p4.micDenied');
+  }
+
+  function setRecUI(mode) {
+    C.qs('#rec-idle').style.display = mode === 'idle' ? '' : 'none';
+    C.qs('#rec-live').style.display = mode === 'live' ? '' : 'none';
+    C.qs('#rec-done').style.display = mode === 'done' ? '' : 'none';
+    var box = C.qs('#rec-box');
+    box.classList.toggle('recording', mode === 'live');
+    C.qs('#rec-state').textContent = mode === 'live' ? I.t('p4.recording') : (mode === 'done' ? I.t('p4.recDone') : I.t('p4.voice'));
+  }
+
+  function pickMime() {
+    var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    for (var i = 0; i < types.length; i++) {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) return types[i];
+    }
+    return '';
+  }
+
+  async function startRecording() {
+    if (st.recording) return;
+    if (st.fallback) return;
+    try {
+      st.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      micBlockedUI();
+      C.toast(I.t('p4.micDenied'), 3200);
+      return;
+    }
+    st.chunks = [];
+    var mime = pickMime();
+    try {
+      st.mediaRecorder = mime ? new MediaRecorder(st.stream, { mimeType: mime, audioBitsPerSecond: 24000 })
+        : new MediaRecorder(st.stream);
+    } catch (e) {
+      micBlockedUI();
+      stopStream();
+      return;
+    }
+    st.mediaRecorder.addEventListener('dataavailable', function (e) {
+      if (e.data && e.data.size) st.chunks.push(e.data);
+    });
+    st.mediaRecorder.addEventListener('stop', onRecStop);
+    st.mediaRecorder.start(200);
+    st.recording = true;
+    st.startAt = Date.now();
+    setRecUI('live');
+    C.qs('#rec-live-note').textContent = '';
+    startMeter();
+  }
+
+  function startMeter() {
+    try {
+      st.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var src = st.audioCtx.createMediaStreamSource(st.stream);
+      st.analyser = st.audioCtx.createAnalyser();
+      st.analyser.fftSize = 256;
+      src.connect(st.analyser);
+    } catch (e) {}
+    var wave = C.qs('#wave-live');
+    if (!wave.children.length) {
+      var html = '';
+      for (var i = 0; i < 32; i++) html += '<i style="height:8px"></i>';
+      wave.innerHTML = html;
+    }
+    var bars = wave.children;
+    var buf = st.analyser ? new Uint8Array(st.analyser.frequencyBinCount) : null;
+    var last = 0;
+    function tick(ts) {
+      if (!st.recording) return;
+      var elapsed = Date.now() - st.startAt;
+      var remain = Math.max(0, 10000 - elapsed);
+      C.qs('#rec-timer').textContent = '0:' + String(Math.floor(elapsed / 1000)).padStart(2, '0') + ' / 0:10';
+      if (ts - last > 55) {
+        last = ts;
+        if (st.analyser && buf) st.analyser.getByteFrequencyData(buf);
+        for (var i = 0; i < bars.length; i++) {
+          var v = buf ? buf[Math.min(buf.length - 1, i * 2)] / 255 : Math.random() * 0.6;
+          bars[i].style.height = Math.round(8 + v * 60) + 'px';
+        }
+      }
+      if (elapsed >= 10000) { stopRecording(); return; }
+      st.raf = requestAnimationFrame(tick);
+    }
+    st.raf = requestAnimationFrame(tick);
+    C.qs('#rec-timer').textContent = '0:00 / 0:10';
+  }
+
+  function stopRecording() {
+    if (!st.recording) return;
+    st.recording = false;
+    cancelAnimationFrame(st.raf);
+    try { st.mediaRecorder.stop(); } catch (e) {}
+  }
+
+  function onRecStop() {
+    stopStream();
+    var elapsed = Date.now() - st.startAt;
+    var blob = new Blob(st.chunks, { type: (st.mediaRecorder && st.mediaRecorder.mimeType) || 'audio/webm' });
+    if (elapsed < 1000 || blob.size < 500) {
+      C.toast(I.t('p4.recTooShort'));
+      setRecUI('idle');
+      st.chunks = [];
+      return;
+    }
+    if (st.audioUrl) { try { URL.revokeObjectURL(st.audioUrl); } catch (e) {} }
+    st.audio = blob;
+    st.audioUrl = URL.createObjectURL(blob);
+    st.audioMs = elapsed;
+    st.dirty = true;
+    var wave = C.qs('#wave-static');
+    wave.innerHTML = waveBars(40, 0.8);
+    setRecUI('done');
+    C.qs('#rec-timer').textContent = '0:00 / 0:10';
+    C.toast(I.t('p4.recSaved'));
+    st.chunks = [];
+  }
+
+  function stopStream() {
+    if (st.stream) {
+      st.stream.getTracks().forEach(function (t) { t.stop(); });
+      st.stream = null;
+    }
+    if (st.audioCtx) { try { st.audioCtx.close(); } catch (e) {} st.audioCtx = null; }
+  }
+
+  function stopPreview() {
+    if (st.previewEl) { try { st.previewEl.pause(); } catch (e) {} st.previewEl = null; }
+  }
+
+  C.qs('#btn-record').addEventListener('click', startRecording);
+  C.qs('#btn-stop').addEventListener('click', stopRecording);
+  C.qs('#btn-again').addEventListener('click', function () {
+    stopPreview();
+    if (st.audioUrl) { try { URL.revokeObjectURL(st.audioUrl); } catch (e) {} }
+    st.audio = null; st.audioUrl = null; st.audioMs = 0;
+    setRecUI('idle');
+    startRecording();
+  });
+  C.qs('#btn-audio-del').addEventListener('click', function () {
+    stopPreview();
+    if (st.audioUrl) { try { URL.revokeObjectURL(st.audioUrl); } catch (e) {} }
+    st.audio = null; st.audioUrl = null; st.audioMs = 0;
+    setRecUI('idle');
+  });
+  C.qs('#btn-preview').addEventListener('click', function () {
+    if (!st.audio) return;
+    if (st.previewEl) {
+      st.previewEl.pause();
+      st.previewEl = null;
+      this.querySelector('span').textContent = I.t('p4.preview');
+      return;
+    }
+    st.previewEl = new Audio(st.audioUrl || st.audio);
+    var btn = this;
+    btn.querySelector('span').textContent = '■';
+    st.previewEl.addEventListener('ended', function () {
+      st.previewEl = null;
+      btn.querySelector('span').textContent = I.t('p4.preview');
+    });
+    st.previewEl.play().catch(function () { C.toast(I.t('p3.playError')); });
+  });
+
+  /* 모달 닫기 확인 */
+  C.qs('#modal-card').addEventListener('clapo:close', function () {
+    if (st.recording) { stopRecording(); }
+    stopPreview();
+    if (st.audio || st.photo || C.qs('#c-msg').value.trim()) st.dirty = true;
+  });
+
+  function confirmLeave(proceed) {
+    var dirty = st.photo || st.audio || C.qs('#c-name').value.trim() || C.qs('#c-msg').value.trim();
+    if (!dirty) { proceed(); return; }
+    C.confirm({
+      title: I.t('p4.leaveWarn'),
+      okText: I.t('p4.leaveYes'),
+      cancelText: I.t('p4.leaveNo')
+    }).then(function (yes) { if (yes) proceed(); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var m = C.qs('#modal-card');
+    if (!m || m.getAttribute('data-open') !== 'true') return;
+    if (C.qs('#modal-confirm')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (st.recording) stopRecording();
+    confirmLeave(function () { C.closeModal('card'); });
+  }, true);
+  C.qsa('#modal-card [data-close]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      if (st.submitting) return;
+      e.stopPropagation();
+      confirmLeave(function () { C.closeModal('card'); });
+    }, true);
+  });
+
+  /* 업로드 */
+  async function submitCard() {
+    if (st.submitting) return;
+    var name = C.qs('#c-name').value.trim();
+    var msg = C.qs('#c-msg').value.trim();
+    var bad = false;
+    if (!name) { setErrField('#c-name', 'p4.errName'); bad = true; }
+    else if (name.length > LIM.maxName) { setErrField('#c-name', 'p4.errNameLong'); bad = true; }
+    else clearErrField('#c-name');
+    if (!msg) { setErrField('#c-msg', 'p4.errMsg'); bad = true; }
+    else if (!C.qs('#c-msg').value.trim()) { setErrField('#c-msg', 'p4.errMsgSpace'); bad = true; }
+    else if (msg.length > LIM.maxMessage) { setErrField('#c-msg', 'p4.errMsgLong'); bad = true; }
+    else clearErrField('#c-msg');
+    if (bad) {
+      var first = C.qs('#modal-card .field.invalid input, #modal-card .field.invalid textarea');
+      if (first) first.focus();
+      return;
+    }
+    st.submitting = true;
+    var btn = C.qs('#btn-upload');
+    btn.disabled = true;
+    btn.querySelector('span').textContent = I.t('p4.uploading');
+    try {
+      var res = await S.addCard(board.id, {
+        author: name, message: msg, photo: st.photo, audio: st.audio,
+        audioMs: st.audioMs, submitId: st.submitId
+      });
+      if (!res.ok) {
+        if (res.error === 'limit') {
+          C.closeModal('card');
+          C.confirm({ title: I.t('p3.noticeWaitTitle'), body: I.t('p3.noticeWaitBody'), okText: I.t('common.close'), cancelText: '' , hideCancel: true});
+        } else if (res.error === 'quota') {
+          C.toast(I.t('toast.storageFull'), 3600);
+        } else {
+          C.toast(I.t('p4.errFail'), 3600);
+        }
+        return;
+      }
+      saveLastName(name);
+      lastPostedId = res.card.id;
+      st.dirty = false;
+      C.closeModal('card');
+      C.toast(I.t('p4.done'));
+      await load();
+    } finally {
+      st.submitting = false;
+      btn.disabled = false;
+      btn.querySelector('span').textContent = I.t('p4.upload');
+    }
+  }
+  C.qs('#btn-upload').addEventListener('click', submitCard);
+
+  /* ---------- P5 포장 — 한국어판은 결제 없이 무료 / 영문판은 결제 ---------- */
+  var payState = { plan: 'single', processing: false };
+
+  function openPay() {
+    if (board.plan !== 'free' || (koFree() && board.status !== 'collecting')) { renderPaid(); C.openModal('pay'); return; }
+    if (koFree()) { renderFreePack(); C.openModal('pay'); return; }
+    payState.plan = 'single';
+    renderPay();
+    C.openModal('pay');
+  }
+  C.qs('#btn-pack').addEventListener('click', openPay);
+
+  function mountPayGift() {
+    var host = C.qs('#p5-gift');
+    if (host && window.CLAPO_V2) window.CLAPO_V2.mountGiftSlot(host, board);
+  }
+
+  function renderPaid() {
+    C.qs('#pay-body').innerHTML =
+      '<div class="paid-box"><div class="big">' + (koFree() ? '🎉' : '🎁') + '</div>' +
+      '<h2>' + C.esc(koFree() ? '포장이 끝났어요' : I.t('p5.paidTitle')) + '</h2>' +
+      '<p>' + C.esc(koFree() ? '아래 선물 열기 링크를 받는 분께 보내 주세요.' : I.t('p5.paidDesc')) + '</p>' +
+      '<a class="btn btn-block" href="' + C.esc(S.revealUrl(board.id)) + '">' + C.esc(I.t('p5.viewReveal')) + '</a>' +
+      '<div style="height:10px"></div>' +
+      '<button class="btn btn-ghost btn-block" type="button" id="paid-copy">' + C.esc(I.t('p5.copyReveal')) + '</button>' +
+      '</div>' +
+      '<div id="p5-gift"></div>';
+    C.qs('#paid-copy').addEventListener('click', function () { C.copy(S.revealUrl(board.id)); });
+    mountPayGift();
+  }
+
+  /* V2 한국어판: 결제창 없이 즉시 무료 포장 + 포장 직후 선물 제휴 슬롯 */
+  function renderFreePack() {
+    var n = board.count;
+    C.qs('#pay-body').innerHTML =
+      '<div class="free-pack">' +
+        '<span class="fp-badge">🇰🇷 한국어판 · 전면 무료</span>' +
+        '<h2>결제 없이, 지금 바로 포장해요</h2>' +
+        '<p class="fp-sub">' + n + '명의 마음이 모였어요. 개인·단체 모두 인원 제한 없이 무료로 포장합니다.</p>' +
+        '<ul class="fp-list">' +
+          '<li>' + C.icon('check') + '<span>인원 무제한</span></li>' +
+          '<li>' + C.icon('check') + '<span>슬라이드쇼 + BGM</span></li>' +
+          '<li>' + C.icon('check') + '<span>기념 PDF 저장</span></li>' +
+          '<li>' + C.icon('check') + '<span>워터마크 없음</span></li>' +
+        '</ul>' +
+        '<button class="btn btn-block" type="button" id="btn-free-pack">무료로 포장하고 선물 링크 받기</button>' +
+        '<p class="tiny-note" style="text-align:center;margin-top:8px">카드 정보·결제 정보를 받지 않습니다. 포장하면 선물 열기 링크가 바로 발급돼요.</p>' +
+        '<div id="p5-gift"></div>' +
+      '</div>';
+    C.qs('#btn-free-pack').addEventListener('click', async function () {
+      var btn = this;
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = '포장하는 중…';
+      var res = await S.markPackedFree(board.id);
+      if (!res.ok) {
+        btn.disabled = false;
+        btn.textContent = '무료로 포장하고 선물 링크 받기';
+        C.toast(I.t('p5.fail'), 3200);
+        return;
+      }
+      await load();
+      renderFreeDone();
+    });
+    mountPayGift();
+  }
+
+  function renderFreeDone() {
+    var url = S.revealUrl(board.id);
+    C.qs('#pay-body').innerHTML =
+      '<div class="fp-done"><div class="big">🎉</div>' +
+      '<h2>포장이 끝났어요</h2>' +
+      '<p>아래 선물 열기 링크를 받는 분께 보내면, 마음이 차례로 펼쳐집니다.</p>' +
+      '<div class="fp-link"><span>' + C.esc(url) + '</span>' +
+      '<button class="icon-btn" type="button" id="free-copy">' + C.icon('link') + ' 복사</button></div>' +
+      '<a class="btn btn-block" href="' + C.esc(url) + '">선물 열기 화면 보기</a>' +
+      '</div>' +
+      '<div id="p5-gift"></div>';
+    C.qs('#free-copy').addEventListener('click', function () { C.copy(url); });
+    mountPayGift();
+    C.toast('무료 포장이 완료됐어요', 2400);
+  }
+
+  function planPrice(kind) { return I.price(kind); }
+
+  function renderPay() {
+    var n = board.count;
+    var html =
+      '<div style="text-align:center"><span class="pay-badge">' + C.icon('users') + ' ' + C.esc(I.t('p5.badge', { n: n })) + '</span></div>' +
+      '<div class="pay-head"><h2>' + C.esc(I.t('p5.title')) + ' <span class="spark">✨</span></h2></div>' +
+      '<div class="plan-grid" role="radiogroup" aria-label="Plan">' +
+        '<button class="plan-opt" type="button" data-plan="single" aria-pressed="true">' +
+          '<span class="tick">' + C.icon('check') + '</span>' +
+          '<span class="po-icon">' + C.icon('spark') + '</span>' +
+          '<span class="po-name">' + C.esc(I.t('p5.planSingle')) + '</span>' +
+          '<span class="po-price">' + planPrice('single') + '</span>' +
+          '<ul><li>' + C.icon('check') + '<span>' + C.esc(I.t('p5.single.f1')) + '</span></li>' +
+          '<li>' + C.icon('check') + '<span>' + C.esc(I.t('p5.single.f2')) + '</span></li>' +
+          '<li>' + C.icon('check') + '<span>' + C.esc(I.t('p5.single.f3')) + '</span></li>' +
+          '<li>' + C.icon('check') + '<span>' + C.esc(I.t('p5.single.f4')) + '</span></li></ul>' +
+        '</button>' +
+        '<button class="plan-opt" type="button" data-plan="team" aria-pressed="false">' +
+          '<span class="tick">' + C.icon('check') + '</span>' +
+          '<span class="po-icon">' + C.icon('crown') + '</span>' +
+          '<span class="po-name">' + C.esc(I.t('p5.planTeam')) + ' <span class="per">' + C.esc(I.t('price.perMonth')) + '</span></span>' +
+          '<span class="po-price">' + planPrice('team') + '<small>/' + C.esc(I.t('price.perMonth')) + '</small></span>' +
+          '<ul><li>' + C.icon('check') + '<span>' + C.esc(I.t('p5.team.f1')) + '</span></li>' +
+          '<li>' + C.icon('check') + '<span>' + C.esc(I.t('p5.team.f2')) + '</span></li>' +
+          '<li>' + C.icon('check') + '<span>' + C.esc(I.t('p5.team.f3')) + '</span></li>' +
+          '<li>' + C.icon('check') + '<span>' + C.esc(I.t('p5.team.f4')) + '</span></li></ul>' +
+        '</button>' +
+      '</div>' +
+      '<div class="pay-btns">' +
+        '<button class="pay-btn kakao" type="button" data-pay="kakao"><span>' + C.esc(I.t('p5.kakao')) + '</span><span class="pb-mark">kakaopay</span></button>' +
+        '<button class="pay-btn naver" type="button" data-pay="naver"><span>' + C.esc(I.t('p5.naver')) + '</span><span class="pb-mark">Npay</span></button>' +
+        '<button class="pay-btn card" type="button" data-pay="card">' + C.icon('card') + '<span>' + C.esc(I.t('p5.card')) + '</span></button>' +
+      '</div>' +
+      '<div class="test-mode" id="test-mode">' + C.esc(I.t('p5.testmode')) + '</div>' +
+      '<div class="pay-meta">' +
+        '<span class="pay-secure">' + C.icon('lock') + ' ' + C.esc(I.t('p5.secure')) + '</span>' +
+        '<button class="pay-free" type="button" id="publish-free">' + C.esc(I.t('p5.free')) + ' →</button>' +
+      '</div>' +
+      '<p class="tiny-note" style="text-align:center;margin-top:8px">' + C.esc(I.t('p5.vatLine')) + '</p>' +
+      '<p class="tiny-note" style="text-align:center;margin-top:2px">' + C.esc(I.t('p5.wmNote')) + '</p>';
+
+    C.qs('#pay-body').innerHTML = html;
+
+    C.qsa('#pay-body [data-plan]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        payState.plan = b.dataset.plan;
+        C.qsa('#pay-body [data-plan]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+    C.qsa('#pay-body [data-pay]').forEach(function (b) {
+      b.addEventListener('click', function () { checkout(b.dataset.pay); });
+    });
+    C.qs('#publish-free').addEventListener('click', async function () {
+      await S.publishFree(board.id);
+      C.closeModal('pay');
+      location.href = S.revealUrl(board.id) + '&free=1';
+    });
+  }
+
+  async function checkout(method) {
+    if (payState.processing) return;
+    payState.processing = true;
+    var body = C.qs('#pay-body');
+    var btns = C.qsa('#pay-body [data-pay]');
+    btns.forEach(function (b) { b.disabled = true; });
+    C.qs('#test-mode').classList.add('show');
+    var note = C.el('div', 'test-mode show', '<span class="spinner" style="display:inline-block;vertical-align:-3px;margin-right:6px"></span>' + C.esc(I.t('p5.processing')) +
+      ' <button type="button" id="pay-abort" style="text-decoration:underline;font-weight:800;margin-left:6px">' + C.esc(I.t('common.cancel')) + '</button>');
+    body.appendChild(note);
+    var aborted = false;
+    C.qs('#pay-abort').addEventListener('click', function () {
+      aborted = true;
+      note.remove();
+      btns.forEach(function (b) { b.disabled = false; });
+      payState.processing = false;
+      C.toast(I.t('p5.cancel'));
+    });
+    /* 결제 리허설: 실제 서비스에서는 Paddle Checkout 오버레이 → 웹훅 → packed */
+    await new Promise(function (r) { setTimeout(r, 900); });
+    if (aborted) return;
+    try {
+      var res = await S.markPaid(board.id, payState.plan, 'test_' + method + '_' + Date.now());
+      if (!res.ok) throw new Error(res.error);
+      note.remove();
+      C.closeModal('pay');
+      C.toast(I.lang === 'ko' ? '테스트 결제가 완료됐어요' : 'Test payment complete', 2000);
+      location.href = S.revealUrl(board.id) + '&paid=1';
+    } catch (e) {
+      note.remove();
+      btns.forEach(function (b) { b.disabled = false; });
+      payState.processing = false;
+      C.toast(I.t('p5.fail'), 3200);
+    }
+  }
+
+  /* ---------- 시작 ---------- */
+  document.addEventListener('clapo:lang', function () { if (board) render(); });
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* ==========================================================================
+   CLAPO V2 — 한국어판 전면 무료 · 선물 제휴 매칭 · B2B 문의 전용 스타일
+   V1(clapo.css)은 그대로 두고, 이 파일만 추가로 불러옵니다.
+   ========================================================================== */
+
+/* ---------- 버전 배지 ---------- */
+.v2-chip{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px 3px 8px;border-radius:999px;
+  background:linear-gradient(180deg,#FFF3EE,#FFE7DD);border:1px solid rgba(255,90,54,.38);color:#B23F17;
+  font-size:12px;font-weight:900;letter-spacing:.02em;vertical-align:middle;line-height:1.5;white-space:nowrap}
+.v2-chip b{color:#FF5A36}
+.v2-chip .v2-free{font-weight:800;color:#8C4A34}
+
+/* ---------- 언어판 전용 블록 ---------- */
+.v2-ko-only[hidden],.v2-en-only[hidden]{display:none!important}
+
+/* ---------- P1 요금제 (한국어판 2카드) ---------- */
+.pricing.v2-ko-only{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:900px;margin:0 auto}
+.v2-price-free .pc-price{color:var(--coral)}
+.v2-quote{display:grid;gap:4px;background:rgba(255,255,255,.72);border:1px dashed rgba(255,90,54,.35);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.v2-quote b{font-size:15.5px;color:#B23F17}
+.v2-quote span{font-size:14px;color:#6A6270;line-height:1.55}
+
+/* ---------- P1 기업 섹션 ---------- */
+.enterprise .v2-ent-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:260px}
+.enterprise .v2-ent-actions .btn{justify-content:center;min-height:56px;font-size:16.5px}
+.enterprise .v2-ent-actions .tiny-note{color:#FFD9C9;font-size:13.5px;text-align:center;margin:0}
+.enterprise .v2-ent-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:7px}
+.enterprise .v2-ent-list li{color:#FFE6DC;font-size:15px;line-height:1.5;display:flex;gap:8px}
+.enterprise .v2-ent-list li::before{content:"·";color:#FFB29B;font-weight:900}
+
+/* ---------- 선물 제휴 매칭 슬롯 (P5 · P6 · 어드민) ---------- */
+.gift-slot{text-align:left;margin:22px 0 0;padding:18px 0 0;border-top:1px dashed rgba(58,38,30,.16)}
+.gift-slot.compact{margin-top:18px;padding-top:16px}
+.gs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:12px}
+.gs-head b{font-size:18.5px;font-weight:900;color:#2A2330;letter-spacing:-.01em;line-height:1.35}
+.gs-head span{font-size:14px;color:#8B8492;font-weight:700}
+.gs-purpose{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#B23F17;
+  background:#FFEDE4;border-radius:999px;padding:3px 10px}
+.gift-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.gift-card{display:flex;flex-direction:column;gap:3px;background:#fff;border:1.5px solid rgba(58,38,30,.11);
+  border-radius:16px;padding:13px 14px 12px;text-decoration:none;color:inherit;transition:border-color .18s,transform .18s,box-shadow .18s}
+.gift-card:hover{border-color:rgba(255,90,54,.45);transform:translateY(-2px);box-shadow:0 16px 32px -26px rgba(120,60,30,.75)}
+.gift-card .gc-ch{font-size:12.5px;font-weight:900;color:#9A6A50;letter-spacing:.01em}
+.gift-card .gc-title{font-size:16px;font-weight:800;color:#2A2330;line-height:1.4;word-break:keep-all}
+.gift-card .gc-price{font-size:14px;font-weight:800;color:#B23F17}
+.gift-card .gc-go{margin-top:6px;font-size:13.5px;font-weight:900;color:#FF5A36;display:inline-flex;align-items:center;gap:4px}
+.gift-card .gc-go::after{content:"→"}
+.gift-note{margin:11px 0 0;font-size:12.5px;line-height:1.6;color:#8B8492;font-weight:600;word-break:keep-all}
+.gift-empty{margin:0;font-size:14px;color:#8B8492;font-weight:700;background:#F7F3F6;border-radius:12px;padding:12px 14px}
+
+/* 하단 배너 광고 슬롯 */
+.adslot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;
+  border:1px solid rgba(58,38,30,.13);border-radius:14px;background:
+  repeating-linear-gradient(135deg,rgba(255,244,238,.9) 0 12px,rgba(255,250,247,.9) 12px 24px)}
+.adslot .ad-tag{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#8B8492;border:1px solid rgba(58,38,30,.2);
+  border-radius:5px;padding:1px 5px;background:#fff}
+.adslot .ad-body{flex:1;min-width:180px;display:grid;gap:1px}
+.adslot .ad-body b{font-size:14.5px;font-weight:800;color:#4C4553}
+.adslot .ad-body span{font-size:12.5px;color:#8B8492;line-height:1.5;word-break:keep-all}
+.adslot .ad-cta{font-size:13px;font-weight:900;color:#B23F17;text-decoration:underline;white-space:nowrap}
+
+/* ---------- P5 무료 포장 ---------- */
+.free-pack .fp-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#E7F7EF,#D9F1E2);
+  color:#1F7A55;font-size:13.5px;font-weight:900;border-radius:999px;padding:6px 14px;margin-bottom:12px}
+.free-pack h2{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,31px);line-height:1.28;margin:0 0 8px;letter-spacing:-.02em}
+.free-pack .fp-sub{margin:0 0 16px;font-size:15.5px;color:#6A6270;line-height:1.6}
+.fp-list{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fp-list li{display:flex;gap:7px;align-items:flex-start;font-size:14.5px;font-weight:700;color:#4C4553;line-height:1.45;
+  background:rgba(255,255,255,.8);border:1px solid rgba(58,38,30,.08);border-radius:12px;padding:9px 11px}
+.fp-list li svg{flex:0 0 auto;margin-top:2px;color:var(--coral)}
+.fp-done{text-align:center}
+.fp-done .big{font-size:46px;line-height:1;margin-bottom:8px}
+.fp-done h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 8px}
+.fp-done p{color:#6A6270;margin:0 0 16px;font-size:16px;line-height:1.6}
+.fp-link{display:flex;align-items:center;gap:8px;background:#FFF8F4;border:1px solid rgba(255,90,54,.3);border-radius:14px;
+  padding:10px 10px 10px 14px;margin-bottom:12px}
+.fp-link span{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#6A6270;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- P6 선물 열기 ---------- */
+.end-gift{margin-top:20px;text-align:left}
+.end-gift .gift-slot{border-top:none;padding-top:0;margin-top:14px}
+body.gala .end-gift .gift-slot{border-top-color:rgba(217,174,99,.34)}
+body.gala .gs-head b{color:#FBF3E8}
+body.gala .gs-head span,body.gala .gift-note{color:rgba(251,243,232,.62)}
+body.gala .gift-card{background:rgba(255,255,255,.07);border-color:rgba(217,174,99,.3)}
+body.gala .gift-card .gc-title{color:#FBF3E8}
+body.gala .gift-card .gc-ch{color:#E7C68F}
+body.gala .gift-card .gc-price{color:#F0CF95}
+body.gala .adslot{background:rgba(255,255,255,.06);border-color:rgba(217,174,99,.26)}
+body.gala .adslot .ad-body b{color:#FBF3E8}
+body.gala .adslot .ad-body span{color:rgba(251,243,232,.6)}
+body.gala .adslot .ad-cta{color:#F0CF95}
+.v2-gift-fab{position:fixed;left:14px;bottom:12px;z-index:7;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.94);color:#B23F17;font-size:13.5px;font-weight:900;border-radius:999px;
+  padding:9px 15px;box-shadow:0 10px 26px -14px rgba(0,0,0,.55);border:1px solid rgba(255,90,54,.3)}
+.v2-gift-fab:hover{background:#fff}
+body.gala .v2-gift-fab{background:rgba(30,24,36,.9);color:#F0CF95;border-color:rgba(217,174,99,.4)}
+@media (max-width:520px){
+  .v2-gift-fab{font-size:12.5px;padding:8px 12px;bottom:auto;top:64px}
+  .fp-list{grid-template-columns:1fr}
+}
+
+/* ---------- B2B 문의 모달 ---------- */
+.b2b-dialog{max-width:640px}
+.b2b-lead{margin:0 0 18px;font-size:15px;color:#6A6270;line-height:1.6}
+.b2b-step{border:1px solid rgba(58,38,30,.1);border-radius:18px;padding:15px 16px 14px;margin-bottom:12px;background:rgba(255,255,255,.82)}
+.b2b-step > .b2b-q{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:900;color:#2A2330;margin:0 0 10px}
+.b2b-step > .b2b-q .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:#FFEDE4;color:#B23F17;font-size:13px;font-weight:900;flex:0 0 auto}
+.b2b-chips{display:flex;flex-wrap:wrap;gap:8px}
+.b2b-chip{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:9px 15px;border-radius:13px;
+  border:1.5px solid rgba(58,38,30,.14);background:#fff;font-size:14.5px;font-weight:800;color:#4C4553;text-align:left;line-height:1.35}
+.b2b-chip:hover{border-color:rgba(255,90,54,.4)}
+.b2b-chip[aria-pressed="true"]{border-color:var(--coral);background:linear-gradient(180deg,#FFF6F2,#FFEDE6);color:#A63A18;
+  box-shadow:0 12px 24px -20px rgba(255,90,54,.9)}
+.b2b-chip small{display:block;font-size:12px;color:#8B8492;font-weight:700}
+.b2b-chip[aria-pressed="true"] small{color:#B4664A}
+.b2b-step .field{margin-top:10px}
+.b2b-step .field label{font-size:13.5px}
+.b2b-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b2b-err{display:none;margin:2px 0 0;font-size:13.5px;font-weight:800;color:#C2410C}
+.b2b-step.invalid{border-color:rgba(194,65,12,.5);background:#FFF8F5}
+.b2b-step.invalid .b2b-err{display:block}
+.b2b-quote{display:grid;gap:5px;background:#F4FBF7;border:1px solid rgba(31,122,85,.26);border-radius:16px;
+  padding:14px 16px;margin:14px 0 0}
+.b2b-quote b{font-size:15.5px;color:#1F7A55}
+.b2b-quote span{font-size:13.5px;color:#4C4553;line-height:1.6}
+.b2b-done{text-align:center;padding:6px 0 2px}
+.b2b-done .big{font-size:46px;line-height:1;margin-bottom:6px}
+.b2b-done h2{font-family:var(--serif);font-weight:400;font-size:27px;margin:0 0 8px}
+.b2b-done p{color:#6A6270;font-size:15.5px;line-height:1.6;margin:0 0 14px}
+.b2b-ticket{display:inline-flex;gap:8px;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13.5px;font-weight:800;color:#B23F17;background:#FFEDE4;border-radius:999px;padding:7px 15px;margin-bottom:14px}
+.b2b-fine{margin:10px 0 0;font-size:12.5px;color:#9A93A0;line-height:1.6}
+@media (max-width:480px){ .b2b-row{grid-template-columns:1fr} .b2b-chip{width:100%} }
+
+/* 숨김 상태가 display 규칙에 덮이지 않도록 */
+.v2-gift-fab[hidden]{display:none!important}
+.end-gift{width:100%}
+.end-gift .gift-cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.end-gift .gs-head b{font-size:17.5px}
+
+/* P5 모달 안에서는 추천 카드 3개가 한 줄에 서도록 폭을 줄입니다. */
+.paywall .gift-cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.paywall .gift-card .gc-title{font-size:15px}
+.adm-td .aff-url{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 모바일 P6: 엔딩 선물은 가로 스크롤 한 줄로 — 고정 하단 CTA 와 겹치지 않게 */
+@media (max-width:640px){
+  /* 엔딩 슬라이드가 길어져도 타임라인·CTA 를 밀어내지 않도록 메인 영역만 스크롤 */
+  .reveal-main{overflow-y:auto;align-items:flex-start;padding-top:8px;-webkit-overflow-scrolling:touch}
+  .slide{margin:0 auto}
+  .v2-gift-fab{display:none!important}
+  .end-gift{margin-top:12px}
+  .end-gift .gift-slot{padding-top:8px;margin-top:8px}
+  .end-gift .gift-cards{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding-bottom:6px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .end-gift .gift-cards::-webkit-scrollbar{display:none}
+  .end-gift .gift-card{flex:0 0 74%;max-width:260px}
+  .end-gift .gift-note{font-size:11.5px}
+  .end-gift .adslot{padding:10px 12px}
+  .end-gift .adslot .ad-body span{display:none}
+  .end-gift .gs-head b{font-size:16.5px}
+}
+
+/* 모바일: 자동 진행 안내 칩이 하단 CTA 버튼을 가리지 않게 */
+@media (max-width:640px){
+  .pause-chip{bottom:auto;top:calc(env(safe-area-inset-top, 0px) + 64px);font-size:12.5px}
+}

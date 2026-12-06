@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAPO · 당신을 위한 선물</title>
+<meta name="description" content="모인 마음이 차례로 펼쳐집니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23FFF3EC'/%3E%3Cpath d='M13 26c-2.4-2.2-3.6-5-3.2-8 .3-2.6 2-4.4 4.6-4.6 2.2-.2 4.6 1 7 3.2' stroke='%23FF5A36' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 26c2.4-2.2 3.6-5 3.2-8-.3-2.6-2-4.4-4.6-4.6-2.2-.2-4.6 1-7 3.2' stroke='%23FFB29B' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='28' r='3' fill='%23FF5A36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/clapo.css">
+<link rel="stylesheet" href="assets/clapo-v2.css">
+</head>
+<body class="reveal">
+<div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<canvas class="confetti-layer" id="confetti" aria-hidden="true"></canvas>
+
+<div class="intro" id="intro" hidden>
+  <div class="in-card">
+    <span class="gift" aria-hidden="true">🎁</span>
+    <p class="eyebrow" data-i18n="p6.intro.eyebrow">당신을 위한 선물이 도착했어요</p>
+    <h1 id="intro-title"></h1>
+    <p data-i18n="p6.intro.desc">소리를 켜고 열면 더 좋아요. 사진과 음성이 함께 흐릅니다.</p>
+    <button class="btn btn-lg" type="button" id="intro-start">
+      <span aria-hidden="true">🔊</span> <span data-i18n="p6.intro.cta">소리 켜고 선물 열기</span>
+    </button>
+    <p class="intro-note" data-i18n="p6.intro.note">한 번 누르면 시작해요</p>
+  </div>
+</div>
+
+<div class="reveal-stage">
+  <div class="reveal-top">
+    <a class="brand" href="index.html" aria-label="CLAPO home"><!--logo--></a>
+    <div class="reveal-badge" id="badge"></div>
+    <div class="reveal-tools">
+      <button class="round-btn" type="button" id="btn-mute" aria-pressed="false" aria-label="음소거" data-i18n-aria="p6.mute"><!--mute--></button>
+      <button class="round-btn" type="button" id="btn-full" aria-label="전체화면" data-i18n-aria="p6.full"><!--full--></button>
+    </div>
+  </div>
+
+  <div class="reveal-main" id="main">
+    <button class="arrow prev" type="button" id="btn-prev" aria-label="이전" data-i18n-aria="common.prev"><!--left--></button>
+    <div id="slides"></div>
+    <button class="arrow next" type="button" id="btn-next" aria-label="다음" data-i18n-aria="common.next"><!--right--></button>
+  </div>
+
+  <div class="reveal-timeline" id="timeline"></div>
+
+  <div class="reveal-cta">
+    <a class="btn" href="new.html" id="cta-viral"><span aria-hidden="true">🎉</span> <span data-i18n="p6.cta">나도 CLAPO 만들기</span></a>
+    <button class="btn btn-outline" type="button" id="btn-pdf"><!--book--> <span data-i18n="p6.pdf">기념 PDF 저장</span></button>
+  </div>
+</div>
+
+<div class="wm" id="wm" hidden><span data-i18n="p6.wm">Made with CLAPO</span></div>
+<button class="v2-gift-fab" type="button" id="gift-fab" hidden>🎁 선물 추천</button>
+<div class="pause-chip" id="pause-chip" data-i18n="p6.paused">자동 진행을 멈췄어요</div>
+
+<!-- 인쇄 전용 (기념 PDF) -->
+<div class="print-only" id="print-root"></div>
+
+<div class="toast-wrap" aria-live="polite"></div>
+
+<script src="assets/clapo-i18n.js"></script>
+<script src="assets/clapo-store.js"></script>
+<script src="assets/clapo-common.js"></script>
+<script src="assets/clapo-v2.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CLAPO, I = window.CLAPO_I18N, S = window.CLAPO_STORE;
+
+  document.querySelectorAll('.brand').forEach(function (b) { if (!b.querySelector('svg')) b.innerHTML = C.logoMark() + 'clapo.'; });
+  C.qs('#btn-mute').innerHTML = C.icon('mute');
+  C.qs('#btn-full').innerHTML = C.icon('full');
+  C.qs('#btn-prev').innerHTML = C.icon('left');
+  C.qs('#btn-next').innerHTML = C.icon('right');
+  C.qs('#btn-pdf').insertAdjacentHTML('afterbegin', C.icon('book'));
+  C.initLang();
+  C.initModals();
+  if (window.CLAPO_V2) {
+    window.CLAPO_V2.mountBadge();
+    C.qs('#gift-fab').addEventListener('click', function () {
+      if (board) window.CLAPO_V2.openGiftSheet(board);
+    });
+  }
+
+  var share = C.param('v') || '';
+  var board = null;
+  var idx = 0;
+  var autoTimer = null;
+  var muted = false;
+  var started = false;
+  var paused = false;
+  var audioEl = null;
+  var bgm = null;
+  var paid = false;
+
+  /* ---------- 로드 ---------- */
+  async function boot() {
+    var res = await S.getBoardByShare(share);
+    if (!res.ok) {
+      C.renderError({
+        emoji: res.error === 'deleted' ? '🗑️' : '🎁',
+        title: I.t(res.error === 'deleted' ? 'err.deletedTitle' : 'err.revealTitle'),
+        desc: I.t(res.error === 'deleted' ? 'err.deletedDesc' : 'err.revealDesc')
+      });
+      return;
+    }
+    board = res.board;
+    var koFree = board.locale === 'ko';
+    paid = board.plan !== 'free' || koFree;
+    if (board.expired) {
+      C.renderError({ emoji: '⏳', title: I.t('err.revealTitle'), desc: I.t('p7.expiry') });
+      return;
+    }
+    document.body.classList.add(board.theme === 'gala' ? 'gala' : 'daylight');
+    document.body.setAttribute('data-theme', board.theme);
+    C.qs('#intro-title').textContent = I.t('p6.intro.title', { name: board.recipient, n: Math.max(board.count, 1) });
+    renderSlides();
+    renderTimeline();
+    updateBadge();
+    renderPrint();
+    C.qs('#btn-pdf').style.display = paid ? '' : 'none';
+    C.qs('#wm').hidden = paid;
+    if (koFree) {
+      /* V2: 한국어판은 워터마크 대신 바이럴 CTA */
+      C.qs('#wm').hidden = true;
+      var cta = C.qs('#cta-viral span[data-i18n]');
+      if (cta) { cta.setAttribute('data-i18n', 'v2.cta'); I.apply(document); }
+      C.qs('#gift-fab').hidden = false;
+    }
+
+    var wantPrint = C.param('print') === '1';
+    if (wantPrint) {
+      C.qs('#intro').hidden = true;
+      go(0, false);
+      setTimeout(function () { window.print(); }, 500);
+      return;
+    }
+    if (C.param('preview') === '1') {
+      C.qs('#intro').hidden = true;
+      started = true;
+      go(0, false);
+      return;
+    }
+    C.qs('#intro').hidden = false;
+  }
+
+  function occasionHead() { return C.purposeOf(board).head; }
+
+  /* ---------- 슬라이드 ---------- */
+  function renderSlides() {
+    var host = C.qs('#slides');
+    host.innerHTML = '';
+    if (!board.cards.length) {
+      host.innerHTML = '<section class="slide active"><div class="slide-card"><div class="slide-textonly">' +
+        '<div class="mark">“</div><h2>' + C.esc(I.t('p3.empty')) + '</h2></div></div></section>';
+      return;
+    }
+    board.cards.forEach(function (card, i) {
+      var slide = C.el('section', 'slide' + (i === 0 ? ' active' : ''));
+      slide.setAttribute('data-idx', String(i));
+      slide.setAttribute('data-card', card.id);
+      var inner = '';
+      if (card.photo) {
+        inner += '<div class="slide-card">' +
+          '<div class="slide-photo"><img data-media="' + C.esc(card.photo) + '" alt="' + C.esc(I.t('p3.photoAlt', { name: card.author })) + '"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + '></div>' +
+          '<div class="slide-body">' +
+          '<span class="from">' + C.esc(I.t('p6.from', { name: card.author })) + '</span>' +
+          '<h2>' + C.esc(card.message) + '</h2>' +
+          (card.audio ? audioPill(card) : '') +
+          '</div></div>';
+      } else if (card.message) {
+        inner += '<div class="slide-card"><div class="slide-textonly">' +
+          '<div class="mark">“</div>' +
+          '<h2>' + C.esc(card.message) + '</h2>' +
+          '<div class="from">' + C.esc(card.author) + '</div>' +
+          (card.audio ? audioPill(card) : '') +
+          '</div></div>';
+      }
+      slide.innerHTML = inner;
+      host.appendChild(slide);
+    });
+    S.hydrateMedia(host);
+    var end = C.el('section', 'slide');
+    end.setAttribute('data-idx', String(board.cards.length));
+    end.id = 'slide-end';
+    end.innerHTML = '<div class="slide-card"><div class="slide-textonly">' +
+      '<div class="mark">♥</div>' +
+      '<h2>' + C.esc(I.t('p6.endTitle', { n: board.count })) + '</h2>' +
+      '<div class="from" style="font-size:16px">' + C.esc(board.recipient) + ' · ' + C.esc(occasionHead()) + '</div>' +
+      '<button class="btn btn-ghost" type="button" id="btn-replay" style="margin-top:22px">' + C.esc(I.t('p6.replay')) + '</button>' +
+      '</div></div>' +
+      '<div class="end-gift" id="p6-gift"></div>';
+    host.appendChild(end);
+    end.querySelector('#btn-replay').addEventListener('click', function () { go(0, true); });
+    if (window.CLAPO_V2) window.CLAPO_V2.mountGiftSlot(end.querySelector('#p6-gift'), board);
+    C.qsa('#slides .audio-pill [data-audio]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleCardAudio(b);
+      });
+    });
+  }
+
+  function audioPill(card) {
+    return '<div class="audio-pill"><button class="ap-play" type="button" data-audio="' + C.esc(card.id) + '" aria-label="' + C.esc(I.t('p4.preview')) + '">' + C.icon('play') + '</button>' +
+      '<span class="ap-wave" aria-hidden="true">' + miniWave() + '</span>' +
+      '<span>' + C.duration(card.audioMs) + ' · ' + C.esc(I.t('p6.voice')) + '</span></div>';
+  }
+  function miniWave() {
+    var h = '';
+    for (var i = 0; i < 16; i++) {
+      var v = Math.abs(Math.sin(i * 1.3) * 0.5 + Math.sin(i * 0.5) * 0.5);
+      h += '<i style="height:' + Math.round(4 + v * 16) + 'px"></i>';
+    }
+    return h;
+  }
+
+  /* ---------- 타임라인 ---------- */
+  function renderTimeline() {
+    var tl = C.qs('#timeline');
+    var html = '<span class="tl-endpoint" aria-hidden="true">🎉</span><div class="tl-track">';
+    board.cards.forEach(function (card, i) {
+      html += '<button class="tl-av" type="button" data-jump="' + i + '" aria-current="' + (i === 0 ? 'true' : 'false') + '" aria-label="' + C.esc(card.author) + '" title="' + C.esc(card.author) + '">' +
+        C.esc(C.initials(card.author)) + '<span class="n">' + (i + 1) + '</span></button>';
+    });
+    if (!board.cards.length) html += '<span class="tl-av" aria-hidden="true">♥</span>';
+    html += '</div><span class="tl-endpoint" aria-hidden="true">🎁</span>';
+    tl.innerHTML = html;
+    C.qsa('[data-jump]').forEach(function (b) {
+      b.addEventListener('click', function () { go(parseInt(b.dataset.jump, 10), true); });
+    });
+  }
+
+  function updateBadge() {
+    var total = board.cards.length;
+    var label = I.lang === 'ko'
+      ? I.t('p6.badgeKo', { n: board.count })
+      : I.t('p6.badge', { n: board.count });
+    var pos = idx < total ? (idx + 1) : total;
+    C.qs('#badge').innerHTML = '<span>🎉 ' + C.esc(label) + '</span><b>' + pos + ' / ' + total + '</b>';
+  }
+
+  /* ---------- 이동 ---------- */
+  function go(i, manual) {
+    var max = board.cards.length;   // 마지막 = 엔딩
+    if (i < 0 || i > max) return;
+    idx = i;
+    C.qsa('#slides .slide').forEach(function (s, k) {
+      s.classList.toggle('active', k === i);
+    });
+    C.qsa('[data-jump]').forEach(function (b) {
+      b.setAttribute('aria-current', String(parseInt(b.dataset.jump, 10) === i));
+    });
+    C.qs('#btn-prev').disabled = i === 0;
+    C.qs('#btn-next').disabled = i === max;
+    updateBadge();
+    stopCardAudio();
+    if (manual) {
+      paused = true;
+      var chip = C.qs('#pause-chip');
+      chip.classList.add('on');
+      clearTimeout(chip._t);
+      chip._t = setTimeout(function () { chip.classList.remove('on'); }, 2200);
+      if (!C.reducedMotion() && paid) burst(18);
+    }
+    scheduleAuto();
+    maybePlayCardAudio();
+  }
+
+  function scheduleAuto() {
+    clearTimeout(autoTimer);
+    if (paused) return;
+    if (idx >= board.cards.length) return;
+    var card = board.cards[idx];
+    var dur = card.audio ? Math.max(3000, card.audioMs + 1000) : 4200;
+    autoTimer = setTimeout(function () { go(idx + 1, false); }, dur);
+  }
+
+  function next() { if (idx < board.cards.length) go(idx + 1, true); }
+  function prev() { if (idx > 0) go(idx - 1, true); }
+  C.qs('#btn-next').addEventListener('click', next);
+  C.qs('#btn-prev').addEventListener('click', prev);
+  document.addEventListener('keydown', function (e) {
+    if (C.qs('#intro').hidden === false) return;
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+  });
+
+  /* ---------- 음성 ---------- */
+  function stopCardAudio() {
+    if (audioEl) { try { audioEl.pause(); } catch (e) {} audioEl = null; }
+    C.qsa('.ap-play').forEach(function (b) { b.innerHTML = C.icon('play'); });
+  }
+  function maybePlayCardAudio() {
+    if (idx >= board.cards.length || !started || muted) return;
+    var card = board.cards[idx];
+    if (!card.audio) return;
+    var btn = C.qs('[data-audio="' + card.id + '"]');
+    if (btn) toggleCardAudio(btn, true);
+  }
+  async function toggleCardAudio(btn, force) {
+    var card = (board.cards || []).filter(function (c) { return c.id === btn.dataset.audio; })[0];
+    if (!card) return;
+    if (audioEl && audioEl.dataset.id === card.id && !audioEl.paused && !force) {
+      audioEl.pause();
+      audioEl = null;
+      btn.innerHTML = C.icon('play');
+      return;
+    }
+    stopCardAudio();
+    var src = await S.mediaUrl(card.audio);
+    if (!src) { C.toast(I.t('p3.playError')); return; }
+    audioEl = new Audio(src);
+    audioEl.dataset.id = card.id;
+    audioEl.muted = muted;
+    audioEl.addEventListener('ended', function () { btn.innerHTML = C.icon('play'); });
+    audioEl.addEventListener('error', function () { C.toast(I.t('p3.playError')); });
+    audioEl.play().then(function () { btn.innerHTML = C.icon('pause'); }).catch(function () {
+      C.toast(I.t('p6.audioBlocked'), 3200);
+    });
+  }
+
+  /* ---------- 음소거 · 전체화면 ---------- */
+  function setMuted(v) {
+    muted = v;
+    var b = C.qs('#btn-mute');
+    b.setAttribute('aria-pressed', String(muted));
+    b.innerHTML = muted ? C.icon('volume') : C.icon('mute');
+    b.setAttribute('aria-label', I.t(muted ? 'p6.unmute' : 'p6.mute'));
+    if (audioEl) audioEl.muted = muted;
+    if (bgm) bgm.muted = muted;
+  }
+  C.qs('#btn-mute').addEventListener('click', function () { setMuted(!muted); });
+
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  C.qs('#btn-full').addEventListener('click', function () {
+    var el = document.documentElement;
+    try {
+      if (!isFull()) {
+        (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el);
+      } else {
+        (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document);
+      }
+    } catch (e) { C.toast(I.t('p6.full')); }
+  });
+  document.addEventListener('fullscreenchange', function () {
+    C.qs('#btn-full').setAttribute('aria-pressed', String(isFull()));
+  });
+
+  /* ---------- 인트로 시작 ---------- */
+  C.qs('#intro-start').addEventListener('click', start);
+  function start() {
+    if (started) return;
+    started = true;
+    paused = false;
+    C.qs('#intro').style.transition = 'opacity .4s';
+    C.qs('#intro').style.opacity = '0';
+    setTimeout(function () { C.qs('#intro').hidden = true; }, 380);
+    if (paid) {
+      startBgm();
+      if (!C.reducedMotion()) burst(90);
+    }
+    go(0, false);
+    S.markRevealed(share);
+    setMuted(false);
+  }
+
+  function startBgm() {
+    try {
+      bgm = new Audio('assets/demo/bgm.mp3');
+      bgm.loop = true;
+      bgm.volume = 0.22;
+      bgm.muted = muted;
+      bgm.play().catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---------- 색종이 ---------- */
+  var cvs = C.qs('#confetti');
+  var ctx = cvs.getContext('2d');
+  var parts = [];
+  var rafId = 0;
+  function sizeCanvas() {
+    cvs.width = Math.floor(innerWidth * devicePixelRatio);
+    cvs.height = Math.floor(innerHeight * devicePixelRatio);
+    cvs.style.width = innerWidth + 'px';
+    cvs.style.height = innerHeight + 'px';
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  }
+  addEventListener('resize', sizeCanvas);
+  var COLORS = ['#FF5A36', '#FFB79F', '#FFD3A8', '#CFE0FF', '#FFC7CF', '#D9F1E2', '#F5C66B'];
+  function burst(n) {
+    sizeCanvas();
+    cvs.classList.add('on');
+    for (var i = 0; i < n; i++) {
+      parts.push({
+        x: innerWidth * (0.1 + Math.random() * 0.8),
+        y: -20 - Math.random() * innerHeight * 0.3,
+        w: 6 + Math.random() * 7,
+        h: 8 + Math.random() * 10,
+        vy: 1.2 + Math.random() * 2.6,
+        vx: -0.8 + Math.random() * 1.6,
+        rot: Math.random() * Math.PI,
+        vr: -0.06 + Math.random() * 0.12,
+        c: COLORS[Math.floor(Math.random() * COLORS.length)],
+        life: 0
+      });
+    }
+    if (!rafId) loop();
+  }
+  function loop() {
+    rafId = requestAnimationFrame(loop);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(function (p) { return p.y < innerHeight + 40 && p.life < 900; });
+    parts.forEach(function (p) {
+      p.life++;
+      p.x += p.vx + Math.sin(p.life * 0.03) * 0.5;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = p.life > 700 ? Math.max(0, 1 - (p.life - 700) / 200) : 0.9;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (!parts.length) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      cvs.classList.remove('on');
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+    }
+  }
+
+  /* ---------- 기념 PDF ---------- */
+  C.qs('#btn-pdf').addEventListener('click', async function () {
+    if (!paid) return;
+    C.toast(I.t('p6.printPreparing'), 1400);
+    if (audioEl) audioEl.pause();
+    if (bgm) bgm.pause();
+    await S.hydrateMedia(C.qs('#print-root'));
+    setTimeout(function () { window.print(); }, 160);
+  });
+
+  function renderPrint() {
+    var root = C.qs('#print-root');
+    var html =
+      '<div class="p-cover">' +
+      '<div class="p-brand">C L A P O</div>' +
+      '<h1>' + C.esc(board.recipient) + ', ' + C.esc(occasionHead()) + '</h1>' +
+      '<div class="p-sub">' + C.esc(I.t('p6.badgeKo', { n: board.count })) + ' · ' + C.esc(C.today(board.createdAt)) + '</div>' +
+      '</div>';
+    board.cards.forEach(function (card) {
+      html += '<div class="p-card">' +
+        (card.photo ? '<img data-media="' + C.esc(card.photo) + '" alt="">' : '') +
+        '<div class="p-who">' + C.esc(card.author) + '</div>' +
+        '<p class="p-msg">' + C.esc(card.message) + '</p>' +
+        '</div>';
+    });
+    html += '<div class="p-foot">Made with CLAPO · clapo.io</div>';
+    root.innerHTML = html;
+    S.hydrateMedia(root);
+  }
+
+  /* ---------- 언어 변경 시 다시 그리기 ---------- */
+  document.addEventListener('clapo:lang', function () {
+    if (!board) return;
+    C.qs('#intro-title').textContent = I.t('p6.intro.title', { name: board.recipient, n: Math.max(board.count, 1) });
+    var cur = idx;
+    renderSlides();
+    renderTimeline();
+    updateBadge();
+    renderPrint();
+    idx = -1;
+    go(cur, false);
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
