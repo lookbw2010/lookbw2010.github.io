@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAPO · 운영자 콘솔</title>
+<meta name="description" content="CLAPO 운영자 전용 콘솔 — 결제·매출, 보드·신고, CS·환불, 통계·내보내기, 운영 로그.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23252C40'/%3E%3Cpath d='M13 26c-2.4-2.2-3.6-5-3.2-8 .3-2.6 2-4.4 4.6-4.6 2.2-.2 4.6 1 7 3.2' stroke='%23FF5A36' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 26c2.4-2.2 3.6-5 3.2-8-.3-2.6-2-4.4-4.6-4.6-2.2-.2-4.6 1-7 3.2' stroke='%23FFB29B' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='28' r='3' fill='%23FF5A36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/clapo.css">
+<link rel="stylesheet" href="assets/clapo-admin.css">
+</head>
+<body class="adm">
+<div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- ═══════════════════ 로그인 게이트 ═══════════════════ -->
+<main id="login-view" class="login-stage">
+  <section class="login-card panel" id="login-card" aria-labelledby="login-title">
+    <div class="login-top">
+      <a class="brand" href="index.html" aria-label="CLAPO home"><!--logo--></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <span class="pill coral"><span data-i18n="adm.login.badge">운영자 전용</span></span>
+    <h1 id="login-title" data-i18n="adm.login.title">CLAPO 운영자 콘솔</h1>
+    <p class="lsub" data-i18n="adm.login.sub">결제·보드·CS·운영 로그를 한 화면에서 관리합니다. 계정은 운영팀만 보유합니다.</p>
+
+    <form id="login-form" novalidate autocomplete="on">
+      <div class="field" id="field-id">
+        <label for="adm-id" data-i18n="adm.login.id">아이디</label>
+        <input id="adm-id" name="username" type="text" autocomplete="username" inputmode="text"
+               spellcheck="false" placeholder="admin" data-i18n-ph="adm.login.idPh" aria-describedby="login-err">
+      </div>
+      <div class="field" id="field-pw">
+        <label for="adm-pw" data-i18n="adm.login.pw">비밀번호</label>
+        <input id="adm-pw" name="password" type="password" autocomplete="current-password"
+               placeholder="••••••••" data-i18n-ph="adm.login.pwPh" aria-describedby="login-err">
+      </div>
+      <p class="login-err" id="login-err" role="alert" hidden></p>
+      <button class="btn btn-block" id="login-submit" type="submit" data-i18n="adm.login.submit">확인</button>
+    </form>
+
+    <div class="demo-acc">
+      <p class="dl" data-i18n="adm.login.demo">데모 계정 — 눌러서 자동 입력</p>
+      <div class="dbtns">
+        <button type="button" data-demo="admin" data-i18n="adm.login.demoAdmin">admin · 관리자</button>
+        <button type="button" data-demo="cs" data-i18n="adm.login.demoCs">cs · CS 담당</button>
+      </div>
+    </div>
+    <p class="login-foot" data-i18n="adm.login.foot">비밀번호는 이 화면에서만 사용되고 저장되지 않습니다. 모든 로그인 시도는 운영 로그에 기록됩니다.</p>
+  </section>
+</main>
+
+<!-- ═══════════════════ 콘솔 ═══════════════════ -->
+<div id="app-view" class="adm-shell" hidden>
+
+  <aside class="adm-side" id="adm-side" aria-label="Admin menu">
+    <div class="adm-side-inner">
+      <div class="adm-brand">
+        <a class="brand" href="index.html" aria-label="CLAPO home"><!--logo--></a>
+        <span class="adm-brand-tag">OPS</span>
+      </div>
+
+      <div class="adm-env">
+        <b><span class="dot"></span><span data-i18n="adm.env.title">리허설 모드</span></b>
+        <span data-i18n="adm.env.body">localStorage + 데모 병합 · Supabase/Paddle 연결 시 실시간</span>
+      </div>
+
+      <nav class="adm-nav" id="adm-nav" aria-label="Admin sections">
+        <p class="adm-nav-label" data-i18n="adm.nav.group">운영</p>
+        <button type="button" data-nav="dashboard" aria-current="page">
+          <span class="ni" data-icon="grid"></span><span class="nl" data-i18n="adm.nav.dashboard">대시보드</span>
+        </button>
+        <button type="button" data-nav="payments">
+          <span class="ni" data-icon="card"></span><span class="nl" data-i18n="adm.nav.payments">결제·매출 관리</span>
+          <span class="nb" id="badge-refund">0</span>
+        </button>
+        <button type="button" data-nav="boards">
+          <span class="ni" data-icon="board"></span><span class="nl" data-i18n="adm.nav.boards">전체 보드·신고</span>
+          <span class="nb" id="badge-blocked">0</span>
+        </button>
+        <button type="button" data-nav="purposes">
+          <span class="ni" data-icon="spark"></span><span class="nl" data-i18n="adm.nav.purposes">축하 목적 관리</span>
+        </button>
+        <button type="button" data-nav="cs">
+          <span class="ni" data-icon="inbox"></span><span class="nl" data-i18n="adm.nav.cs">CS·환불 문의</span>
+          <span class="nb" id="badge-cs">0</span>
+        </button>
+        <p class="adm-nav-label" data-i18n="adm.nav.group2">분석</p>
+        <button type="button" data-nav="stats">
+          <span class="ni" data-icon="chart"></span><span class="nl" data-i18n="adm.nav.stats">통계·내보내기</span>
+        </button>
+        <button type="button" data-nav="audit">
+          <span class="ni" data-icon="log"></span><span class="nl" data-i18n="adm.nav.audit">운영·감사 로그</span>
+          <span class="nb" id="badge-audit">0</span>
+        </button>
+      </nav>
+
+      <div class="adm-side-foot">
+        <div class="adm-user">
+          <span class="av" id="user-av">A</span>
+          <span class="ub"><b id="user-id">admin</b><small id="user-role">관리자</small></span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-logout" data-i18n="adm.logout">로그아웃</button>
+        <button type="button" class="adm-reset" id="btn-reset" data-i18n="adm.reset">리허설 데이터 초기화</button>
+      </div>
+    </div>
+  </aside>
+  <button type="button" class="adm-scrim" id="adm-scrim" hidden aria-label="Close menu"></button>
+
+  <div class="adm-main">
+    <header class="adm-top">
+      <button type="button" class="adm-hamburger" id="btn-menu" aria-label="Menu" aria-controls="adm-side" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="adm-head-txt">
+        <h1 id="adm-title">대시보드</h1>
+        <p id="adm-sub">오늘의 결제·보드·CS 현황을 한눈에 봅니다.</p>
+      </div>
+      <div class="adm-top-right">
+        <span class="adm-chip mode" title="로컬 리허설 모드"><span class="dot"></span><span data-i18n="adm.chip.rehearsal">리허설</span></span>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="adm-logout" id="btn-logout-top" data-i18n="adm.logout">로그아웃</button>
+      </div>
+    </header>
+
+    <div class="adm-content">
+      <p class="adm-note">
+        <span class="ico">🧪</span>
+        <span><b data-i18n="adm.note.strong">로컬 리허설 모드</b> · <span data-i18n="adm.note.body">이 브라우저의 보드·결제 데이터와 글로벌 데모 데이터를 병합해 보여줍니다. Supabase/Paddle을 연결하면 실시간으로 반영됩니다.</span></span>
+      </p>
+
+      <!-- ───────── 대시보드 ───────── -->
+      <section class="adm-panel" data-panel="dashboard" aria-labelledby="adm-title">
+        <div class="kpi-grid">
+          <article class="kpi">
+            <p class="kl"><span class="ki" data-icon="board"></span><span data-i18n="adm.kpi.boards">총 보드 수</span></p>
+            <p class="kv" id="kpi-boards">0</p>
+            <p class="ks" id="kpi-boards-sub">—</p>
+          </article>
+          <article class="kpi coral">
+            <p class="kl"><span class="ki" data-icon="card"></span><span data-i18n="adm.kpi.paid">유료 전환 보드</span></p>
+            <p class="kv" id="kpi-paid">0</p>
+            <p class="ks" id="kpi-paid-sub">—</p>
+          </article>
+          <article class="kpi navy">
+            <p class="kl"><span class="ki" data-icon="chart"></span><span data-i18n="adm.kpi.revenue">추정 총 매출</span></p>
+            <p class="kv" id="kpi-revenue">₩0</p>
+            <p class="ks" id="kpi-revenue-sub">—</p>
+          </article>
+          <article class="kpi">
+            <p class="kl"><span class="ki" data-icon="bell"></span><span data-i18n="adm.kpi.open">미처리 환불·CS</span></p>
+            <p class="kv" id="kpi-open">0<small data-i18n="adm.kpi.openUnit">건</small></p>
+            <p class="ks" id="kpi-open-sub">—</p>
+          </article>
+        </div>
+
+        <div class="dash-grid">
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <h2><span class="ci" data-icon="card"></span><span data-i18n="adm.dash.recentPay">최근 결제</span></h2>
+              <div class="spacer"></div>
+              <button type="button" class="adm-btn-sm" data-goto="payments" data-i18n="adm.dash.all">전체 보기</button>
+            </div>
+            <div class="dash-list" id="dash-pay-list"></div>
+          </article>
+
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <h2><span class="ci" data-icon="chart"></span><span data-i18n="adm.dash.funnel">전환 퍼널 (14일)</span></h2>
+            </div>
+            <div class="funnel" id="dash-funnel"></div>
+            <div class="stat-mini" style="margin-top:14px">
+              <div class="sm"><small data-i18n="adm.dash.avgDay">일평균 생성</small><b id="dash-avg">0</b></div>
+              <div class="sm"><small data-i18n="adm.dash.krShare">KO 비중</small><b id="dash-kr">0%</b></div>
+              <div class="sm"><small data-i18n="adm.dash.teamShare">팀 구독 비중</small><b id="dash-team">0%</b></div>
+            </div>
+            <div class="quick-actions" style="margin-top:14px">
+              <button type="button" class="adm-btn-sm primary" id="btn-xlsx-top"><span>⬇</span><span data-i18n="adm.dash.xlsx">엑셀 다운로드</span></button>
+              <button type="button" class="adm-btn-sm" data-goto="cs" data-i18n="adm.dash.goCs">CS 문의 처리</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="adm-card">
+          <div class="adm-card-head">
+            <h2><span class="ci" data-icon="log"></span><span data-i18n="adm.dash.recentLog">최근 운영 로그</span></h2>
+            <div class="spacer"></div>
+            <button type="button" class="adm-btn-sm" data-goto="audit" data-i18n="adm.dash.all">전체 보기</button>
+          </div>
+          <div class="dash-list" id="dash-log-list"></div>
+        </article>
+      </section>
+
+      <!-- ───────── 결제·매출 ───────── -->
+      <section class="adm-panel" data-panel="payments" hidden>
+        <article class="adm-card">
+          <div class="adm-card-head">
+            <h2><span class="ci" data-icon="card"></span><span data-i18n="adm.pay.title">결제·매출 내역</span></h2>
+            <p class="sub" data-i18n="adm.pay.sub">Paddle 거래 기준 · 환불은 모의 상태 전환입니다.</p>
+          </div>
+          <div class="adm-toolbar">
+            <div class="grow"><input type="search" id="pay-q" placeholder="주문번호·보드 ID 검색" data-i18n-ph="adm.pay.search" autocomplete="off"></div>
+            <select class="adm-select" id="pay-status" aria-label="Status">
+              <option value="all" data-i18n="adm.f.all">전체 상태</option>
+              <option value="paid" data-i18n="adm.pay.st.paid">완료</option>
+              <option value="refunded" data-i18n="adm.pay.st.refunded">환불완료</option>
+              <option value="failed" data-i18n="adm.pay.st.failed">실패</option>
+            </select>
+            <select class="adm-select" id="pay-plan" aria-label="Plan">
+              <option value="all" data-i18n="adm.f.allPlan">전체 플랜</option>
+              <option value="single" data-i18n="adm.plan.single">단건</option>
+              <option value="team" data-i18n="adm.plan.team">팀</option>
+            </select>
+            <button type="button" class="adm-btn-sm" id="pay-clear" data-i18n="adm.f.clear">필터 초기화</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="pay-table">
+              <thead>
+                <tr>
+                  <th data-i18n="adm.t.txn">주문번호</th>
+                  <th data-i18n="adm.t.date">결제일시</th>
+                  <th data-i18n="adm.t.plan">플랜</th>
+                  <th data-i18n="adm.t.amount">통화·금액</th>
+                  <th data-i18n="adm.t.method">결제수단</th>
+                  <th data-i18n="adm.t.status">상태</th>
+                  <th data-i18n="adm.t.actions">액션</th>
+                </tr>
+              </thead>
+              <tbody id="pay-rows"></tbody>
+            </table>
+          </div>
+          <div class="adm-foot-row">
+            <span id="pay-count"></span>
+            <span class="spacer"></span>
+            <span id="pay-total"></span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ───────── 보드·신고 ───────── -->
+      <section class="adm-panel" data-panel="boards" hidden>
+        <article class="adm-card">
+          <div class="adm-card-head">
+            <h2><span class="ci" data-icon="board"></span><span data-i18n="adm.board.title">전체 보드·신고 관리</span></h2>
+            <p class="sub" data-i18n="adm.board.sub">신고된 보드는 비공개 차단으로 참여 링크를 닫습니다.</p>
+          </div>
+          <div class="adm-toolbar">
+            <div class="grow"><input type="search" id="board-q" placeholder="보드 ID·제목·주선자 검색" data-i18n-ph="adm.board.search" autocomplete="off"></div>
+            <select class="adm-select" id="board-plan" aria-label="Plan">
+              <option value="all" data-i18n="adm.f.allPlan">전체 플랜</option>
+              <option value="free" data-i18n="adm.plan.free">무료</option>
+              <option value="single" data-i18n="adm.plan.single">단건</option>
+              <option value="team" data-i18n="adm.plan.team">팀</option>
+            </select>
+            <select class="adm-select" id="board-vis" aria-label="Visibility">
+              <option value="all" data-i18n="adm.f.allVis">전체 상태</option>
+              <option value="public" data-i18n="adm.board.public">공개</option>
+              <option value="blocked" data-i18n="adm.board.blocked">차단</option>
+            </select>
+            <button type="button" class="adm-btn-sm" id="board-clear" data-i18n="adm.f.clear">필터 초기화</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="board-table">
+              <thead>
+                <tr>
+                  <th data-i18n="adm.t.board">보드</th>
+                  <th data-i18n="adm.t.organizer">주선자</th>
+                  <th data-i18n="adm.t.people">참여자</th>
+                  <th data-i18n="adm.t.plan">플랜</th>
+                  <th data-i18n="adm.t.status">상태</th>
+                  <th data-i18n="adm.t.created">생성일</th>
+                  <th data-i18n="adm.t.actions">액션</th>
+                </tr>
+              </thead>
+              <tbody id="board-rows"></tbody>
+            </table>
+          </div>
+          <div class="adm-foot-row">
+            <span id="board-count"></span>
+            <button type="button" class="adm-btn-sm" id="board-more" hidden></button>
+            <span class="spacer"></span>
+            <span id="board-blocked-count"></span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ───────── 축하 목적 ───────── -->
+      <section class="adm-panel" data-panel="purposes" hidden>
+        <article class="adm-card">
+          <div class="adm-card-head">
+            <h2><span class="ci" data-icon="spark"></span><span data-i18n="adm.purpose.title">축하 목적 관리</span></h2>
+            <p class="sub" data-i18n="adm.purpose.sub">보드 생성 화면의 축하 목적 칩을 관리합니다. 저장하면 new.html의 칩 목록에 그대로 반영됩니다.</p>
+            <div class="spacer"></div>
+            <button type="button" class="adm-btn-sm primary" id="btn-purpose-add"><span>＋</span><span data-i18n="adm.purpose.add">새 목적 추가</span></button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="purpose-table">
+              <thead>
+                <tr>
+                  <th data-i18n="adm.t.order">순서</th>
+                  <th data-i18n="adm.t.emoji">이모지</th>
+                  <th data-i18n="adm.t.ko">한국어명</th>
+                  <th data-i18n="adm.t.en">영문명</th>
+                  <th data-i18n="adm.t.key">키(ID)</th>
+                  <th data-i18n="adm.t.active">활성</th>
+                  <th data-i18n="adm.t.actions">액션</th>
+                </tr>
+              </thead>
+              <tbody id="purpose-rows"></tbody>
+            </table>
+          </div>
+          <div class="adm-foot-row">
+            <span id="purpose-count"></span>
+            <span class="spacer"></span>
+            <span data-i18n="adm.purpose.storage">저장 위치 · localStorage clapo_purposes_v1</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ───────── CS·환불 ───────── -->
+      <section class="adm-panel" data-panel="cs" hidden>
+        <article class="adm-card">
+          <div class="adm-card-head">
+            <h2><span class="ci" data-icon="inbox"></span><span data-i18n="adm.cs.title">CS·환불 문의함</span></h2>
+            <p class="sub">support@clapo.io</p>
+          </div>
+          <div class="adm-toolbar">
+            <div class="grow"><input type="search" id="cs-q" placeholder="티켓 ID·제목·본문 검색" data-i18n-ph="adm.cs.search" autocomplete="off"></div>
+            <select class="adm-select" id="cs-status" aria-label="Status">
+              <option value="all" data-i18n="adm.f.all">전체 상태</option>
+              <option value="open" data-i18n="adm.cs.st.open">대기</option>
+              <option value="done" data-i18n="adm.cs.st.done">처리완료</option>
+            </select>
+            <select class="adm-select" id="cs-type" aria-label="Type">
+              <option value="all" data-i18n="adm.f.allType">전체 유형</option>
+              <option value="refund" data-i18n="adm.cs.type.refund">환불 요청</option>
+              <option value="link" data-i18n="adm.cs.type.link">링크 분실</option>
+              <option value="lang" data-i18n="adm.cs.type.lang">언어·표기</option>
+              <option value="etc" data-i18n="adm.cs.type.etc">기타</option>
+            </select>
+            <button type="button" class="adm-btn-sm" id="cs-clear" data-i18n="adm.f.clear">필터 초기화</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="cs-table">
+              <thead>
+                <tr>
+                  <th data-i18n="adm.t.ticket">티켓</th>
+                  <th data-i18n="adm.t.received">접수</th>
+                  <th data-i18n="adm.t.type">유형</th>
+                  <th data-i18n="adm.t.status">상태</th>
+                  <th data-i18n="adm.t.actions">액션</th>
+                </tr>
+              </thead>
+              <tbody id="cs-rows"></tbody>
+            </table>
+          </div>
+          <div class="adm-foot-row">
+            <span id="cs-count"></span>
+            <span class="spacer"></span>
+            <span id="cs-open-count"></span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ───────── 통계·내보내기 ───────── -->
+      <section class="adm-panel" data-panel="stats" hidden>
+        <article class="adm-card">
+          <div class="adm-card-head">
+            <h2><span class="ci" data-icon="chart"></span><span data-i18n="adm.stats.trend">일별 생성·선물 공개·유료 전환 (14일)</span></h2>
+            <div class="spacer"></div>
+            <button type="button" class="adm-btn-sm primary" id="btn-xlsx"><span>⬇</span><span data-i18n="adm.stats.xlsx">.xlsx 다운로드 (7시트)</span></button>
+          </div>
+          <div class="chart-box">
+            <div class="chart-legend">
+              <span><i class="b1"></i><span data-i18n="adm.stats.created">보드 생성</span></span>
+              <span><i class="b2"></i><span data-i18n="adm.stats.revealed">선물 공개</span></span>
+              <span><i class="b3"></i><span data-i18n="adm.stats.paid">유료 전환</span></span>
+            </div>
+            <div class="adm-chart" id="chart-daily" role="img" aria-label="Daily chart"></div>
+          </div>
+        </article>
+
+        <div class="dash-grid">
+          <article class="adm-card">
+            <div class="adm-card-head"><h2><span class="ci" data-icon="globe"></span><span data-i18n="adm.stats.locale">언어·지역 비중</span></h2></div>
+            <div class="split-bar" id="locale-bar"></div>
+            <div class="split-legend" id="locale-legend"></div>
+            <div class="stat-mini" style="margin-top:14px">
+              <div class="sm"><small data-i18n="adm.stats.kr">한국어 보드</small><b id="locale-ko">0</b></div>
+              <div class="sm"><small data-i18n="adm.stats.en">영어 보드</small><b id="locale-en">0</b></div>
+              <div class="sm"><small data-i18n="adm.stats.other">해외 결제 비중</small><b id="locale-usd">0%</b></div>
+            </div>
+          </article>
+
+          <article class="adm-card">
+            <div class="adm-card-head"><h2><span class="ci" data-icon="card"></span><span data-i18n="adm.stats.plan">플랜·통화 구성</span></h2></div>
+            <div class="split-bar" id="plan-bar"></div>
+            <div class="split-legend" id="plan-legend"></div>
+            <div style="margin-top:14px">
+              <div class="split-legend"><span data-i18n="adm.stats.conv">무료 → 유료 전환율</span><span class="spacer" style="flex:1"></span><b id="conv-rate">0%</b></div>
+              <div class="gauge"><i id="conv-gauge" style="width:0%"></i></div>
+            </div>
+            <div class="stat-mini" style="margin-top:14px">
+              <div class="sm"><small data-i18n="adm.stats.singleCnt">단건 판매</small><b id="plan-single">0</b></div>
+              <div class="sm"><small data-i18n="adm.stats.teamCnt">팀 구독</small><b id="plan-team">0</b></div>
+              <div class="sm"><small data-i18n="adm.stats.revUsd">USD 매출</small><b id="rev-usd">$0</b></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="adm-card">
+          <div class="adm-card-head"><h2><span class="ci" data-icon="book"></span><span data-i18n="adm.stats.export">내보내기 안내</span></h2></div>
+          <p style="margin:0;font-size:15px;line-height:1.7;color:#5F5866" data-i18n="adm.stats.exportBody">
+            내려받는 파일에는 요약 · 결제내역 · 보드현황 · CS문의 · 통계추이 · 운영로그 6개 시트가 들어갑니다.
+            현재 화면의 검색·필터와 무관하게 전체 데이터를 내보내며, 모든 셀은 UTF-8로 저장되어 한글이 깨지지 않습니다.
+          </p>
+        </article>
+      </section>
+
+      <!-- ───────── 운영·감사 로그 ───────── -->
+      <section class="adm-panel" data-panel="audit" hidden>
+        <article class="adm-card">
+          <div class="adm-card-head">
+            <h2><span class="ci" data-icon="log"></span><span data-i18n="adm.audit.title">운영·감사 로그</span></h2>
+            <p class="sub"><span class="live-dot"></span><span data-i18n="adm.audit.sub">로그인·환불·차단·CS·다운로드 등 모든 운영 행위가 즉시 기록됩니다.</span></p>
+          </div>
+          <div class="adm-toolbar">
+            <div class="grow"><input type="search" id="audit-q" placeholder="대상 ID·내용 검색" data-i18n-ph="adm.audit.search" autocomplete="off"></div>
+            <select class="adm-select" id="audit-account" aria-label="Account">
+              <option value="all" data-i18n="adm.audit.allAcc">전체 계정</option>
+              <option value="admin">admin</option>
+              <option value="cs">cs</option>
+            </select>
+            <select class="adm-select" id="audit-action" aria-label="Action">
+              <option value="all" data-i18n="adm.audit.allAct">전체 행위</option>
+            </select>
+            <button type="button" class="adm-btn-sm" id="audit-clear" data-i18n="adm.f.clear">필터 초기화</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="audit-table">
+              <thead>
+                <tr>
+                  <th data-i18n="adm.t.time">시각</th>
+                  <th data-i18n="adm.t.account">계정</th>
+                  <th data-i18n="adm.t.action">행위</th>
+                  <th data-i18n="adm.t.target">대상</th>
+                  <th data-i18n="adm.t.detail">변경 내용</th>
+                </tr>
+              </thead>
+              <tbody id="audit-rows"></tbody>
+            </table>
+          </div>
+          <div class="adm-foot-row">
+            <span id="audit-count"></span>
+            <button type="button" class="adm-btn-sm" id="audit-more" hidden></button>
+            <span class="spacer"></span>
+            <span data-i18n="adm.audit.note">최근 500건까지 이 기기에 보관됩니다.</span>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="footer" style="margin-top:10px">
+      <div class="footer-inner">
+        <span class="f-brand">clapo.</span>
+        <nav aria-label="Legal">
+          <a href="legal.html?d=terms" data-i18n="p1.footer.terms">이용약관</a>
+          <a href="legal.html?d=privacy" data-i18n="p1.footer.privacy">개인정보처리방침</a>
+          <a href="legal.html?d=refund" data-i18n="p1.footer.refund">환불정책</a>
+        </nav>
+        <p class="copy" data-i18n="adm.footer">CLAPO 운영자 콘솔 · 리허설 모드 · 운영 계정은 운영팀만 보유합니다.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="toast-wrap" aria-live="polite"></div>
+
+<!-- 영수증 모달 -->
+<div class="modal" id="modal-receipt" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+  <div class="overlay" data-close></div>
+  <div class="dialog">
+    <div class="modal-head">
+      <h2 id="receipt-title" data-i18n="adm.receipt.title">영수증</h2>
+      <button class="x" type="button" data-close data-i18n-aria="common.close" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="receipt" id="receipt-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close data-i18n="common.close">닫기</button>
+      <button class="btn" type="button" id="receipt-copy" data-i18n="adm.receipt.copy">주문번호 복사</button>
+    </div>
+  </div>
+</div>
+
+<!-- CS 문의 상세 모달 --><div class="modal" id="modal-cs" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title">
+  <div class="overlay" data-close></div>
+  <div class="dialog cs-dialog">
+    <div class="modal-head">
+      <h2 id="cs-modal-title" data-i18n="adm.cs.detail">문의 상세</h2>
+      <button class="x" type="button" data-close data-i18n-aria="common.close" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cs-ticket-meta" id="cs-meta"></div>
+    <div class="cs-body" id="cs-body"></div>
+    <div class="cs-memo">
+      <label for="cs-note" data-i18n="adm.cs.memo">처리 메모</label>
+      <textarea id="cs-note" rows="3" data-i18n-ph="adm.cs.memoPh" placeholder="처리 내용을 남겨 주세요"></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close data-i18n="common.close">닫기</button>
+      <button class="btn" type="button" id="cs-save" data-i18n="adm.cs.save">메모 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 축하 목적 추가·수정 모달 -->
+<div class="modal" id="modal-purpose" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="purpose-modal-title">
+  <div class="overlay" data-close></div>
+  <div class="dialog" style="max-width:560px">
+    <div class="modal-head">
+      <h2 id="purpose-modal-title" data-i18n="adm.purpose.addTitle">새 축하 목적</h2>
+      <button class="x" type="button" data-close data-i18n-aria="common.close" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="field">
+      <label for="p-emoji" data-i18n="adm.t.emoji">이모지</label>
+      <input id="p-emoji" type="text" maxlength="8" placeholder="🎉" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="p-ko" data-i18n="adm.t.ko">한국어명</label>
+      <input id="p-ko" type="text" maxlength="12" placeholder="예: 승진" data-i18n-ph="adm.purpose.koPh" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="p-en" data-i18n="adm.t.en">영문명</label>
+      <input id="p-en" type="text" maxlength="24" placeholder="e.g. Promotion" data-i18n-ph="adm.purpose.enPh" autocomplete="off">
+    </div>
+    <p class="login-err" id="p-err" role="alert" hidden></p>
+    <p class="tiny-note" data-i18n="adm.purpose.keyNote">키(ID)는 저장 후 자동으로 만들어지며, 보드 데이터에 그대로 남습니다.</p>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close data-i18n="common.cancel">취소</button>
+      <button class="btn" type="button" id="purpose-save" data-i18n="common.save">저장</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/clapo-i18n.js"></script>
+<script src="assets/clapo-store.js"></script>
+<script src="assets/clapo-common.js"></script>
+<script src="assets/clapo-xlsx.js"></script>
+<script src="assets/clapo-admin.js"></script>
+</body>
+</html>
