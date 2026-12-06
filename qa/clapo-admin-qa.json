@@ -1,11 +1,1425 @@
 {
  "checks": [
   {
-   "ok": false,
-   "check": "run completed (browser instability)",
-   "tag": "webkit-m390",
-   "detail": "all attempts aborted"
+   "ok": true,
+   "check": "로그인 게이트 노출",
+   "tag": "pc",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그인 전 콘솔 숨김",
+   "tag": "pc",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "빈 입력창 X 숨김(로그인)",
+   "tag": "pc",
+   "detail": "0"
+  },
+  {
+   "ok": true,
+   "check": "아이디 입력 시 X 노출",
+   "tag": "pc",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그인 X 기하 adm-id",
+   "tag": "pc",
+   "detail": "{'id': 'adm-id', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}"
+  },
+  {
+   "ok": true,
+   "check": "아이디 X → 초기화·포커스 유지",
+   "tag": "pc",
+   "detail": "{'v': '', 'focus': 'adm-id', 'hidden': True}"
+  },
+  {
+   "ok": true,
+   "check": "빈 아이디 제출 → 에러",
+   "tag": "pc",
+   "detail": "아이디를 입력해 주세요."
+  },
+  {
+   "ok": true,
+   "check": "잘못된 비밀번호 차단",
+   "tag": "pc",
+   "detail": "아이디 또는 비밀번호가 올바르지 않습니다. 데모 계정 안내를 확인해 주세요."
+  },
+  {
+   "ok": true,
+   "check": "정상 로그인(Enter)",
+   "tag": "pc",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "PC/모바일 가로 넘침 0(대시보드)",
+   "tag": "pc",
+   "detail": "{'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "pc",
+   "detail": "dashboard"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "pc",
+   "detail": "dashboard {'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "pc",
+   "detail": "payments"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "pc",
+   "detail": "payments {'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "pc",
+   "detail": "boards"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "pc",
+   "detail": "boards {'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "pc",
+   "detail": "purposes"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "pc",
+   "detail": "purposes {'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "pc",
+   "detail": "cs"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "pc",
+   "detail": "cs {'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "pc",
+   "detail": "stats"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "pc",
+   "detail": "stats {'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "pc",
+   "detail": "audit"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "pc",
+   "detail": "audit {'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "payments 검색창 X 노출·기하",
+   "tag": "pc",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "payments X → 초기화·포커스 유지",
+   "tag": "pc",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 10}"
+  },
+  {
+   "ok": true,
+   "check": "payments 필터 해제 후 목록 복귀",
+   "tag": "pc",
+   "detail": "10"
+  },
+  {
+   "ok": true,
+   "check": "boards 검색창 X 노출·기하",
+   "tag": "pc",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "boards X → 초기화·포커스 유지",
+   "tag": "pc",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 20}"
+  },
+  {
+   "ok": true,
+   "check": "boards 필터 해제 후 목록 복귀",
+   "tag": "pc",
+   "detail": "20"
+  },
+  {
+   "ok": true,
+   "check": "cs 검색창 X 노출·기하",
+   "tag": "pc",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "cs X → 초기화·포커스 유지",
+   "tag": "pc",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 9}"
+  },
+  {
+   "ok": true,
+   "check": "cs 필터 해제 후 목록 복귀",
+   "tag": "pc",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "audit 검색창 X 노출·기하",
+   "tag": "pc",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "audit X → 초기화·포커스 유지",
+   "tag": "pc",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 15}"
+  },
+  {
+   "ok": true,
+   "check": "audit 필터 해제 후 목록 복귀",
+   "tag": "pc",
+   "detail": "15"
+  },
+  {
+   "ok": true,
+   "check": "환불 버튼 존재",
+   "tag": "pc",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "환불 → 감사 로그 1행 추가",
+   "tag": "pc",
+   "detail": "15→16"
+  },
+  {
+   "ok": true,
+   "check": "감사 로그 행위 REFUND",
+   "tag": "pc",
+   "detail": "REFUND"
+  },
+  {
+   "ok": true,
+   "check": "환불 상태 저장",
+   "tag": "pc",
+   "detail": "2"
+  },
+  {
+   "ok": true,
+   "check": "보드 차단 → 로그",
+   "tag": "pc",
+   "detail": "{'seq': 17, 'at': '2026-12-06T11:58:27.696Z', 'account': 'admin', 'action': 'BOARD_BLOCK', 'target': 'rsk22QH6zoDsVfvpqK9bQY', 'detail': '신고 누적 · 운영 정책 위반'}"
+  },
+  {
+   "ok": true,
+   "check": "보드 차단 해제 → 로그",
+   "tag": "pc",
+   "detail": "BOARD_UNBLOCK"
+  },
+  {
+   "ok": true,
+   "check": "CS 완료 처리 → 로그",
+   "tag": "pc",
+   "detail": "CS_STATUS"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 textarea X",
+   "tag": "pc",
+   "detail": "{'w': 40, 'h': 40, 'padRight': 56, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 X → 초기화·포커스",
+   "tag": "pc",
+   "detail": "{'v': '', 'focus': 'cs-note'}"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 저장 → 로그",
+   "tag": "pc",
+   "detail": "CS_NOTE"
+  },
+  {
+   "ok": true,
+   "check": "메모 저장 확인",
+   "tag": "pc",
+   "detail": "1"
+  },
+  {
+   "ok": true,
+   "check": "기본 목적 9종",
+   "tag": "pc",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "저장 키 배열 9건",
+   "tag": "pc",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "필드 구조 일치",
+   "tag": "pc",
+   "detail": "['id', 'emoji', 'ko', 'en', 'active', 'order']"
+  },
+  {
+   "ok": true,
+   "check": "기본 9종 이모지·순서",
+   "tag": "pc",
+   "detail": "['🚀', '🌿', '🎂', '💐', '👋', '💍', '👶', '🎓', '🥂']"
+  },
+  {
+   "ok": true,
+   "check": "목적 입력창 X",
+   "tag": "pc",
+   "detail": "[{'id': 'p-emoji', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}]"
+  },
+  {
+   "ok": true,
+   "check": "목적 입력창 3개 X",
+   "tag": "pc",
+   "detail": "[{'id': 'p-emoji', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}, {'id': 'p-ko', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}, {'id': 'p-en', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}]"
+  },
+  {
+   "ok": true,
+   "check": "목적 추가 반영",
+   "tag": "pc",
+   "detail": "10"
+  },
+  {
+   "ok": true,
+   "check": "추가 데이터 필드",
+   "tag": "pc",
+   "detail": "{'id': 'c_dqklbdva', 'emoji': '🎉', 'ko': 'QA 기념', 'en': 'QA Event', 'active': True, 'order': 9}"
+  },
+  {
+   "ok": true,
+   "check": "목적 추가 → 로그",
+   "tag": "pc",
+   "detail": "{'seq': 21, 'at': '2026-12-06T11:58:32.669Z', 'account': 'admin', 'action': 'PURPOSE_ADD', 'target': 'c_dqklbdva', 'detail': '🎉 QA 기념 / QA Event'}"
+  },
+  {
+   "ok": true,
+   "check": "목적 수정 → 로그",
+   "tag": "pc",
+   "detail": "{'id': 'c_dqklbdva', 'emoji': '🎉', 'ko': 'QA 기념일', 'en': 'QA Event', 'active': True, 'order': 9}"
+  },
+  {
+   "ok": true,
+   "check": "목적 비활성 → 로그",
+   "tag": "pc",
+   "detail": "False"
+  },
+  {
+   "ok": true,
+   "check": "목적 순서 이동 → 로그",
+   "tag": "pc",
+   "detail": "9→8"
+  },
+  {
+   "ok": true,
+   "check": "기본 9종 삭제 버튼 비활성",
+   "tag": "pc",
+   "detail": "True"
+  },
+  {
+   "ok": true,
+   "check": "목적 삭제 → 로그·저장",
+   "tag": "pc",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "14일 차트 렌더",
+   "tag": "pc",
+   "detail": "14"
+  },
+  {
+   "ok": true,
+   "check": "xlsx 다운로드",
+   "tag": "pc",
+   "detail": "91288 bytes"
+  },
+  {
+   "ok": true,
+   "check": "엑셀 다운로드 → 로그",
+   "tag": "pc",
+   "detail": "XLSX_DOWNLOAD"
+  },
+  {
+   "ok": true,
+   "check": "요소 겹침 0건(stats)",
+   "tag": "pc",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "요소 겹침 0건(dashboard)",
+   "tag": "pc",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "EN 전환",
+   "tag": "pc",
+   "detail": "('Dashboard', 'Occasion manager')"
+  },
+  {
+   "ok": true,
+   "check": "EN 가로 넘침 0",
+   "tag": "pc",
+   "detail": "{'sw': 1280, 'iw': 1280}"
+  },
+  {
+   "ok": true,
+   "check": "KO 복귀",
+   "tag": "pc",
+   "detail": "대시보드"
+  },
+  {
+   "ok": true,
+   "check": "로그아웃 → 게이트 복귀",
+   "tag": "pc",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그아웃 → 로그",
+   "tag": "pc",
+   "detail": "LOGOUT"
+  },
+  {
+   "ok": true,
+   "check": "콘솔/페이지 에러 0",
+   "tag": "pc",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "로그인 게이트 노출",
+   "tag": "m390",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그인 전 콘솔 숨김",
+   "tag": "m390",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "빈 입력창 X 숨김(로그인)",
+   "tag": "m390",
+   "detail": "0"
+  },
+  {
+   "ok": true,
+   "check": "아이디 입력 시 X 노출",
+   "tag": "m390",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그인 X 기하 adm-id",
+   "tag": "m390",
+   "detail": "{'id': 'adm-id', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}"
+  },
+  {
+   "ok": true,
+   "check": "아이디 X → 초기화·포커스 유지",
+   "tag": "m390",
+   "detail": "{'v': '', 'focus': 'adm-id', 'hidden': True}"
+  },
+  {
+   "ok": true,
+   "check": "빈 아이디 제출 → 에러",
+   "tag": "m390",
+   "detail": "아이디를 입력해 주세요."
+  },
+  {
+   "ok": true,
+   "check": "잘못된 비밀번호 차단",
+   "tag": "m390",
+   "detail": "아이디 또는 비밀번호가 올바르지 않습니다. 데모 계정 안내를 확인해 주세요."
+  },
+  {
+   "ok": true,
+   "check": "정상 로그인(Enter)",
+   "tag": "m390",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "PC/모바일 가로 넘침 0(대시보드)",
+   "tag": "m390",
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m390",
+   "detail": "dashboard"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m390",
+   "detail": "dashboard {'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m390",
+   "detail": "dashboard"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m390",
+   "detail": "payments"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m390",
+   "detail": "payments {'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m390",
+   "detail": "payments"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m390",
+   "detail": "boards"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m390",
+   "detail": "boards {'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m390",
+   "detail": "boards"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m390",
+   "detail": "purposes"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m390",
+   "detail": "purposes {'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m390",
+   "detail": "purposes"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m390",
+   "detail": "cs"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m390",
+   "detail": "cs {'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m390",
+   "detail": "cs"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m390",
+   "detail": "stats"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m390",
+   "detail": "stats {'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m390",
+   "detail": "stats"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m390",
+   "detail": "audit"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m390",
+   "detail": "audit {'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m390",
+   "detail": "audit"
+  },
+  {
+   "ok": true,
+   "check": "햄버거 드로어 열림",
+   "tag": "m390",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "ESC 드로어 닫힘",
+   "tag": "m390",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "payments 검색창 X 노출·기하",
+   "tag": "m390",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "payments X → 초기화·포커스 유지",
+   "tag": "m390",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 10}"
+  },
+  {
+   "ok": true,
+   "check": "payments 필터 해제 후 목록 복귀",
+   "tag": "m390",
+   "detail": "10"
+  },
+  {
+   "ok": true,
+   "check": "boards 검색창 X 노출·기하",
+   "tag": "m390",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "boards X → 초기화·포커스 유지",
+   "tag": "m390",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 20}"
+  },
+  {
+   "ok": true,
+   "check": "boards 필터 해제 후 목록 복귀",
+   "tag": "m390",
+   "detail": "20"
+  },
+  {
+   "ok": true,
+   "check": "cs 검색창 X 노출·기하",
+   "tag": "m390",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "cs X → 초기화·포커스 유지",
+   "tag": "m390",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 9}"
+  },
+  {
+   "ok": true,
+   "check": "cs 필터 해제 후 목록 복귀",
+   "tag": "m390",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "audit 검색창 X 노출·기하",
+   "tag": "m390",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "audit X → 초기화·포커스 유지",
+   "tag": "m390",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 15}"
+  },
+  {
+   "ok": true,
+   "check": "audit 필터 해제 후 목록 복귀",
+   "tag": "m390",
+   "detail": "15"
+  },
+  {
+   "ok": true,
+   "check": "환불 버튼 존재",
+   "tag": "m390",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "환불 → 감사 로그 1행 추가",
+   "tag": "m390",
+   "detail": "15→16"
+  },
+  {
+   "ok": true,
+   "check": "감사 로그 행위 REFUND",
+   "tag": "m390",
+   "detail": "REFUND"
+  },
+  {
+   "ok": true,
+   "check": "환불 상태 저장",
+   "tag": "m390",
+   "detail": "2"
+  },
+  {
+   "ok": true,
+   "check": "보드 차단 → 로그",
+   "tag": "m390",
+   "detail": "{'seq': 17, 'at': '2026-12-06T11:59:01.222Z', 'account': 'admin', 'action': 'BOARD_BLOCK', 'target': 'rsk22QH6zoDsVfvpqK9bQY', 'detail': '신고 누적 · 운영 정책 위반'}"
+  },
+  {
+   "ok": true,
+   "check": "보드 차단 해제 → 로그",
+   "tag": "m390",
+   "detail": "BOARD_UNBLOCK"
+  },
+  {
+   "ok": true,
+   "check": "CS 완료 처리 → 로그",
+   "tag": "m390",
+   "detail": "CS_STATUS"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 textarea X",
+   "tag": "m390",
+   "detail": "{'w': 40, 'h': 40, 'padRight': 56, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 X → 초기화·포커스",
+   "tag": "m390",
+   "detail": "{'v': '', 'focus': 'cs-note'}"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 저장 → 로그",
+   "tag": "m390",
+   "detail": "CS_NOTE"
+  },
+  {
+   "ok": true,
+   "check": "메모 저장 확인",
+   "tag": "m390",
+   "detail": "1"
+  },
+  {
+   "ok": true,
+   "check": "기본 목적 9종",
+   "tag": "m390",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "저장 키 배열 9건",
+   "tag": "m390",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "필드 구조 일치",
+   "tag": "m390",
+   "detail": "['id', 'emoji', 'ko', 'en', 'active', 'order']"
+  },
+  {
+   "ok": true,
+   "check": "기본 9종 이모지·순서",
+   "tag": "m390",
+   "detail": "['🚀', '🌿', '🎂', '💐', '👋', '💍', '👶', '🎓', '🥂']"
+  },
+  {
+   "ok": true,
+   "check": "목적 입력창 X",
+   "tag": "m390",
+   "detail": "[{'id': 'p-emoji', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}]"
+  },
+  {
+   "ok": true,
+   "check": "목적 입력창 3개 X",
+   "tag": "m390",
+   "detail": "[{'id': 'p-emoji', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}, {'id': 'p-ko', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}, {'id': 'p-en', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}]"
+  },
+  {
+   "ok": true,
+   "check": "목적 추가 반영",
+   "tag": "m390",
+   "detail": "10"
+  },
+  {
+   "ok": true,
+   "check": "추가 데이터 필드",
+   "tag": "m390",
+   "detail": "{'id': 'c_banyfdvq', 'emoji': '🎉', 'ko': 'QA 기념', 'en': 'QA Event', 'active': True, 'order': 9}"
+  },
+  {
+   "ok": true,
+   "check": "목적 추가 → 로그",
+   "tag": "m390",
+   "detail": "{'seq': 21, 'at': '2026-12-06T11:59:07.007Z', 'account': 'admin', 'action': 'PURPOSE_ADD', 'target': 'c_banyfdvq', 'detail': '🎉 QA 기념 / QA Event'}"
+  },
+  {
+   "ok": true,
+   "check": "목적 수정 → 로그",
+   "tag": "m390",
+   "detail": "{'id': 'c_banyfdvq', 'emoji': '🎉', 'ko': 'QA 기념일', 'en': 'QA Event', 'active': True, 'order': 9}"
+  },
+  {
+   "ok": true,
+   "check": "목적 비활성 → 로그",
+   "tag": "m390",
+   "detail": "False"
+  },
+  {
+   "ok": true,
+   "check": "목적 순서 이동 → 로그",
+   "tag": "m390",
+   "detail": "9→8"
+  },
+  {
+   "ok": true,
+   "check": "기본 9종 삭제 버튼 비활성",
+   "tag": "m390",
+   "detail": "True"
+  },
+  {
+   "ok": true,
+   "check": "목적 삭제 → 로그·저장",
+   "tag": "m390",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "14일 차트 렌더",
+   "tag": "m390",
+   "detail": "14"
+  },
+  {
+   "ok": true,
+   "check": "xlsx 다운로드",
+   "tag": "m390",
+   "detail": "91288 bytes"
+  },
+  {
+   "ok": true,
+   "check": "엑셀 다운로드 → 로그",
+   "tag": "m390",
+   "detail": "XLSX_DOWNLOAD"
+  },
+  {
+   "ok": true,
+   "check": "요소 겹침 0건(stats)",
+   "tag": "m390",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "요소 겹침 0건(dashboard)",
+   "tag": "m390",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "터치 영역 40px 이상",
+   "tag": "m390",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "EN 전환",
+   "tag": "m390",
+   "detail": "('Dashboard', 'Occasion manager')"
+  },
+  {
+   "ok": true,
+   "check": "EN 가로 넘침 0",
+   "tag": "m390",
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "ok": true,
+   "check": "KO 복귀",
+   "tag": "m390",
+   "detail": "대시보드"
+  },
+  {
+   "ok": true,
+   "check": "로그아웃 → 게이트 복귀",
+   "tag": "m390",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그아웃 → 로그",
+   "tag": "m390",
+   "detail": "LOGOUT"
+  },
+  {
+   "ok": true,
+   "check": "콘솔/페이지 에러 0",
+   "tag": "m390",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "로그인 게이트 노출",
+   "tag": "m360",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그인 전 콘솔 숨김",
+   "tag": "m360",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "빈 입력창 X 숨김(로그인)",
+   "tag": "m360",
+   "detail": "0"
+  },
+  {
+   "ok": true,
+   "check": "아이디 입력 시 X 노출",
+   "tag": "m360",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그인 X 기하 adm-id",
+   "tag": "m360",
+   "detail": "{'id': 'adm-id', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}"
+  },
+  {
+   "ok": true,
+   "check": "아이디 X → 초기화·포커스 유지",
+   "tag": "m360",
+   "detail": "{'v': '', 'focus': 'adm-id', 'hidden': True}"
+  },
+  {
+   "ok": true,
+   "check": "빈 아이디 제출 → 에러",
+   "tag": "m360",
+   "detail": "아이디를 입력해 주세요."
+  },
+  {
+   "ok": true,
+   "check": "잘못된 비밀번호 차단",
+   "tag": "m360",
+   "detail": "아이디 또는 비밀번호가 올바르지 않습니다. 데모 계정 안내를 확인해 주세요."
+  },
+  {
+   "ok": true,
+   "check": "정상 로그인(Enter)",
+   "tag": "m360",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "PC/모바일 가로 넘침 0(대시보드)",
+   "tag": "m360",
+   "detail": "{'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m360",
+   "detail": "dashboard"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m360",
+   "detail": "dashboard {'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m360",
+   "detail": "dashboard"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m360",
+   "detail": "payments"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m360",
+   "detail": "payments {'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m360",
+   "detail": "payments"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m360",
+   "detail": "boards"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m360",
+   "detail": "boards {'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m360",
+   "detail": "boards"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m360",
+   "detail": "purposes"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m360",
+   "detail": "purposes {'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m360",
+   "detail": "purposes"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m360",
+   "detail": "cs"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m360",
+   "detail": "cs {'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m360",
+   "detail": "cs"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m360",
+   "detail": "stats"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m360",
+   "detail": "stats {'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m360",
+   "detail": "stats"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 전환",
+   "tag": "m360",
+   "detail": "audit"
+  },
+  {
+   "ok": true,
+   "check": "가로 넘침 0",
+   "tag": "m360",
+   "detail": "audit {'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "메뉴 선택 시 드로어 닫힘",
+   "tag": "m360",
+   "detail": "audit"
+  },
+  {
+   "ok": true,
+   "check": "햄버거 드로어 열림",
+   "tag": "m360",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "ESC 드로어 닫힘",
+   "tag": "m360",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "payments 검색창 X 노출·기하",
+   "tag": "m360",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "payments X → 초기화·포커스 유지",
+   "tag": "m360",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 10}"
+  },
+  {
+   "ok": true,
+   "check": "payments 필터 해제 후 목록 복귀",
+   "tag": "m360",
+   "detail": "10"
+  },
+  {
+   "ok": true,
+   "check": "boards 검색창 X 노출·기하",
+   "tag": "m360",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "boards X → 초기화·포커스 유지",
+   "tag": "m360",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 20}"
+  },
+  {
+   "ok": true,
+   "check": "boards 필터 해제 후 목록 복귀",
+   "tag": "m360",
+   "detail": "20"
+  },
+  {
+   "ok": true,
+   "check": "cs 검색창 X 노출·기하",
+   "tag": "m360",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "cs X → 초기화·포커스 유지",
+   "tag": "m360",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 9}"
+  },
+  {
+   "ok": true,
+   "check": "cs 필터 해제 후 목록 복귀",
+   "tag": "m360",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "audit 검색창 X 노출·기하",
+   "tag": "m360",
+   "detail": "{'padRight': 56, 'w': 40, 'h': 40, 'inside': True, 'gap': 8, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "audit X → 초기화·포커스 유지",
+   "tag": "m360",
+   "detail": "{'v': '', 'focus': True, 'hidden': True, 'rows': 15}"
+  },
+  {
+   "ok": true,
+   "check": "audit 필터 해제 후 목록 복귀",
+   "tag": "m360",
+   "detail": "15"
+  },
+  {
+   "ok": true,
+   "check": "환불 버튼 존재",
+   "tag": "m360",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "환불 → 감사 로그 1행 추가",
+   "tag": "m360",
+   "detail": "15→16"
+  },
+  {
+   "ok": true,
+   "check": "감사 로그 행위 REFUND",
+   "tag": "m360",
+   "detail": "REFUND"
+  },
+  {
+   "ok": true,
+   "check": "환불 상태 저장",
+   "tag": "m360",
+   "detail": "2"
+  },
+  {
+   "ok": true,
+   "check": "보드 차단 → 로그",
+   "tag": "m360",
+   "detail": "{'seq': 17, 'at': '2026-12-06T11:59:37.082Z', 'account': 'admin', 'action': 'BOARD_BLOCK', 'target': 'rsk22QH6zoDsVfvpqK9bQY', 'detail': '신고 누적 · 운영 정책 위반'}"
+  },
+  {
+   "ok": true,
+   "check": "보드 차단 해제 → 로그",
+   "tag": "m360",
+   "detail": "BOARD_UNBLOCK"
+  },
+  {
+   "ok": true,
+   "check": "CS 완료 처리 → 로그",
+   "tag": "m360",
+   "detail": "CS_STATUS"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 textarea X",
+   "tag": "m360",
+   "detail": "{'w': 40, 'h': 40, 'padRight': 56, 'hidden': False}"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 X → 초기화·포커스",
+   "tag": "m360",
+   "detail": "{'v': '', 'focus': 'cs-note'}"
+  },
+  {
+   "ok": true,
+   "check": "CS 메모 저장 → 로그",
+   "tag": "m360",
+   "detail": "CS_NOTE"
+  },
+  {
+   "ok": true,
+   "check": "메모 저장 확인",
+   "tag": "m360",
+   "detail": "1"
+  },
+  {
+   "ok": true,
+   "check": "기본 목적 9종",
+   "tag": "m360",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "저장 키 배열 9건",
+   "tag": "m360",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "필드 구조 일치",
+   "tag": "m360",
+   "detail": "['id', 'emoji', 'ko', 'en', 'active', 'order']"
+  },
+  {
+   "ok": true,
+   "check": "기본 9종 이모지·순서",
+   "tag": "m360",
+   "detail": "['🚀', '🌿', '🎂', '💐', '👋', '💍', '👶', '🎓', '🥂']"
+  },
+  {
+   "ok": true,
+   "check": "목적 입력창 X",
+   "tag": "m360",
+   "detail": "[{'id': 'p-emoji', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}]"
+  },
+  {
+   "ok": true,
+   "check": "목적 입력창 3개 X",
+   "tag": "m360",
+   "detail": "[{'id': 'p-emoji', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}, {'id': 'p-ko', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}, {'id': 'p-en', 'padRight': 56, 'btnW': 40, 'btnH': 40, 'inside': True, 'gapRight': 8, 'aria': '입력 지우기'}]"
+  },
+  {
+   "ok": true,
+   "check": "목적 추가 반영",
+   "tag": "m360",
+   "detail": "10"
+  },
+  {
+   "ok": true,
+   "check": "추가 데이터 필드",
+   "tag": "m360",
+   "detail": "{'id': 'c_furowwgt', 'emoji': '🎉', 'ko': 'QA 기념', 'en': 'QA Event', 'active': True, 'order': 9}"
+  },
+  {
+   "ok": true,
+   "check": "목적 추가 → 로그",
+   "tag": "m360",
+   "detail": "{'seq': 21, 'at': '2026-12-06T11:59:42.860Z', 'account': 'admin', 'action': 'PURPOSE_ADD', 'target': 'c_furowwgt', 'detail': '🎉 QA 기념 / QA Event'}"
+  },
+  {
+   "ok": true,
+   "check": "목적 수정 → 로그",
+   "tag": "m360",
+   "detail": "{'id': 'c_furowwgt', 'emoji': '🎉', 'ko': 'QA 기념일', 'en': 'QA Event', 'active': True, 'order': 9}"
+  },
+  {
+   "ok": true,
+   "check": "목적 비활성 → 로그",
+   "tag": "m360",
+   "detail": "False"
+  },
+  {
+   "ok": true,
+   "check": "목적 순서 이동 → 로그",
+   "tag": "m360",
+   "detail": "9→8"
+  },
+  {
+   "ok": true,
+   "check": "기본 9종 삭제 버튼 비활성",
+   "tag": "m360",
+   "detail": "True"
+  },
+  {
+   "ok": true,
+   "check": "목적 삭제 → 로그·저장",
+   "tag": "m360",
+   "detail": "9"
+  },
+  {
+   "ok": true,
+   "check": "14일 차트 렌더",
+   "tag": "m360",
+   "detail": "14"
+  },
+  {
+   "ok": true,
+   "check": "xlsx 다운로드",
+   "tag": "m360",
+   "detail": "91288 bytes"
+  },
+  {
+   "ok": true,
+   "check": "엑셀 다운로드 → 로그",
+   "tag": "m360",
+   "detail": "XLSX_DOWNLOAD"
+  },
+  {
+   "ok": true,
+   "check": "요소 겹침 0건(stats)",
+   "tag": "m360",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "요소 겹침 0건(dashboard)",
+   "tag": "m360",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "터치 영역 40px 이상",
+   "tag": "m360",
+   "detail": "[]"
+  },
+  {
+   "ok": true,
+   "check": "EN 전환",
+   "tag": "m360",
+   "detail": "('Dashboard', 'Occasion manager')"
+  },
+  {
+   "ok": true,
+   "check": "EN 가로 넘침 0",
+   "tag": "m360",
+   "detail": "{'sw': 360, 'iw': 360}"
+  },
+  {
+   "ok": true,
+   "check": "KO 복귀",
+   "tag": "m360",
+   "detail": "대시보드"
+  },
+  {
+   "ok": true,
+   "check": "로그아웃 → 게이트 복귀",
+   "tag": "m360",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "check": "로그아웃 → 로그",
+   "tag": "m360",
+   "detail": "LOGOUT"
+  },
+  {
+   "ok": true,
+   "check": "콘솔/페이지 에러 0",
+   "tag": "m360",
+   "detail": "[]"
   }
  ],
- "downloads": []
+ "downloads": [
+  "work/lookbw-hub/qa/clapo-admin-chromium-pc.xlsx",
+  "work/lookbw-hub/qa/clapo-admin-chromium-m390.xlsx",
+  "work/lookbw-hub/qa/clapo-admin-chromium-m360.xlsx"
+ ]
 }
