@@ -81,7 +81,7 @@
     'adm.aff.urlNote': '제휴 링크는 실제 파트너 링크로 바꿔 주세요. 저장 후 P5·P6에 바로 반영됩니다.',
     'adm.aff.storage': '저장 위치 · localStorage clapo_v2_affiliates',
     'adm.aff.preview': '미리보기 — 생일 보드 기준',
-    'adm.aff.previewSub': 'P5·P6 하단에 실제로 보이는 모습입니다. 광고 슬롯과 대가성 안내 문구도 함께 나옵니다.',
+    'adm.aff.previewSub': 'P5·P6 하단에 실제로 보이는 모습입니다. 제목 바로 아래 대가성 고지와 광고 슬롯도 함께 나옵니다.',
     'adm.aff.count': '총 {total}개 · 노출 {active}개',
     'adm.aff.saved': '추천 상품을 저장했어요. P5·P6에 바로 반영됩니다.',
     'adm.aff.deleted': '추천 상품을 삭제했어요.',
@@ -97,11 +97,11 @@
     'adm.aff.allPurpose': '공통(모든 목적)',
 
     'adm.b2b.title': '🏢 B2B 문의·세팅',
-    'adm.b2b.sub': '한국어판 하단·요금 안내의 [기업·단체 맞춤 이벤트 문의] 4칸 폼으로 접수된 문의입니다.',
+    'adm.b2b.sub': '한국어판 푸터의 [기업·단체 맞춤 문의] 4칸 폼으로 접수된 문의입니다. 금액 대신 인원·규모로 접수됩니다.',
     'adm.b2b.refresh': '새로고침',
     'adm.b2b.col.when': '접수',
     'adm.b2b.col.company': '회사·담당자',
-    'adm.b2b.col.pkg': '패키지',
+    'adm.b2b.col.pkg': '규모',
     'adm.b2b.col.when2': '희망 일정',
     'adm.b2b.st.new': '신규',
     'adm.b2b.st.review': '검토중',
@@ -407,7 +407,8 @@
     'adm.aff.title': '🎁 Gift & affiliate matches',
     'adm.aff.sub': 'Occasion-based gift picks shown under P5 (right after packing) and P6 (last reveal screen).',
     'adm.b2b.title': '🏢 B2B inquiries & setup',
-    'adm.b2b.sub': 'Inquiries that came through the four-step corporate event form on the Korean landing page.',
+    'adm.b2b.sub': 'Inquiries that came through the four-step corporate event form in the Korean footer. Size is captured instead of price.',
+    'adm.b2b.col.pkg': 'Scale',
     'adm.sub.purposes': 'Add, edit, reorder and switch on/off the occasion chips shown when a board is created.',
 
     'adm.kpi.boards': 'Total boards',
@@ -2349,7 +2350,7 @@
             '<span style="font-size:12px;color:#8B8492;word-break:break-all">' + esc(x.contact) + ' · ' + esc(x.email) + '</span></div>' +
           '<div class="adm-td" data-label="' + esc(t('adm.aff.purpose')) + '"><span class="pill mute" style="font-size:12px">' + esc(x.purposeLabel || x.purpose) + '</span></div>' +
           '<div class="adm-td" data-label="' + esc(t('adm.b2b.col.pkg')) + '"><span class="adm-strong">' + esc(x.pkgLabel) + '</span>' +
-            '<span style="font-size:12px;color:#8B8492">' + esc(x.price) + '</span></div>' +
+            (x.price ? '<span style="font-size:12px;color:#8B8492">' + esc(x.price) + '</span>' : '') + '</div>' +
           '<div class="adm-td" data-label="' + esc(t('adm.b2b.col.when2')) + '"><span>' + esc(x.scheduleLabel || '-') + '</span>' +
             (x.date ? '<span style="font-size:12px;color:#8B8492">' + esc(x.date) + '</span>' : '') + '</div>' +
           '<div class="adm-td" data-label="' + esc(t('adm.t.status')) + '"><select class="adm-select" data-b2b-status="' + esc(x.id) + '" style="min-height:40px;font-size:13px">' +

@@ -38,7 +38,7 @@
   <nav class="legal-tabs" aria-label="Documents">
     <a href="legal.html?d=terms" data-doc="terms" data-i18n="p1.footer.terms">이용약관</a>
     <a href="legal.html?d=privacy" data-doc="privacy" data-i18n="p1.footer.privacy">개인정보처리방침</a>
-    <a href="legal.html?d=refund" data-doc="refund" data-i18n="p1.footer.refund">환불정책</a>
+    <a href="legal.html?d=refund" data-doc="refund">운영 안내</a>
   </nav>
   <article class="panel legal-page" id="doc-body"></article>
 </main>
@@ -79,6 +79,7 @@
     C.qsa('.legal-tabs a').forEach(function (a) {
       a.setAttribute('aria-current', String(a.dataset.doc === key));
       a.href = 'legal.html?d=' + a.dataset.doc;
+      if (a.dataset.doc === 'refund') a.textContent = I.lang === 'ko' ? '운영 안내' : I.t('p1.footer.refund');
     });
   }
   render();

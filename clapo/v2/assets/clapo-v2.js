@@ -59,6 +59,13 @@
     { id: 'af_all_coupang', purpose: 'all', channel: '쿠팡 파트너스', title: '커피·기프티콘 실속 선물', price: '₩4,500~', url: COUPANG, active: true }
   ];
 
+  /* 제휴 채널별 표준 대가성 고지 — 공정위·쿠팡 파트너스 기준 문구를 그대로 씁니다. */
+  var CHANNEL_NOTICE = {
+    '쿠팡 파트너스': '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+    '카카오 선물하기': '카카오 선물하기 제휴 링크로, 구매 시 CLAPO(토브로스)가 일정액의 수수료를 제공받습니다.',
+    '모닥소 스마트스토어': '네이버 쇼핑 파트너(스마트스토어) 제휴 링크로, 구매 시 CLAPO(토브로스)가 일정액의 수수료를 제공받습니다.'
+  };
+
   function esc(s) {
     if (global.CLAPO && global.CLAPO.esc) return global.CLAPO.esc(s);
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -158,14 +165,29 @@
     if (!cards) {
       cards = '<p class="gift-empty">지금은 추천 선물을 준비 중이에요. 곧 이 자리에 어울리는 선물이 나타납니다.</p>';
     }
+    /* 대가성 고지는 제목 바로 아래에 둡니다 — 모바일에서 스크롤 없이 보이도록. */
+    var seen = {};
+    var notices = items.map(function (a) { return String(a.channel || '').trim(); })
+      .filter(function (ch) { if (!ch || seen[ch]) return false; seen[ch] = 1; return true; })
+      .map(function (ch) {
+        return CHANNEL_NOTICE[ch] || (ch + ' 제휴 링크로, 구매 시 CLAPO(토브로스)가 일정액의 수수료를 제공받습니다.');
+      });
+    var noticeHTML = notices.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('');
     return '' +
       '<div class="gs-head">' +
         '<b>🎁 마음과 함께 가벼운 선물 보내기</b>' +
         '<span>이 순간에 어울리는 선물을 골라 봤어요</span>' +
         '<span class="gs-purpose">' + esc(label) + ' 추천</span>' +
       '</div>' +
+      '<div class="gift-disclosure" role="note" aria-label="제휴 대가성 안내">' +
+        '<span class="gd-tag">광고·제휴 고지</span>' +
+        '<div class="gd-body">' +
+          '<b>이 영역의 상품은 제휴(어필리에이트) 링크입니다. 구매가 이루어지면 CLAPO(토브로스)가 일정액의 수수료를 제공받습니다.</b>' +
+          noticeHTML +
+        '</div>' +
+      '</div>' +
       '<div class="gift-cards">' + cards + '</div>' +
-      '<p class="gift-note">이 영역의 상품 링크는 제휴(어필리에이트) 링크로, 구매가 이루어지면 CLAPO(토브로스)가 일정 수수료를 받을 수 있어요. 상품 가격·배송·교환은 판매처 기준입니다.</p>' +
+      '<p class="gift-note">상품 가격·배송·교환·환불은 판매처 기준입니다.</p>' +
       '<div class="adslot">' +
         '<span class="ad-tag">AD</span>' +
         '<div class="ad-body"><b>하단 배너 광고 지면</b><span>한국어판은 전면 무료로 운영되며, 이 지면의 광고가 서버·운영 비용을 댑니다.</span></div>' +
@@ -216,8 +238,10 @@
     { v: 'etc', t: '④ 기타', s: '행사·이벤트' }
   ];
   var B2B_PKG = [
-    { v: 'light', t: '라이트', s: '30~50만 원 · 50명 내외 · 보드 1개' },
-    { v: 'full', t: '풀', s: '100만 원~ · 인원 무제한 · 화이트라벨' }
+    { v: 's', t: '~50명', s: '부서·소규모 팀' },
+    { v: 'm', t: '50~200명', s: '지점·사업부' },
+    { v: 'l', t: '200명 이상', s: '전사·대규모 행사' },
+    { v: 'tbd', t: '아직 미정', s: '규모부터 상담' }
   ];
   var B2B_SCHEDULE = [
     { v: 'w2', t: '2주 이내' },
@@ -227,18 +251,29 @@
   ];
   var b2bState = { purpose: '', pkg: '', schedule: '', date: '' };
 
-  function quoteOf(pkg, purpose) {
-    if (pkg === 'full') {
+  /* 금액은 화면에 노출하지 않고, 인원·규모에 맞춘 상담 요약만 보여 줍니다. */
+  function quoteOf(scale) {
+    if (scale === 'l') {
       return {
-        name: '풀 패키지',
-        price: '100만 원~',
-        lines: ['인원 무제한 · 브랜드 화이트라벨(로고·컬러)', '현장 스크린 송출·촬영본·기념 PDF', '전담 담당자 1:1 진행 · 행사 후 보관 1년']
+        name: '200명 이상 규모',
+        lines: ['다중 보드·브랜드 화이트라벨 설계', '현장 스크린 송출·촬영본·전담 담당자', '규모에 맞춘 견적을 영업일 1일 안에 회신']
+      };
+    }
+    if (scale === 'm') {
+      return {
+        name: '50~200명 규모',
+        lines: ['보드 1개 이상 · 브랜드 로고·컬러 적용', '현장 스크린 송출 협의 · 기념 PDF', '규모에 맞춘 견적을 영업일 1일 안에 회신']
+      };
+    }
+    if (scale === 'tbd') {
+      return {
+        name: '규모 미정',
+        lines: ['행사 목적·일정부터 상담', '규모에 맞는 구성과 견적 제안', '영업일 1일 안에 회신']
       };
     }
     return {
-      name: '라이트 패키지',
-      price: '30~50만 원',
-      lines: ['인원 50명 내외 · 보드 1개', '브랜드 로고·컬러 적용 · 기념 PDF', '링크 배포 문구·안내 카드 제공']
+      name: '~50명 규모',
+      lines: ['보드 1개 · 브랜드 로고·컬러 적용', '기념 PDF · 링크 배포 문구·안내 카드', '규모에 맞춘 견적을 영업일 1일 안에 회신']
     };
   }
 
@@ -251,16 +286,16 @@
 
   function b2bFormHTML() {
     return '' +
-      '<p class="b2b-lead">4가지만 골라 주시면 견적 초안을 바로 만들어 드려요. 담당자가 영업일 기준 1일 안에 회신합니다.</p>' +
+      '<p class="b2b-lead">4가지만 골라 주시면 토브로스 담당자가 인원·규모에 맞는 견적 초안을 영업일 1일 안에 보내 드려요.</p>' +
       '<div class="b2b-step" data-step="purpose">' +
         '<p class="b2b-q"><span class="n">1</span>어떤 이벤트인가요?</p>' +
         '<div class="b2b-chips" role="radiogroup" aria-label="목적">' + chipHTML('purpose', B2B_PURPOSE) + '</div>' +
         '<p class="b2b-err">이벤트 목적을 하나 골라 주세요.</p>' +
       '</div>' +
       '<div class="b2b-step" data-step="pkg">' +
-        '<p class="b2b-q"><span class="n">2</span>어느 패키지가 맞나요?</p>' +
-        '<div class="b2b-chips" role="radiogroup" aria-label="패키지">' + chipHTML('pkg', B2B_PKG) + '</div>' +
-        '<p class="b2b-err">패키지를 하나 골라 주세요.</p>' +
+        '<p class="b2b-q"><span class="n">2</span>행사 인원·규모가 어떻게 되나요?</p>' +
+        '<div class="b2b-chips" role="radiogroup" aria-label="인원·규모">' + chipHTML('pkg', B2B_PKG) + '</div>' +
+        '<p class="b2b-err">인원·규모를 하나 골라 주세요.</p>' +
       '</div>' +
       '<div class="b2b-step" data-step="schedule">' +
         '<p class="b2b-q"><span class="n">3</span>희망 일정은 언제인가요?</p>' +
@@ -288,7 +323,7 @@
         '<button class="btn btn-ghost" type="button" data-close>취소</button>' +
         '<button class="btn" type="button" id="b2b-submit">견적 초안 받기</button>' +
       '</div>' +
-      '<p class="b2b-fine">보내 주신 정보는 이 브라우저(localStorage)에만 저장되는 리허설 접수이며, 회신은 support@clapo.io 로 진행됩니다. 운영: 토브로스</p>';
+      '<p class="b2b-fine">입력한 내용은 이 브라우저(localStorage)에 접수 초안으로 저장되며, [토브로스에 메일로 보내기]를 누르면 메일 앱에서 support@clapo.io 로 전달됩니다. 운영: 토브로스</p>';
   }
 
   function ensureB2BModal() {
@@ -326,7 +361,7 @@
     if (!box) return;
     if (!b2bState.pkg) { box.innerHTML = ''; return; }
     var q = quoteOf(b2bState.pkg);
-    box.innerHTML = '<div class="b2b-quote"><b>예상 견적 · ' + esc(q.name) + ' ' + esc(q.price) + '</b>' +
+    box.innerHTML = '<div class="b2b-quote"><b>상담 요약 · ' + esc(q.name) + '</b>' +
       q.lines.map(function (l) { return '<span>· ' + esc(l) + '</span>'; }).join('') +
       '<span>· 희망 일정: ' + esc((B2B_SCHEDULE.filter(function (s) { return s.v === b2bState.schedule; })[0] || {}).t || '미정') +
       (b2bState.date ? ' · ' + esc(b2bState.date) : '') + '</span></div>';
@@ -366,7 +401,7 @@
       if (first && first.scrollIntoView) first.scrollIntoView({ block: 'center' });
       return;
     }
-    var q = quoteOf(b2bState.pkg, b2bState.purpose);
+    var q = quoteOf(b2bState.pkg);
     var inq = {
       id: uid('b2b_'),
       createdAt: new Date().toISOString(),
@@ -374,7 +409,7 @@
       purposeLabel: (B2B_PURPOSE.filter(function (p) { return p.v === b2bState.purpose; })[0] || {}).t || b2bState.purpose,
       pkg: b2bState.pkg,
       pkgLabel: q.name,
-      price: q.price,
+      price: '',
       schedule: b2bState.schedule,
       scheduleLabel: (B2B_SCHEDULE.filter(function (s) { return s.v === b2bState.schedule; })[0] || {}).t || '미정',
       date: b2bState.date || '',
@@ -394,10 +429,10 @@
     var body = qs('#b2b-body');
     body.innerHTML = '' +
       '<div class="b2b-done"><div class="big">🎉</div>' +
-      '<h2>문의를 접수했어요</h2>' +
-      '<p>아래 견적 초안으로 담당자가 영업일 1일 안에 회신드려요.<br>급하시면 support@clapo.io 로 접수번호를 보내 주세요.</p>' +
+      '<h2>문의 내용을 저장했어요</h2>' +
+      '<p>[토브로스에 메일로 보내기]를 누르면 메일 앱에 내용이 채워집니다.<br>보내 주시면 토브로스 담당자가 영업일 1일 안에 회신드려요.</p>' +
       '<div class="b2b-ticket">접수번호 ' + esc(inq.id) + '</div>' +
-      '<div class="b2b-quote" style="text-align:left"><b>' + esc(inq.pkgLabel) + ' · ' + esc(inq.price) + '</b>' +
+      '<div class="b2b-quote" style="text-align:left"><b>' + esc(inq.pkgLabel) + '</b>' +
         inq.quote.lines.map(function (l) { return '<span>· ' + esc(l) + '</span>'; }).join('') +
         '<span>· 목적: ' + esc(inq.purposeLabel) + ' · 희망 일정: ' + esc(inq.scheduleLabel) + (inq.date ? ' (' + esc(inq.date) + ')' : '') + '</span>' +
         '<span>· 담당자: ' + esc(inq.company) + ' / ' + esc(inq.contact) + ' / ' + esc(inq.email) + '</span>' +
@@ -405,15 +440,15 @@
       '</div></div>' +
       '<div class="modal-foot">' +
         '<button class="btn btn-ghost" type="button" data-close>닫기</button>' +
-        '<a class="btn" href="mailto:support@clapo.io?subject=' + encodeURIComponent('[CLAPO B2B] ' + inq.company + ' · ' + inq.pkgLabel + ' 문의') +
+        '<a class="btn" href="mailto:support@clapo.io?subject=' + encodeURIComponent('[CLAPO B2B] ' + inq.company + ' · ' + inq.pkgLabel + ' · 토브로스 문의') +
         '&amp;body=' + encodeURIComponent('접수번호: ' + inq.id + '\n회사명: ' + inq.company + '\n담당자: ' + inq.contact + '\n이메일: ' + inq.email +
-          '\n목적: ' + inq.purposeLabel + '\n패키지: ' + inq.pkgLabel + ' (' + inq.price + ')\n희망 일정: ' + inq.scheduleLabel + (inq.date ? ' ' + inq.date : '')) +
-        '">메일 초안 열기</a>' +
+          '\n목적: ' + inq.purposeLabel + '\n인원·규모: ' + inq.pkgLabel + '\n희망 일정: ' + inq.scheduleLabel + (inq.date ? ' ' + inq.date : '')) +
+        '">토브로스에 메일로 보내기</a>' +
       '</div>';
     if (global.CLAPO) {
       global.CLAPO.initModals(document);
       if (global.CLAPO.attachClearButtons) global.CLAPO.attachClearButtons(body);
-      global.CLAPO.toast('문의가 접수됐어요 · 접수번호 ' + inq.id, 3200);
+      global.CLAPO.toast('문의 초안이 저장됐어요 · 접수번호 ' + inq.id, 3200);
     }
     var wrap = qs('#modal-b2b .dialog');
     if (wrap && wrap.scrollTo) wrap.scrollTo({ top: 0 });

@@ -28,7 +28,7 @@
       <a class="brand" href="index.html" aria-label="CLAPO home"><!--logo--></a>
       <nav class="nav-links" aria-label="Main">
         <a href="#features" data-i18n="nav.features">기능</a>
-        <a href="#business" data-i18n="nav.business">기업용</a>
+        <a href="#business" class="v2-en-only" data-i18n="nav.business">기업용</a>
         <a href="#pricing" data-i18n="nav.pricing">요금제</a>
       </nav>
       <div class="nav-right">
@@ -122,7 +122,7 @@
       <div class="sec-head">
         <span class="kicker" data-i18n="p1.pricing.kicker">요금제</span>
         <h2 class="v2-ko-only">한국어판은 전면 무료입니다</h2>
-        <p class="v2-ko-only">인원 제한도, 결제창도 없습니다. 기업·단체 행사만 맞춤 제작으로 진행해요.</p>
+        <p class="v2-ko-only">인원 제한도, 결제창도 없습니다. 기업·단체 행사 문의는 아래 푸터의 작은 링크에서 받아요.</p>
         <h2 class="v2-en-only" data-i18n="p1.pricing.title">시작은 무료, 선물할 때만 결제</h2>
         <p class="v2-en-only" data-i18n="p1.pricing.sub">보드 만들기와 참여는 언제나 무료입니다. 돈이 드는 순간은 단 한 번, 포장할 때뿐이에요.</p>
       </div>
@@ -143,22 +143,6 @@
             <li>보관 90일 (기업은 1년)</li>
           </ul>
           <div class="pc-cta"><a class="btn btn-block" href="new.html">지금 무료로 시작하기</a></div>
-        </article>
-        <article class="price-card">
-          <div class="pc-top">
-            <span class="pc-icon">🏢</span>
-            <h3>기업·단체 맞춤</h3>
-          </div>
-          <div class="pc-price">30만 원~</div>
-          <p class="pc-sub">사내 행사·창립기념·퇴사 송별</p>
-          <ul>
-            <li>라이트 30~50만 원 / 풀 100만 원~</li>
-            <li>브랜드 로고·컬러 화이트라벨</li>
-            <li>현장 스크린 송출·촬영본</li>
-            <li>전담 담당자 1:1 진행</li>
-            <li>보관 1년</li>
-          </ul>
-          <div class="pc-cta"><button class="btn btn-ghost btn-block" type="button" data-b2b>🏢 기업·단체 맞춤 이벤트 문의</button></div>
         </article>
       </div>
       <div class="pricing v2-en-only">
@@ -243,30 +227,15 @@
     </div>
   </section>
 
-  <section class="sec" id="business" style="padding-top:0">
+  <section class="sec v2-en-only" id="business" style="padding-top:0">
     <div class="wrap">
       <div class="enterprise">
-        <div class="v2-ko-only">
-          <span class="kicker" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#FFC6B2">기업·단체</span>
-          <h2>사내 이벤트를 브랜드답게</h2>
-          <p>신입 환영·창립기념·퇴사 송별을 회사 로고와 컬러로. 링크 하나로 전 직원이 참여하고, 현장 스크린과 기념 PDF까지 한 번에.</p>
-          <ul class="v2-ent-list">
-            <li>라이트 30~50만 원 · 50명 내외 · 보드 1개</li>
-            <li>풀 100만 원~ · 인원 무제한 · 화이트라벨·현장 송출</li>
-            <li>4가지만 고르면 견적 초안, 영업일 1일 안에 회신</li>
-          </ul>
-        </div>
-        <div class="v2-en-only">
+        <div>
           <span class="kicker" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#FFC6B2" data-i18n="p1.ent.kicker">기업용</span>
           <h2 data-i18n="p1.ent.title">팀의 축하를 브랜드답게</h2>
           <p data-i18n="p1.ent.desc">입사·승진·퇴사·기념일을 회사 로고와 컬러로. 법인카드 결제, 기념 PDF, 보관 1년까지 한 번에.</p>
         </div>
-        <div class="ent-actions v2-ko-only v2-ent-actions">
-          <button class="btn" type="button" data-b2b>🏢 기업·단체 맞춤 이벤트 문의</button>
-          <a class="btn btn-ghost" href="#pricing">요금 보기</a>
-          <p class="tiny-note">라이트 30~50만 원 · 풀 100만 원~ · 운영 토브로스</p>
-        </div>
-        <div class="ent-actions v2-en-only">
+        <div class="ent-actions">
           <a class="btn" href="mailto:support@clapo.io?subject=CLAPO%20team%20plan%20inquiry" data-i18n="p1.ent.cta">기업 도입 문의</a>
           <a class="btn btn-ghost" href="#pricing" data-i18n="p1.ent.cta2">팀 구독 보기</a>
         </div>
@@ -281,12 +250,10 @@
         <nav aria-label="Legal">
           <button type="button" data-legal="terms" data-i18n="p1.footer.terms">이용약관</button>
           <button type="button" data-legal="privacy" data-i18n="p1.footer.privacy">개인정보처리방침</button>
-          <button type="button" data-legal="refund" data-i18n="p1.footer.refund">환불정책</button>
+          <button type="button" data-legal="refund"><span class="v2-ko-only">운영 안내</span><span class="v2-en-only" data-i18n="p1.footer.refund">환불정책</span></button>
           <a href="#faq" data-i18n="p1.faq.kicker">자주 묻는 질문</a>
+          <button type="button" class="footer-b2b v2-ko-only" data-b2b>기업·단체 맞춤 문의</button>
         </nav>
-      </div>
-      <div class="v2-ko-only" style="text-align:center;margin:18px 0 14px">
-        <button class="btn btn-ghost" type="button" data-b2b>🏢 기업·단체 맞춤 이벤트 문의</button>
       </div>
       <p class="copy v2-ko-only">CLAPO 한국어판은 인원 무제한·결제 없이 무료입니다. 운영: 토브로스 · 문의 support@clapo.io · 회원가입·연락처·카드 정보를 수집하지 않으며 미디어는 보관 기간 후 파기됩니다.</p>
       <p class="copy v2-en-only" data-i18n="p1.footer.copy">CLAPO는 링크 하나로 마음을 모으는 선물 서비스입니다.</p>
