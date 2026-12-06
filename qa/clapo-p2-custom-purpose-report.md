@@ -18,6 +18,7 @@
 ### 1-2. 어드민 연동 (`clapo_purposes_v1`)
 - `CLAPO_STORE.listPurposes()`가 `localStorage.clapo_purposes_v1`의 `[{ id, emoji, ko, en, active, order }]`를 읽어 `active`가 꺼지지 않은 항목만 `order` 순으로 반환, 키가 없거나 깨졌으면 기본 9종 폴백
 - 어드민 목록의 라벨·이모지가 그대로 칩에 표시되고, 어드민이 추가한 새 목적(예: `집들이`, `청첩장`)도 보드 생성에 사용 가능
+- 어드민 패널의 기본 9종 id(`promotion·farewell·birthday·thanks·welcome·wedding·baby·graduation·anniversary`)와 그대로 호환되며, 예전 id `newbaby` 보드도 `occ.newbaby` 별칭으로 같이 표시됩니다
 
 ### 1-3. 보드 데이터 저장 · P3/P6/P7 표시
 - 보드에 `occasion`(키 또는 `custom`) + `purposeLabel` / `purposeLabelEn` / `purposeEmoji` 저장

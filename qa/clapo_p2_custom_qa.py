@@ -175,7 +175,7 @@ def run_phase(bname, vp, tag, shot=None, phase=1):
         expect = [("promotion", "🚀", "승진", "false"), ("farewell", "🌿", "퇴사", "false"),
                   ("birthday", "🎂", "생일", "false"), ("thanks", "💐", "감사", "false"),
                   ("welcome", "👋", "신입 환영", "false"), ("wedding", "💍", "결혼", "false"),
-                  ("newbaby", "👶", "출산", "false"), ("graduation", "🎓", "합격·졸업", "false"),
+                  ("baby", "👶", "출산", "false"), ("graduation", "🎓", "합격·졸업", "false"),
                   ("anniversary", "🥂", "기념일", "false"), ("custom", "✏️", "직접 입력", "false")]
         got = [(c["id"], (c["emoji"] or "").strip(), (c["text"] or "").strip(), c["pressed"]) for c in cs]
         log(got == expect, f"[{tag}] 9종 순서·이모지·라벨 일치(KO)", got if got != expect else "")

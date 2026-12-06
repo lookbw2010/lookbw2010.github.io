@@ -56,7 +56,7 @@
      직접 입력 목적은 언제나 '{입력값} 축하해요' 형태로 헤드라인을 만듭니다. */
   var OCC_EMOJI = {
     promotion: '🚀', farewell: '🌿', birthday: '🎂', thanks: '💐', welcome: '👋',
-    wedding: '💍', newbaby: '👶', graduation: '🎓', anniversary: '🥂', custom: '✏️'
+    wedding: '💍', baby: '👶', newbaby: '👶', graduation: '🎓', anniversary: '🥂', custom: '✏️'
   };
   C.occasionEmoji = function (key) { return OCC_EMOJI[key] || '✏️'; };
 

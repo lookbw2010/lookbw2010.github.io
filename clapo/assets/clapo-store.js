@@ -45,7 +45,7 @@
     { id: 'thanks',      emoji: '💐', ko: '감사',       en: 'Thank You',   active: true, order: 4 },
     { id: 'welcome',     emoji: '👋', ko: '신입 환영',  en: 'Welcome',     active: true, order: 5 },
     { id: 'wedding',     emoji: '💍', ko: '결혼',       en: 'Wedding',     active: true, order: 6 },
-    { id: 'newbaby',     emoji: '👶', ko: '출산',       en: 'New Baby',    active: true, order: 7 },
+    { id: 'baby',        emoji: '👶', ko: '출산',       en: 'New Baby',    active: true, order: 7 },
     { id: 'graduation',  emoji: '🎓', ko: '합격·졸업',  en: 'Graduation',  active: true, order: 8 },
     { id: 'anniversary', emoji: '🥂', ko: '기념일',     en: 'Anniversary', active: true, order: 9 }
   ];
