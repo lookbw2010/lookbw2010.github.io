@@ -1,0 +1,33 @@
+{
+  "pass": [
+    "LIVE V1 랜딩 200·원본",
+    "LIVE KO 요금제 전면 무료",
+    "LIVE KO V2 배지",
+    "LIVE KO ₩4,900 숨김",
+    "LIVE B2B 접수·견적 요약",
+    "LIVE B2B 저장",
+    "LIVE 무제한 진행 칩",
+    "LIVE 결제수단 없음",
+    "LIVE 무료 포장 완료",
+    "LIVE P5 선물 카드",
+    "LIVE P6 워터마크 없음",
+    "LIVE P6 바이럴 CTA",
+    "LIVE P6 엔딩 선물 슬롯",
+    "LIVE KO 콘솔 에러 0",
+    "LIVE EN $6.99 유지",
+    "LIVE EN 무료카드 숨김",
+    "LIVE EN 결제 모달 3수단",
+    "LIVE EN 결제창 $6.99",
+    "LIVE EN 콘솔 에러 0",
+    "LIVE 어드민 로그인",
+    "LIVE 어드민 제휴 목록",
+    "LIVE 어드민 B2B 문의 1건",
+    "LIVE 어드민 콘솔 에러 0"
+  ],
+  "fail": [],
+  "console": {
+    "ko": [],
+    "en": [],
+    "admin": []
+  }
+}
