@@ -1,0 +1,110 @@
+[
+ {
+  "id": "LV",
+  "name": "라이브 index 로드·가로 넘침 0 (1280px)",
+  "ok": true,
+  "detail": "{'sw': 1280, 'cw': 1280} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 new.html 로드·가로 넘침 0 (1280px)",
+  "ok": true,
+  "detail": "{'sw': 1280, 'cw': 1280} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 board.html?b=demoPromo2026 로드·가로 넘침 0 (1280px)",
+  "ok": true,
+  "detail": "{'sw': 1280, 'cw': 1280} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 manage.html?m=demoSecret2026 로드·가로 넘침 0 (1280px)",
+  "ok": true,
+  "detail": "{'sw': 1280, 'cw': 1280} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 legal.html?d=refund 로드·가로 넘침 0 (1280px)",
+  "ok": true,
+  "detail": "{'sw': 1280, 'cw': 1280} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 콘솔 에러 0 (1280px)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "LV",
+  "name": "라이브 index 로드·가로 넘침 0 (390px)",
+  "ok": true,
+  "detail": "{'sw': 390, 'cw': 390} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 new.html 로드·가로 넘침 0 (390px)",
+  "ok": true,
+  "detail": "{'sw': 390, 'cw': 390} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 board.html?b=demoPromo2026 로드·가로 넘침 0 (390px)",
+  "ok": true,
+  "detail": "{'sw': 390, 'cw': 390} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 manage.html?m=demoSecret2026 로드·가로 넘침 0 (390px)",
+  "ok": true,
+  "detail": "{'sw': 390, 'cw': 390} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 legal.html?d=refund 로드·가로 넘침 0 (390px)",
+  "ok": true,
+  "detail": "{'sw': 390, 'cw': 390} errs=[]"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 콘솔 에러 0 (390px)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "LV",
+  "name": "라이브 보드 생성",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "LV",
+  "name": "라이브 카드 등록",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "LV",
+  "name": "라이브 테스트 결제 → 리빌(유료)",
+  "ok": true,
+  "detail": "https://lookbw2010-github-io.pages.dev/clapo/reveal?v=5HMHWdmE2zHjgNHFLvyff9&paid=1"
+ },
+ {
+  "id": "LV",
+  "name": "라이브 관리 화면",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "LV",
+  "name": "라이브 잘못된 토큰 안내",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "LV",
+  "name": "라이브 전체 동선 콘솔 에러 0",
+  "ok": true,
+  "detail": ""
+ }
+]
