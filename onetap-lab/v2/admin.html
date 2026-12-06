@@ -358,8 +358,9 @@
   /* ═══════════ 권한별 화면 제어 ═══════════ */
   html[data-role="viewer"] .tab:not([data-tab="stats"]){display:none}
   html[data-role="viewer"] .ord,
-  html[data-role="viewer"] .prow .switch,
-  html[data-role="viewer"] .panel-head .acts{display:none}
+  html[data-role="viewer"] .prow .switch{display:none}
+  /* 파트너 뷰어도 통계는 [새로고침]·[엑셀 다운로드] 가능 · 초기화 등 나머지는 숨김 */
+  html[data-role="viewer"] .panel-head .acts .btn:not(#statsRefresh):not(#statsExcel){display:none}
   /* 역할 전환은 슈퍼 관리자 세션에서만 (권한 상승 방지) */
   html:not([data-role="super_admin"]) .role-switch{display:none}
   html[data-role="editor"] .tab[data-tab="settings"]{display:none}
@@ -789,6 +790,7 @@
       </div>
       <div class="acts">
         <button class="btn small" id="statsRefresh">새로고침</button>
+        <button class="btn small dark" id="statsExcel" type="button">📥 엑셀 다운로드</button>
         <button class="btn small danger" id="statsReset">통계 초기화</button>
       </div>
     </div>
@@ -1129,7 +1131,8 @@
 <script src="assets/banban-data.js?v=20261205a"></script>
 <script src="assets/banban-legal-defaults.js?v=20261205a"></script>
 <script src="assets/banban-supabase.js?v=20261205a"></script>
-<script src="assets/banban-admin.js?v=20261206a"></script>
+<script src="assets/banban-xlsx.js?v=20261206b"></script>
+<script src="assets/banban-admin.js?v=20261206b"></script>
 
 </body>
 </html>

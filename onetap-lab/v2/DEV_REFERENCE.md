@@ -49,6 +49,7 @@ onetap-lab/v2/
 │  ├─ banban-app.js           # 공통 푸터 시트·‘? 플레이 방법’ 탭·광고 숨김·공유·팝업 링크 분기·플레이 열림 기록
 │  ├─ banban-art.css          # 카드 기본 일러스트(.art-*) — 어드민 기본 그림 미리보기와 공용
 │  ├─ banban-admin.js         # 어드민 전체 동작(로그인·플레이·패키지·스페셜·통계·약관·배너·설정)
+│  ├─ banban-xlsx.js          # 의존성 0개 엑셀(.xlsx) 생성기 — OOXML + Store-ZIP + CRC32 (통계 8시트 보고서)
 │  ├─ banban-supabase.js      # Supabase KV 어댑터(apikey 헤더만 사용) + localStorage 폴백
 │  ├─ banban-legal-page.js    # 약관/개인정보/FAQ 페이지 렌더러(문의 팝업 연결 포함)
 │  ├─ art/                    # 카드·스페셜 시안 이미지
@@ -269,6 +270,27 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
   "status":"active" }                 // active | paused | pending(초대 대기)
 ```
 
+### 통계 엑셀(.xlsx) 내보내기 — 2026-12-06 신설
+
+- 진입점: `admin.html` 통계 탭 `[📥 엑셀 다운로드]`(`#statsExcel`) → `banban-admin.js`의 `downloadStatsExcel()`
+- 파일 생성: `assets/banban-xlsx.js` (`window.BANBAN_XLSX.build(sheets)` / `.download(name, sheets)`)
+  — 셀은 `string | number | {v, s}`(s=스타일), 시트는 `{ name, cols:[열너비], rows:[[셀…]], freeze }`. 헤더 고정·열너비·굵은머리글만 쓰고 수식은 없다.
+- `BANBAN_XLSX`가 만드는 OOXML 부품: `[Content_Types].xml`, `_rels/.rels`, `docProps/core.xml`·`app.xml`, `xl/workbook.xml`(+rels), `xl/styles.xml`, `xl/worksheets/sheetN.xml`. ZIP은 압축 없는 Store + CRC32, 문자열은 `inlineStr`(UTF-8)이라 한글이 그대로 보존된다.
+- 시트 8장과 데이터 출처:
+
+| 시트 | 출처 |
+|---|---|
+| `요약` | 이벤트 집계 + `STORE.plays` 수 + Supabase `counts:v2` 합계 |
+| `일자별 추이` | `view` 이벤트를 날짜별 버킷(기록된 날짜 ∪ 최근 7일) |
+| `시간대별 분포` | 모든 이벤트의 `new Date(ts).getHours()` 별 버킷 24행 |
+| `플레이별 성과` | `STORE.plays` 전체(0건 포함) + 기록에만 있는 슬러그 `play_click/app_view/share/special_click` |
+| `일자별_플레이` | 위 둘의 교차 격자 — 분모 0인 날/플레이도 0행으로 채운다(피벗용) |
+| `카테고리·필터` | 플레이의 `cat`(없는 카테고리·미등록 슬러그는 `기타`) + `filter` 이벤트의 `slug`별 건수 |
+| `유입 경로` | `view` 이벤트의 `src`(`ref:영업인ID` 표기 분리) 건수·UV |
+| `원본 이벤트 로그` | 최근 500건, `t`→한글 라벨(`EV_LABEL`), `how·path·ref`는 메타 열로 합침 |
+
+- 상용(회사 서버) 이관 시: `/api/track` 적재분을 같은 모양으로 조회해 `buildStatsSheets()`에 넣으면 화면·파일 모두 그대로다. 개인정보는 담지 않으며 방문자ID는 익명 난수(`v_…`)뿐이다.
+
 ```jsonc
 // Promo 슬롯 (5.1 / 9장 참고)
 "promo": {
@@ -349,6 +371,8 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 | **상단 고정 — 스페셜** | ✅ | ✕ | ✕ |
 | 패키지 ZIP 등록 | ✅ | ✅ | ✕ |
 | 통계 조회 | ✅ | ✅ | ✅ (본인 `?ref=` 성과) |
+| 통계 엑셀(.xlsx) 다운로드 | ✅ | ✅ | ✅ (8시트 보고서) |
+| 통계 초기화 | ✅ | ✅ | ✕ |
 | 배너·팝업 노출 ON/OFF | ✅ | ✅ | ✕ |
 | 관리자 계정 초대·정지·삭제 | ✅ | 🔒 잠금 | ✕ |
 | 데이터 내보내기/초기화 | ✅ | 가져오기만 | ✕ |

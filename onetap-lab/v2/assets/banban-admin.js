@@ -1874,8 +1874,343 @@
     }).join('');
     $('#eventsEmpty').hidden = last.length !== 0;
   }
+  /* ══════════ 통계 엑셀(.xlsx) 내보내기 ══════════
+     · 외부 CDN 없이 브라우저에서 실제 Excel 통합 문서를 만든다(assets/banban-xlsx.js).
+     · 시트 8장: 요약 · 일자별 추이 · 시간대별 분포 · 플레이별 성과 · 일자별_플레이
+                · 카테고리·필터 · 유입 경로 · 원본 이벤트 로그
+     · 모든 역할(파트너 뷰어 포함)이 내려받을 수 있고, 개인정보는 담지 않는다
+       (방문자ID는 익명 난수 v_… 뿐이다). */
+  var EV_LABEL = { view: '진입', play_click: '클릭', app_view: '플레이 열림', share: '공유', filter: '필터', special_click: '스페셜', more: '더보기' };
+  var PLAY_EV = { play_click: 1, app_view: 1, share: 1, special_click: 1 };
+  function pad2(n) { return ('0' + n).slice(-2); }
+  function fmtDT(ts) {
+    var d = new Date(ts || Date.now());
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+      pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function rate(a, b) { return b ? Math.round((a / b) * 1000) / 10 : 0; }
+  function sumVids(o) { return Object.keys(o || {}).length; }
+  function head(list) { return list.map(function (t) { return { v: t, s: 2 }; }); }
+
+  /* '반했어요' 누적은 Supabase(counts:v2)에만 있다 — 6초 안에 못 받아오면 0으로 두고 파일은 만든다. */
+  function pullLikeCounts() {
+    if (!SB || !SB.pull) return Promise.resolve({});
+    var timer = new Promise(function (res) { setTimeout(function () { res(null); }, 6000); });
+    var req = SB.pull('counts:v2').then(function (row) {
+      var by = row && row.value && row.value.by;
+      return (by && typeof by === 'object') ? by : {};
+    }, function () { return {}; });
+    return Promise.race([req, timer]).then(function (by) { return by || {}; });
+  }
+
+  /* 원본 이벤트 → 집계 한 번에 */
+  function statsData(countsBy) {
+    var st = readStats();
+    var ev = (st.events || []).filter(function (e) { return e && typeof e.ts === 'number' && isFinite(e.ts); })
+      .slice().sort(function (a, b) { return a.ts - b.ts; });
+    var hours = [], h;
+    for (h = 0; h < 24; h++) hours.push({ pv: 0, click: 0, open: 0, share: 0 });
+    var days = {}, srcs = {}, filters = {}, plays = {}, dayPlay = {};
+    var tot = { pv: 0, clicks: 0, opens: 0, shares: 0, filters: 0, specials: 0, uvs: {} };
+    ev.forEach(function (e) {
+      var d = new Date(e.ts), k = dayKey(d), hh = d.getHours();
+      var day = days[k] || (days[k] = { pv: 0, uv: {}, click: 0, open: 0, share: 0, special: 0 });
+      if (e.vid) { tot.uvs[e.vid] = 1; day.uv[e.vid] = 1; }
+      if (e.t === 'view') {
+        tot.pv++; day.pv++; hours[hh].pv++;
+        var s = e.src || 'direct';
+        var sr = srcs[s] || (srcs[s] = { n: 0, vids: {} });
+        sr.n++; if (e.vid) sr.vids[e.vid] = 1;
+      } else if (e.t === 'play_click') { tot.clicks++; day.click++; hours[hh].click++; }
+      else if (e.t === 'app_view') { tot.opens++; day.open++; hours[hh].open++; }
+      else if (e.t === 'share') { tot.shares++; day.share++; hours[hh].share++; }
+      else if (e.t === 'special_click') { tot.specials++; day.special++; }
+      else if (e.t === 'filter') {
+        tot.filters++;
+        var fk = e.slug || '(값 없음)';
+        filters[fk] = (filters[fk] || 0) + 1;
+      }
+      if (PLAY_EV[e.t]) {
+        var sl = e.slug || '(기타)';
+        var pr = plays[sl] || (plays[sl] = { click: 0, open: 0, share: 0, special: 0, ev: 0, vids: {} });
+        pr.ev++;
+        if (e.vid) pr.vids[e.vid] = 1;
+        if (e.t === 'play_click') pr.click++;
+        else if (e.t === 'app_view') pr.open++;
+        else if (e.t === 'share') pr.share++;
+        else pr.special++;
+        var dk = k + '|' + sl;
+        var dp = dayPlay[dk] || (dayPlay[dk] = { uv: {}, click: 0, open: 0, share: 0 });
+        if (e.vid) dp.uv[e.vid] = 1;
+        if (e.t === 'play_click') dp.click++;
+        else if (e.t === 'app_view') dp.open++;
+        else if (e.t === 'share') dp.share++;
+      }
+    });
+    return { ev: ev, hours: hours, days: days, srcs: srcs, filters: filters, plays: plays, dayPlay: dayPlay, tot: tot, counts: countsBy || {} };
+  }
+
+  /* 등록된 모든 플레이(0건 포함) + 기록에만 있는 슬러그. 총 이벤트 내림차순. */
+  function playStatRows(D) {
+    var seen = {}, list = [], titleOf = {};
+    function push(o) { list.push(o); titleOf[o.slug] = o.title; }
+    STORE.plays.forEach(function (p) {
+      var r = D.plays[p.slug] || { click: 0, open: 0, share: 0, special: 0, ev: 0, vids: {} };
+      seen[p.slug] = 1;
+      push({
+        title: p.title || p.slug, slug: p.slug, cat: catLabel(p.cat),
+        pub: p.published ? '공개' : '비공개', pin: p.pinned ? 'O' : '',
+        uv: sumVids(r.vids), click: r.click, open: r.open, share: r.share,
+        shareRate: rate(r.share, r.open), like: Math.max(0, Number(D.counts[p.slug]) || 0), ev: r.ev
+      });
+    });
+    Object.keys(D.plays).forEach(function (sl) {
+      if (seen[sl]) return;
+      var r = D.plays[sl];
+      push({
+        title: (findPlay(sl) ? findPlay(sl).title : sl) + ' (등록되지 않은 플레이)', slug: sl, cat: '-',
+        pub: '-', pin: '', uv: sumVids(r.vids), click: r.click, open: r.open, share: r.share,
+        shareRate: rate(r.share, r.open), like: Math.max(0, Number(D.counts[sl]) || 0), ev: r.ev
+      });
+    });
+    list.sort(function (a, b) {
+      return (b.ev - a.ev) || (b.click - a.click) || String(a.title).localeCompare(String(b.title), 'ko');
+    });
+    return { list: list, titleOf: titleOf };
+  }
+
+  function sheetSummary(D, P) {
+    var tot = D.tot, likeSum = 0, opens = 0, clickSum = 0, shareSum = 0;
+    Object.keys(D.counts).forEach(function (k) { likeSum += Math.max(0, Number(D.counts[k]) || 0); });
+    P.list.forEach(function (p) { opens += p.open; clickSum += p.click; shareSum += p.share; });
+    var pub = STORE.plays.filter(function (p) { return p.published; }).length;
+    var first = D.ev.length ? D.ev[0].ts : 0, last = D.ev.length ? D.ev[D.ev.length - 1].ts : 0;
+    var rows = [
+      head(['지표', '값', '비고']),
+      ['기준일시', fmtDT(Date.now()), '파일을 내려받은 시각(한국 시간)'],
+      ['데이터 수집 기간', D.ev.length ? fmtDT(first) + ' ~ ' + fmtDT(last) : '기록 없음', '이 브라우저(localStorage)에 쌓인 원본 이벤트 기준'],
+      ['출력 권한', (ROLES[ROLE] ? ROLES[ROLE].label : '-') + ' (' + (ROLE || '-') + ')', '어드민 로그인 계정 권한'],
+      ['총 PV (페이지뷰)', tot.pv, '프론트 진입 합계'],
+      ['순 방문 (UV)', sumVids(tot.uvs), '익명 방문자ID 기준 고유 방문'],
+      ['플레이 클릭', tot.clicks, '카드 → 열기'],
+      ['플레이 열림', tot.opens, '앱 페이지 실제 진입'],
+      ['공유 횟수', tot.shares, '링크 복사 · 네이티브 공유'],
+      ['필터 클릭', tot.filters, '프론트 카테고리 탭 클릭'],
+      ['스페셜 클릭', tot.specials, '스페셜 컬렉션 카드 클릭'],
+      ['클릭 전환율 (%)', { v: rate(tot.clicks, tot.pv), s: 3 }, '플레이 클릭 ÷ PV × 100'],
+      ['공유율 (%)', { v: rate(tot.shares, tot.opens), s: 3 }, '공유 ÷ 플레이 열림 × 100'],
+      ["총 '반했어요' 누적", likeSum, 'Supabase counts:v2 집계값 합계(연결 실패 시 0)'],
+      ['기록된 총 이벤트 수', D.ev.length, '원본 이벤트 로그 기준(최대 3,000건 보관)'],
+      ['등록 플레이 수', STORE.plays.length, '공개 ' + pub + ' · 비공개 ' + (STORE.plays.length - pub)],
+      ['플레이 활동 합계', '클릭 ' + clickSum + ' · 열림 ' + opens + ' · 공유 ' + shareSum, '플레이별 성과 시트 합계']
+    ];
+    return { name: '요약', cols: [22, 34, 52], rows: rows };
+  }
+
+  function dayKeys(D, withLast7) {
+    var keys = Object.keys(D.days);
+    if (withLast7) {
+      for (var i = 6; i >= 0; i--) {
+        var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+        var k = dayKey(d);
+        if (keys.indexOf(k) < 0) keys.push(k);
+      }
+    }
+    keys.sort();
+    return keys;
+  }
+
+  function sheetDaily(D) {
+    var keys = dayKeys(D, true);
+    var rows = [head(['날짜', 'PV', 'UV', '클릭', '열림', '공유', '스페셜 클릭'])];
+    var sum = { pv: 0, click: 0, open: 0, share: 0, special: 0 };
+    keys.forEach(function (k) {
+      var d = D.days[k] || { pv: 0, uv: {}, click: 0, open: 0, share: 0, special: 0 };
+      sum.pv += d.pv; sum.click += d.click; sum.open += d.open; sum.share += d.share; sum.special += d.special;
+      rows.push([k, d.pv, sumVids(d.uv), d.click, d.open, d.share, d.special]);
+    });
+    rows.push([{ v: '합계', s: 5 }, { v: sum.pv, s: 5 }, { v: sumVids(D.tot.uvs), s: 5 },
+      { v: sum.click, s: 5 }, { v: sum.open, s: 5 }, { v: sum.share, s: 5 }, { v: sum.special, s: 5 }]);
+    return { name: '일자별 추이', cols: [14, 10, 10, 10, 10, 10, 13], rows: rows };
+  }
+
+  function sheetHourly(D) {
+    var rows = [head(['시간대', 'PV', '클릭', '열림', '공유'])];
+    for (var h = 0; h < 24; h++) {
+      var x = D.hours[h];
+      rows.push([pad2(h) + '시', x.pv, x.click, x.open, x.share]);
+    }
+    var sum = { pv: 0, click: 0, open: 0, share: 0 };
+    D.hours.forEach(function (x) { sum.pv += x.pv; sum.click += x.click; sum.open += x.open; sum.share += x.share; });
+    rows.push([{ v: '합계', s: 5 }, { v: sum.pv, s: 5 }, { v: sum.click, s: 5 }, { v: sum.open, s: 5 }, { v: sum.share, s: 5 }]);
+    return { name: '시간대별 분포', cols: [12, 10, 10, 10, 10], rows: rows };
+  }
+
+  function sheetPlays(P) {
+    var rows = [head(['순위', '플레이명', '슬러그', '카테고리', '공개상태', '상단고정',
+      '순방문(UV)', '클릭수', '열림수', '공유수', '공유율(%)', '반했어요 누적', '총 이벤트'])];
+    if (!P.list.length) {
+      rows.push(['-', '(등록된 플레이가 없습니다)', '', '', '', '', 0, 0, 0, 0, 0, 0, 0]);
+    }
+    P.list.forEach(function (p, i) {
+      rows.push([i + 1, p.title, p.slug, p.cat, p.pub, p.pin,
+        p.uv, p.click, p.open, p.share, { v: p.shareRate, s: 3 }, p.like, p.ev]);
+    });
+    return {
+      name: '플레이별 성과',
+      cols: [7, 30, 20, 12, 10, 10, 12, 10, 10, 10, 12, 14, 11],
+      rows: rows
+    };
+  }
+
+  function sheetDailyPlay(D, P) {
+    var keys = dayKeys(D, true);
+    var rows = [head(['날짜', '플레이명', '슬러그', '카테고리', 'UV', '클릭', '열림', '공유'])];
+    var catOf = {};
+    STORE.plays.forEach(function (p) { catOf[p.slug] = catLabel(p.cat); });
+    var plays = P.list.slice().sort(function (a, b) {
+      return String(a.title).localeCompare(String(b.title), 'ko');
+    });
+    keys.forEach(function (k) {
+      plays.forEach(function (p) {
+        var dp = D.dayPlay[k + '|' + p.slug] || { uv: {}, click: 0, open: 0, share: 0 };
+        rows.push([k, p.title, p.slug, catOf[p.slug] || p.cat, sumVids(dp.uv), dp.click, dp.open, dp.share]);
+      });
+    });
+    return { name: '일자별_플레이', cols: [13, 30, 20, 12, 8, 8, 8, 8], rows: rows };
+  }
+
+  function sheetCategory(D) {
+    var cats = catList(), byKey = {};
+    function rec(k) { return byKey[k] || (byKey[k] = { plays: 0, click: 0, open: 0, share: 0, like: 0 }); }
+    STORE.plays.forEach(function (p) {
+      var c = rec(p.cat || 'etc');
+      c.plays++;
+      var r = D.plays[p.slug];
+      if (r) { c.click += r.click; c.open += r.open; c.share += r.share; }
+      c.like += Math.max(0, Number(D.counts[p.slug]) || 0);
+    });
+    var rows = [head(['카테고리', '영문키', '플레이 수', '클릭', '열림', '공유', '공유율(%)', '반했어요 누적'])],
+      sum = { plays: 0, click: 0, open: 0, share: 0, like: 0 };
+    function line(label, key, c) {
+      sum.plays += c.plays; sum.click += c.click; sum.open += c.open; sum.share += c.share; sum.like += c.like;
+      rows.push([label, key, c.plays, c.click, c.open, c.share, { v: rate(c.share, c.open), s: 3 }, c.like]);
+    }
+    cats.forEach(function (c) {
+      line(c.label + (c.key === 'special' ? ' 컬렉션' : ''), c.key, rec(c.key));
+    });
+    Object.keys(byKey).forEach(function (k) {
+      if (cats.some(function (c) { return c.key === k; })) return;
+      line(k === 'etc' ? '기타(미분류)' : '기타 · ' + k, k, byKey[k]);
+    });
+    /* 등록된 플레이 목록에 없는 슬러그(지난 링크·외부 유입 등)의 활동도 합계에서 빠지지 않게 모은다 */
+    var known = {};
+    STORE.plays.forEach(function (p) { known[p.slug] = 1; });
+    var etc = { plays: 0, click: 0, open: 0, share: 0, like: 0 };
+    Object.keys(D.plays).forEach(function (sl) {
+      if (known[sl]) return;
+      etc.click += D.plays[sl].click;
+      etc.open += D.plays[sl].open;
+      etc.share += D.plays[sl].share;
+      etc.like += Math.max(0, Number(D.counts[sl]) || 0);
+    });
+    if (etc.click || etc.open || etc.share || etc.like) line('기타(등록되지 않은 플레이)', '-', etc);
+    rows.push([{ v: '합계', s: 5 }, { v: '', s: 5 }, { v: sum.plays, s: 5 }, { v: sum.click, s: 5 },
+      { v: sum.open, s: 5 }, { v: sum.share, s: 5 }, { v: rate(sum.share, sum.open), s: 5 }, { v: sum.like, s: 5 }]);
+
+    rows.push([]);
+    rows.push([{ v: '■ 프론트 필터 탭 클릭', s: 4 }]);
+    rows.push(head(['필터(카테고리 키)', '클릭 수', '비중(%)']));
+    var fk = Object.keys(D.filters).map(function (k) { return { k: k, n: D.filters[k] }; })
+      .sort(function (a, b) { return b.n - a.n; });
+    var ft = fk.reduce(function (a, b) { return a + b.n; }, 0);
+    if (!fk.length) rows.push(['(필터 클릭 기록 없음)', 0, { v: 0, s: 3 }]);
+    fk.forEach(function (f) { rows.push([f.k, f.n, { v: rate(f.n, ft), s: 3 }]); });
+    if (fk.length) rows.push([{ v: '합계', s: 5 }, { v: ft, s: 5 }, { v: 100, s: 5 }]);
+    return { name: '카테고리·필터', cols: [22, 16, 10, 10, 10, 10, 12, 14], rows: rows };
+  }
+
+  function sheetSource(D) {
+    var list = Object.keys(D.srcs).map(function (k) {
+      return { k: k, n: D.srcs[k].n, uv: sumVids(D.srcs[k].vids) };
+    }).sort(function (a, b) { return b.n - a.n; });
+    var total = list.reduce(function (a, b) { return a + b.n; }, 0);
+    var rows = [head(['유입원 / 영업인 (?ref=)', '건수(PV)', 'UV', '비중(%)'])];
+    if (!list.length) rows.push(['(기록 없음)', 0, 0, { v: 0, s: 3 }]);
+    list.forEach(function (s) {
+      var label = /^ref:/.test(s.k) ? s.k.replace(/^ref:/, '') + ' (?ref= 영업인)' : s.k;
+      rows.push([label, s.n, s.uv, { v: rate(s.n, total), s: 3 }]);
+    });
+    if (list.length) {
+      rows.push([{ v: '합계', s: 5 }, { v: total, s: 5 }, { v: sumVids(D.tot.uvs), s: 5 }, { v: 100, s: 5 }]);
+    }
+    return { name: '유입 경로', cols: [34, 12, 10, 12], rows: rows };
+  }
+
+  function sheetEvents(D, P) {
+    var rows = [head(['일시', '이벤트 유형', '이벤트 코드', '플레이명', '슬러그', '유입원', '메타(공유방식 · 경로 · 리퍼러)', '익명 방문자ID'])];
+    var last = D.ev.slice(-500).reverse();
+    if (!last.length) rows.push(['(기록 없음)', '', '', '', '', '', '', '']);
+    last.forEach(function (e) {
+      var title = e.slug ? (P.titleOf[e.slug] || (findPlay(e.slug) ? findPlay(e.slug).title : '')) : '';
+      var meta = [];
+      if (e.how) meta.push('공유방식=' + e.how);
+      if (e.path) meta.push('경로=' + e.path);
+      if (e.ref) meta.push('리퍼러=' + e.ref);
+      rows.push([
+        fmtDT(e.ts), EV_LABEL[e.t] || e.t, e.t || '',
+        title || (e.t === 'filter' ? '필터:' + (e.slug || '') : ''),
+        e.slug || '', e.src || '', meta.join(' · '), e.vid || ''
+      ]);
+    });
+    return { name: '원본 이벤트 로그', cols: [20, 14, 14, 26, 18, 22, 46, 22], rows: rows };
+  }
+
+  function buildStatsSheets(countsBy) {
+    var D = statsData(countsBy);
+    var P = playStatRows(D);
+    return [
+      sheetSummary(D, P),
+      sheetDaily(D),
+      sheetHourly(D),
+      sheetPlays(P),
+      sheetDailyPlay(D, P),
+      sheetCategory(D),
+      sheetSource(D),
+      sheetEvents(D, P)
+    ];
+  }
+
+  function downloadStatsExcel() {
+    var btn = $('#statsExcel');
+    var label = btn ? btn.textContent : '';
+    if (!window.BANBAN_XLSX) {
+      flashSave('엑셀 생성기를 불러오지 못했습니다 · 새로고침(Ctrl+Shift+R) 후 다시 시도하세요');
+      return Promise.resolve(false);
+    }
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 만드는 중…'; }
+    return pullLikeCounts().then(function (by) {
+      var d = new Date();
+      var name = 'banban-stats-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.xlsx';
+      try {
+        window.BANBAN_XLSX.download(name, buildStatsSheets(by));
+        flashSave('통계 엑셀(.xlsx) 파일을 내려받았습니다');
+        return true;
+      } catch (e) {
+        flashSave('엑셀 파일을 만들지 못했습니다 · ' + (e && e.message ? e.message : '알 수 없는 오류'));
+        return false;
+      }
+    }).then(function (ok) {
+      if (btn) { btn.disabled = false; btn.textContent = label || '📥 엑셀 다운로드'; }
+      return ok;
+    });
+  }
+  var statsExcelBtn = $('#statsExcel');
+  if (statsExcelBtn) statsExcelBtn.addEventListener('click', function () { downloadStatsExcel(); });
+
   $('#statsRefresh').addEventListener('click', renderStats);
   $('#statsReset').addEventListener('click', function () {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 통계를 초기화할 수 없습니다'); return; }
     if (!confirm('통계 기록을 모두 지울까요? 플레이 설정은 그대로입니다.')) return;
     try { localStorage.removeItem(STATS_KEY); } catch (e) {}
     renderStats(); flashSave('통계 초기화');
