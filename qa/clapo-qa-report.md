@@ -156,3 +156,21 @@
 2. **카카오톡/인스타그램 인앱 브라우저**에서 파일 선택·공유 시트 동작.
 3. 실제 **Paddle 샌드박스** 결제(현재는 결제 리허설).
 4. Firefox는 실행 환경 문제로 미검증 — 데스크톱 Firefox 수동 확인 권장.
+
+## 7. 입력창 지우기(X) 버튼 추가 QA (2026-12-06)
+
+**대상 4개** — P2 `new.html` `#in-recipient`(받는 분 이름)·`#in-organizer`(주선자 닉네임), P4 `board.html` 모달 `#c-name`(이름)·`#c-msg`(축하 메시지 textarea). 나머지 화면(index·manage·reveal·legal)에는 텍스트 입력이 없음을 전수 확인.
+
+**구현** — `assets/clapo-common.js`의 `C.attachClearButtons()`가 모든 텍스트 input(text/search/email/tel/url/password/number)·textarea를 `.clr-wrap`으로 감싸고 38px 원형 X 버튼을 붙임. 값이 1자 이상일 때만 노출, 클릭 시 값 비우기 + `input`·`change` 이벤트 발생 + 포커스 유지. `aria-label`은 KO `입력 지우기` / EN `Clear input`. 입력창 `padding-right:54px`, textarea는 X를 우측 상단(top:10px)에 배치.
+
+**검증 결과**
+
+| 환경 | 항목 | 결과 |
+|---|---|---|
+| Chromium · WebKit (로컬 빌드) | PC 1280×800 · 모바일 390×844, 116개 체크 | 전부 PASS |
+| Cloudflare Pages 라이브 (Chromium) | PC·모바일 24개 체크 | 전부 PASS |
+| 공통 | 카운터 `0 / 300` 즉시 갱신, 오류 상태 해제, 포커스 유지, 가로 넘침 0px, 콘솔 에러 0 | PASS |
+
+캡처: `qa/clapo-clear-p2.png` `qa/clapo-clear-p4.png` (Chromium PC, 입력 상태), `clapo-clear-chromium-mo-*.png`, `clapo-clear-webkit-*.png`, 라이브 `clapo-clear-live-chromium-*.png`. 원시 결과 `qa/clapo-clear-qa.json`, `qa/clapo-clear-live-qa.json`.
+
+> 샌드박스 WebKit은 HTTPS TLS 미지원으로 라이브 URL 접속 불가 → WebKit은 로컬 빌드(동일 산출물)로 전 항목 검증.

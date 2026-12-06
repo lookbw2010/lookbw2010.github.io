@@ -1,0 +1,152 @@
+[
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P2 X 2개",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P2 빈 값 X 숨김",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P2 입력 후 X 노출",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P2 padding-right",
+  "detail": "54px"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P2 가로 넘침",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P2 X 클릭",
+  "detail": {
+   "v": "",
+   "h": true,
+   "f": "in-recipient"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P2 콘솔 에러 0",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P4 X 2개 노출",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P4 카운터",
+  "detail": "27 / 300"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P4 X 클릭",
+  "detail": {
+   "v": "",
+   "h": true,
+   "f": "c-msg",
+   "c": "0 / 300"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P4 가로 넘침",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 P4 콘솔 에러 0",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P2 X 2개",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P2 빈 값 X 숨김",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P2 입력 후 X 노출",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P2 padding-right",
+  "detail": "54px"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P2 가로 넘침",
+  "detail": {
+   "sw": 390,
+   "iw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P2 X 클릭",
+  "detail": {
+   "v": "",
+   "h": true,
+   "f": "in-recipient"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P2 콘솔 에러 0",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P4 X 2개 노출",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P4 카운터",
+  "detail": "27 / 300"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P4 X 클릭",
+  "detail": {
+   "v": "",
+   "h": true,
+   "f": "c-msg",
+   "c": "0 / 300"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P4 가로 넘침",
+  "detail": {
+   "sw": 390,
+   "iw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 라이브 P4 콘솔 에러 0",
+  "detail": []
+ }
+]
