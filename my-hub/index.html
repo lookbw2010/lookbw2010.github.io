@@ -1904,7 +1904,7 @@
       return '"' + s.replace(/"/g, '""') + '"';
     }
     function buildCsv(list) {
-      var rows = [['번호', '카테고리', '상태', '서비스명', '대상/구분', '설명', 'URL']];
+      var rows = [['번호', '소속 갈래', '상태', '서비스명', '대상/구분', '설명', 'URL']];
       list.forEach(function (c, i) {
         rows.push([i + 1, catOf(c), statusOf(c), titleOf(c), targetOf(c), descOf(c), urlOf(c)]);
       });
