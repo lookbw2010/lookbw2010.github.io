@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAPO · 보드 관리</title>
+<meta name="description" content="주선자만 볼 수 있는 보드 관리 화면입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23FFF3EC'/%3E%3Cpath d='M13 26c-2.4-2.2-3.6-5-3.2-8 .3-2.6 2-4.4 4.6-4.6 2.2-.2 4.6 1 7 3.2' stroke='%23FF5A36' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 26c2.4-2.2 3.6-5 3.2-8-.3-2.6-2-4.4-4.6-4.6-2.2-.2-4.6 1-7 3.2' stroke='%23FFB29B' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='28' r='3' fill='%23FF5A36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/clapo.css">
+</head>
+<body>
+<div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="CLAPO home"><!--logo--></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" data-i18n="nav.home">홈</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-sm btn-ghost" id="to-board" href="#" data-i18n="p3.openReveal">리빌 보기</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main hidden id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="pill coral" id="p7-eyebrow"><span data-i18n="p7.eyebrow">주선자 전용</span></span>
+      <h1 data-i18n="p7.title" style="margin-top:12px">보드 관리</h1>
+      <p data-i18n="p7.sub">주선자만 볼 수 있는 화면이에요. 이 링크는 다른 사람에게 보내지 마세요.</p>
+    </div>
+
+    <div class="manage-grid" style="margin-top:22px">
+      <div class="mg-col">
+        <!-- 요약 -->
+        <section class="panel m-card">
+          <div class="m-summary">
+            <span class="ava" id="sum-ava">지</span>
+            <div style="min-width:0">
+              <b id="sum-name">지훈 · 승진</b>
+              <div class="meta">
+                <span class="pill" id="sum-status">모으는 중</span>
+                <span class="pill" id="sum-plan">무료</span>
+                <span id="sum-date" style="font-size:13px;color:#9A93A0"></span>
+              </div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><small data-i18n="p7.stat.people">참여</small><b id="stat-people">0</b></div>
+            <div class="stat"><small data-i18n="p7.stat.cards">카드</small><b id="stat-cards">0</b></div>
+            <div class="stat"><small data-i18n="p7.stat.days">남은 보관일</small><b id="stat-days">90</b></div>
+          </div>
+          <p class="tiny-note" data-i18n="p7.expiry">무료 보드는 90일, 유료는 1년 보관됩니다.</p>
+        </section>
+
+        <!-- 링크 3종 -->
+        <section class="panel m-card">
+          <h3><!--link--> <span data-i18n="p7.links">링크 3종</span></h3>
+          <div class="link-row">
+            <div class="lr-body"><small data-i18n="p7.links.share">참여 공유 링크</small><span id="lnk-share">—</span></div>
+            <button class="icon-btn" type="button" data-copy="share"><!--link--> <span data-i18n="common.copy">복사</span></button>
+          </div>
+          <div class="link-row">
+            <div class="lr-body"><small data-i18n="p7.links.reveal">리빌 링크</small><span id="lnk-reveal">—</span></div>
+            <button class="icon-btn" type="button" data-copy="reveal"><!--link--> <span data-i18n="common.copy">복사</span></button>
+          </div>
+          <div class="link-row" style="margin-bottom:0">
+            <div class="lr-body"><small data-i18n="p7.links.manage">관리자 링크</small><span id="lnk-manage">—</span></div>
+            <button class="icon-btn" type="button" data-copy="manage"><!--link--> <span data-i18n="common.copy">복사</span></button>
+          </div>
+          <p class="tiny-note" data-i18n="p7.copySecretWarn">관리자 링크에는 이 보드를 통제할 권한이 있어요.</p>
+        </section>
+
+        <!-- 테마 -->
+        <section class="panel m-card">
+          <h3><!--spark--> <span data-i18n="p7.theme">리빌 테마</span></h3>
+          <div class="theme-switch" role="group" aria-label="Theme">
+            <button type="button" data-theme="daylight" aria-pressed="true"><span>☀️</span> <span data-i18n="p7.theme.daylight">화사한 데이라이트</span></button>
+            <button type="button" data-theme="gala" aria-pressed="false"><span>✨</span> <span data-i18n="p7.theme.gala">시네마틱 갈라</span></button>
+          </div>
+          <a class="btn btn-ghost btn-block btn-sm" id="preview-reveal" href="#" target="_blank" rel="noopener" data-i18n="p7.preview">리빌 미리보기</a>
+        </section>
+
+        <!-- PDF -->
+        <section class="panel m-card">
+          <h3><!--book--> <span data-i18n="p7.pdf">기념 PDF</span></h3>
+          <button class="btn btn-block" type="button" id="btn-pdf"><!--book--> <span data-i18n="p7.pdf.paid">기념 PDF 만들기</span></button>
+          <div class="pdf-lock" id="pdf-lock" style="display:none">
+            <!--lock--><span><span data-i18n="p7.pdf.locked">PDF 내보내기는 유료 포장 후 열려요.</span><br>
+            <a class="link-coral" href="#" id="pdf-pay"></a></span>
+          </div>
+          <p class="tiny-note" data-i18n="p7.pdf.desc">리빌과 같은 내용을 A4 인쇄물로 저장합니다.</p>
+        </section>
+
+        <!-- 삭제 -->
+        <section class="danger-zone">
+          <h4 data-i18n="p7.danger">보드 삭제</h4>
+          <p data-i18n="p7.dangerDesc">보드와 카드, 사진, 음성이 즉시 파기됩니다. 30일 유예는 없어요.</p>
+          <button class="btn btn-outline btn-sm" type="button" id="btn-delete-board" data-i18n="p7.dangerBtn">보드 삭제</button>
+        </section>
+      </div>
+
+      <!-- 카드 목록 -->
+      <section class="panel m-card">
+        <h3><!--card--> <span data-i18n="p7.cards">카드 관리</span> <span class="pill" id="cards-count">0</span></h3>
+        <p class="tiny-note" style="margin-top:-6px" data-i18n="p7.cards.desc">숨김은 참여자·리빌 화면에서 즉시 사라지고, 삭제는 미디어까지 지워요.</p>
+        <div class="m-list" id="card-list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span class="f-brand">clapo.</span>
+      <nav aria-label="Legal">
+        <a href="legal.html?d=terms" data-i18n="p1.footer.terms">이용약관</a>
+        <a href="legal.html?d=privacy" data-i18n="p1.footer.privacy">개인정보처리방침</a>
+        <a href="legal.html?d=refund" data-i18n="p1.footer.refund">환불정책</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-wrap" aria-live="polite"></div>
+
+<script src="assets/clapo-i18n.js"></script>
+<script src="assets/clapo-store.js"></script>
+<script src="assets/clapo-common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CLAPO, I = window.CLAPO_I18N, S = window.CLAPO_STORE;
+  var secret = C.param('m') || '';
+  var board = null;
+
+  document.querySelectorAll('.brand').forEach(function (b) { if (!b.querySelector('svg')) b.innerHTML = C.logoMark() + 'clapo.'; });
+  document.querySelectorAll('h3 svg, .pill svg').forEach(function () {});
+  function iconize() {
+    var names = ['link', 'spark', 'book'];
+    C.qsa('.m-card h3').forEach(function (h, i) {
+      if (h.querySelector('svg')) return;
+      if (i === 3) return; /* 카드 관리 목록 제목은 텍스트만 */
+      h.insertAdjacentHTML('afterbegin', C.icon(names[i] || 'link'));
+    });
+    var eb = C.qs('#p7-eyebrow');
+    if (eb && !eb.querySelector('svg')) eb.insertAdjacentHTML('afterbegin', C.icon('lock'));
+  }
+  C.qs('#to-board').setAttribute('href', '#');
+  C.qs('#btn-pdf').insertAdjacentHTML('afterbegin', '');
+  C.initLang();
+  C.initModals();
+  iconize();
+
+  async function load() {
+    var res = await S.getBoardBySecret(secret);
+    if (!res.ok) {
+      C.renderError({
+        emoji: res.error === 'deleted' ? '🗑️' : '🔐',
+        title: I.t(res.error === 'deleted' ? 'err.deletedTitle' : 'err.manageTitle'),
+        desc: I.t(res.error === 'deleted' ? 'err.deletedDesc' : 'err.manageDesc')
+      });
+      return;
+    }
+    board = res.board;
+    render();
+  }
+
+  function statusLabel() {
+    var s = board.status;
+    var key = 'p7.status.' + (s === 'collecting' ? 'collecting' : s === 'packed' ? 'packed' : s === 'revealed' ? 'revealed' : 'archived');
+    return I.t(key);
+  }
+  function planLabel() {
+    return board.plan === 'free' ? I.t('price.freeName') : board.plan === 'team' ? I.t('price.team') : I.t('price.single');
+  }
+
+  function render() {
+    C.qs('#main').hidden = false;
+    C.qs('#sum-ava').textContent = C.initials(board.recipient);
+    C.qs('#sum-name').textContent = board.recipient + ' · ' + I.t('occ.' + board.occasion);
+    C.qs('#sum-status').textContent = statusLabel();
+    C.qs('#sum-status').className = 'pill ' + (board.plan !== 'free' ? 'ok' : (board.count >= S.limits.freePeople ? 'warn' : ''));
+    C.qs('#sum-plan').textContent = planLabel();
+    C.qs('#sum-plan').className = 'pill ' + (board.plan !== 'free' ? 'coral' : '');
+    C.qs('#sum-date').textContent = C.today(board.createdAt);
+    C.qs('#stat-people').textContent = board.count;
+    C.qs('#stat-cards').textContent = board.cards.length;
+    C.qs('#stat-days').textContent = I.t('p7.stat.daysValue', { n: C.daysLeft(board.expiresAt) });
+    C.qs('#cards-count').textContent = board.cards.length;
+
+    var shareUrl = S.shareUrl(board.id);
+    var revealUrl = S.revealUrl(board.id);
+    var manageUrl = S.manageUrl(board.secret || secret);
+    C.qs('#lnk-share').textContent = shareUrl;
+    C.qs('#lnk-reveal').textContent = revealUrl;
+    C.qs('#lnk-manage').textContent = manageUrl;
+    C.qs('#to-board').href = revealUrl;
+    C.qs('#preview-reveal').href = revealUrl;
+    C.qs('#preview-reveal').href = revealUrl + '&preview=1';
+
+    C.qsa('[data-theme]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.theme === board.theme));
+    });
+
+    /* PDF */
+    var locked = board.plan === 'free';
+    C.qs('#btn-pdf').style.display = locked ? 'none' : '';
+    C.qs('#pdf-lock').style.display = locked ? 'flex' : 'none';
+    if (locked) {
+      var pay = C.qs('#pdf-pay');
+      pay.textContent = I.t('p7.pdf.goPaywall');
+      pay.setAttribute('href', 'board.html?b=' + encodeURIComponent(board.id) + '&admin=1&pack=1');
+    }
+
+    renderCards();
+  }
+
+  function renderCards() {
+    var list = C.qs('#card-list');
+    if (!board.cards.length) {
+      list.innerHTML = '<p class="tiny-note">' + C.esc(I.t('p7.cards.empty')) + '</p>';
+      return;
+    }
+    list.innerHTML = board.cards.map(function (card) {
+      var thumb = card.photo ? '<img data-media="' + C.esc(card.photo) + '" alt="">'
+        : card.audio ? C.icon('volume') : '“';
+      return '<div class="m-row' + (card.hidden ? ' is-hidden' : '') + '" data-id="' + C.esc(card.id) + '">' +
+        '<div class="mr-thumb">' + thumb + '</div>' +
+        '<div class="mr-body"><b>' + C.esc(card.author) + (card.hidden ? ' · <span style="color:#B23F17">' + C.esc(I.t('p7.cardHidden')) + '</span>' : '') + '</b>' +
+        '<p>' + C.esc(card.message) + '</p></div>' +
+        '<div class="mr-actions">' +
+        '<button class="icon-btn" type="button" data-act="toggle">' + (card.hidden ? C.icon('eye') : C.icon('eyeOff')) +
+        ' <span>' + C.esc(I.t(card.hidden ? 'p7.unhide' : 'p7.hide')) + '</span></button>' +
+        '<button class="icon-btn danger" type="button" data-act="delete">' + C.icon('trash') + ' <span>' + C.esc(I.t('p7.delete')) + '</span></button>' +
+        '</div></div>';
+    }).join('');
+
+    S.hydrateMedia(list);
+    C.qsa('#card-list .m-row').forEach(function (row) {
+      var id = row.dataset.id;
+      row.querySelector('[data-act="toggle"]').addEventListener('click', async function () {
+        var card = board.cards.filter(function (c) { return c.id === id; })[0];
+        var res = await S.setCardHidden(board.secret || secret, id, !card.hidden);
+        if (res.ok) {
+          C.toast(I.t(card.hidden ? 'p7.shownToast' : 'p7.hiddenToast'));
+          await load();
+        }
+      });
+      row.querySelector('[data-act="delete"]').addEventListener('click', async function () {
+        var yes = await C.confirm({ title: I.t('p7.deleteCardTitle'), body: I.t('p7.deleteCardBody'), okText: I.t('p7.delete') });
+        if (!yes) return;
+        var res = await S.removeCard(board.secret || secret, id);
+        if (res.ok) { C.toast(I.t('p7.deletedToast')); await load(); }
+      });
+    });
+  }
+
+  /* 링크 복사 */
+  C.qsa('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var kind = b.dataset.copy;
+      var url = kind === 'share' ? S.shareUrl(board.id) : kind === 'reveal' ? S.revealUrl(board.id) : S.manageUrl(board.secret || secret);
+      C.copy(url);
+    });
+  });
+
+  /* 테마 */
+  C.qsa('[data-theme]').forEach(function (b) {
+    b.addEventListener('click', async function () {
+      if (b.dataset.theme === board.theme) return;
+      var res = await S.setTheme(board.secret || secret, b.dataset.theme);
+      if (res.ok) {
+        C.toast(I.t('p7.theme.saved'));
+        await load();
+      }
+    });
+  });
+
+  /* PDF */
+  C.qs('#btn-pdf').addEventListener('click', function () {
+    window.open(S.revealUrl(board.id) + '&print=1', '_blank', 'noopener');
+  });
+
+  /* 보드 삭제 */
+  C.qs('#btn-delete-board').addEventListener('click', async function () {
+    var yes = await C.confirm({
+      title: I.t('p7.deleteTitle'),
+      body: I.t('p7.deleteBody', { n: board.cards.length }),
+      checkbox: I.t('p7.deleteCheck'),
+      okText: I.t('p7.deleteConfirm')
+    });
+    if (!yes) return;
+    var res = await S.deleteBoard(board.secret || secret);
+    if (!res.ok) { C.toast(I.t('common.error')); return; }
+    C.toast(I.t('p7.deleteDone'));
+    C.renderError({ emoji: '🗑️', title: I.t('p7.deletedTitle'), desc: I.t('p7.deletedDesc') });
+  });
+
+  document.addEventListener('clapo:lang', function () { if (board) render(); });
+  load();
+})();
+</script>
+</body>
+</html>

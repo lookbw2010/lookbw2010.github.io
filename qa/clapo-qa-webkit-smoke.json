@@ -1,0 +1,138 @@
+[
+ {
+  "id": "W1",
+  "name": "P1 랜딩 렌더(히어로·3단·요금제·FAQ)",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W2",
+  "name": "P1 EN 실시간 전환($6.99)",
+  "ok": true,
+  "detail": "One link.\nEveryone’s heart.",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W3",
+  "name": "P1 언어 선택 유지(새로고침)",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W4",
+  "name": "환불정책 모달(전화CS 없음·이메일·청약철회·Paddle)",
+  "ok": true,
+  "detail": "시행일 2026-12-06\n\n1. 기본 원칙\n\nCLAPO의 유료 상품은 디지털 콘텐츠(리빌 열람·기념 PDF",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W5",
+  "name": "P1 콘솔 에러 0",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W6",
+  "name": "P2 미선택 비활성·공백 차단·정상 생성",
+  "ok": true,
+  "detail": "dis=True inv=True done=True",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W7",
+  "name": "P2 콘솔 에러 0",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W8",
+  "name": "P3 보드 렌더(카드 3종·진행 칩)",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W9",
+  "name": "P4 글 카드 등록",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W10",
+  "name": "P3/P4 콘솔 에러 0",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W11",
+  "name": "P5 결제 모달·플랜 전환(팀)",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W12",
+  "name": "P5 콘솔 에러 0",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W13",
+  "name": "P6 인트로 1탭 → 리빌·이동·무료 워터마크",
+  "ok": true,
+  "detail": "intro=True first=True idx=1 wm=True",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W14",
+  "name": "P6 콘솔 에러 0",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W15",
+  "name": "P7 카드 목록·숨김 처리",
+  "ok": true,
+  "detail": "rows=4 hidden=True",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W16",
+  "name": "P7 콘솔 에러 0",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ },
+ {
+  "id": "W17",
+  "name": "잘못된 토큰 → 안내 화면",
+  "ok": true,
+  "detail": "",
+  "engine": "webkit",
+  "viewport": "390x844"
+ }
+]

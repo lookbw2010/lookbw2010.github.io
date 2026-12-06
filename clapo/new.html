@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAPO · 보드 만들기</title>
+<meta name="description" content="30초면 보드가 열립니다. 목적과 이름, 테마만 고르면 참여 링크와 관리자 링크가 발급됩니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23FFF3EC'/%3E%3Cpath d='M13 26c-2.4-2.2-3.6-5-3.2-8 .3-2.6 2-4.4 4.6-4.6 2.2-.2 4.6 1 7 3.2' stroke='%23FF5A36' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 26c2.4-2.2 3.6-5 3.2-8-.3-2.6-2-4.4-4.6-4.6-2.2-.2-4.6 1-7 3.2' stroke='%23FFB29B' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='28' r='3' fill='%23FF5A36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/clapo.css">
+</head>
+<body>
+<div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="CLAPO home"><!--logo--></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html#features" data-i18n="nav.features">기능</a>
+        <a href="index.html#pricing" data-i18n="nav.pricing">요금제</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-sm btn-ghost" href="index.html" data-i18n="nav.home">홈</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head t-center" style="padding-bottom:0">
+      <span class="stepchip" data-i18n="p2.step">1 / 2 · 보드 만들기</span>
+      <h1 data-i18n="p2.title">누구에게, 어떤 마음을 모을까요?</h1>
+      <p data-i18n="p2.sub">30초면 보드가 열립니다. 링크를 받은 사람은 가입 없이 바로 참여할 수 있어요.</p>
+    </div>
+
+    <form class="panel form-card" id="create-form" novalidate style="margin-top:26px">
+      <div class="field" id="f-occasion" data-field="occasion">
+        <span class="field-label"><span data-i18n="p2.occasion">무엇을 축하하나요?</span><span class="hint" data-i18n="p2.occasion.hint">하나를 골라 주세요</span></span>
+        <div class="chips" role="group" aria-label="Occasion">
+          <button type="button" class="chip-opt" data-occasion="promotion" aria-pressed="false"><span class="em">🚀</span><span data-i18n="occ.promotion">승진</span></button>
+          <button type="button" class="chip-opt" data-occasion="farewell" aria-pressed="false"><span class="em">🌿</span><span data-i18n="occ.farewell">퇴사</span></button>
+          <button type="button" class="chip-opt" data-occasion="birthday" aria-pressed="false"><span class="em">🎂</span><span data-i18n="occ.birthday">생일</span></button>
+          <button type="button" class="chip-opt" data-occasion="thanks" aria-pressed="false"><span class="em">💐</span><span data-i18n="occ.thanks">감사</span></button>
+          <button type="button" class="chip-opt" data-occasion="welcome" aria-pressed="false"><span class="em">👋</span><span data-i18n="occ.welcome">신입 환영</span></button>
+        </div>
+        <p class="err" id="e-occasion" data-i18n="p2.err.occasion">축하할 일을 하나 골라 주세요.</p>
+      </div>
+
+      <div class="field" data-field="recipient">
+        <label for="in-recipient"><span data-i18n="p2.recipient">받는 분 이름</span><span class="hint" data-i18n="p2.recipient.hint">30자까지</span></label>
+        <input type="text" id="in-recipient" maxlength="30" autocomplete="off" data-i18n-ph="p2.recipient.ph" placeholder="예: 지훈">
+        <p class="err" id="e-recipient" data-i18n="p2.err.recipient.empty">받는 분 이름을 입력해 주세요.</p>
+      </div>
+
+      <div class="field" data-field="organizer">
+        <label for="in-organizer"><span data-i18n="p2.organizer">주선자 닉네임</span><span class="hint" data-i18n="p2.organizer.hint">20자까지 · 카드에 표시됩니다</span></label>
+        <input type="text" id="in-organizer" maxlength="20" autocomplete="off" data-i18n-ph="p2.organizer.ph" placeholder="예: 민수">
+        <p class="err" id="e-organizer" data-i18n="p2.err.organizer.empty">주선자 닉네임을 입력해 주세요.</p>
+      </div>
+
+      <div class="field" data-field="theme">
+        <span class="field-label"><span data-i18n="p2.theme">리빌 테마</span><span class="hint" data-i18n="p2.theme.hint">받는 순간의 분위기를 골라 주세요</span></span>
+        <div class="theme-grid" role="group" aria-label="Theme">
+          <button type="button" class="theme-opt daylight" data-theme="daylight" aria-pressed="true">
+            <span class="th-viz"><span class="th-dot"></span><span class="th-dot"></span><span class="th-card"></span></span>
+            <span class="th-label"><b data-i18n="p2.theme.daylight">화사한 데이라이트</b><small data-i18n="p2.theme.daylightSub">파스텔 · 폭죽 · 따뜻한 낮</small></span>
+            <span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></span>
+          </button>
+          <button type="button" class="theme-opt gala" data-theme="gala" aria-pressed="false">
+            <span class="th-viz"><span class="th-dot"></span><span class="th-dot"></span><span class="th-card"></span></span>
+            <span class="th-label"><b data-i18n="p2.theme.gala">시네마틱 갈라</b><small data-i18n="p2.theme.galaSub">다크 · 금빛 · 무대 위 순간</small></span>
+            <span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-lg btn-block" type="submit" id="btn-create" disabled>
+          <span data-i18n="p2.submit">보드 만들기</span>
+        </button>
+      </div>
+      <p class="tiny-note" data-i18n="p2.note">시크릿 창(비공개 모드)에서는 링크 백업이 저장되지 않아요. 관리자 링크를 꼭 복사해 두세요.</p>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span class="f-brand">clapo.</span>
+      <nav aria-label="Legal">
+        <a href="legal.html?d=terms" data-i18n="p1.footer.terms">이용약관</a>
+        <a href="legal.html?d=privacy" data-i18n="p1.footer.privacy">개인정보처리방침</a>
+        <a href="legal.html?d=refund" data-i18n="p1.footer.refund">환불정책</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- 생성 완료 -->
+<div class="modal" id="modal-done" data-modal="done" data-static="1" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="done-title">
+  <div class="overlay"></div>
+  <div class="dialog wide">
+    <div class="modal-head">
+      <div>
+        <h2 id="done-title" data-i18n="p2.done.title">보드가 열렸어요!</h2>
+        <p data-i18n="p2.done.sub">두 개의 링크가 발급됐어요. 하나는 모두에게, 하나는 나만.</p>
+      </div>
+      <button class="x" type="button" id="done-close" aria-label="닫기"><!--close--></button>
+    </div>
+
+    <div class="link-row">
+      <div class="lr-body">
+        <small data-i18n="p2.done.shareLabel">참여 공유 링크</small>
+        <span id="share-url">https://…</span>
+      </div>
+      <button class="icon-btn" type="button" id="copy-share"><!--link--> <span data-i18n="p2.done.copyShare">공유 링크 복사</span></button>
+    </div>
+    <div class="link-row" style="border-color:rgba(255,90,54,.35);background:#FFF8F4">
+      <div class="lr-body">
+        <small style="color:#B23F17" data-i18n="p2.done.adminLabel">관리자 시크릿 링크</small>
+        <span id="admin-url">https://…</span>
+      </div>
+      <button class="icon-btn danger" type="button" id="copy-admin"><!--lock--> <span data-i18n="p2.done.copyAdmin">관리자 링크 복사</span></button>
+    </div>
+    <p class="tiny-note" style="margin-top:2px" data-i18n="p2.done.lost">관리자 링크를 잃어버리면 복구할 수 없어요. 이 기기에는 자동 백업되어 있어요.</p>
+
+    <div class="form-actions" style="margin-top:16px">
+      <button class="btn btn-ghost" type="button" id="share-kakao"><!--share--> <span data-i18n="p2.done.kakao">카톡으로 공유</span></button>
+    </div>
+
+    <label style="display:flex;gap:11px;align-items:flex-start;margin:18px 0 4px;font-size:15.5px;font-weight:700;color:#4C4553;line-height:1.5;cursor:pointer">
+      <input type="checkbox" id="done-check" style="width:22px;height:22px;margin-top:2px;accent-color:#FF5A36;flex:0 0 auto">
+      <span data-i18n="p2.done.check">관리자 링크를 안전한 곳에 보관했어요</span>
+    </label>
+    <p class="err" id="done-warn" style="display:none;font-size:14.5px;font-weight:700;color:#C2410C;margin:6px 0 0" data-i18n="p2.done.checkWarn">관리자 링크를 보관했다는 확인에 체크해 주세요.</p>
+    <p class="tiny-note" data-i18n="p2.done.saved">이 기기의 [내 보드]에 자동 저장됐어요.</p>
+
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" id="done-stay" data-i18n="p2.done.stay">링크만 복사하고 닫기</button>
+      <a class="btn" id="done-go" href="board.html" data-i18n="p2.done.go">보드로 이동</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" aria-live="polite"></div>
+
+<script src="assets/clapo-i18n.js"></script>
+<script src="assets/clapo-store.js"></script>
+<script src="assets/clapo-common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CLAPO, I = window.CLAPO_I18N, S = window.CLAPO_STORE;
+
+  document.querySelectorAll('.brand').forEach(function (b) { if (!b.querySelector('svg')) b.innerHTML = C.logoMark() + 'clapo.'; });
+  document.querySelectorAll('.modal-head .x').forEach(function (b) { if (!b.querySelector('svg')) b.innerHTML = C.icon('x'); });
+  C.qs('#copy-share').insertAdjacentHTML('afterbegin', C.icon('link'));
+  C.qs('#copy-admin').insertAdjacentHTML('afterbegin', C.icon('lock'));
+  C.qs('#share-kakao').insertAdjacentHTML('afterbegin', C.icon('share'));
+  C.initLang();
+  C.initModals();
+
+  var state = { occasion: '', recipient: '', organizer: '', theme: 'daylight', submitting: false, board: null, share: '', secret: '' };
+
+  /* 목적 선택 */
+  var btnCreate = C.qs('#btn-create');
+  function syncSubmit() {
+    var ok = !!state.occasion && !state.submitting;
+    btnCreate.disabled = !ok;
+  }
+  C.qsa('[data-occasion]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.occasion = b.dataset.occasion;
+      C.qsa('[data-occasion]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      C.qs('#f-occasion').classList.remove('invalid');
+      syncSubmit();
+    });
+  });
+  C.qsa('[data-theme]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.theme = b.dataset.theme;
+      C.qsa('[data-theme]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+
+  /* 오류 표시 */
+  function fieldOf(input) { return input.closest('.field'); }
+  function setErr(input, key) {
+    var f = fieldOf(input);
+    f.classList.add('invalid');
+    var e = f.querySelector('.err');
+    if (key) e.setAttribute('data-i18n', key);
+    e.textContent = I.t(key);
+    input.setAttribute('aria-invalid', 'true');
+  }
+  function clearErr(input) {
+    var f = fieldOf(input);
+    f.classList.remove('invalid');
+    input.removeAttribute('aria-invalid');
+  }
+
+  function validate() {
+    var ok = true;
+    var r = C.qs('#in-recipient'), o = C.qs('#in-organizer');
+    if (!state.occasion) { C.qs('#f-occasion').classList.add('invalid'); ok = false; }
+    var rv = r.value.trim(), ov = o.value.trim();
+    if (!rv) { setErr(r, 'p2.err.recipient.empty'); ok = false; }
+    else if (/^\s+$/.test(r.value)) { setErr(r, 'p2.err.recipient.space'); ok = false; }
+    else if (rv.length > 30) { setErr(r, 'p2.err.recipient.long'); ok = false; }
+    else clearErr(r);
+    if (!ov) { setErr(o, 'p2.err.organizer.empty'); ok = false; }
+    else if (/^\s+$/.test(o.value)) { setErr(o, 'p2.err.organizer.space'); ok = false; }
+    else if (ov.length > 20) { setErr(o, 'p2.err.organizer.long'); ok = false; }
+    else clearErr(o);
+    return ok;
+  }
+
+  ['#in-recipient', '#in-organizer'].forEach(function (sel) {
+    var el = C.qs(sel);
+    el.addEventListener('input', function () { if (fieldOf(el).classList.contains('invalid')) clearErr(el); });
+  });
+
+  /* 생성 */
+  C.qs('#create-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (state.submitting) return;
+    if (!validate()) {
+      var firstBad = C.qs('.field.invalid input') || C.qs('.field.invalid .chip-opt');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    state.submitting = true;
+    btnCreate.disabled = true;
+    btnCreate.querySelector('span').textContent = I.t('p2.submitting');
+    try {
+      var res = await S.createBoard({
+        occasion: state.occasion,
+        recipient: C.qs('#in-recipient').value,
+        organizer: C.qs('#in-organizer').value,
+        theme: state.theme,
+        locale: I.lang
+      });
+      if (!res.ok) throw new Error(res.error || 'fail');
+      state.board = res.board;
+      state.share = S.shareUrl(res.board.id);
+      state.secret = res.board.secret;
+      C.qs('#share-url').textContent = state.share;
+      C.qs('#admin-url').textContent = S.manageUrl(res.board.secret);
+      C.qs('#done-go').href = 'board.html?b=' + encodeURIComponent(res.board.id) + '&admin=1';
+      C.qs('#done-check').checked = false;
+      C.qs('#done-warn').style.display = 'none';
+      C.openModal('done', { noFocus: false });
+    } catch (err) {
+      C.toast(I.t(err && err.message === 'quota' ? 'toast.storageFull' : 'p2.err.fail'), 3200);
+    } finally {
+      state.submitting = false;
+      btnCreate.querySelector('span').textContent = I.t('p2.submit');
+      syncSubmit();
+    }
+  });
+
+  /* 완료 모달 액션 */
+  C.qs('#copy-share').addEventListener('click', function () { C.copy(state.share); });
+  C.qs('#copy-admin').addEventListener('click', function () {
+    C.copy(S.manageUrl(state.secret));
+    C.qs('#done-check').checked = true;
+    C.qs('#done-warn').style.display = 'none';
+  });
+  C.qs('#share-kakao').addEventListener('click', function () {
+    C.share({
+      title: 'CLAPO',
+      text: I.t('p2.shareText', { recipient: C.qs('#in-recipient').value.trim() }),
+      url: state.share
+    });
+  });
+  function proceed(e) {
+    if (!C.qs('#done-check').checked) {
+      if (e) e.preventDefault();
+      C.qs('#done-warn').style.display = 'block';
+      C.qs('#done-check').focus();
+      return false;
+    }
+    return true;
+  }
+  C.qs('#done-go').addEventListener('click', function (e) {
+    if (!proceed(e)) return;
+    /* 링크 이동은 기본 동작 */
+  });
+  C.qs('#done-stay').addEventListener('click', function () {
+    if (!proceed()) return;
+    location.href = 'board.html?b=' + encodeURIComponent(state.board.id) + '&admin=1';
+  });
+  C.qs('#done-close').addEventListener('click', function () {
+    if (!proceed()) return;
+    location.href = 'board.html?b=' + encodeURIComponent(state.board.id) + '&admin=1';
+  });
+  C.qs('#done-check').addEventListener('change', function () {
+    if (this.checked) C.qs('#done-warn').style.display = 'none';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAPO · 하나의 링크. 모두의 마음.</title>
+<meta name="description" content="사진, 10초 음성, 축하 메시지를 하나의 링크로 모아 영화 같은 리빌로 선물하세요. 참여는 무료, 회원가입 없이 30초.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLAPO">
+<meta property="og:title" content="CLAPO · 하나의 링크. 모두의 마음.">
+<meta property="og:description" content="사진, 10초 음성, 축하 메시지를 한 편의 선물로.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23FFF3EC'/%3E%3Cpath d='M13 26c-2.4-2.2-3.6-5-3.2-8 .3-2.6 2-4.4 4.6-4.6 2.2-.2 4.6 1 7 3.2' stroke='%23FF5A36' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 26c2.4-2.2 3.6-5 3.2-8-.3-2.6-2-4.4-4.6-4.6-2.2-.2-4.6 1-7 3.2' stroke='%23FFB29B' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='28' r='3' fill='%23FF5A36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/clapo.css">
+</head>
+<body>
+<div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="CLAPO home"><!--logo--></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features" data-i18n="nav.features">기능</a>
+        <a href="#business" data-i18n="nav.business">기업용</a>
+        <a href="#pricing" data-i18n="nav.pricing">요금제</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-sm nav-cta" href="new.html"><span data-i18n="nav.openBoard">지금 보드 열기</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="p1.eyebrow">세상의 모든 축하를, 하나로 모아</p>
+          <h1 class="display"><span data-i18n="p1.title1">하나의 링크.</span><span class="accent" data-i18n="p1.title2">모두의 마음.</span></h1>
+          <p class="lead" data-i18n="p1.lead">사진, 10초 음성, 축하 메시지를 한 편의 선물로.</p>
+          <div class="cta-row">
+            <a class="btn btn-lg" href="new.html"><span data-i18n="p1.cta">지금 보드 열기</span><!--arrow--></a>
+            <a class="btn btn-lg btn-ghost" href="#features" data-i18n="nav.features">기능</a>
+          </div>
+          <p class="hero-note"><span class="dot" aria-hidden="true"></span><span data-i18n="p1.note">회원가입 없이 30초면 시작 · 참여자는 앱 설치도, 결제도 없어요</span></p>
+          <div class="myboards" id="myboards" aria-live="polite"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="confetti-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="float-badge"><span class="em">🎉</span><span data-i18n="p1.floatBadge">리빌 8.4만 회</span></div>
+          <div class="mockup" role="img" aria-label="CLAPO 보드 미리보기">
+            <div class="mockup-head">
+              <span class="mh-brand">CLAPO</span>
+              <span class="mh-share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></span>
+            </div>
+            <div class="mock-photo">
+              <img src="assets/demo/photo-team.webp" alt="" width="602" height="387" fetchpriority="high">
+              <span class="script" data-i18n="p1.mock.script">축하해요!</span>
+              <div class="mock-audio">
+                <span class="play-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+                <div class="wave-mini" data-wave="22" aria-hidden="true"></div>
+                <span class="len">10<span data-i18n="common.seconds">초</span></span>
+              </div>
+            </div>
+            <div class="mock-foot">
+              <div class="avatars" aria-hidden="true"><span>민</span><span>소</span><span>J</span><span>하</span><span class="more">+7</span></div>
+              <div class="mf-text" data-i18n="p1.mock.people">12명 참여 · 리빌 준비 완료<small data-i18n="p1.mock.peopleSub">사진 4 · 음성 3 · 메시지 5</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="p1.flow.kicker">쓰는 법은 딱 세 단계</span>
+        <h2 data-i18n="p1.flow.title">모으고, 포장하고, 열어 보세요</h2>
+        <p data-i18n="p1.flow.sub">주선자는 링크 하나만 뿌리면 되고, 받는 사람은 링크 하나만 열면 됩니다.</p>
+      </div>
+      <div class="flow">
+        <article class="flow-card">
+          <span class="flow-num">01</span>
+          <h3 data-i18n="p1.flow.1.title">모으기</h3>
+          <p data-i18n="p1.flow.1.desc">보드를 만들고 링크를 공유하면, 참여자가 글·사진·10초 음성을 남깁니다. 참여는 무료, 가입도 없어요.</p>
+          <span class="tag" data-i18n="p1.flow.1.tag">10명까지 무료</span>
+        </article>
+        <article class="flow-card">
+          <span class="flow-num">02</span>
+          <h3 data-i18n="p1.flow.2.title">포장하기</h3>
+          <p data-i18n="p1.flow.2.desc">마음이 모이면 주선자 한 명이 선물을 포장합니다. 감동 슬라이드쇼와 배경음악, 기념 PDF까지.</p>
+          <span class="tag" data-i18n="p1.flow.2.tag">결제는 주선자만</span>
+        </article>
+        <article class="flow-card">
+          <span class="flow-num">03</span>
+          <h3 data-i18n="p1.flow.3.title">열어보기</h3>
+          <p data-i18n="p1.flow.3.desc">받는 사람이 링크를 열면 축포와 함께 마음이 차례로 펼쳐집니다. 그 장면이 다음 주선자를 만듭니다.</p>
+          <span class="tag" data-i18n="p1.flow.3.tag">영상 같은 리빌</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="p1.pricing.kicker">요금제</span>
+        <h2 data-i18n="p1.pricing.title">시작은 무료, 선물할 때만 결제</h2>
+        <p data-i18n="p1.pricing.sub">보드 만들기와 참여는 언제나 무료입니다. 돈이 드는 순간은 단 한 번, 포장할 때뿐이에요.</p>
+      </div>
+      <div class="pricing">
+        <article class="price-card">
+          <div class="pc-top">
+            <span class="pc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12v9H4v-9M2 8h20v4H2zM12 8v13"/></svg></span>
+            <h3 data-i18n="price.freeName">무료</h3>
+          </div>
+          <div class="pc-price"><span data-i18n="price.freePrice">₩0</span></div>
+          <p class="pc-sub" data-i18n="p1.plan.free.sub">작은 모임, 가볍게 시작할 때</p>
+          <ul>
+            <li><!--check--><span data-i18n="p1.plan.free.f1">보드 생성 무제한</span></li>
+            <li><!--check--><span data-i18n="p1.plan.free.f2">참여 10명까지</span></li>
+            <li><!--check--><span data-i18n="p1.plan.free.f3">글 · 사진 · 10초 음성</span></li>
+            <li><!--check--><span data-i18n="p1.plan.free.f4">기본 목록 보기</span></li>
+            <li class="off"><!--check--><span data-i18n="p1.plan.free.f5">CLAPO 워터마크 표시</span></li>
+          </ul>
+          <div class="pc-cta"><a class="btn btn-ghost btn-block" href="new.html" data-i18n="p1.plan.free.cta">무료로 시작하기</a></div>
+        </article>
+
+        <article class="price-card feat">
+          <span class="badge-feat" data-i18n="p1.plan.badge">가장 많이 선택</span>
+          <div class="pc-top">
+            <span class="pc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14 9l6.5 2L14 13l-2 6.5L10 13 3.5 11 10 9z"/></svg></span>
+            <h3 data-i18n="price.single">단건 패스</h3>
+          </div>
+          <div class="pc-price"><span class="js-price-single" data-i18n="price.singleKrw">₩4,900</span></div>
+          <p class="pc-sub" data-i18n="p1.plan.single.sub">선물 하나를 영화처럼 포장</p>
+          <ul>
+            <li><!--check--><span data-i18n="p1.plan.single.f1">인원 무제한</span></li>
+            <li><!--check--><span data-i18n="p1.plan.single.f2">감동 슬라이드쇼 + BGM</span></li>
+            <li><!--check--><span data-i18n="p1.plan.single.f3">기념 PDF 저장</span></li>
+            <li><!--check--><span data-i18n="p1.plan.single.f4">워터마크 제거</span></li>
+            <li><!--check--><span data-i18n="p1.plan.single.f5">보관 1년 (무료 90일)</span></li>
+          </ul>
+          <div class="pc-cta"><a class="btn btn-block" href="new.html" data-i18n="p1.plan.single.cta">단건으로 포장하기</a></div>
+        </article>
+
+        <article class="price-card">
+          <div class="pc-top">
+            <span class="pc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5z"/></svg></span>
+            <h3 data-i18n="price.team">팀 구독</h3>
+          </div>
+          <div class="pc-price"><span class="js-price-team" data-i18n="price.teamKrw">₩29,000</span><small data-i18n="price.perMonth">월</small></div>
+          <p class="pc-sub" data-i18n="p1.plan.team.sub">매달 반복되는 팀의 축하</p>
+          <ul>
+            <li><!--check--><span data-i18n="p1.plan.team.f1">매월 보드 무제한 포장</span></li>
+            <li><!--check--><span data-i18n="p1.plan.team.f2">단건 패스의 모든 혜택</span></li>
+            <li><!--check--><span data-i18n="p1.plan.team.f3">회사 로고 커스텀</span></li>
+            <li><!--check--><span data-i18n="p1.plan.team.f4">워터마크 제거</span></li>
+            <li><!--check--><span data-i18n="p1.plan.team.f5">보관 1년 (구독 기간)</span></li>
+          </ul>
+          <div class="pc-cta"><a class="btn btn-ghost btn-block" href="#business" data-i18n="p1.plan.team.cta">팀 구독 시작하기</a></div>
+        </article>
+      </div>
+      <p class="vat" data-i18n="p1.vat">표시 금액은 부가세 포함입니다. 결제·영수증·환불은 Paddle이 처리합니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:0">
+    <div class="wrap" style="max-width:900px">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="p1.faq.kicker">자주 묻는 질문</span>
+        <h2 data-i18n="p1.faq.title">결제와 보관, 딱 이만큼만 알고 시작하세요</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq"><summary data-i18n="p1.faq.q1">참여자도 돈을 내나요?</summary><p data-i18n="p1.faq.a1"></p></details>
+        <details class="faq"><summary data-i18n="p1.faq.q2">10명을 넘으면 어떻게 되나요?</summary><p data-i18n="p1.faq.a2"></p></details>
+        <details class="faq"><summary data-i18n="p1.faq.q3">환불이 되나요?</summary><p data-i18n="p1.faq.a3"></p></details>
+        <details class="faq"><summary data-i18n="p1.faq.q4">사진과 음성은 어디에 보관되나요?</summary><p data-i18n="p1.faq.a4"></p></details>
+        <details class="faq"><summary data-i18n="p1.faq.q5">관리자 링크를 잃어버리면 복구되나요?</summary><p data-i18n="p1.faq.a5"></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="business" style="padding-top:0">
+    <div class="wrap">
+      <div class="enterprise">
+        <div>
+          <span class="kicker" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#FFC6B2" data-i18n="p1.ent.kicker">기업용</span>
+          <h2 data-i18n="p1.ent.title">팀의 축하를 브랜드답게</h2>
+          <p data-i18n="p1.ent.desc">입사·승진·퇴사·기념일을 회사 로고와 컬러로. 법인카드 결제, 기념 PDF, 보관 1년까지 한 번에.</p>
+        </div>
+        <div class="ent-actions">
+          <a class="btn" href="mailto:support@clapo.io?subject=CLAPO%20team%20plan%20inquiry" data-i18n="p1.ent.cta">기업 도입 문의</a>
+          <a class="btn btn-ghost" href="#pricing" data-i18n="p1.ent.cta2">팀 구독 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <span class="f-brand">clapo.</span>
+        <nav aria-label="Legal">
+          <button type="button" data-legal="terms" data-i18n="p1.footer.terms">이용약관</button>
+          <button type="button" data-legal="privacy" data-i18n="p1.footer.privacy">개인정보처리방침</button>
+          <button type="button" data-legal="refund" data-i18n="p1.footer.refund">환불정책</button>
+          <a href="#faq" data-i18n="p1.faq.kicker">자주 묻는 질문</a>
+        </nav>
+      </div>
+      <p class="copy" data-i18n="p1.footer.copy">CLAPO는 링크 하나로 마음을 모으는 선물 서비스입니다.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- 법적 문서 모달 -->
+<div class="modal" id="modal-legal" data-modal="legal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+  <div class="overlay" data-close></div>
+  <div class="dialog">
+    <div class="modal-head">
+      <h2 id="legal-title">이용약관</h2>
+      <button class="x" type="button" data-close aria-label="닫기"><!--close--></button>
+    </div>
+    <div class="legal-body" id="legal-body"></div>
+    <div class="modal-foot">
+      <a class="btn btn-ghost" id="legal-page-link" href="legal.html?d=terms"><span data-i18n="p1.footer.terms">이용약관</span> 페이지로</a>
+      <button class="btn" type="button" data-close data-i18n="common.close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" aria-live="polite"></div>
+
+<script src="assets/clapo-i18n.js"></script>
+<script src="assets/clapo-store.js"></script>
+<script src="assets/clapo-legal.js"></script>
+<script src="assets/clapo-common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CLAPO, I = window.CLAPO_I18N;
+
+  /* 로고 · 아이콘 */
+  document.querySelectorAll('.brand').forEach(function (b) {
+    if (!b.querySelector('svg')) b.innerHTML = C.logoMark() + 'clapo.';
+  });
+  document.querySelectorAll('.cta-row a.btn').forEach(function (a) {
+    if (!a.querySelector('svg') && a.getAttribute('href') === 'new.html') a.insertAdjacentHTML('beforeend', C.icon('arrow'));
+  });
+  document.querySelectorAll('.price-card li').forEach(function (li) {
+    if (!li.querySelector('svg')) li.insertAdjacentHTML('afterbegin', C.icon('check'));
+  });
+  document.querySelectorAll('.modal-head .x').forEach(function (b) {
+    if (!b.querySelector('svg')) b.innerHTML = C.icon('x');
+  });
+
+  C.initLang();
+  C.initModals();
+
+  /* 파형 */
+  document.querySelectorAll('[data-wave]').forEach(function (el) {
+    var n = parseInt(el.getAttribute('data-wave'), 10) || 20;
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      var h = 5 + Math.round(Math.abs(Math.sin(i * 1.7) * 0.6 + Math.sin(i * 0.6) * 0.4) * 19);
+      html += '<i style="height:' + h + 'px"></i>';
+    }
+    el.innerHTML = html;
+  });
+
+  function syncPrices() {
+    C.qs('.js-price-single').textContent = I.price('single');
+    C.qs('.js-price-team').textContent = I.price('team');
+  }
+  syncPrices();
+  document.addEventListener('clapo:lang', syncPrices);
+
+  /* 내 보드 */
+  C.renderMyBoards(C.qs('#myboards'));
+
+  /* 법적 문서 */
+  var legal = { key: 'terms' };
+  function openLegal(key) {
+    var doc = window.CLAPO_LEGAL.get(I.lang, key);
+    if (!doc) return;
+    legal.key = key;
+    C.qs('#legal-title').textContent = doc.title;
+    C.qs('#legal-body').innerHTML =
+      '<p style="font-size:13px;color:#9A93A0;margin:0 0 14px">' + doc.updated + '</p>' +
+      doc.sections.map(function (s) {
+        return '<h3>' + C.esc(s.h) + '</h3>' + s.p.map(function (p) { return '<p>' + C.esc(p) + '</p>'; }).join('');
+      }).join('');
+    var link = C.qs('#legal-page-link');
+    link.href = 'legal.html?d=' + key;
+    link.innerHTML = C.esc(doc.title) + ' 페이지로';
+    C.openModal('legal');
+  }
+  document.querySelectorAll('[data-legal]').forEach(function (b) {
+    b.addEventListener('click', function () { openLegal(b.dataset.legal); });
+  });
+  document.addEventListener('clapo:lang', function () {
+    if (C.qs('#modal-legal').getAttribute('data-open') === 'true') openLegal(legal.key);
+  });
+})();
+</script>
+</body>
+</html>
