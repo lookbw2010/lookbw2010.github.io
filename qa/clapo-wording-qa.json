@@ -1,0 +1,660 @@
+[
+ {
+  "ok": true,
+  "check": "[chromium-PC] KO 사전 '리빌' 값 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] EN 사전 'Reveal' 유지",
+  "detail": 24
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] KO 사전 선물 공개/열기 문구 반영",
+  "detail": 18
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 플로팅 배지 '선물 공개 8.4만 회'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 목업 '선물 공개 준비 완료'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 3단계 태그 '영상 같은 선물 공개'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 meta description 교체",
+  "detail": "사진, 10초 음성, 축하 메시지를 하나의 링크로 모아 영화 같은 선물로 열어 주세요. 참여는 무료, 회원가입 없이 30초."
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 FAQ 환불 문구 '선물 공개 화면'",
+  "detail": "선물 공개 화면을 열지 않았고 기념 PDF를 만들지 않은 미개봉 상태라면…"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P1 EN 화면 영문 유지·한글 잔존 없음",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 '선물 공개 테마' 라벨",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P3 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P3 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P3 주선자 메뉴 '선물 열기' 항목",
+  "detail": {
+   "open": "true",
+   "items": [
+    {
+     "m": "share",
+     "t": "참여 링크 복사"
+    },
+    {
+     "m": "manage",
+     "t": "관리자 링크 복사"
+    },
+    {
+     "m": "openmanage",
+     "t": "관리 화면 열기"
+    },
+    {
+     "m": "reveal",
+     "t": "선물 열기"
+    }
+   ]
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5(결제) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5(결제) 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5(결제) 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5 요금제 모달 정상 렌더",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5(결제완료) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5(결제완료) 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5(결제완료) 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5 '선물 열기 링크를 받는 분께…' 안내",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P5 '선물 열기'·'선물 열기 링크 복사' 버튼",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P6 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P6 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P6 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P6 인트로 '선물' 문구 표시",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P6(인쇄) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P6(인쇄) 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 문구 '선물 열기'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 문구 '선물 열기 링크'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 문구 '선물 공개 테마'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 문구 '선물 공개 미리보기'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 문구 '선물 공개 화면과 같은 내용을 A4 인쇄물로 저장합니다.'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 문구 '참여자·선물 공개 화면에서'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P7 테마 변경 안내 '리빌' 없음",
+  "detail": "테마를 바꿨어요. 선물 공개 화면에 바로 반영됩니다."
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] legal(환불) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] legal(환불) 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 환불정책 '선물 공개 화면'·'선물 열기 링크' 반영",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] legal(약관) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] legal(약관) 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 약관 정의 '선물 공개 화면'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] legal(개인정보) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] legal(개인정보) 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 콘솔 에러 0건",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] KO 사전 '리빌' 값 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] EN 사전 'Reveal' 유지",
+  "detail": 24
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] KO 사전 선물 공개/열기 문구 반영",
+  "detail": 18
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 플로팅 배지 '선물 공개 8.4만 회'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 목업 '선물 공개 준비 완료'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 3단계 태그 '영상 같은 선물 공개'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 meta description 교체",
+  "detail": "사진, 10초 음성, 축하 메시지를 하나의 링크로 모아 영화 같은 선물로 열어 주세요. 참여는 무료, 회원가입 없이 30초."
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 FAQ 환불 문구 '선물 공개 화면'",
+  "detail": "선물 공개 화면을 열지 않았고 기념 PDF를 만들지 않은 미개봉 상태라면…"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P1 EN 화면 영문 유지·한글 잔존 없음",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P2 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P2 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P2 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P2 '선물 공개 테마' 라벨",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P3 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P3 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P3 주선자 메뉴 '선물 열기' 항목",
+  "detail": {
+   "open": "true",
+   "items": [
+    {
+     "m": "share",
+     "t": "참여 링크 복사"
+    },
+    {
+     "m": "manage",
+     "t": "관리자 링크 복사"
+    },
+    {
+     "m": "openmanage",
+     "t": "관리 화면 열기"
+    },
+    {
+     "m": "reveal",
+     "t": "선물 열기"
+    }
+   ]
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5(결제) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5(결제) 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5(결제) 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5 요금제 모달 정상 렌더",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5(결제완료) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5(결제완료) 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5(결제완료) 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5 '선물 열기 링크를 받는 분께…' 안내",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P5 '선물 열기'·'선물 열기 링크 복사' 버튼",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P6 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P6 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P6 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P6 인트로 '선물' 문구 표시",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P6(인쇄) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P6(인쇄) 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 바뀐 문구 잘림·부모 밖 이탈 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 문구 '선물 열기'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 문구 '선물 열기 링크'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 문구 '선물 공개 테마'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 문구 '선물 공개 미리보기'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 문구 '선물 공개 화면과 같은 내용을 A4 인쇄물로 저장합니다.'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 문구 '참여자·선물 공개 화면에서'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] P7 테마 변경 안내 '리빌' 없음",
+  "detail": "테마를 바꿨어요. 선물 공개 화면에 바로 반영됩니다."
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] legal(환불) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] legal(환불) 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] 환불정책 '선물 공개 화면'·'선물 열기 링크' 반영",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] legal(약관) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] legal(약관) 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] 약관 정의 '선물 공개 화면'",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] legal(개인정보) 화면에 '리빌' 노출 0건",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] legal(개인정보) 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bad": []
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] 콘솔 에러 0건",
+  "detail": []
+ }
+]
