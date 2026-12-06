@@ -25,14 +25,74 @@
       priceIdTeam: '',
       checkoutBase: 'https://pay.paddle.io/checkout'
     },
-    limits: { freePeople: 10, maxCards: 100, maxName: 20, maxMessage: 300, maxRecipient: 30, maxOrganizer: 20 }
+    limits: { freePeople: 10, maxCards: 100, maxName: 20, maxMessage: 300, maxRecipient: 30, maxOrganizer: 20, maxPurpose: 20 }
   };
 
   var KEY = 'clapo.boards.v1';
   var SEEN_KEY = 'clapo.seeded.v1';
   var TOMB_KEY = 'clapo.deleted.v1';
+  var PURPOSES_KEY = 'clapo_purposes_v1';   // 어드민 [축하 목적 관리]와 공유하는 키
   var DEMO_SHARE = 'demoPromo2026';
   var DEMO_SECRET = 'demoSecret2026';
+
+  /* ---------- 축하 목적 기본값 9종 ----------
+     localStorage(clapo_purposes_v1)에 어드민이 저장한 목록이 있으면 그 목록을 쓰고,
+     없으면 이 기본 9종을 P2 칩으로 표시합니다. (맨 뒤에 '직접 입력' 칩이 붙습니다) */
+  var DEFAULT_PURPOSES = [
+    { id: 'promotion',   emoji: '🚀', ko: '승진',       en: 'Promotion',   active: true, order: 1 },
+    { id: 'farewell',    emoji: '🌿', ko: '퇴사',       en: 'Farewell',    active: true, order: 2 },
+    { id: 'birthday',    emoji: '🎂', ko: '생일',       en: 'Birthday',    active: true, order: 3 },
+    { id: 'thanks',      emoji: '💐', ko: '감사',       en: 'Thank You',   active: true, order: 4 },
+    { id: 'welcome',     emoji: '👋', ko: '신입 환영',  en: 'Welcome',     active: true, order: 5 },
+    { id: 'wedding',     emoji: '💍', ko: '결혼',       en: 'Wedding',     active: true, order: 6 },
+    { id: 'newbaby',     emoji: '👶', ko: '출산',       en: 'New Baby',    active: true, order: 7 },
+    { id: 'graduation',  emoji: '🎓', ko: '합격·졸업',  en: 'Graduation',  active: true, order: 8 },
+    { id: 'anniversary', emoji: '🥂', ko: '기념일',     en: 'Anniversary', active: true, order: 9 }
+  ];
+  function copyDefaultPurposes() {
+    return DEFAULT_PURPOSES.map(function (p) {
+      return { id: p.id, emoji: p.emoji, ko: p.ko, en: p.en, active: true, order: p.order };
+    });
+  }
+  function isInactive(p) {
+    var a = p.active;
+    if (a === undefined || a === null) return false;   // active 미지정은 활성으로 본다
+    if (typeof a === 'string') return a.toLowerCase() === 'false' || a === '0' || a === 'n';
+    return !a;
+  }
+  function normalizePurposes(raw) {
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var p = raw[i];
+      if (!p || typeof p !== 'object' || isInactive(p)) continue;
+      var id = String(p.id != null ? p.id : (p.key != null ? p.key : '')).trim();
+      var ko = String(p.ko != null ? p.ko : (p.labelKo != null ? p.labelKo : (p.label != null ? p.label : ''))).trim();
+      var en = String(p.en != null ? p.en : (p.labelEn != null ? p.labelEn : '')).trim();
+      if (!ko && !en) continue;
+      if (!id) { id = 'p' + i; }
+      out.push({
+        id: id,
+        emoji: String(p.emoji != null ? p.emoji : '').trim(),
+        ko: ko || en,
+        en: en || ko,
+        order: (typeof p.order === 'number' && isFinite(p.order)) ? p.order : (100 + i)
+      });
+    }
+    out.sort(function (a, b) { return a.order - b.order; });
+    return out;
+  }
+  /* 어드민 목록을 그대로 읽는다. 키가 없거나 깨졌으면 기본 9종 폴백. */
+  function readPurposes() {
+    var raw = null;
+    try { raw = localStorage.getItem(PURPOSES_KEY); } catch (e) { return { source: 'default', purposes: copyDefaultPurposes() }; }
+    if (raw == null || raw === '') return { source: 'default', purposes: copyDefaultPurposes() };
+    try {
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return { source: 'admin', purposes: normalizePurposes(parsed) };
+      if (parsed && Array.isArray(parsed.items)) return { source: 'admin', purposes: normalizePurposes(parsed.items) };
+    } catch (e) {}
+    return { source: 'default', purposes: copyDefaultPurposes() };
+  }
 
   /* ---------- 유틸 ---------- */
   var ALPHABET = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -92,6 +152,9 @@
       id: token(22),
       secret: token(26),
       occasion: input.occasion,
+      purposeLabel: input.purposeLabel ? String(input.purposeLabel).trim().slice(0, CONFIG.limits.maxPurpose) : null,
+      purposeLabelEn: input.purposeLabelEn ? String(input.purposeLabelEn).trim().slice(0, CONFIG.limits.maxPurpose) : null,
+      purposeEmoji: input.purposeEmoji ? String(input.purposeEmoji).trim().slice(0, 8) : null,
       recipient: String(input.recipient || '').trim().slice(0, CONFIG.limits.maxRecipient),
       organizer: String(input.organizer || '').trim().slice(0, CONFIG.limits.maxOrganizer),
       theme: input.theme === 'gala' ? 'gala' : 'daylight',
@@ -328,7 +391,7 @@
       var db = seeded();
       var b = blankBoard(input);
       db.boards[b.id] = b;
-      return persist(db, { ok: true, board: { id: b.id, secret: b.secret, recipient: b.recipient, organizer: b.organizer, theme: b.theme, occasion: b.occasion, createdAt: b.createdAt } });
+      return persist(db, { ok: true, board: { id: b.id, secret: b.secret, recipient: b.recipient, organizer: b.organizer, theme: b.theme, occasion: b.occasion, purposeLabel: b.purposeLabel, purposeLabelEn: b.purposeLabelEn, purposeEmoji: b.purposeEmoji, createdAt: b.createdAt } });
     },
     async getBoardByShare(share) {
       var db = seeded();
@@ -448,7 +511,8 @@
         .map(function (b) {
           return {
             id: b.id, secret: b.secret, recipient: b.recipient, organizer: b.organizer,
-            occasion: b.occasion, theme: b.theme, plan: b.plan, status: b.status,
+            occasion: b.occasion, purposeLabel: b.purposeLabel, purposeLabelEn: b.purposeLabelEn,
+            purposeEmoji: b.purposeEmoji, theme: b.theme, plan: b.plan, status: b.status,
             createdAt: b.createdAt, demo: !!b.demo, cards: visibleCards(b).length
           };
         });
@@ -505,7 +569,7 @@
         p_occasion: input.occasion, p_recipient: input.recipient,
         p_organizer: input.organizer, p_theme: input.theme, p_locale: input.locale
       });
-      return { ok: true, board: { id: r.share_token, secret: r.secret_token, recipient: input.recipient, organizer: input.organizer, theme: input.theme, occasion: input.occasion, createdAt: now() } };
+      return { ok: true, board: { id: r.share_token, secret: r.secret_token, recipient: input.recipient, organizer: input.organizer, theme: input.theme, occasion: input.occasion, purposeLabel: input.purposeLabel || null, purposeLabelEn: input.purposeLabelEn || null, purposeEmoji: input.purposeEmoji || null, createdAt: now() } };
     },
     async getBoardByShare(share) {
       try {
@@ -592,6 +656,13 @@
     isExpired: isExpired,
     isBlocked: isBlocked,
     visibleCards: visibleCards,
+    /* 축하 목적 목록 — 어드민 clapo_purposes_v1 공유, 없으면 기본 9종 폴백 */
+    PURPOSES_KEY: PURPOSES_KEY,
+    DEFAULT_PURPOSES: copyDefaultPurposes(),
+    listPurposes: function () {
+      var r = readPurposes();
+      return { ok: true, source: r.source, purposes: r.purposes };
+    },
     get mode() { return serverConfigured() ? 'supabase' : 'local'; },
     setMode: function (mode) { CONFIG.mode = mode; },
     createBoard: function () { return adapter().createBoard.apply(null, arguments); },

@@ -191,7 +191,7 @@
   function render() {
     C.qs('#main').hidden = false;
     C.qs('#sum-ava').textContent = C.initials(board.recipient);
-    C.qs('#sum-name').textContent = board.recipient + ' · ' + I.t('occ.' + board.occasion);
+    C.qs('#sum-name').textContent = board.recipient + ' · ' + C.purposeOf(board).label;
     C.qs('#sum-status').textContent = statusLabel();
     C.qs('#sum-status').className = 'pill ' + (board.plan !== 'free' ? 'ok' : (board.count >= S.limits.freePeople ? 'warn' : ''));
     C.qs('#sum-plan').textContent = planLabel();

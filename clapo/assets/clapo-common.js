@@ -49,6 +49,52 @@
     var label = t('occ.' + key);
     return label === 'occ.' + key ? key : label;
   };
+
+  /* ---------- 축하 목적 해석 (기본 목적 · 어드민 목적 · 직접 입력) ----------
+     보드에 purposeLabel/purposeLabelEn/purposeEmoji 가 있으면 그걸,
+     없으면 occasion 키(승진/결혼/기념일…)의 사전값을 씁니다.
+     직접 입력 목적은 언제나 '{입력값} 축하해요' 형태로 헤드라인을 만듭니다. */
+  var OCC_EMOJI = {
+    promotion: '🚀', farewell: '🌿', birthday: '🎂', thanks: '💐', welcome: '👋',
+    wedding: '💍', newbaby: '👶', graduation: '🎓', anniversary: '🥂', custom: '✏️'
+  };
+  C.occasionEmoji = function (key) { return OCC_EMOJI[key] || '✏️'; };
+
+  C.purposeOf = function (board) {
+    board = board || {};
+    var key = String(board.occasion == null ? '' : board.occasion);
+    var en = I.lang === 'en';
+    var dict = I.DICT || {};
+    var known = !!((dict.ko && dict.ko['occ.' + key] != null) || (dict.en && dict.en['occ.' + key] != null));
+    var label = '';
+    var head = '';
+    var share = '';
+
+    if (key !== 'custom' && known) {
+      /* 기본 9종(어드민이 이름을 바꿨으면 저장된 라벨 우선) */
+      label = board.purposeLabel ? (en && board.purposeLabelEn ? board.purposeLabelEn : board.purposeLabel) : C.occasion(key);
+      head = t('occ.' + key + '.head');
+      share = t('occ.' + key + '.share');
+    } else if (board.purposeLabel) {
+      /* 직접 입력 · 어드민이 추가한 새 목적 */
+      label = (en && board.purposeLabelEn) ? board.purposeLabelEn : board.purposeLabel;
+      head = t('occ.custom.head', { label: label });
+      share = t('occ.custom.share', { label: label });
+    } else {
+      label = key || t('occ.custom');
+      head = t('occ.custom.head', { label: label });
+      share = t('occ.custom.share', { label: label });
+    }
+    if (head.indexOf('occ.') === 0) head = t('occ.custom.head', { label: label });
+    if (share.indexOf('occ.') === 0) share = t('occ.custom.share', { label: label });
+    return {
+      key: key,
+      label: label,
+      head: head,
+      share: share,
+      emoji: board.purposeEmoji || OCC_EMOJI[key] || '✏️'
+    };
+  };
   C.reducedMotion = function () {
     return global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
@@ -341,7 +387,7 @@
     res.boards.forEach(function (b) {
       html += '<a class="mb-item" href="manage.html?m=' + encodeURIComponent(b.secret) + '">' +
         '<span class="mb-avatar">' + C.esc(C.initials(b.recipient)) + '</span>' +
-        '<span class="mb-body"><b>' + C.esc(b.recipient) + ' · ' + C.esc(C.occasion(b.occasion)) + '</b>' +
+        '<span class="mb-body"><b>' + C.esc(b.recipient) + ' · ' + C.esc(C.purposeOf(b).label) + '</b>' +
         '<small>' + C.esc(C.today(b.createdAt)) + ' · ' + b.cards + '장 · ' + C.esc(t(b.plan === 'free' ? 'common.free' : (b.plan === 'team' ? 'price.team' : 'price.single'))) + '</small></span>' +
         '<span class="mb-go">' + C.esc(t('p1.myboardsOpen')) + ' →</span></a>';
     });

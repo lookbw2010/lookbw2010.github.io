@@ -134,7 +134,7 @@
     C.qs('#intro').hidden = false;
   }
 
-  function occasionHead() { return I.t('occ.' + board.occasion + '.head'); }
+  function occasionHead() { return C.purposeOf(board).head; }
 
   /* ---------- 슬라이드 ---------- */
   function renderSlides() {

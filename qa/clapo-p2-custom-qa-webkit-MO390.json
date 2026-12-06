@@ -1,0 +1,662 @@
+[
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 기본 목적 칩 9종 + 직접 입력 = 10개",
+  "detail": 10
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 9종 순서·이모지·라벨 일치(KO)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 맨 끝 칩이 ✏️ 직접 입력",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P2 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 목적 칩 겹침 0건",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 칩 줄바꿈 자연스러움(행 수)",
+  "detail": 3
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 테마 스와치·텍스트 겹침 0% (2장 × 3요소)",
+  "detail": [
+   92,
+   92
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 테마 카드 2종 렌더",
+  "detail": [
+   "daylight",
+   "gala"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 푸터 padding-bottom 안전영역 확보",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 푸터 약관·개인정보·환불 링크 클릭 가능·가림 없음",
+  "detail": [
+   {
+    "text": "이용약관",
+    "bottom": 806,
+    "hit": true,
+    "visible": true
+   },
+   {
+    "text": "개인정보처리방침",
+    "bottom": 806,
+    "hit": true,
+    "visible": true
+   },
+   {
+    "text": "환불정책",
+    "bottom": 806,
+    "hit": true,
+    "visible": true
+   }
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 직접 입력 선택 → 입력창 부드럽게 펼침",
+  "detail": {
+   "open": true,
+   "vis": "visible",
+   "op": 1,
+   "h": 149.59375,
+   "focus": "in-custom-purpose",
+   "pressed": "true",
+   "insideW": true,
+   "overflow": false,
+   "hasX": true,
+   "xHidden": true,
+   "maxlen": "20",
+   "ph": "예: 결혼, 출산, 합격, 기념일"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 직접 입력 → 자동 포커스",
+  "detail": "in-custom-purpose"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 직접 입력 칩 선택 상태 표시",
+  "detail": "true"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 직접 입력창 X 버튼 생성·빈 값 숨김",
+  "detail": [
+   true,
+   true
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 입력창이 패널 폭 안에 들어옴(가로 넘침 없음)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 최대 20자 제한",
+  "detail": "20"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] placeholder 안내 문구",
+  "detail": "예: 결혼, 출산, 합격, 기념일"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 빈 값 제출 → 안내 에러 표시",
+  "detail": {
+   "invalid": true,
+   "text": "축하할 일을 입력해 주세요.",
+   "shown": true,
+   "modal": null,
+   "focus": "in-custom-purpose"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 빈 값 → 보드 생성 안 됨",
+  "detail": [
+   null,
+   0,
+   0
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 빈 값 → 입력창으로 포커스 이동",
+  "detail": "in-custom-purpose"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 값 입력 → X 버튼 노출",
+  "detail": {
+   "hidden": false,
+   "inside": true,
+   "gap": 9,
+   "w": 38,
+   "h": 38
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] X 버튼이 입력창 안쪽·겹침 없음·히트박스 36+",
+  "detail": {
+   "hidden": false,
+   "inside": true,
+   "gap": 9,
+   "w": 38,
+   "h": 38
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 값 입력 시 에러 자동 해제",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] X 클릭 → 값 지움·X 숨김·포커스 유지",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "in-custom-purpose"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 받는 분·직접 입력 X 버튼이 각각 독립 동작",
+  "detail": [
+   {
+    "id": "in-custom-purpose",
+    "hidden": true
+   },
+   {
+    "id": "in-recipient",
+    "hidden": false
+   },
+   {
+    "id": "in-organizer",
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 보드 생성 완료 모달·링크 2종 발급",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 보드 데이터에 직접 입력 목적 저장(purposeLabel)",
+  "detail": {
+   "occasion": "custom",
+   "purposeLabel": "결혼",
+   "purposeLabelEn": "결혼",
+   "purposeEmoji": "✏️",
+   "recipient": "지훈",
+   "organizer": "민수"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P3 제목에 커스텀 목적 표시",
+  "detail": {
+   "title": "지훈님, 결혼 축하해요 ✏️",
+   "em": "✏️",
+   "sub": "민수님이 모으는 중 · 12월 6일 시작결혼"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P3 받는 분·이모지",
+  "detail": {
+   "title": "지훈님, 결혼 축하해요 ✏️",
+   "em": "✏️",
+   "sub": "민수님이 모으는 중 · 12월 6일 시작결혼"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P3 부제에 목적 라벨",
+  "detail": "민수님이 모으는 중 · 12월 6일 시작결혼"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P3 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 카드 1장 추가 완료(리빌 확인용)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P6 표지에 커스텀 목적 표시",
+  "detail": "지훈, 결혼 축하해요"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P6 마지막 슬라이드에 커스텀 목적 표시",
+  "detail": "♥1명의 마음이 도착했어요지훈 · 결혼 축하해요처음부터 다시 보기"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P6 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P7 관리 화면에 커스텀 목적 표시",
+  "detail": "지훈 · 결혼"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 콘솔 에러 0건(P2~P7)",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 기본 목적 칩 9종 + 직접 입력 = 10개",
+  "detail": 10
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 9종 순서·이모지·라벨 일치(KO)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 맨 끝 칩이 ✏️ 직접 입력",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P2 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 목적 칩 겹침 0건",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 칩 줄바꿈 자연스러움(행 수)",
+  "detail": 3
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 테마 스와치·텍스트 겹침 0% (2장 × 3요소)",
+  "detail": [
+   92,
+   92
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 테마 카드 2종 렌더",
+  "detail": [
+   "daylight",
+   "gala"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 푸터 padding-bottom 안전영역 확보",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 푸터 약관·개인정보·환불 링크 클릭 가능·가림 없음",
+  "detail": [
+   {
+    "text": "이용약관",
+    "bottom": 806,
+    "hit": true,
+    "visible": true
+   },
+   {
+    "text": "개인정보처리방침",
+    "bottom": 806,
+    "hit": true,
+    "visible": true
+   },
+   {
+    "text": "환불정책",
+    "bottom": 806,
+    "hit": true,
+    "visible": true
+   }
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 직접 입력 선택 → 입력창 부드럽게 펼침",
+  "detail": {
+   "open": true,
+   "vis": "visible",
+   "op": 1,
+   "h": 149.59375,
+   "focus": "in-custom-purpose",
+   "pressed": "true",
+   "insideW": true,
+   "overflow": false,
+   "hasX": true,
+   "xHidden": true,
+   "maxlen": "20",
+   "ph": "예: 결혼, 출산, 합격, 기념일"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 직접 입력 → 자동 포커스",
+  "detail": "in-custom-purpose"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 직접 입력 칩 선택 상태 표시",
+  "detail": "true"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 직접 입력창 X 버튼 생성·빈 값 숨김",
+  "detail": [
+   true,
+   true
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 입력창이 패널 폭 안에 들어옴(가로 넘침 없음)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 최대 20자 제한",
+  "detail": "20"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] placeholder 안내 문구",
+  "detail": "예: 결혼, 출산, 합격, 기념일"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 빈 값 제출 → 안내 에러 표시",
+  "detail": {
+   "invalid": true,
+   "text": "축하할 일을 입력해 주세요.",
+   "shown": true,
+   "modal": null,
+   "focus": "in-custom-purpose"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 빈 값 → 보드 생성 안 됨",
+  "detail": [
+   null,
+   0,
+   0
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 빈 값 → 입력창으로 포커스 이동",
+  "detail": "in-custom-purpose"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 값 입력 → X 버튼 노출",
+  "detail": {
+   "hidden": false,
+   "inside": true,
+   "gap": 9,
+   "w": 38,
+   "h": 38
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] X 버튼이 입력창 안쪽·겹침 없음·히트박스 36+",
+  "detail": {
+   "hidden": false,
+   "inside": true,
+   "gap": 9,
+   "w": 38,
+   "h": 38
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 값 입력 시 에러 자동 해제",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] X 클릭 → 값 지움·X 숨김·포커스 유지",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "in-custom-purpose"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 받는 분·직접 입력 X 버튼이 각각 독립 동작",
+  "detail": [
+   {
+    "id": "in-custom-purpose",
+    "hidden": true
+   },
+   {
+    "id": "in-recipient",
+    "hidden": false
+   },
+   {
+    "id": "in-organizer",
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 보드 생성 완료 모달·링크 2종 발급",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 보드 데이터에 직접 입력 목적 저장(purposeLabel)",
+  "detail": {
+   "occasion": "custom",
+   "purposeLabel": "결혼",
+   "purposeLabelEn": "결혼",
+   "purposeEmoji": "✏️",
+   "recipient": "지훈",
+   "organizer": "민수"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P3 제목에 커스텀 목적 표시",
+  "detail": {
+   "title": "지훈님, 결혼 축하해요 ✏️",
+   "em": "✏️",
+   "sub": "민수님이 모으는 중 · 12월 6일 시작결혼"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P3 받는 분·이모지",
+  "detail": {
+   "title": "지훈님, 결혼 축하해요 ✏️",
+   "em": "✏️",
+   "sub": "민수님이 모으는 중 · 12월 6일 시작결혼"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P3 부제에 목적 라벨",
+  "detail": "민수님이 모으는 중 · 12월 6일 시작결혼"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P3 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 카드 1장 추가 완료(리빌 확인용)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P6 표지에 커스텀 목적 표시",
+  "detail": "지훈, 결혼 축하해요"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P6 마지막 슬라이드에 커스텀 목적 표시",
+  "detail": "♥1명의 마음이 도착했어요지훈 · 결혼 축하해요처음부터 다시 보기"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P6 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P7 관리 화면에 커스텀 목적 표시",
+  "detail": "지훈 · 결혼"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 기본 9종(결혼) 보드 → P3 표시",
+  "detail": [
+   "지훈님, 결혼 축하해요 💍",
+   "민수님이 모으는 중 · 12월 6일 시작결혼"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 어드민 목록 반영(비활성 제외·order 정렬)",
+  "detail": [
+   "housewarming",
+   "wedding2",
+   "custom"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 어드민 라벨·이모지 표시",
+  "detail": [
+   "🏡 집들이",
+   "💌 청첩장",
+   "✏️ 직접 입력"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 어드민 목록일 때 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390,
+   "bw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 어드민 추가 목적 보드 → P3 표시",
+  "detail": [
+   "지훈님, 청첩장 축하해요 💌",
+   "민수님이 모으는 중 · 12월 6일 시작청첩장"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] EN 전환 시 목적 영문 표시",
+  "detail": [
+   "지훈, Wedding card 💌",
+   "Gathered by 민수 · started Dec 6Wedding card"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] EN 칩 라벨(직접 입력=Custom)",
+  "detail": [
+   "Housewarming",
+   "Wedding card",
+   "Custom"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 스크린샷 저장",
+  "detail": "qa/clapo-p2-custom-purpose-webkit-mo390.png"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] P1 내 보드 목록에 목적 표시",
+  "detail": "내 보드4지지훈 · 청첩장12월 6일 · 0장 · 무료열기 →지지훈 · 결혼12월 6일 · 0장 · 무료열기 →지지훈 · 결혼12월 6일 · 1장 · 무료열기 →"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO390] 콘솔 에러 0건",
+  "detail": []
+ }
+]

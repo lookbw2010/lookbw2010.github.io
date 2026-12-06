@@ -46,12 +46,12 @@
     <form class="panel form-card" id="create-form" novalidate style="margin-top:26px">
       <div class="field" id="f-occasion" data-field="occasion">
         <span class="field-label"><span data-i18n="p2.occasion">무엇을 축하하나요?</span><span class="hint" data-i18n="p2.occasion.hint">하나를 골라 주세요</span></span>
-        <div class="chips" role="group" aria-label="Occasion">
-          <button type="button" class="chip-opt" data-occasion="promotion" aria-pressed="false"><span class="em">🚀</span><span data-i18n="occ.promotion">승진</span></button>
-          <button type="button" class="chip-opt" data-occasion="farewell" aria-pressed="false"><span class="em">🌿</span><span data-i18n="occ.farewell">퇴사</span></button>
-          <button type="button" class="chip-opt" data-occasion="birthday" aria-pressed="false"><span class="em">🎂</span><span data-i18n="occ.birthday">생일</span></button>
-          <button type="button" class="chip-opt" data-occasion="thanks" aria-pressed="false"><span class="em">💐</span><span data-i18n="occ.thanks">감사</span></button>
-          <button type="button" class="chip-opt" data-occasion="welcome" aria-pressed="false"><span class="em">👋</span><span data-i18n="occ.welcome">신입 환영</span></button>
+        <div class="chips" id="chips-occasion" role="group" aria-label="Occasion"></div>
+        <div class="custom-purpose" id="custom-purpose" aria-hidden="true">
+          <label for="in-custom-purpose" data-i18n="p2.custom.label">축하할 일</label>
+          <input type="text" id="in-custom-purpose" maxlength="20" autocomplete="off" enterkeyhint="done" data-i18n-ph="p2.custom.ph" placeholder="예: 결혼, 출산, 합격, 기념일">
+          <p class="hint" data-i18n="p2.custom.hint">20자까지 · 직접 쓴 목적이 그대로 보드에 표시돼요</p>
+          <p class="custom-err" id="e-custom-purpose" data-i18n="p2.err.custom.empty">축하할 일을 입력해 주세요.</p>
         </div>
         <p class="err" id="e-occasion" data-i18n="p2.err.occasion">축하할 일을 하나 골라 주세요.</p>
       </div>
@@ -171,22 +171,103 @@
   C.initLang();
   C.initModals();
 
-  var state = { occasion: '', recipient: '', organizer: '', theme: 'daylight', submitting: false, board: null, share: '', secret: '' };
+  var state = { occasion: '', purpose: null, recipient: '', organizer: '', theme: 'daylight', submitting: false, board: null, share: '', secret: '' };
 
-  /* 목적 선택 */
+  /* ---------- 목적 선택 (어드민 clapo_purposes_v1 연동 + ✏️ 직접 입력) ---------- */
   var btnCreate = C.qs('#btn-create');
+  var chipHost = C.qs('#chips-occasion');
+  var customWrap = C.qs('#custom-purpose');
+  var customInput = C.qs('#in-custom-purpose');
+  var purposes = [];
+
+  function purposeLabel(p) { return I.lang === 'en' ? (p.en || p.ko) : (p.ko || p.en); }
+  function customText() { return customInput.value.trim(); }
+
   function syncSubmit() {
-    var ok = !!state.occasion && !state.submitting;
-    btnCreate.disabled = !ok;
+    /* 직접 입력을 골라도 빈 값은 '보드 만들기'를 눌렀을 때 안내합니다 (필드별 검증 흐름 유지) */
+    btnCreate.disabled = !state.occasion || state.submitting;
   }
-  C.qsa('[data-occasion]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.occasion = b.dataset.occasion;
-      C.qsa('[data-occasion]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      C.qs('#f-occasion').classList.remove('invalid');
-      syncSubmit();
+
+  function renderChips() {
+    var frag = document.createDocumentFragment();
+    purposes.forEach(function (p) {
+      var b = C.el('button', 'chip-opt');
+      b.type = 'button';
+      b.dataset.occasion = p.id;
+      b.setAttribute('aria-pressed', String(state.occasion === p.id));
+      b.innerHTML = '<span class="em" aria-hidden="true">' + C.esc(p.emoji || '🎉') + '</span><span>' + C.esc(purposeLabel(p)) + '</span>';
+      b.addEventListener('click', function () { selectPurpose(p.id, p); });
+      frag.appendChild(b);
     });
+    var cb = C.el('button', 'chip-opt chip-custom');
+    cb.type = 'button';
+    cb.id = 'chip-custom';
+    cb.dataset.occasion = 'custom';
+    cb.setAttribute('aria-pressed', String(state.occasion === 'custom'));
+    cb.innerHTML = '<span class="em" aria-hidden="true">✏️</span><span>' + C.esc(I.t('p2.custom')) + '</span>';
+    cb.addEventListener('click', function () { selectPurpose('custom', null); });
+    frag.appendChild(cb);
+    chipHost.innerHTML = '';
+    chipHost.appendChild(frag);
+  }
+
+  function setCustomErr(key) {
+    var err = C.qs('#e-custom-purpose');
+    if (key) err.setAttribute('data-i18n', key);
+    err.textContent = I.t(key);
+    customWrap.classList.add('invalid');
+    customInput.setAttribute('aria-invalid', 'true');
+  }
+  function clearCustomErr() {
+    customWrap.classList.remove('invalid');
+    customInput.removeAttribute('aria-invalid');
+  }
+
+  function selectPurpose(id, p) {
+    state.occasion = id;
+    state.purpose = p || null;
+    C.qsa('#chips-occasion [data-occasion]').forEach(function (x) {
+      x.setAttribute('aria-pressed', String(x.dataset.occasion === id));
+    });
+    C.qs('#f-occasion').classList.remove('invalid');
+    var isCustom = id === 'custom';
+    customWrap.classList.toggle('open', isCustom);
+    customWrap.setAttribute('aria-hidden', String(!isCustom));
+    if (!isCustom) clearCustomErr();
+    if (isCustom) {
+      function focusCustom() {
+        try {
+          customInput.focus({ preventScroll: true });
+          customInput.setSelectionRange(customInput.value.length, customInput.value.length);
+        } catch (e) {}
+      }
+      setTimeout(focusCustom, 120);
+      /* 펼침 전환 중 포커스가 씹힐 수 있어 한 번 더 보정 */
+      setTimeout(function () {
+        if (customWrap.classList.contains('open') && document.activeElement !== customInput) focusCustom();
+      }, 360);
+    }
+    syncSubmit();
+  }
+
+  customInput.addEventListener('input', function () {
+    if (customWrap.classList.contains('invalid')) clearCustomErr();
+    syncSubmit();
   });
+
+  document.addEventListener('clapo:lang', function () {
+    renderChips();
+    customWrap.setAttribute('aria-hidden', String(state.occasion !== 'custom'));
+  });
+
+  (function loadPurposes() {
+    var res = S.listPurposes ? S.listPurposes() : { purposes: [] };
+    purposes = (res && res.purposes) || [];
+    renderChips();
+    syncSubmit();
+  })();
+
+  /* 테마 선택 */
   C.qsa('[data-theme]').forEach(function (b) {
     b.addEventListener('click', function () {
       state.theme = b.dataset.theme;
@@ -214,6 +295,11 @@
     var ok = true;
     var r = C.qs('#in-recipient'), o = C.qs('#in-organizer');
     if (!state.occasion) { C.qs('#f-occasion').classList.add('invalid'); ok = false; }
+    else if (state.occasion === 'custom') {
+      var cv = customText();
+      if (!cv) { setCustomErr('p2.err.custom.empty'); ok = false; }
+      else if (cv.length > S.limits.maxPurpose) { setCustomErr('p2.err.custom.long'); ok = false; }
+    }
     var rv = r.value.trim(), ov = o.value.trim();
     if (!rv) { setErr(r, 'p2.err.recipient.empty'); ok = false; }
     else if (/^\s+$/.test(r.value)) { setErr(r, 'p2.err.recipient.space'); ok = false; }
@@ -236,7 +322,9 @@
     e.preventDefault();
     if (state.submitting) return;
     if (!validate()) {
-      var firstBad = C.qs('.field.invalid input') || C.qs('.field.invalid .chip-opt');
+      var firstBad = (state.occasion === 'custom' && customWrap.classList.contains('invalid'))
+        ? customInput
+        : (C.qs('.field.invalid input') || C.qs('.field.invalid .chip-opt'));
       if (firstBad) firstBad.focus();
       return;
     }
@@ -244,13 +332,24 @@
     btnCreate.disabled = true;
     btnCreate.querySelector('span').textContent = I.t('p2.submitting');
     try {
-      var res = await S.createBoard({
+      var payload = {
         occasion: state.occasion,
         recipient: C.qs('#in-recipient').value,
         organizer: C.qs('#in-organizer').value,
         theme: state.theme,
         locale: I.lang
-      });
+      };
+      if (state.occasion === 'custom') {
+        var typed = customText();
+        payload.purposeLabel = typed;
+        payload.purposeLabelEn = typed;
+        payload.purposeEmoji = '✏️';
+      } else if (state.purpose) {
+        payload.purposeLabel = state.purpose.ko || state.purpose.en || '';
+        payload.purposeLabelEn = state.purpose.en || state.purpose.ko || '';
+        payload.purposeEmoji = state.purpose.emoji || '';
+      }
+      var res = await S.createBoard(payload);
       if (!res.ok) throw new Error(res.error || 'fail');
       state.board = res.board;
       state.share = S.shareUrl(res.board.id);

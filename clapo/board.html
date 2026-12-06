@@ -223,7 +223,7 @@
   }
 
   function occasionHeadline() {
-    return I.t('occ.' + board.occasion + '.head');
+    return C.purposeOf(board).head;
   }
 
   function render() {
@@ -232,11 +232,12 @@
     var over = n > LIM.freePeople;
 
     /* 제목 */
-    var title = I.t('p3.headline', { name: board.recipient, occasion: occasionHeadline() });
-    C.qs('#board-title').innerHTML = C.esc(title) + ' <span class="em">' + (board.occasion === 'farewell' ? '🌿' : board.occasion === 'birthday' ? '🎂' : board.occasion === 'thanks' ? '💐' : board.occasion === 'welcome' ? '👋' : '🎉') + '</span>';
+    var purpose = C.purposeOf(board);
+    var title = I.t('p3.headline', { name: board.recipient, occasion: purpose.head });
+    C.qs('#board-title').innerHTML = C.esc(title) + ' <span class="em">' + C.esc(purpose.emoji) + '</span>';
     C.qs('#board-sub').innerHTML =
       '<span>' + C.esc(I.t('p3.sub', { organizer: board.organizer, date: C.today(board.createdAt) })) + '</span>' +
-      '<span class="dot-sep"></span><span>' + C.esc(I.t('occ.' + board.occasion)) + '</span>';
+      '<span class="dot-sep"></span><span>' + C.esc(purpose.label) + '</span>';
 
     /* 진행 칩 */
     var chip = C.qs('#progress');
