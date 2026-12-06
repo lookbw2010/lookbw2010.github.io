@@ -60,7 +60,15 @@
 - 이 샌드박스의 WebKit 빌드는 `fontconfig`/GPU가 없는 환경이라 `board.html` 렌더 중 WebContent가 간헐적으로 죽습니다(같은 흐름을 단독 실행하면 정상 통과). WebKit PC의 "어드민 목록 + EN 칩" 단계는 이 크래시로 반복 중단되어, 같은 항목을 Chromium PC와 WebKit 모바일 390/360에서 확인했습니다.
 - WebKit 검증 시 장식 효과(backdrop-filter·animation·transition)만 QA 중 비활성화했습니다. 레이아웃·텍스트·기능 검사는 동일합니다.
 
-## 3. 재현 방법
+## 3. 라이브(Cloudflare Pages) 반영 확인
+
+- 배포: 커밋 `1093465` → `https://lookbw2010-github-io.pages.dev/clapo/`(GitHub Pages 미러 `https://lookbw2010.github.io/clapo/`도 동일)
+- `clapo/new.html`은 Cloudflare의 pretty URL 정책으로 `/clapo/new`로 308 리디렉트되어 정상 서빙됩니다.
+- 라이브 스모크(qa/clapo_p2_custom_live_qa.py · Chromium PC 1280×800 / 모바일 390×844): 칩 10개·가로 넘침 0px·직접 입력 펼침+자동 포커스+X 버튼·`결혼` 보드 생성 후 P3 `지훈님, 결혼 축하해요 ✏️`·콘솔 에러 0건 — **10/10 PASS**
+- 라이브 스크린샷: qa/clapo-p2-custom-purpose-live.png · 결과: qa/clapo-p2-custom-live-qa.json
+- WebKit은 이 샌드박스 빌드에 TLS 지원이 없어 https 라이브 접속이 불가합니다(로컬 검증으로 대체).
+
+## 4. 재현 방법
 
 ```bash
 cd work/lookbw-hub

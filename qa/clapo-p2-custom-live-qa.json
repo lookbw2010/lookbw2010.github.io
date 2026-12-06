@@ -1,0 +1,92 @@
+[
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 목적 칩 10개(9종+직접 입력)",
+  "detail": [
+   "🚀승진",
+   "🌿퇴사",
+   "🎂생일",
+   "💐감사",
+   "👋신입 환영",
+   "💍결혼",
+   "👶출산",
+   "🎓합격·졸업",
+   "🥂기념일",
+   "✏️직접 입력"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 가로 넘침 0px",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 직접 입력 펼침·자동 포커스·X 버튼",
+  "detail": {
+   "focus": "in-custom-purpose",
+   "x": true
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 커스텀 목적 → P3 표시",
+  "detail": [
+   "지훈님, 결혼 축하해요 ✏️",
+   "민수님이 모으는 중 · 12월 6일 시작결혼"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 라이브 콘솔 에러 0건",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] 라이브 목적 칩 10개(9종+직접 입력)",
+  "detail": [
+   "🚀승진",
+   "🌿퇴사",
+   "🎂생일",
+   "💐감사",
+   "👋신입 환영",
+   "💍결혼",
+   "👶출산",
+   "🎓합격·졸업",
+   "🥂기념일",
+   "✏️직접 입력"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] 라이브 가로 넘침 0px",
+  "detail": {
+   "sw": 390,
+   "iw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] 직접 입력 펼침·자동 포커스·X 버튼",
+  "detail": {
+   "focus": "in-custom-purpose",
+   "x": true
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] 라이브 커스텀 목적 → P3 표시",
+  "detail": [
+   "지훈님, 결혼 축하해요 ✏️",
+   "민수님이 모으는 중 · 12월 6일 시작결혼"
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO390] 라이브 콘솔 에러 0건",
+  "detail": []
+ }
+]
