@@ -1064,27 +1064,27 @@
     if (!tbody) return;
     tbody.innerHTML = purposes.map(function (p, idx) {
       var base = isBasePurpose(p.id);
-      return '<tr data-id="' + esc(p.id) + '"' + (p.active ? '' : ' style="opacity:.62"') + '>' +
-        '<td data-label="' + esc(t('adm.t.order')) + '"><div class="order-btns">' +
+      return '<div class="adm-tr" data-id="' + esc(p.id) + '"' + (p.active ? '' : ' style="opacity:.62"') + '>' +
+        '<div class="adm-td" data-label="' + esc(t('adm.t.order')) + '"><div class="order-btns">' +
           '<button type="button" class="adm-act icon" data-act="purpose-up" data-id="' + esc(p.id) + '"' +
             (idx === 0 ? ' disabled' : '') + ' aria-label="' + esc(t('adm.purpose.moveUp')) + '">↑</button>' +
           '<button type="button" class="adm-act icon" data-act="purpose-down" data-id="' + esc(p.id) + '"' +
             (idx === purposes.length - 1 ? ' disabled' : '') + ' aria-label="' + esc(t('adm.purpose.moveDown')) + '">↓</button>' +
-        '</div></td>' +
-        '<td data-label="' + esc(t('adm.t.emoji')) + '"><span class="purpose-emoji">' + esc(p.emoji) + '</span></td>' +
-        '<td data-label="' + esc(t('adm.t.ko')) + '"><span class="adm-strong">' + esc(p.ko || '-') + '</span></td>' +
-        '<td data-label="' + esc(t('adm.t.en')) + '"><span class="adm-strong">' + esc(p.en || '-') + '</span></td>' +
-        '<td data-label="' + esc(t('adm.t.key')) + '"><span class="adm-mono">' + esc(p.id) + '</span>' +
-          (base ? ' <span class="pill mute" style="font-size:12px">' + esc(t('adm.purpose.base')) + '</span>' : '') + '</td>' +
-        '<td data-label="' + esc(t('adm.t.active')) + '">' +
+        '</div></div>' +
+        '<div class="adm-td" data-label="' + esc(t('adm.t.emoji')) + '"><span class="purpose-emoji">' + esc(p.emoji) + '</span></div>' +
+        '<div class="adm-td" data-label="' + esc(t('adm.t.ko')) + '"><span class="adm-strong">' + esc(p.ko || '-') + '</span></div>' +
+        '<div class="adm-td" data-label="' + esc(t('adm.t.en')) + '"><span class="adm-strong">' + esc(p.en || '-') + '</span></div>' +
+        '<div class="adm-td" data-label="' + esc(t('adm.t.key')) + '"><span class="adm-mono">' + esc(p.id) + '</span>' +
+          (base ? ' <span class="pill mute" style="font-size:12px">' + esc(t('adm.purpose.base')) + '</span>' : '') + '</div>' +
+        '<div class="adm-td" data-label="' + esc(t('adm.t.active')) + '">' +
           '<button type="button" class="pill ' + (p.active ? 'ok' : 'mute') + ' pill-btn" data-act="purpose-toggle" data-id="' + esc(p.id) + '" aria-pressed="' + String(p.active) + '">' +
-          '<span class="pd"></span>' + esc(t(p.active ? 'adm.purpose.active' : 'adm.purpose.inactive')) + '</button></td>' +
-        '<td class="cell-actions" data-label="' + esc(t('adm.t.actions')) + '"><div class="adm-actions">' +
+          '<span class="pd"></span>' + esc(t(p.active ? 'adm.purpose.active' : 'adm.purpose.inactive')) + '</button></div>' +
+        '<div class="adm-td cell-actions" data-label="' + esc(t('adm.t.actions')) + '"><div class="adm-actions">' +
           '<button type="button" class="adm-act soft" data-act="purpose-edit" data-id="' + esc(p.id) + '">' + esc(t('adm.purpose.edit')) + '</button>' +
           '<button type="button" class="adm-act danger" data-act="purpose-del" data-id="' + esc(p.id) + '"' +
             (base ? ' disabled title="' + esc(t('adm.purpose.lock', { n: BASE_IDS.length })) + '"' : '') + '>' +
             esc(t('adm.purpose.delete')) + '</button>' +
-        '</div></td></tr>';
+        '</div></div></div>';
     }).join('');
 
     var basePresent = purposes.filter(function (p) { return isBasePurpose(p.id); }).length;
@@ -1467,7 +1467,7 @@
     var rows = filteredPayments();
     var tbody = document.getElementById('pay-rows');
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="7" data-label=""><p class="adm-empty">' + esc(t('adm.f.none')) + '</p></td></tr>';
+      tbody.innerHTML = '<div class=\"adm-tr\"><div class=\"adm-td adm-empty-cell\" data-label=\"\"><p class=\"adm-empty\">' + esc(t('adm.f.none')) + '</p></div></div>';
     } else {
       tbody.innerHTML = rows.map(function (p) {
         var planLabel = p.plan === 'team' ? t('adm.plan.teamFull') : t('adm.plan.singleFull');
@@ -1477,18 +1477,18 @@
           actions += '<button type="button" class="adm-act danger" data-act="refund" data-id="' + esc(p.id) + '">' +
             (I.lang === 'ko' ? '환불' : 'Refund') + '</button>';
         }
-        return '<tr data-id="' + esc(p.id) + '">' +
-          '<td class="cell-title" data-label="' + esc(t('adm.t.txn')) + '">' +
+        return '<div class="adm-tr" data-id="' + esc(p.id) + '">' +
+          '<div class="adm-td cell-title" data-label="' + esc(t('adm.t.txn')) + '">' +
             '<span class="adm-mono">' + esc(p.id) + '</span>' +
-            '<span class="adm-row-sub">' + esc(t('adm.t.board')) + ' · ' + esc(p.board) + (p.live ? ' · ' + esc(t('adm.board.liveTag')) : '') + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.date')) + '"><span class="adm-nowrap">' + esc(fmtShortDT(p.at)) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.plan')) + '"><span class="pill ' + (p.plan === 'team' ? 'coral' : 'info') + '">' + esc(planLabel) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.amount')) + '"><span class="adm-num">' + esc(money(p.currency, p.amount)) + '</span>' +
-            '<span class="adm-row-sub">' + esc(p.currency) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.method')) + '"><span class="adm-strong">' + esc(t('adm.method.' + p.method)) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.status')) + '">' + statusPill(p.status) + '</td>' +
-          '<td class="cell-actions" data-label="' + esc(t('adm.t.actions')) + '"><div class="adm-actions">' + actions + '</div></td>' +
-          '</tr>';
+            '<span class="adm-row-sub">' + esc(t('adm.t.board')) + ' · ' + esc(p.board) + (p.live ? ' · ' + esc(t('adm.board.liveTag')) : '') + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.date')) + '"><span class="adm-nowrap">' + esc(fmtShortDT(p.at)) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.plan')) + '"><span class="pill ' + (p.plan === 'team' ? 'coral' : 'info') + '">' + esc(planLabel) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.amount')) + '"><span class="adm-num">' + esc(money(p.currency, p.amount)) + '</span>' +
+            '<span class="adm-row-sub">' + esc(p.currency) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.method')) + '"><span class="adm-strong">' + esc(t('adm.method.' + p.method)) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.status')) + '">' + statusPill(p.status) + '</div>' +
+          '<div class="adm-td cell-actions" data-label="' + esc(t('adm.t.actions')) + '"><div class="adm-actions">' + actions + '</div></div>' +
+          '</div>';
       }).join('');
     }
     var sumK = 0, sumU = 0;
@@ -1527,7 +1527,7 @@
     var rows = rowsAll.slice(0, view.board.limit || 20);
     var tbody = document.getElementById('board-rows');
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="7" data-label=""><p class="adm-empty">' + esc(t('adm.f.none')) + '</p></td></tr>';
+      tbody.innerHTML = '<div class=\"adm-tr\"><div class=\"adm-td adm-empty-cell\" data-label=\"\"><p class=\"adm-empty\">' + esc(t('adm.f.none')) + '</p></div></div>';
     } else {
       tbody.innerHTML = rows.map(function (b) {
         var planCls = b.plan === 'team' ? 'coral' : b.plan === 'single' ? 'info' : 'mute';
@@ -1535,26 +1535,26 @@
         var statePill = b.blocked
           ? '<span class="pill bad"><span class="pd"></span>' + esc(t('adm.board.blocked')) + '</span>'
           : '<span class="pill ok"><span class="pd"></span>' + esc(t('adm.board.public')) + '</span>';
-        return '<tr data-id="' + esc(b.id) + '">' +
-          '<td class="cell-title" data-label="' + esc(t('adm.t.board')) + '">' +
+        return '<div class="adm-tr" data-id="' + esc(b.id) + '">' +
+          '<div class="adm-td cell-title" data-label="' + esc(t('adm.t.board')) + '">' +
             '<span class="adm-row-title">' + esc(boardTitle(b)) + '</span>' +
             '<span class="adm-row-sub"><span class="adm-mono">' + esc(b.id) + '</span> · ' +
               (b.live ? '<span style="color:#1F9D6B;font-weight:800">' + esc(t('adm.board.liveTag')) + '</span>'
                       : '<span style="color:#9A93A0">' + esc(t('adm.board.demoTag')) + '</span>') +
-            '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.organizer')) + '"><span class="adm-strong">' + esc(b.organizer) + '</span>' +
-            '<span class="adm-row-sub">' + esc(b.locale === 'en' ? 'EN' : 'KO') + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.people')) + '"><span class="adm-num">' + b.people + esc(I.lang === 'ko' ? '명' : '') + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.plan')) + '"><span class="pill ' + planCls + '">' + esc(planLabel) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.status')) + '">' + statePill + '</td>' +
-          '<td data-label="' + esc(t('adm.t.created')) + '"><span class="adm-nowrap">' + esc(fmtDate(b.createdAt)) + '</span></td>' +
-          '<td class="cell-actions" data-label="' + esc(t('adm.t.actions')) + '"><div class="adm-actions">' +
+            '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.organizer')) + '"><span class="adm-strong">' + esc(b.organizer) + '</span>' +
+            '<span class="adm-row-sub">' + esc(b.locale === 'en' ? 'EN' : 'KO') + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.people')) + '"><span class="adm-num">' + b.people + esc(I.lang === 'ko' ? '명' : '') + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.plan')) + '"><span class="pill ' + planCls + '">' + esc(planLabel) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.status')) + '">' + statePill + '</div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.created')) + '"><span class="adm-nowrap">' + esc(fmtDate(b.createdAt)) + '</span></div>' +
+          '<div class="adm-td cell-actions" data-label="' + esc(t('adm.t.actions')) + '"><div class="adm-actions">' +
             '<a class="adm-act soft" href="board.html?b=' + encodeURIComponent(b.id) + '" target="_blank" rel="noopener">' +
               esc(t('adm.board.open')) + '</a>' +
             (b.blocked
               ? '<button type="button" class="adm-act" data-act="unblock" data-id="' + esc(b.id) + '">' + esc(t('adm.board.unblock')) + '</button>'
               : '<button type="button" class="adm-act danger" data-act="block" data-id="' + esc(b.id) + '">' + esc(t('adm.board.block')) + '</button>') +
-          '</div></td></tr>';
+          '</div></div></div>';
       }).join('');
     }
     document.getElementById('board-count').innerHTML = esc(t('adm.board.count', { n: rows.length, total: all.length }));
@@ -1581,25 +1581,25 @@
     var rows = filteredTickets();
     var tbody = document.getElementById('cs-rows');
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="5" data-label=""><p class="adm-empty">' + esc(t('adm.f.none')) + '</p></td></tr>';
+      tbody.innerHTML = '<div class=\"adm-tr\"><div class=\"adm-td adm-empty-cell\" data-label=\"\"><p class=\"adm-empty\">' + esc(t('adm.f.none')) + '</p></div></div>';
     } else {
       tbody.innerHTML = rows.map(function (x) {
-        return '<tr data-id="' + esc(x.id) + '">' +
-          '<td class="cell-title" data-label="' + esc(t('adm.t.ticket')) + '">' +
+        return '<div class="adm-tr" data-id="' + esc(x.id) + '">' +
+          '<div class="adm-td cell-title" data-label="' + esc(t('adm.t.ticket')) + '">' +
             '<span class="adm-row-title">' + esc(x.subject) + '</span>' +
-            '<span class="adm-row-sub"><span class="adm-mono">' + esc(x.id) + '</span> · ' + esc(x.from) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.received')) + '"><span class="adm-nowrap">' + esc(fmtShortDT(x.at)) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.type')) + '"><span class="pill ' + (x.type === 'refund' ? 'gold' : x.type === 'link' ? 'info' : 'mute') + '">' + esc(t('adm.cs.type.' + x.type)) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.status')) + '">' + (x.status === 'open'
+            '<span class="adm-row-sub"><span class="adm-mono">' + esc(x.id) + '</span> · ' + esc(x.from) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.received')) + '"><span class="adm-nowrap">' + esc(fmtShortDT(x.at)) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.type')) + '"><span class="pill ' + (x.type === 'refund' ? 'gold' : x.type === 'link' ? 'info' : 'mute') + '">' + esc(t('adm.cs.type.' + x.type)) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.status')) + '">' + (x.status === 'open'
             ? '<span class="pill warn"><span class="pd"></span>' + esc(t('adm.cs.st.open')) + '</span>'
             : '<span class="pill ok"><span class="pd"></span>' + esc(t('adm.cs.st.done')) + '</span>') +
-            (x.memo ? '<span class="adm-row-sub">' + esc(x.memo.length > 26 ? x.memo.slice(0, 26) + '…' : x.memo) + '</span>' : '') + '</td>' +
-          '<td class="cell-actions" data-label="' + esc(t('adm.t.actions')) + '"><div class="adm-actions">' +
+            (x.memo ? '<span class="adm-row-sub">' + esc(x.memo.length > 26 ? x.memo.slice(0, 26) + '…' : x.memo) + '</span>' : '') + '</div>' +
+          '<div class="adm-td cell-actions" data-label="' + esc(t('adm.t.actions')) + '"><div class="adm-actions">' +
             '<button type="button" class="adm-act soft" data-act="cs-open" data-id="' + esc(x.id) + '">' + esc(t('adm.cs.open')) + '</button>' +
             (x.status === 'open'
               ? '<button type="button" class="adm-act" data-act="cs-done" data-id="' + esc(x.id) + '">' + esc(t('adm.cs.complete')) + '</button>'
               : '<button type="button" class="adm-act" data-act="cs-reopen" data-id="' + esc(x.id) + '">' + esc(t('adm.cs.reopen')) + '</button>') +
-          '</div></td></tr>';
+          '</div></div></div>';
       }).join('');
     }
     document.getElementById('cs-count').innerHTML = esc(t('adm.cs.count', { n: rows.length, total: all.length }));
@@ -1680,18 +1680,18 @@
     var rows = rowsAll.slice(0, view.audit.limit || 25);
     var tbody = document.getElementById('audit-rows');
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="5" data-label=""><p class="adm-empty">' + esc(t('adm.f.none')) + '</p></td></tr>';
+      tbody.innerHTML = '<div class=\"adm-tr\"><div class=\"adm-td adm-empty-cell\" data-label=\"\"><p class=\"adm-empty\">' + esc(t('adm.f.none')) + '</p></div></div>';
     } else {
       tbody.innerHTML = rows.map(function (l) {
         var isCs = l.account === 'cs';
-        return '<tr data-seq="' + l.seq + '">' +
-          '<td data-label="' + esc(t('adm.t.time')) + '"><span class="adm-nowrap">' + esc(fmtDateTime(l.at)) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.account')) + '"><span class="log-acc' + (isCs ? ' cs' : '') + '">' +
-            '<span class="la">' + esc(String(l.account || '?').slice(0, 1).toUpperCase()) + '</span>' + esc(l.account) + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.action')) + '">' + actionPill(l.action) + '</td>' +
-          '<td data-label="' + esc(t('adm.t.target')) + '"><span class="adm-mono">' + esc(l.target || '-') + '</span></td>' +
-          '<td data-label="' + esc(t('adm.t.detail')) + '"><span class="log-detail">' + esc(l.detail || '-') + '</span></td>' +
-          '</tr>';
+        return '<div class="adm-tr" data-seq="' + l.seq + '">' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.time')) + '"><span class="adm-nowrap">' + esc(fmtDateTime(l.at)) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.account')) + '"><span class="log-acc' + (isCs ? ' cs' : '') + '">' +
+            '<span class="la">' + esc(String(l.account || '?').slice(0, 1).toUpperCase()) + '</span>' + esc(l.account) + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.action')) + '">' + actionPill(l.action) + '</div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.target')) + '"><span class="adm-mono">' + esc(l.target || '-') + '</span></div>' +
+          '<div class="adm-td" data-label="' + esc(t('adm.t.detail')) + '"><span class="log-detail">' + esc(l.detail || '-') + '</span></div>' +
+          '</div>';
       }).join('');
     }
     document.getElementById('audit-count').innerHTML = esc(t('adm.audit.count', { n: rows.length, total: all.length }));

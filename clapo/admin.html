@@ -224,20 +224,20 @@
             <button type="button" class="adm-btn-sm" id="pay-clear" data-i18n="adm.f.clear">필터 초기화</button>
           </div>
           <div class="adm-table-wrap">
-            <table class="adm-table" id="pay-table">
-              <thead>
-                <tr>
-                  <th data-i18n="adm.t.txn">주문번호</th>
-                  <th data-i18n="adm.t.date">결제일시</th>
-                  <th data-i18n="adm.t.plan">플랜</th>
-                  <th data-i18n="adm.t.amount">통화·금액</th>
-                  <th data-i18n="adm.t.method">결제수단</th>
-                  <th data-i18n="adm.t.status">상태</th>
-                  <th data-i18n="adm.t.actions">액션</th>
-                </tr>
-              </thead>
-              <tbody id="pay-rows"></tbody>
-            </table>
+            <div class="adm-table" data-cols="pay" id="pay-table">
+              <div class="adm-thead" role="row">
+                
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.txn">주문번호</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.date">결제일시</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.plan">플랜</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.amount">통화·금액</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.method">결제수단</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.status">상태</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.actions">액션</span>
+                
+              </div>
+              <div class="adm-tbody" role="rowgroup" id="pay-rows"></div>
+            </div>
           </div>
           <div class="adm-foot-row">
             <span id="pay-count"></span>
@@ -270,20 +270,20 @@
             <button type="button" class="adm-btn-sm" id="board-clear" data-i18n="adm.f.clear">필터 초기화</button>
           </div>
           <div class="adm-table-wrap">
-            <table class="adm-table" id="board-table">
-              <thead>
-                <tr>
-                  <th data-i18n="adm.t.board">보드</th>
-                  <th data-i18n="adm.t.organizer">주선자</th>
-                  <th data-i18n="adm.t.people">참여자</th>
-                  <th data-i18n="adm.t.plan">플랜</th>
-                  <th data-i18n="adm.t.status">상태</th>
-                  <th data-i18n="adm.t.created">생성일</th>
-                  <th data-i18n="adm.t.actions">액션</th>
-                </tr>
-              </thead>
-              <tbody id="board-rows"></tbody>
-            </table>
+            <div class="adm-table" data-cols="board" id="board-table">
+              <div class="adm-thead" role="row">
+                
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.board">보드</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.organizer">주선자</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.people">참여자</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.plan">플랜</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.status">상태</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.created">생성일</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.actions">액션</span>
+                
+              </div>
+              <div class="adm-tbody" role="rowgroup" id="board-rows"></div>
+            </div>
           </div>
           <div class="adm-foot-row">
             <span id="board-count"></span>
@@ -304,20 +304,20 @@
             <button type="button" class="adm-btn-sm primary" id="btn-purpose-add"><span>＋</span><span data-i18n="adm.purpose.add">새 목적 추가</span></button>
           </div>
           <div class="adm-table-wrap">
-            <table class="adm-table" id="purpose-table">
-              <thead>
-                <tr>
-                  <th data-i18n="adm.t.order">순서</th>
-                  <th data-i18n="adm.t.emoji">이모지</th>
-                  <th data-i18n="adm.t.ko">한국어명</th>
-                  <th data-i18n="adm.t.en">영문명</th>
-                  <th data-i18n="adm.t.key">키(ID)</th>
-                  <th data-i18n="adm.t.active">활성</th>
-                  <th data-i18n="adm.t.actions">액션</th>
-                </tr>
-              </thead>
-              <tbody id="purpose-rows"></tbody>
-            </table>
+            <div class="adm-table" data-cols="purpose" id="purpose-table">
+              <div class="adm-thead" role="row">
+                
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.order">순서</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.emoji">이모지</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.ko">한국어명</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.en">영문명</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.key">키(ID)</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.active">활성</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.actions">액션</span>
+                
+              </div>
+              <div class="adm-tbody" role="rowgroup" id="purpose-rows"></div>
+            </div>
           </div>
           <div class="adm-foot-row">
             <span id="purpose-count"></span>
@@ -351,18 +351,18 @@
             <button type="button" class="adm-btn-sm" id="cs-clear" data-i18n="adm.f.clear">필터 초기화</button>
           </div>
           <div class="adm-table-wrap">
-            <table class="adm-table" id="cs-table">
-              <thead>
-                <tr>
-                  <th data-i18n="adm.t.ticket">티켓</th>
-                  <th data-i18n="adm.t.received">접수</th>
-                  <th data-i18n="adm.t.type">유형</th>
-                  <th data-i18n="adm.t.status">상태</th>
-                  <th data-i18n="adm.t.actions">액션</th>
-                </tr>
-              </thead>
-              <tbody id="cs-rows"></tbody>
-            </table>
+            <div class="adm-table" data-cols="cs" id="cs-table">
+              <div class="adm-thead" role="row">
+                
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.ticket">티켓</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.received">접수</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.type">유형</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.status">상태</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.actions">액션</span>
+                
+              </div>
+              <div class="adm-tbody" role="rowgroup" id="cs-rows"></div>
+            </div>
           </div>
           <div class="adm-foot-row">
             <span id="cs-count"></span>
@@ -447,18 +447,18 @@
             <button type="button" class="adm-btn-sm" id="audit-clear" data-i18n="adm.f.clear">필터 초기화</button>
           </div>
           <div class="adm-table-wrap">
-            <table class="adm-table" id="audit-table">
-              <thead>
-                <tr>
-                  <th data-i18n="adm.t.time">시각</th>
-                  <th data-i18n="adm.t.account">계정</th>
-                  <th data-i18n="adm.t.action">행위</th>
-                  <th data-i18n="adm.t.target">대상</th>
-                  <th data-i18n="adm.t.detail">변경 내용</th>
-                </tr>
-              </thead>
-              <tbody id="audit-rows"></tbody>
-            </table>
+            <div class="adm-table" data-cols="audit" id="audit-table">
+              <div class="adm-thead" role="row">
+                
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.time">시각</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.account">계정</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.action">행위</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.target">대상</span>
+                  <span class="adm-th" role="columnheader" data-i18n="adm.t.detail">변경 내용</span>
+                
+              </div>
+              <div class="adm-tbody" role="rowgroup" id="audit-rows"></div>
+            </div>
           </div>
           <div class="adm-foot-row">
             <span id="audit-count"></span>

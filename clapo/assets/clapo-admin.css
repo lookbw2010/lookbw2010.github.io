@@ -176,16 +176,27 @@ body.adm{font-size:18px}
 
 /* 표 */
 .adm-table-wrap{width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.adm-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15.5px}
-.adm-table thead th{
-  text-align:left;font-size:13px;font-weight:800;color:#8B8492;letter-spacing:.02em;
-  padding:4px 12px 6px;white-space:nowrap;border:0;
+/* 표는 CSS Grid 행으로 그린다 — WebKit/Safari 렌더러에서 <table> 대비 안정적·경량 */
+.adm-table{width:100%;font-size:15.5px;min-width:0}
+.adm-table[data-cols="pay"]{--adm-cols:minmax(186px,1.7fr) 104px 108px 100px 100px 104px 166px}
+.adm-table[data-cols="board"]{--adm-cols:minmax(186px,1.8fr) 104px 72px 104px 96px 82px 174px}
+.adm-table[data-cols="purpose"]{--adm-cols:92px 58px minmax(84px,1fr) minmax(94px,1fr) minmax(110px,1.05fr) 88px 150px}
+.adm-table[data-cols="cs"]{--adm-cols:minmax(190px,1.8fr) 104px 84px 116px 192px}
+.adm-table[data-cols="audit"]{--adm-cols:148px 108px 130px 188px minmax(176px,1.6fr)}
+.adm-thead{display:grid;grid-template-columns:var(--adm-cols);align-items:end}
+.adm-th{
+  font-size:13px;font-weight:800;color:#8B8492;letter-spacing:.02em;
+  padding:4px 12px 6px;white-space:nowrap;
 }
-.adm-table tbody tr{background:rgba(255,255,255,.8);transition:background .15s,box-shadow .15s}
-.adm-table tbody tr:hover{background:#fff;box-shadow:0 10px 22px -20px rgba(120,60,30,.6)}
-.adm-table tbody td{padding:12px;border-top:1px solid rgba(58,38,30,.06);border-bottom:1px solid rgba(58,38,30,.06);vertical-align:middle;min-width:0}
-.adm-table tbody td:first-child{border-left:1px solid rgba(58,38,30,.06);border-radius:13px 0 0 13px}
-.adm-table tbody td:last-child{border-right:1px solid rgba(58,38,30,.06);border-radius:0 13px 13px 0}
+.adm-tr{
+  display:grid;grid-template-columns:var(--adm-cols);
+  background:rgba(255,255,255,.82);border:1px solid rgba(58,38,30,.07);border-radius:14px;
+  margin-bottom:6px;transition:background .15s,box-shadow .15s;
+}
+.adm-tr:hover{background:#fff;box-shadow:0 10px 22px -20px rgba(120,60,30,.6)}
+.adm-td{padding:12px;min-width:0;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.adm-td .pill{white-space:nowrap;align-self:flex-start}
+.adm-td.adm-empty-cell{grid-column:1 / -1;display:block}
 .adm-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#4C4553;white-space:nowrap}
 .adm-strong{font-weight:800;color:var(--ink)}
 .adm-dim{color:#8B8492;font-size:14px;font-weight:600}
@@ -197,7 +208,7 @@ body.adm{font-size:18px}
 .order-btns{display:flex;gap:5px;flex:0 0 auto}
 @media (max-width:760px){
   .order-btns .adm-act{flex:0 0 46px;min-height:44px;width:46px}
-  .adm-table tbody td:has(.order-btns){grid-template-columns:78px auto}
+  .adm-td:has(.order-btns){grid-template-columns:78px auto}
 }
 .adm-act.icon{min-width:40px;min-height:40px;padding:0;font-size:16px;font-weight:800;line-height:1;justify-content:center}
 .purpose-emoji{font-size:24px;line-height:1;display:inline-block}
@@ -395,32 +406,31 @@ button.pill:hover{filter:brightness(.96)}
   .adm-btn-sm{flex:1 1 0;font-size:14px;min-height:48px}
 
   /* 표 → 카드형 */
-  .adm-table{display:block;border-spacing:0;font-size:15px}
-  .adm-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .adm-table tbody{display:block}
-  .adm-table tbody tr{
+  .adm-table{display:block;font-size:15px}
+  .adm-thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;display:block}
+  .adm-tr{
     display:block;background:#fff;border:1px solid rgba(58,38,30,.08);border-radius:16px;
     padding:12px 13px;margin-bottom:9px;box-shadow:0 10px 24px -22px rgba(120,60,30,.6);
   }
-  .adm-table tbody tr:hover{box-shadow:0 10px 24px -20px rgba(120,60,30,.6)}
-  .adm-table tbody td{
+  .adm-tr:hover{box-shadow:0 10px 24px -20px rgba(120,60,30,.6)}
+  .adm-td{
     display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:start;
     padding:5px 0;border:0;text-align:left;
   }
-  .adm-table tbody td > *{grid-column:2;min-width:0}
-  .adm-table tbody td .pill,.adm-table tbody td .adm-num,.adm-table tbody td .adm-strong,.adm-table tbody td .adm-mono{justify-self:start}
-  .adm-table tbody td:first-child,.adm-table tbody td:last-child{border:0;border-radius:0}
-  .adm-table tbody td::before{
+  .adm-td > *{grid-column:2;min-width:0}
+  .adm-td .pill,.adm-td .adm-num,.adm-td .adm-strong,.adm-td .adm-mono{justify-self:start}
+  .adm-td::before{
     content:attr(data-label);font-size:11.5px;font-weight:800;color:#A29AA8;letter-spacing:.01em;
     padding-top:3px;line-height:1.35;
   }
-  .adm-table tbody td[data-label=""]::before{display:none}
-  .adm-table tbody td.cell-title{padding-top:0;padding-bottom:8px;border-bottom:1px dashed var(--line);margin-bottom:4px}
-  .adm-table tbody td.cell-title::before{display:none}
-  .adm-table tbody td.cell-title > *{grid-column:1 / -1}
-  .adm-table tbody td.cell-actions{display:block;padding-top:10px;border-top:1px dashed var(--line);margin-top:6px}
-  .adm-table tbody td.cell-actions::before{display:none}
-  .adm-table tbody td.cell-actions > *{grid-column:auto}
+  .adm-td[data-label=""]::before{display:none}
+  .adm-td.cell-title{padding-top:0;padding-bottom:8px;border-bottom:1px dashed var(--line);margin-bottom:4px}
+  .adm-td.cell-title::before{display:none}
+  .adm-td.cell-title > *{grid-column:1 / -1}
+  .adm-td.cell-actions{display:block;padding-top:10px;border-top:1px dashed var(--line);margin-top:6px}
+  .adm-td.cell-actions::before{display:none}
+  .adm-td.cell-actions > *{grid-column:auto}
+  .adm-td.adm-empty-cell{display:block;padding:0}
   .adm-actions{justify-content:flex-start}
   .adm-act{min-height:44px;flex:1 1 auto;justify-content:center;font-size:13.5px}
   .adm-mono{white-space:normal;overflow-wrap:anywhere}
@@ -437,7 +447,7 @@ button.pill:hover{filter:brightness(.96)}
   .adm-main{padding:0 12px}
   .kpi .kv{font-size:21px}
   .stat-mini{grid-template-columns:minmax(0,1fr)}
-  .adm-table tbody td{grid-template-columns:78px minmax(0,1fr)}
+  .adm-td{grid-template-columns:78px minmax(0,1fr)}
   .adm-chart .day{font-size:8px}
 }
 
