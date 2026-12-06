@@ -6,10 +6,40 @@
   "detail": "WebKit 렌더러 종료"
  },
  {
-  "ok": false,
-  "check": "시나리오 완료",
+  "ok": true,
+  "check": "결제 행 렌더",
   "tag": "payments",
-  "detail": "WebKit 렌더러 종료"
+  "detail": "10"
+ },
+ {
+  "ok": true,
+  "check": "검색 필터 적용",
+  "tag": "payments",
+  "detail": "1"
+ },
+ {
+  "ok": true,
+  "check": "X 초기화 후 복귀",
+  "tag": "payments",
+  "detail": "10"
+ },
+ {
+  "ok": true,
+  "check": "환불 → 감사 로그",
+  "tag": "payments",
+  "detail": "REFUND"
+ },
+ {
+  "ok": true,
+  "check": "가로 넘침 0",
+  "tag": "payments",
+  "detail": "{'sw': 1280, 'iw': 1280}"
+ },
+ {
+  "ok": true,
+  "check": "콘솔 에러 0",
+  "tag": "payments",
+  "detail": "[]"
  },
  {
   "ok": false,
@@ -24,243 +54,9 @@
   "detail": "WebKit 렌더러 종료"
  },
  {
-  "ok": true,
-  "check": "CS 행 렌더",
-  "tag": "cs",
-  "detail": "9"
- },
- {
-  "ok": true,
-  "check": "CS 완료 → 로그",
-  "tag": "cs",
-  "detail": "CS_STATUS"
- },
- {
-  "ok": true,
-  "check": "메모 textarea X",
-  "tag": "cs",
-  "detail": "{'w': 40, 'h': 40, 'pad': 56}"
- },
- {
-  "ok": true,
-  "check": "메모 저장 → 로그",
-  "tag": "cs",
-  "detail": "CS_NOTE"
- },
- {
-  "ok": true,
-  "check": "가로 넘침 0",
-  "tag": "cs",
-  "detail": "{'sw': 1280, 'iw': 1280}"
- },
- {
-  "ok": true,
-  "check": "콘솔 에러 0",
-  "tag": "cs",
-  "detail": "[]"
- },
- {
-  "ok": true,
-  "check": "14일 차트",
-  "tag": "stats",
-  "detail": "14"
- },
- {
-  "ok": true,
-  "check": "xlsx 다운로드",
-  "tag": "stats",
-  "detail": "85125 bytes"
- },
- {
-  "ok": true,
-  "check": "다운로드 → 로그",
-  "tag": "stats",
-  "detail": "XLSX_DOWNLOAD"
- },
- {
-  "ok": true,
-  "check": "가로 넘침 0",
-  "tag": "stats",
-  "detail": "{'sw': 1280, 'iw': 1280}"
- },
- {
-  "ok": true,
-  "check": "콘솔 에러 0",
-  "tag": "stats",
-  "detail": "[]"
- },
- {
   "ok": false,
   "check": "시나리오 완료",
   "tag": "audit",
   "detail": "WebKit 렌더러 종료"
- },
- {
-  "ok": true,
-  "check": "noop",
-  "tag": "m390-shell",
-  "detail": ""
- },
- {
-  "ok": true,
-  "check": "드로어 열림",
-  "tag": "m390-shell",
-  "detail": "True"
- },
- {
-  "ok": true,
-  "check": "ESC 닫힘",
-  "tag": "m390-shell",
-  "detail": ""
- },
- {
-  "ok": true,
-  "check": "터치 40px 이상",
-  "tag": "m390-shell",
-  "detail": "[]"
- },
- {
-  "ok": true,
-  "check": "콘솔 에러 0",
-  "tag": "m390-shell",
-  "detail": "[]"
- },
- {
-  "ok": true,
-  "check": "결제 행 렌더",
-  "tag": "m390-pay",
-  "detail": "10"
- },
- {
-  "ok": true,
-  "check": "검색 필터 적용",
-  "tag": "m390-pay",
-  "detail": "1"
- },
- {
-  "ok": true,
-  "check": "X 초기화 후 복귀",
-  "tag": "m390-pay",
-  "detail": "10"
- },
- {
-  "ok": true,
-  "check": "환불 → 감사 로그",
-  "tag": "m390-pay",
-  "detail": "REFUND"
- },
- {
-  "ok": true,
-  "check": "가로 넘침 0",
-  "tag": "m390-pay",
-  "detail": "{'sw': 390, 'iw': 390}"
- },
- {
-  "ok": true,
-  "check": "콘솔 에러 0",
-  "tag": "m390-pay",
-  "detail": "[]"
- },
- {
-  "ok": true,
-  "check": "보드 행 렌더",
-  "tag": "m390-boards",
-  "detail": "20"
- },
- {
-  "ok": true,
-  "check": "커스텀 목적 라벨 노출",
-  "tag": "m390-boards",
-  "detail": "['하윤 · 신입 환영', 'Noah · 결혼', 'Sofia · 감사']"
- },
- {
-  "ok": true,
-  "check": "차단 → 로그",
-  "tag": "m390-boards",
-  "detail": "BOARD_BLOCK"
- },
- {
-  "ok": true,
-  "check": "차단 해제 → 로그",
-  "tag": "m390-boards",
-  "detail": "BOARD_UNBLOCK"
- },
- {
-  "ok": true,
-  "check": "가로 넘침 0",
-  "tag": "m390-boards",
-  "detail": "{'sw': 390, 'iw': 390}"
- },
- {
-  "ok": true,
-  "check": "콘솔 에러 0",
-  "tag": "m390-boards",
-  "detail": "[]"
- },
- {
-  "ok": true,
-  "check": "14일 차트",
-  "tag": "m360-stats",
-  "detail": "14"
- },
- {
-  "ok": true,
-  "check": "xlsx 다운로드",
-  "tag": "m360-stats",
-  "detail": "85125 bytes"
- },
- {
-  "ok": true,
-  "check": "다운로드 → 로그",
-  "tag": "m360-stats",
-  "detail": "XLSX_DOWNLOAD"
- },
- {
-  "ok": true,
-  "check": "가로 넘침 0",
-  "tag": "m360-stats",
-  "detail": "{'sw': 360, 'iw': 360}"
- },
- {
-  "ok": true,
-  "check": "콘솔 에러 0",
-  "tag": "m360-stats",
-  "detail": "[]"
- },
- {
-  "ok": true,
-  "check": "CS 행 렌더",
-  "tag": "m360-cs",
-  "detail": "9"
- },
- {
-  "ok": true,
-  "check": "CS 완료 → 로그",
-  "tag": "m360-cs",
-  "detail": "CS_STATUS"
- },
- {
-  "ok": true,
-  "check": "메모 textarea X",
-  "tag": "m360-cs",
-  "detail": "{'w': 40, 'h': 40, 'pad': 56}"
- },
- {
-  "ok": true,
-  "check": "메모 저장 → 로그",
-  "tag": "m360-cs",
-  "detail": "CS_NOTE"
- },
- {
-  "ok": true,
-  "check": "가로 넘침 0",
-  "tag": "m360-cs",
-  "detail": "{'sw': 360, 'iw': 360}"
- },
- {
-  "ok": true,
-  "check": "콘솔 에러 0",
-  "tag": "m360-cs",
-  "detail": "[]"
  }
 ]
