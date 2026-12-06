@@ -63,7 +63,7 @@
             <div class="stat"><small data-i18n="p7.stat.cards">카드</small><b id="stat-cards">0</b></div>
             <div class="stat"><small data-i18n="p7.stat.days">남은 보관일</small><b id="stat-days">90</b></div>
           </div>
-          <p class="tiny-note" data-i18n="p7.expiry">무료 보드는 90일, 유료는 1년 보관됩니다.</p>
+          <p class="tiny-note" id="p7-expiry">무료 보드는 90일, 유료는 1년 보관됩니다.</p>
         </section>
 
         <!-- 링크 3종 -->
@@ -130,7 +130,7 @@
       <nav aria-label="Legal">
         <a href="legal.html?d=terms" data-i18n="p1.footer.terms">이용약관</a>
         <a href="legal.html?d=privacy" data-i18n="p1.footer.privacy">개인정보처리방침</a>
-        <a href="legal.html?d=refund" data-i18n="p1.footer.refund">환불정책</a>
+        <a href="legal.html?d=refund" id="lnk-refund">운영 안내</a>
       </nav>
     </div>
   </div>
@@ -167,6 +167,18 @@
   C.initModals();
   if (window.CLAPO_V2) window.CLAPO_V2.mountBadge();
   iconize();
+
+  /* 한국어판은 전면 무료 — '유료/환불' 표기를 운영 안내로 맞춥니다. */
+  function syncLegalLabels() {
+    var l = C.qs('#lnk-refund');
+    if (l) l.textContent = I.lang === 'ko' ? '운영 안내' : I.t('p1.footer.refund');
+    var e = C.qs('#p7-expiry');
+    if (e) e.textContent = I.lang === 'ko'
+      ? '보드는 90일 보관되며, 기업·단체 맞춤은 별도 협의로 정합니다.'
+      : I.t('p7.expiry');
+  }
+  syncLegalLabels();
+  document.addEventListener('clapo:lang', syncLegalLabels);
 
   async function load() {
     var res = await S.getBoardBySecret(secret);

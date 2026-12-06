@@ -26,6 +26,9 @@
     "법정 페이지: 운영 안내 렌더",
     "법정 페이지: 탭 운영 안내",
     "법정 페이지: 가로 넘침 0px",
+    "P2: 푸터 운영 안내",
+    "P7: 보관 안내 유료 문구 없음",
+    "P7: 푸터 운영 안내",
     "P5: 선물 슬롯 노출",
     "P5: 대가성 고지 존재",
     "P5: 고지가 카드보다 위",
@@ -68,6 +71,7 @@
     "EN: $6.99 유지",
     "EN: 기업 섹션·기업용 메뉴 유지",
     "EN: 푸터 기업 링크 숨김",
+    "EN: P2 푸터 Refunds 유지",
     "EN: 환불정책 유지",
     "EN: Paddle 문구 유지",
     "EN: 콘솔 에러 0",
@@ -92,14 +96,15 @@
   },
   "overflow": {},
   "notes": {
-    "board": "wnzZyRfH5pCabb2c23jqE6",
+    "board": "w6MHB464LQGSVFvjM4MYXg",
     "links": [
       "index.html",
       "legal.html?d=terms",
-      "manage.html?m=4dfeyRjoRxbQ3zoVR2GsZUAsLJ",
-      "manage.html?m=Ufb9yh5gbehCiimi5qDadghMhe",
       "manage.html?m=demoSecret2026",
-      "manage.html?m=mSd9kDHGGfTiukKEsuBmdrFv6N",
+      "manage.html?m=gCgcwj6qv4ykpYGHfsCStFLTob",
+      "manage.html?m=uYRcKyePKBYVk95dHxdGorMkF4",
+      "manage.html?m=wg3SDYgnZ7tka4xNtUNZ3wAJEp",
+      "manage.html?m=y3bdc8anGUBHQdUFnpjrDyspUf",
       "new.html"
     ]
   }

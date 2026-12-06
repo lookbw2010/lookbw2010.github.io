@@ -157,6 +157,14 @@ def main():
             check('법정 페이지: 가로 넘침 0px', overflow(page) <= 0, overflow(page))
             page.screenshot(path=str(OUT / 'clapo-v2-update-legal-ko-pc.png'), full_page=True)
 
+            # P2/P7 한국어 '환불·유료' 표기 정리
+            page.goto(BASE + '/clapo/v2/new.html', wait_until='networkidle')
+            check('P2: 푸터 운영 안내', '운영 안내' in page.locator('footer').inner_text() and '환불정책' not in page.locator('footer').inner_text(), page.locator('footer').inner_text())
+            mg_board = new_board(page, 'birthday', '생일')
+            page.goto(BASE + '/clapo/v2/manage.html?m=' + mg_board['secret'], wait_until='networkidle')
+            check('P7: 보관 안내 유료 문구 없음', '유료' not in page.locator('#p7-expiry').inner_text(), page.locator('#p7-expiry').inner_text())
+            check('P7: 푸터 운영 안내', '운영 안내' in page.locator('footer').inner_text(), page.locator('footer').inner_text())
+
             # ── 1) P5 대가성 고지 위치 (합격·졸업 → 쿠팡 포함) ──
             page.goto(BASE + '/clapo/v2/', wait_until='networkidle')
             board = new_board(page, 'graduation', 'ko', '합격·졸업')
@@ -292,6 +300,9 @@ def main():
             check('EN: $6.99 유지', '$6.99' in ep.locator('.pricing.v2-en-only').inner_text())
             check('EN: 기업 섹션·기업용 메뉴 유지', ep.locator('#business').is_visible() and ep.locator('.nav-links a[href="#business"]').is_visible())
             check('EN: 푸터 기업 링크 숨김', ep.locator('.footer-b2b').is_hidden())
+            ep.goto(BASE + '/clapo/v2/new.html', wait_until='networkidle')
+            check('EN: P2 푸터 Refunds 유지', 'Refunds' in ep.locator('footer').inner_text(), ep.locator('footer').inner_text())
+            ep.goto(BASE + '/clapo/v2/', wait_until='networkidle')
             ep.locator('[data-legal="refund"]').click()
             ep.wait_for_selector('#modal-legal[data-open="true"]')
             check('EN: 환불정책 유지', ep.locator('#legal-title').inner_text() == 'Refund Policy', ep.locator('#legal-title').inner_text())
