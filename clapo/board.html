@@ -439,6 +439,7 @@
     }
     resetComposer();
     C.qs('#c-name').value = lastName();
+    if (C.syncClearButtons) C.syncClearButtons(document);
     updateCounter();
     C.openModal('card');
   }
@@ -477,6 +478,7 @@
     st.previewEl = null;
     C.qs('#c-msg').value = '';
     C.qs('#c-name').value = '';
+    if (C.syncClearButtons) C.syncClearButtons(document);
     C.qs('#photo-slot').className = 'photo-empty';
     C.qs('#photo-slot').innerHTML = '＋';
     C.qs('#photo-btn-label').textContent = I.t('p4.photoAdd');

@@ -247,6 +247,67 @@
   };
   C.icon = function (name) { return ICONS[name] || ''; };
 
+  /* ---------- 입력창 지우기(X) 버튼 ----------
+     모든 텍스트 입력에 값이 있을 때만 X 버튼을 노출한다.
+     - input[type=text|search|email|tel|url|password|number] / textarea 대상
+     - 값 삭제 시 input·change 이벤트를 발생시켜 글자수·오류·폼 상태가 즉시 갱신
+     - 클릭 후에도 해당 입력창 포커스 유지 */
+  var CLEAR_INPUT_TYPES = ['text', 'search', 'email', 'tel', 'url', 'password', 'number'];
+
+  C.attachClearButtons = function (root) {
+    root = root || document;
+    C.qsa('input,textarea', root).forEach(function (el) {
+      if (el.dataset.clrBound === '1') return;
+      if (el.tagName !== 'TEXTAREA') {
+        var type = (el.getAttribute('type') || 'text').toLowerCase();
+        if (CLEAR_INPUT_TYPES.indexOf(type) === -1) return;
+      }
+      if (el.disabled || el.readOnly) return;
+      el.dataset.clrBound = '1';
+
+      var wrap = C.el('span', 'clr-wrap' + (el.tagName === 'TEXTAREA' ? ' is-textarea' : ''));
+      el.parentNode.insertBefore(wrap, el);
+      wrap.appendChild(el);
+
+      var btn = C.el('button', 'clr-btn', ICONS.x);
+      btn.type = 'button';
+      btn.hidden = true;
+      btn.tabIndex = -1;
+      btn.setAttribute('data-i18n-aria', 'common.clearInput');
+      btn.setAttribute('aria-label', t('common.clearInput'));
+      btn.setAttribute('title', t('common.clearInput'));
+      wrap.appendChild(btn);
+
+      function sync() {
+        btn.hidden = !el.value || !el.value.length;
+      }
+      el._clrSync = sync;
+
+      el.addEventListener('input', sync);
+      el.addEventListener('change', sync);
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!el.value) return;
+        el.value = '';
+        try {
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        } catch (err) {}
+        try { el.focus({ preventScroll: true }); el.setSelectionRange(0, 0); } catch (err) {}
+        sync();
+      });
+      sync();
+    });
+  };
+
+  /* 프로그램에서 값을 바꿨을 때(초기화 등) X 버튼 상태 동기화 */
+  C.syncClearButtons = function (root) {
+    C.qsa('input,textarea', root || document).forEach(function (el) {
+      if (el._clrSync) el._clrSync();
+    });
+  };
+
   /* ---------- 언어 토글 ---------- */
   C.initLang = function () {
     C.qsa('.lang button').forEach(function (b) {
@@ -312,4 +373,11 @@
   };
 
   global.CLAPO = C;
+
+  /* 입력창 지우기(X) 버튼 자동 적용 (문서 준비 후) */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { C.attachClearButtons(document); });
+  } else {
+    C.attachClearButtons(document);
+  }
 })(window);

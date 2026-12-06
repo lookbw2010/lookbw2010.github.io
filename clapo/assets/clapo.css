@@ -283,6 +283,22 @@ input[type="text"],textarea{
 input[type="text"]::placeholder,textarea::placeholder{color:#B3ACB9}
 input[type="text"]:focus,textarea:focus{outline:none;border-color:rgba(255,90,54,.65);box-shadow:0 0 0 4px rgba(255,90,54,.13);background:#fff}
 textarea{resize:vertical;min-height:120px}
+
+/* 입력창 지우기(X) 버튼 — 값이 있을 때만 노출 */
+.clr-wrap{position:relative;display:block}
+.clr-wrap > input[type="text"],.clr-wrap > input[type="search"],.clr-wrap > input[type="email"],.clr-wrap > input[type="tel"],.clr-wrap > input[type="url"],.clr-wrap > input[type="password"],.clr-wrap > input[type="number"],.clr-wrap > textarea{padding-right:54px}
+.clr-wrap .clr-btn{
+  position:absolute;top:50%;right:9px;transform:translateY(-50%);
+  width:38px;height:38px;min-width:38px;min-height:38px;padding:0;
+  display:grid;place-items:center;border:0;border-radius:50%;
+  background:#F2EDEA;color:#7A7380;line-height:1;cursor:pointer;
+  transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent;
+}
+.clr-wrap .clr-btn:hover{background:#E9E1DC;color:#4C4553}
+.clr-wrap .clr-btn:active{background:#E0D6D0}
+.clr-wrap .clr-btn:focus-visible{outline:2.5px solid rgba(255,90,54,.75);outline-offset:2px}
+.clr-wrap .clr-btn[hidden]{display:none}
+.clr-wrap.is-textarea .clr-btn{top:10px;transform:none}
 .counter{float:right;font-size:13.5px;font-weight:700;color:#9A93A0}
 .counter.over{color:#C2410C}
 .chips{display:flex;flex-wrap:wrap;gap:9px}

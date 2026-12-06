@@ -1,0 +1,766 @@
+[
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 X 버튼 2개 생성",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 받는 분 입력창 wrap",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 초기(빈 값) X 숨김",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 입력 후 X 2개 노출",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 #in-recipient padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 #in-recipient 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 #in-recipient X가 입력창 안쪽·겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 #in-recipient aria-label",
+  "detail": "입력 지우기"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 #in-organizer padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 #in-organizer 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 #in-organizer X가 입력창 안쪽·겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 #in-organizer aria-label",
+  "detail": "입력 지우기"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 가로 넘침 없음",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P2 X 클릭 → 값 초기화·X 숨김·포커스 유지·input 이벤트",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "in-recipient",
+   "ev": 1
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 모달 X 버튼 2개 생성",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 입력 후 X 2개 노출",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 글자수 카운터 입력 반영",
+  "detail": "27 / 300"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 #c-name padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 #c-name 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 #c-name X 겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 #c-msg padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 #c-msg 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 #c-msg X 겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 textarea X 우측 상단(top:10px)",
+  "detail": 10
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 X 클릭 → 초기화·0/300·포커스 유지·이벤트",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "c-msg",
+   "counter": "0 / 300",
+   "ev": 1,
+   "nameBtn": true
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 메시지만 지움 → 이름 X는 유지",
+  "detail": true
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 이름 X 클릭",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "c-name"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] P4 가로 넘침 없음",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-PC] 콘솔 에러 0",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 X 버튼 2개 생성",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 받는 분 입력창 wrap",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 초기(빈 값) X 숨김",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 입력 후 X 2개 노출",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 #in-recipient padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 #in-recipient 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 #in-recipient X가 입력창 안쪽·겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 #in-recipient aria-label",
+  "detail": "입력 지우기"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 #in-organizer padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 #in-organizer 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 #in-organizer X가 입력창 안쪽·겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 #in-organizer aria-label",
+  "detail": "입력 지우기"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 가로 넘침 없음",
+  "detail": {
+   "sw": 390,
+   "iw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P2 X 클릭 → 값 초기화·X 숨김·포커스 유지·input 이벤트",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "in-recipient",
+   "ev": 1
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 모달 X 버튼 2개 생성",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 입력 후 X 2개 노출",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 글자수 카운터 입력 반영",
+  "detail": "27 / 300"
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 #c-name padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 #c-name 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 #c-name X 겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 #c-msg padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 #c-msg 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 #c-msg X 겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 textarea X 우측 상단(top:10px)",
+  "detail": 10
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 X 클릭 → 초기화·0/300·포커스 유지·이벤트",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "c-msg",
+   "counter": "0 / 300",
+   "ev": 1,
+   "nameBtn": true
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 메시지만 지움 → 이름 X는 유지",
+  "detail": true
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 이름 X 클릭",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "c-name"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] P4 가로 넘침 없음",
+  "detail": {
+   "sw": 390,
+   "iw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[chromium-MO] 콘솔 에러 0",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 X 버튼 2개 생성",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 받는 분 입력창 wrap",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 초기(빈 값) X 숨김",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 입력 후 X 2개 노출",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 #in-recipient padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 #in-recipient 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 #in-recipient X가 입력창 안쪽·겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 #in-recipient aria-label",
+  "detail": "입력 지우기"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 #in-organizer padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 #in-organizer 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 #in-organizer X가 입력창 안쪽·겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 #in-organizer aria-label",
+  "detail": "입력 지우기"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 가로 넘침 없음",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P2 X 클릭 → 값 초기화·X 숨김·포커스 유지·input 이벤트",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "in-recipient",
+   "ev": 1
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 모달 X 버튼 2개 생성",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 입력 후 X 2개 노출",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 글자수 카운터 입력 반영",
+  "detail": "27 / 300"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 #c-name padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 #c-name 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 #c-name X 겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 #c-msg padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 #c-msg 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 #c-msg X 겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 textarea X 우측 상단(top:10px)",
+  "detail": 10
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 X 클릭 → 초기화·0/300·포커스 유지·이벤트",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "c-msg",
+   "counter": "0 / 300",
+   "ev": 1,
+   "nameBtn": true
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 메시지만 지움 → 이름 X는 유지",
+  "detail": true
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 이름 X 클릭",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "c-name"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] P4 가로 넘침 없음",
+  "detail": {
+   "sw": 1280,
+   "iw": 1280
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-PC] 콘솔 에러 0",
+  "detail": []
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 X 버튼 2개 생성",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 받는 분 입력창 wrap",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 초기(빈 값) X 숨김",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 입력 후 X 2개 노출",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 #in-recipient padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 #in-recipient 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 #in-recipient X가 입력창 안쪽·겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 #in-recipient aria-label",
+  "detail": "입력 지우기"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 #in-organizer padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 #in-organizer 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 #in-organizer X가 입력창 안쪽·겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 #in-organizer aria-label",
+  "detail": "입력 지우기"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 가로 넘침 없음",
+  "detail": {
+   "sw": 390,
+   "iw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P2 X 클릭 → 값 초기화·X 숨김·포커스 유지·input 이벤트",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "in-recipient",
+   "ev": 1
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 모달 X 버튼 2개 생성",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 입력 후 X 2개 노출",
+  "detail": 2
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 글자수 카운터 입력 반영",
+  "detail": "27 / 300"
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 #c-name padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 #c-name 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 #c-name X 겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 #c-msg padding-right>=44",
+  "detail": 54
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 #c-msg 히트박스>=36",
+  "detail": [
+   38,
+   38
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 #c-msg X 겹침 없음",
+  "detail": [
+   true,
+   9
+  ]
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 textarea X 우측 상단(top:10px)",
+  "detail": 10
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 X 클릭 → 초기화·0/300·포커스 유지·이벤트",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "c-msg",
+   "counter": "0 / 300",
+   "ev": 1,
+   "nameBtn": true
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 메시지만 지움 → 이름 X는 유지",
+  "detail": true
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 이름 X 클릭",
+  "detail": {
+   "v": "",
+   "hidden": true,
+   "focus": "c-name"
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] P4 가로 넘침 없음",
+  "detail": {
+   "sw": 390,
+   "iw": 390
+  }
+ },
+ {
+  "ok": true,
+  "check": "[webkit-MO] 콘솔 에러 0",
+  "detail": []
+ }
+]
