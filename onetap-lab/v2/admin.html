@@ -548,12 +548,13 @@
     <span class="gate-mark" aria-hidden="true">◐</span>
     <p class="gate-kicker">BANBAN · ADMIN</p>
     <h1 id="gateTitle">사내 관리자 로그인</h1>
-    <p class="gate-desc">반반 운영 화면입니다. 사내 비밀번호를 입력하면 권한에 맞는 관리 화면이 열립니다.</p>
+    <p class="gate-desc">반반 운영 화면입니다. 관리자 아이디와 비밀번호를 입력해 주세요.</p>
+    <label class="gate-field"><span class="sr">아이디</span><input id="gateId" type="text" placeholder="아이디" autocomplete="username" required></label>
     <label class="gate-field"><span class="sr">사내 비밀번호</span>
       <input id="gatePw" type="password" placeholder="비밀번호" autocomplete="current-password" required>
     </label>
     <p class="gate-err" id="gateErr" role="alert"></p>
-    <button class="btn dark gate-btn" type="submit">로그인</button>
+    <button class="btn dark gate-btn" type="submit">확인</button>
     <p class="gate-note">새 탭·새 창에서는 다시 로그인해야 합니다. <a href="index.html">← 반반 사이트로</a></p>
   </form>
 </div>
@@ -1128,7 +1129,7 @@
 <script src="assets/banban-data.js?v=20261205a"></script>
 <script src="assets/banban-legal-defaults.js?v=20261205a"></script>
 <script src="assets/banban-supabase.js?v=20261205a"></script>
-<script src="assets/banban-admin.js?v=20261205a"></script>
+<script src="assets/banban-admin.js?v=20261206a"></script>
 
 </body>
 </html>

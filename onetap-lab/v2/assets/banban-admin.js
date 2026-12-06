@@ -47,12 +47,12 @@
   /* ══════════ 관리자 인증 · 권한(RBAC) ══════════ */
   var AUTH_KEY = 'banban_admin_session';
   var ROLES = {
-    super_admin: { label: '슈퍼 관리자', pw: 'ncl2026', tabs: ['plays', 'pkg', 'special', 'stats', 'legal', 'promo', 'admins', 'settings'] },
-    editor: { label: '운영 관리자', pw: 'editor2026', tabs: ['plays', 'pkg', 'special', 'stats', 'legal', 'promo'] },
-    viewer: { label: '파트너 뷰어', pw: 'partner2026', tabs: ['stats'] }
+    super_admin: { label: '슈퍼 관리자', ids: ['admin', 'ops@banban.co.kr'], pw: 'ncl2026', tabs: ['plays', 'pkg', 'special', 'stats', 'legal', 'promo', 'admins', 'settings'] },
+    editor: { label: '운영 관리자', ids: ['editor', 'editor@banban.co.kr'], pw: 'editor2026', tabs: ['plays', 'pkg', 'special', 'stats', 'legal', 'promo'] },
+    viewer: { label: '파트너 뷰어', ids: ['partner', 'partner@banban.co.kr'], pw: 'partner2026', tabs: ['stats'] }
   };
   var ROLE = null;
-  var gate = $('#gate'), gateForm = $('#gateForm'), gatePw = $('#gatePw'),
+  var gate = $('#gate'), gateForm = $('#gateForm'), gateId = $('#gateId'), gatePw = $('#gatePw'),
     gateErr = $('#gateErr'), gateCard = $('.gate-card'), gateToast = $('#gateToast'), gTimer = null;
 
   function warn(msg) {
@@ -62,8 +62,16 @@
     clearTimeout(gTimer);
     gTimer = setTimeout(function () { gateToast.classList.remove('on'); }, 2800);
   }
-  function roleFromPw(pw) {
-    for (var k in ROLES) if (ROLES[k].pw === pw) return k;
+  function roleFromCreds(id, pw) {
+    id = String(id || '').trim().toLowerCase();
+    pw = String(pw || '').trim();
+    if (!id || !pw) return null;
+    for (var k in ROLES) {
+      var r = ROLES[k];
+      if (r.pw !== pw) continue;
+      var ids = (r.ids || []).map(function (v) { return String(v).toLowerCase(); });
+      if (ids.indexOf(id) >= 0) return k;
+    }
     return null;
   }
   function readSession() {
@@ -101,26 +109,44 @@
     $('#admRoot').hidden = false;
     applyRole(role);
   }
+  function shakeGate() {
+    gateCard.classList.remove('shake');
+    void gateCard.offsetWidth;
+    gateCard.classList.add('shake');
+  }
   function lock() {
     clearSession();
     ROLE = null;
     document.documentElement.removeAttribute('data-role');
     $('#admRoot').hidden = true;
     gate.hidden = false;
+    gateId.value = '';
     gatePw.value = '';
     gateErr.textContent = '';
-    try { gatePw.focus({ preventScroll: true }); } catch (e) {}
+    try { gateId.focus({ preventScroll: true }); } catch (e) {}
   }
 
   gateForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    var role = roleFromPw(String(gatePw.value || '').trim());
+    var id = String(gateId.value || '').trim().toLowerCase();
+    var pw = String(gatePw.value || '').trim();
+    if (!id) {
+      gateErr.textContent = '아이디를 입력해 주세요.';
+      shakeGate();
+      try { gateId.focus({ preventScroll: true }); } catch (e2) {}
+      return;
+    }
+    if (!pw) {
+      gateErr.textContent = '비밀번호를 입력해 주세요.';
+      shakeGate();
+      try { gatePw.focus({ preventScroll: true }); } catch (e2) {}
+      return;
+    }
+    var role = roleFromCreds(id, pw);
     if (!role) {
-      gateErr.textContent = '비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
-      gateCard.classList.remove('shake');
-      void gateCard.offsetWidth;
-      gateCard.classList.add('shake');
-      warn('로그인 실패 · 사내 비밀번호를 확인하세요');
+      gateErr.textContent = '아이디 또는 비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
+      shakeGate();
+      warn('로그인 실패 · 아이디와 비밀번호를 확인하세요');
       gatePw.value = '';
       gatePw.focus();
       return;
@@ -2050,6 +2076,6 @@
     if (saved) { unlock(saved); return; }
     $('#admRoot').hidden = true;
     gate.hidden = false;
-    try { gatePw.focus({ preventScroll: true }); } catch (e) {}
+    try { gateId.focus({ preventScroll: true }); } catch (e) {}
   })();
 })();

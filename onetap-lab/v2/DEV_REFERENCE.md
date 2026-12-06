@@ -16,7 +16,7 @@
 | **스페셜(SPECIAL) 컬렉션** | 카테고리 `special`, 공개+고정 시 프론트 상단 골드 쇼케이스 | 동일 필드 |
 | 새 플레이 등록 | **[+ 새 플레이] 모달**(제목·슬러그·설명·카테고리·카드색·**실행 URL 필수**) · 행마다 URL 수정·삭제 · ZIP 업로드 | `POST /api/admin/upload` → R2/S3 저장 |
 | 통계 | `localStorage['banban_v2_stats']`에 이벤트 적재, 어드민 대시보드 집계 | `POST /api/track` → KV/ClickHouse/Supabase |
-| **어드민 로그인·권한(RBAC)** | 비밀번호 → 역할 매칭, `sessionStorage` 유지, 역할별 탭/버튼 제어 | Cloudflare Access(Zero Trust) 또는 Supabase Auth + 서버 role 검증 |
+| **어드민 로그인·권한(RBAC)** | **아이디 + 비밀번호** → 역할 매칭, `sessionStorage` 유지, 역할별 탭/버튼 제어 | Cloudflare Access(Zero Trust) 또는 Supabase Auth + 서버 role 검증 |
 | **관리자 계정 관리** | `localStorage['banban_v2_admins']` 목록 · 초대 모달 · 정지/삭제 | `GET/POST/PATCH/DELETE /api/admin/users` |
 | **배너·팝업 슬롯** | `store.promo` (기본 전부 OFF) — 문구 + **이미지 파일/URL**, 켰을 때만 노출 | `GET /api/promo` (CDN 캐시 60s) |
 | **약관·개인정보·FAQ** | 어드민 `[약관·FAQ 관리]` → `banban_kv('legal:v1')` + localStorage → `terms.html`·`privacy.html`·`faq.html`·모달 | `GET/PUT /api/legal` |
@@ -322,15 +322,19 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 ### 6.1 프로토타입 동작 (지금 화면에서 확인 가능)
 
 - `admin.html`에 들어가면 어드민 UI는 **숨김 상태**로 시작하고 로그인 게이트만 표시됩니다.
-- 비밀번호 → 역할 매칭 → `sessionStorage['banban_admin_session']`에 `{role}` 저장 → 어드민 표시.
-- 틀리면 카드가 **흔들림(shake)** + 빨간 경고 토스트, 맞으면 역할 배지가 붙습니다.
+- **아이디 + 비밀번호**를 입력하고 **[확인]** → 역할 매칭 → `sessionStorage['banban_admin_session']`에 `{role}` 저장 → 어드민 표시.
+- 한 칸이라도 비면 `"아이디를 입력해 주세요."` / `"비밀번호를 입력해 주세요."` 안내 후 그 칸으로 포커스가 돌아갑니다.
+- 둘 다 입력했는데 맞지 않으면 카드가 **흔들림(shake)** + 빨간 문구 + 경고 토스트, 맞으면 역할 배지가 붙습니다.
+- 로그아웃하면 입력칸을 비우고 아이디 칸으로 포커스가 돌아갑니다.
 - 우상단 **역할 배지 · 권한 전환 드롭다운(슈퍼 세션 전용) · 로그아웃** 버튼.
 
-| 역할 | 테스트 비밀번호 | 진입 가능 탭 | 제한 |
-|---|---|---|---|
-| `super_admin` 슈퍼 관리자 | `ncl2026` | 플레이 · 패키지 · 스페셜 · 통계 · 배너·팝업 · 관리자 계정 · 설정 | 없음 |
-| `editor` 운영 관리자 | `editor2026` | 플레이 · 패키지 · 스페셜 · 통계 · 배너·팝업 · 관리자 계정(🔒) | 계정 관리 잠금, 설정 탭 숨김, **스페셜 상단 고정 불가** |
-| `viewer` 파트너 뷰어 | `partner2026` | 실시간 통계 | 편집 폼·순서 버튼·업로드·토글 숨김, 통계만 읽기 |
+| 역할 | 데모 아이디 (이메일도 허용) | 테스트 비밀번호 | 진입 가능 탭 | 제한 |
+|---|---|---|---|---|
+| `super_admin` 슈퍼 관리자 | `admin` · `ops@banban.co.kr` | `ncl2026` | 플레이 · 패키지 · 스페셜 · 통계 · 배너·팝업 · 관리자 계정 · 설정 | 없음 |
+| `editor` 운영 관리자 | `editor` · `editor@banban.co.kr` | `editor2026` | 플레이 · 패키지 · 스페셜 · 통계 · 배너·팝업 · 관리자 계정(🔒) | 계정 관리 잠금, 설정 탭 숨김, **스페셜 상단 고정 불가** |
+| `viewer` 파트너 뷰어 | `partner` · `partner@banban.co.kr` | `partner2026` | 실시간 통계 | 편집 폼·순서 버튼·업로드·토글 숨김, 통계만 읽기 |
+
+> 아이디는 대소문자 구분 없이 비교합니다(`Admin` → `admin`). 같은 아이디라도 비밀번호가 다르면 진입되지 않습니다.
 
 > ⚠️ 이 비밀번호는 **배포용 데모 값**입니다. 운영 빌드에서는 반드시 제거하고 서버 인증으로 교체하세요(6.3). `admin.html`은 `noindex`이며 `robots.txt`에서도 제외됩니다.
 
