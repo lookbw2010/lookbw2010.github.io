@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem('banban-lock')==='e02a4e07d19509bcfcb3a847fc5c511b752200b3298a765a28af963a9aeb121e'){document.documentElement.classList.remove('locked')}else{document.documentElement.classList.add('locked')}}catch(e){document.documentElement.classList.add('locked')}</script>
+
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>유튜브 부업 332편 전수 스캔 · 피클 자동화 가능 10선</title>
+<meta name="description" content="유튜브 「절약왕 정약용」 공개 업로드 332개(2020.07~2026.11)를 전수 스캔해, 0원으로 자동화할 수 있는 부업 10선을 표로 정리했습니다. 보조 후보 2종과 제외 사유, 실행 관점 메모까지.">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#FBFAF7;
+    --ink:#16202E;
+    --body:#45536B;
+    --muted:#6B7A91;
+    --line:#E3E9F1;
+    --card:#FFFFFF;
+    --blue:#1D4ED8;
+    --blue-soft:#E8F1FE;
+    --violet:#6D28D9;
+    --violet-soft:#F1EBFE;
+    --green:#047857;
+    --green-soft:#E3FAF0;
+    --amber:#B45309;
+    --amber-soft:#FFF3E1;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg);scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(100% 46% at 50% -10%, #E7F1FE 0%, rgba(231,241,254,0) 66%),
+      radial-gradient(70% 38% at 104% 1%, #FFF2DC 0%, rgba(255,242,220,0) 62%),
+      radial-gradient(64% 34% at -8% 12%, #E9FBF4 0%, rgba(233,251,244,0) 62%),
+      linear-gradient(180deg, #FBFAF7 0%, #F8FAFD 52%, #F5F9FC 100%);
+    background-color:var(--bg);
+    background-attachment:fixed;
+    min-height:100vh;
+    color:var(--body);
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "NanumGothic", "Segoe UI", sans-serif;
+    -webkit-text-size-adjust:100%;
+    word-break:keep-all;
+    font-size:18px;
+    line-height:1.65;
+    letter-spacing:-.01em;
+  }
+  a{color:var(--blue);text-underline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+  html.locked .wrap{display:none !important}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 10px}
+  .back{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#33415A;text-decoration:none;font-weight:800;font-size:16px}
+  .back:active{transform:scale(.985)}
+  .lockbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 15px;border:1px solid #E1DBD0;border-radius:999px;background:#fff;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;color:#6B7280}
+
+  header.hero{padding:14px 2px 4px}
+  .kicker{margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--violet);display:inline-flex;align-items:center;gap:7px;background:var(--violet-soft);border:1px solid #DDD3FB;border-radius:999px;padding:6px 13px}
+  h1{margin:0 0 14px;font-size:clamp(30px,4.6vw,46px);line-height:1.24;letter-spacing:-.03em;color:var(--ink);font-weight:800}
+  h1 em{font-style:normal;color:var(--violet);background:linear-gradient(180deg,transparent 62%, #EADFFE 62%)}
+  h1 .sub{display:block;font-size:clamp(21px,2.6vw,27px);color:#2C3A52;margin-top:8px;font-weight:700}
+  .lead{margin:0 0 18px;font-size:19px;line-height:1.72;color:#3C4A61;max-width:900px}
+  .lead b{color:var(--ink)}
+
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+  .stat{display:inline-flex;align-items:baseline;gap:7px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 16px;font-size:16px;font-weight:700;color:#3C4A61;box-shadow:0 4px 14px rgba(23,26,31,.04)}
+  .stat b{font-size:22px;font-weight:800;color:var(--ink)}
+  .stat.v{color:var(--violet)} .stat.v b{color:var(--violet)}
+  .stat.g{color:var(--green)} .stat.g b{color:var(--green)}
+  .stat.a{color:var(--amber)} .stat.a b{color:var(--amber)}
+
+  .doclink{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+  .doclink a{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:12px 20px;border-radius:14px;background:var(--violet);color:#fff;text-decoration:none;font-weight:800;font-size:17px;box-shadow:0 10px 22px rgba(109,40,217,.22)}
+  .doclink a.ghost{background:#fff;color:#3C4A61;border:1.5px solid var(--line);box-shadow:none}
+
+  section{margin:34px 0 0}
+  h2{margin:0 0 14px;font-size:clamp(24px,2.8vw,30px);line-height:1.3;letter-spacing:-.025em;color:var(--ink);font-weight:800;display:flex;align-items:center;gap:9px}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 auto;border-radius:12px;background:var(--violet-soft);color:var(--violet);font-size:19px;font-weight:800}
+  h3{margin:24px 0 8px;font-size:21px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+  .note{margin:0 0 14px;font-size:16.5px;color:var(--muted);line-height:1.7}
+
+  .cardbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:0 8px 24px rgba(23,26,31,.05)}
+
+  .scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0}
+  .scope div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .scope dt{font-size:14.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin:0 0 4px}
+  .scope dd{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}
+
+  /* ── 표 ── */
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:0 8px 24px rgba(23,26,31,.05)}
+  table.rev{width:100%;border-collapse:collapse;min-width:900px}
+  table.rev thead th{position:sticky;top:0;background:#F7FAFD;text-align:left;font-size:15px;font-weight:800;color:#33415A;letter-spacing:.02em;padding:14px 14px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+  table.rev td{padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16.5px;line-height:1.62;color:#3C4A61}
+  table.rev tbody tr:last-child td{border-bottom:0}
+  table.rev tbody tr:nth-child(even){background:#FCFDFF}
+  .cnum{width:52px;font-size:20px;font-weight:800;color:var(--violet);text-align:center}
+  .tname{min-width:210px}
+  .tname strong{display:block;font-size:18px;font-weight:800;color:var(--ink);line-height:1.42;letter-spacing:-.02em}
+  .tname .vid{display:inline-flex;align-items:center;gap:6px;margin-top:7px;font-size:14.5px;font-weight:700;color:#1B4BC0;text-decoration:none;background:var(--blue-soft);border:1px solid #CFE0FE;border-radius:999px;padding:4px 11px}
+  .tname code{font-size:14px;color:var(--muted);background:#F3F6FA;border-radius:6px;padding:1px 5px}
+  .how b{color:var(--ink)}
+  .how span{display:block;margin:0 0 5px}
+  .how span:last-child{margin-bottom:0}
+  .how .k{font-size:13.5px;font-weight:800;color:var(--violet);letter-spacing:.02em}
+  .money{min-width:150px;font-size:16px}
+  .money .warn{display:inline-block;margin-top:5px;font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-soft);border:1px solid #F5CE8C;border-radius:999px;padding:2px 9px}
+  .level{min-width:132px}
+  .badge{display:inline-block;font-size:14px;font-weight:800;border-radius:999px;padding:5px 11px;line-height:1.4;border:1px solid transparent}
+  .b-full{background:var(--green-soft);color:var(--green);border-color:#B9EBD8}
+  .b-half{background:var(--amber-soft);color:var(--amber);border-color:#F5CE8C}
+  .b-kyc{background:var(--violet-soft);color:var(--violet);border-color:#DDD3FB}
+
+  /* ── 보조 후보 / 제외 ── */
+  table.small{width:100%;border-collapse:collapse;min-width:620px}
+  table.small th{text-align:left;font-size:15px;font-weight:800;color:#33415A;background:#F7FAFD;padding:12px 14px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+  table.small td{padding:14px;border-bottom:1px solid var(--line);font-size:16px;vertical-align:top;color:#3C4A61}
+  table.small tbody tr:last-child td{border-bottom:0}
+
+  ul.clean{margin:0;padding:0;list-style:none}
+  ul.clean li{position:relative;padding:0 0 0 26px;margin:0 0 11px;font-size:17px;line-height:1.68;color:#3C4A61}
+  ul.clean li:last-child{margin-bottom:0}
+  ul.clean li::before{content:"";position:absolute;left:6px;top:11px;width:8px;height:8px;border-radius:50%;background:#C9D5E6}
+  ul.clean li b{color:var(--ink)}
+
+  .memo{display:grid;gap:12px}
+  .memo .row{background:#fff;border:1px solid var(--line);border-left:5px solid var(--violet);border-radius:14px;padding:16px 18px}
+  .memo .row.g{border-left-color:#10B981}
+  .memo .row.a{border-left-color:#F59E0B}
+  .memo .row h4{margin:0 0 6px;font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .memo .row p{margin:0;font-size:16.5px;line-height:1.7;color:#3C4A61}
+
+  .todo{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .todo li{padding-left:30px}
+  .todo li::before{content:"☐";left:2px;top:-1px;width:auto;height:auto;background:none;color:var(--violet);font-size:19px;font-weight:800}
+
+  footer{margin:40px 0 0;padding:18px 2px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted);line-height:1.8}
+  footer b{color:#3C4A61}
+
+  @media (max-width:780px){
+    body{font-size:17px}
+    .wrap{padding:14px 14px 50px}
+    .lead{font-size:17.5px}
+    .tablewrap{border:0;background:transparent;box-shadow:none;overflow:visible;border-radius:0}
+    table.rev{min-width:0;width:100%}
+    table.rev thead{display:none}
+    table.rev, table.rev tbody, table.rev tr, table.rev td{display:block;width:100%}
+    table.rev tbody tr{background:#fff !important;border:1px solid var(--line);border-radius:16px;margin:0 0 14px;padding:4px 0 8px;box-shadow:0 6px 18px rgba(23,26,31,.05)}
+    table.rev td{border:0;padding:8px 16px}
+    table.rev td::before{content:attr(data-label);display:block;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+    table.rev td.cnum{text-align:left;font-size:15px;padding-top:14px}
+    table.rev td.cnum::before{display:none}
+    table.rev td.tname{padding-top:2px}
+    table.rev td.tname::before{display:none}
+    table.rev td.level::before{margin-top:2px}
+    .tablewrap.smallwrap{border:0;background:transparent;box-shadow:none;overflow:visible}
+    table.small{min-width:0}
+    table.small thead{display:none}
+    table.small, table.small tbody, table.small tr, table.small td{display:block;width:100%}
+    table.small tbody tr{border:1px solid var(--line);border-radius:16px;background:#fff;margin:0 0 12px;padding:6px 0}
+    table.small td{border:0;padding:7px 16px}
+    table.small td::before{content:attr(data-label);display:block;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+    table.small td.nonum::before{display:none}
+    h2{font-size:24px}
+    h2 .n{width:34px;height:34px;font-size:17px}
+    .stat{font-size:15px;padding:9px 13px}
+    .stat b{font-size:19px}
+    .doclink a{width:100%;justify-content:center;font-size:16px}
+  }
+
+  /* ── 간편 비밀번호 잠금 ── */
+  .gate{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(120% 46% at 50% -12%, #FFFFFF 0%, rgba(255,255,255,0) 62%), #FCFAF6;}
+  .gate[hidden]{display:none}
+  .gate-card{width:100%;max-width:400px;background:#fff;border:1px solid #E6E1D8;border-radius:20px;padding:30px 22px 24px;text-align:center;box-shadow:0 14px 40px rgba(23,26,31,.10);}
+  .gate-card.err{animation:gateShake .3s ease}
+  @keyframes gateShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  @media (prefers-reduced-motion:reduce){.gate-card.err{animation:none}}
+  .gate-ico{width:54px;height:54px;margin:0 auto 14px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#F7EFDD;border:1px solid #EBDCBB;font-size:25px;}
+  .gate h2{margin:0 0 6px;font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.02em;color:#171A1F;display:block}
+  .gate .subt{margin:0 0 18px;font-size:15.5px;line-height:1.6;color:#4A5262}
+  .gate input{display:block;width:100%;min-height:58px;padding:12px 14px;border:1.5px solid #DCD4C6;border-radius:13px;background:#FDFCF9;font-family:inherit;font-size:21px;font-weight:700;letter-spacing:.06em;color:#171A1F;text-align:center;}
+  .gate input::placeholder{font-size:16px;font-weight:600;letter-spacing:0;color:#A9A292}
+  .gate input:focus{outline:none;border-color:#B45309;background:#fff;box-shadow:0 0 0 4px rgba(227,197,131,.30)}
+  .gate .err{min-height:22px;margin:9px 0 4px;font-size:14.5px;font-weight:800;color:#B42318;}
+  .gate button.go{width:100%;min-height:56px;border:0;border-radius:14px;cursor:pointer;background:#171A1F;color:#fff;font-family:inherit;font-size:18px;font-weight:800;letter-spacing:-.01em;box-shadow:0 8px 18px rgba(23,26,31,.18);}
+  .gate button.go:active{transform:scale(.985)}
+  .gate .tip{margin:14px 0 0;font-size:13px;line-height:1.6;color:#9AA2AE}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="../">← 산출물 허브</a>
+    <button type="button" class="lockbtn" data-lock>🔒 잠금</button>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">👤 개인·신사업 · 개인 수익화 리서치</p>
+    <h1>유튜브 부업 <em>332편</em> 전수 스캔
+      <span class="sub">피클이 자동화할 수 있는 <em>10선</em></span>
+    </h1>
+    <p class="lead">유튜브 「절약왕 정약용」(<code>@jyyjyy</code>)의 공개 업로드 <b>332개</b>(2020.07~2026.11)를 전부 훑어, 지금 <b>0원(또는 무료 크레딧)으로 굴릴 수 있는 모델 10가지</b>만 골랐습니다. 폰 앱테크·오프라인·주식/부동산·구형 리워드·유료강의 유도는 걸러냈고, 보조 후보 2종과 제외 사유도 함께 적었습니다.</p>
+    <div class="stats">
+      <span class="stat">공개 업로드 <b>332</b>개</span>
+      <span class="stat">정규 <b>284</b> · 숏폼 <b>48</b></span>
+      <span class="stat v">자동화 가능 <b>10</b>선</span>
+      <span class="stat g">0원 시작 <b>10</b>곳</span>
+      <span class="stat a">초기 본인인증 <b>1</b>회</span>
+    </div>
+    <div class="doclink">
+      <a href="https://github.com/lookbw2010/instinct-test/blob/main/personal-revenue/youtube-automation-research.md" target="_blank" rel="noopener">📄 원문 문서 열기 (instinct-test) →</a>
+      <a class="ghost" href="../">🗂️ 다른 산출물 보기</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="n">1</span>조사 범위</h2>
+    <dl class="scope">
+      <div><dt>채널 표기</dt><dd>동영상 <b>547개</b>(숏폼·멤버십 포함)<br>구독자 <b>48.3만</b></dd></div>
+      <div><dt>실제 수집</dt><dd>공개 업로드 <b>332개</b><br>정규(3분 이상) <b>284</b> + 숏폼 <b>48</b></dd></div>
+      <div><dt>기간</dt><dd><b>2020-07-03 ~ 2026-11-29</b></dd></div>
+      <div><dt>수집 항목</dt><dd>정규 284개 전부 — 제목·업로드일·조회수·설명·<br>“영상에 나온 사이트” 링크</dd></div>
+      <div><dt>자막 직접 확인</dt><dd><b>10편</b> (2025~2026년 방법 영상 중심)</dd></div>
+      <div><dt>접근 불가</dt><dd>회원 전용(멤버십) 영상 → 제외</dd></div>
+    </dl>
+    <p class="note">표의 <b>업로드일</b>은 유튜브 영상 페이지 표기를 기준으로 다시 확인했습니다. 수익 숫자는 <b>영상 진술</b> / <b>영상 주장(검증 X)</b> / <b>미언급</b>으로 구분해 적었습니다.</p>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="n">2</span>피클 자동화 가능 10선</h2>
+    <p class="note">방식은 <b>수익구조 → 피클이 하는 일 → 0원·초기 1회</b> 순서입니다. 아이템 이름 아래 <b>영상</b> 배지를 누르면 근거 영상이 열립니다.</p>
+
+    <div class="tablewrap">
+      <table class="rev">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">아이템 · 근거 영상</th>
+            <th scope="col">방식 — 수익구조 · 피클 자동화 · 0원/초기 1회</th>
+            <th scope="col">영상 제시 예상 수익</th>
+            <th scope="col">자동화 수준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cnum" data-label="">①</td>
+            <td class="tname">
+              <strong>Adobe Stock AI 이미지</strong>
+              <a class="vid" href="https://youtu.be/ElJYABgl2AQ" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>ElJYABgl2AQ</code> · 2024.03.08 · 12:43</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span>AI 이미지를 어도비 스톡에 올려 <b>다운로드당 로열티</b>.</span>
+              <span><span class="k">피클 자동화</span>주제·시리즈 기획 → 이미지 생성 → 제목·키워드·카테고리 → 업로드(세션 반자동).</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · 기여자 계정 <b>이미 보유</b>(PayPal·W-8BEN 완료)</span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">다운로드 1건당 <b>$1 약간 안 되는 금액</b> <span class="warn">영상 진술</span></td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">제작·메타 완전</span><br><span class="badge b-half">업로드 반자동</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">②</td>
+            <td class="tname">
+              <strong>Adobe Stock AI 영상</strong>
+              <a class="vid" href="https://youtu.be/7Am30Oc9hig" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>7Am30Oc9hig</code> · 2026.06.01 · 12:20</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span>5~15초 AI 배경 영상을 스톡에 등록, <b>다운로드당 로열티</b>.</span>
+              <span><span class="k">피클 자동화</span>클립 대량 생성 → 업스케일 → 메타데이터 → 업로드. 영상 속 유료 도구(Freebeat) 대신 <b>내장 영상 생성으로 0원 대체</b>.</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · 기여자 계정 <b>이미 보유</b></span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">미언급 (스톡 영상 로열티 통상 <b>건당 $1 내외</b>)</td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">생성 완전</span><br><span class="badge b-half">업로드 반자동</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">③</td>
+            <td class="tname">
+              <strong>흑백 SVG 아이콘 — The Noun Project</strong>
+              <a class="vid" href="https://youtu.be/l_9I1iME24I" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>l_9I1iME24I</code> · 2023.03.31 · 7:41</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span>흑백 아이콘 제작 → SVG 변환 → Noun Project 등록, <b>다운로드 로열티</b>. PayPal <b>$20부터 정산</b>.</span>
+              <span><span class="k">피클 자동화</span>아이콘 세트 SVG 생성 → 태그 작성 → 업로드 대행.</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · <b>구글 로그인 1회</b></span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">인터뷰이 진술 <b>월 30~60만 원</b>(7년째) <span class="warn">본인 진술</span></td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">제작 완전</span><br><span class="badge b-half">업로드 반자동</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">④</td>
+            <td class="tname">
+              <strong>3D 아이콘 10종 세트 로열티</strong>
+              <a class="vid" href="https://youtu.be/wC0yXXTxLPs" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>wC0yXXTxLPs</code> · 2025.04.11 · 6:57</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span>톤이 통일된 3D 아이콘 10종을 글로벌 마켓에 등록, <b>사용·다운로드당 로열티</b>.</span>
+              <span><span class="k">피클 자동화</span>무료 <b>RedPanda AI</b>로 세트 생성 → 배경 제거 → 패키징(조명·각도·재질 통일).</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · 마켓 계정 1회</span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">미언급</td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">제작 완전</span><br><span class="badge b-half">등록 반자동</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">⑤</td>
+            <td class="tname">
+              <strong>AI 숏드라마 스타일 에셋</strong>
+              <a class="vid" href="https://youtu.be/dzSahHsZTDU" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>dzSahHsZTDU</code> · 2026.08.14 · 11:34</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span>AI 숏드라마용 <b>스타일 에셋</b>(프리셋·텍스처·캐릭터 시트)을 에셋 스토어에 등록, <b>사용할 때마다 로열티</b>.</span>
+              <span><span class="k">피클 자동화</span>에셋 생성 → 패키징 → 등록 문구.</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · 스토어 가입 1회</span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">“매달 수십만~수백만 원” <span class="warn">영상 주장 · 검증 X</span></td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">제작 완전</span><br><span class="badge b-half">등록 반자동</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">⑥</td>
+            <td class="tname">
+              <strong>여행 제휴 + AI 여행 영상</strong>
+              <a class="vid" href="https://youtu.be/3W4pdWemgNk" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>3W4pdWemgNk</code> · 2026.11.29 · 12:42</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span><b>Travelpayouts</b>(부킹닷컴·아고다·클룩 등 <b>90여 브랜드</b>) 가입 → AI 여행 영상을 릴스·쇼츠·X에 올려 <b>예약 중개 커미션</b>.</span>
+              <span><span class="k">피클 자동화</span>상품 선정 → 제휴 링크 → 10초 세로 영상·자막 → 인스타·X 업로드.</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b>(유료 영상 툴 대체) · Travelpayouts <b>가입·SNS 주소 등록 1회</b></span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">미언급(“달러 부수입”)</td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">제작·업로드 완전</span><br><span class="badge b-kyc">계정 개설 1회</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">⑦</td>
+            <td class="tname">
+              <strong>AI 인플루언서 UGC + 아마존·알리 제휴</strong>
+              <a class="vid" href="https://youtu.be/Nnk37CoaiN0" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>Nnk37CoaiN0</code> · 2026.11.19 · 10:23</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span>제품 사진 3장 → <b>AI 인플루언서 쇼케이스 영상</b> → 아마존·알리 제휴 링크로 <b>판매 커미션</b>.</span>
+              <span><span class="k">피클 자동화</span>이미지 → 영상 생성 → 자막 → 업로드 전부.</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · 제휴 가입 1회</span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">미언급</td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">제작·업로드 완전</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">⑧</td>
+            <td class="tname">
+              <strong>아마존 어소시에이트 영문 리뷰 사이트</strong>
+              <a class="vid" href="https://youtu.be/INkB7AKCBHQ" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>INkB7AKCBHQ</code> · 2026.07.09 · 9:31</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span>영문 제품 리뷰 사이트에 아마존 어소시에이트 링크 → <b>판매 수수료</b>.</span>
+              <span><span class="k">피클 자동화</span>사이트 구축·리뷰 글·내부 링크·SEO 자동 발행. 유료 호스팅 대신 <b>GitHub Pages·Cloudflare로 0원 구축</b>.</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · <b>어소시에이트 승인(Payoneer)</b></span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">미언급 <span class="warn">180일 내 3건 판매 조건</span></td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">완전 자동화</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">⑨</td>
+            <td class="tname">
+              <strong>ClickBank + AI 랜딩페이지</strong>
+              <a class="vid" href="https://youtu.be/HGW4YOez-J8" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>HGW4YOez-J8</code> · 2026.10.14 · 7:35</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span><b>ClickBank</b>(미국 디지털 상품 제휴망) 가입 → AI가 리뷰·랜딩 페이지 제작 → <b>고단가 상품 수수료</b>.</span>
+              <span><span class="k">피클 자동화</span>사이트·카피·구조·비교표 전부.</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · <b>여권/면허 + 셀카 신원 인증 1회</b></span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">미언급(고단가 상품 수수료)</td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">사이트 완전</span><br><span class="badge b-kyc">신원 인증 1회</span></td>
+          </tr>
+          <tr>
+            <td class="cnum" data-label="">⑩</td>
+            <td class="tname">
+              <strong>Fiverr 어필리에이트 + AI 소개 사이트</strong>
+              <a class="vid" href="https://youtu.be/MmPXIjMWMH4" target="_blank" rel="noopener">▶ 영상</a>
+              <div><code>MmPXIjMWMH4</code> · 2026.09.23 · 10:00</div>
+            </td>
+            <td class="how" data-label="방식">
+              <span><span class="k">수익구조</span>Fiverr 어필리에이트 가입 → AI로 프리랜서 카테고리 <b>소개·리뷰 사이트</b> 제작 → <b>유입·가입 수수료</b>.</span>
+              <span><span class="k">피클 자동화</span>콘텐츠·사이트 전부.</span>
+              <span><span class="k">0원 / 초기 1회</span><b>0원</b> · 가입 1회</span>
+            </td>
+            <td class="money" data-label="영상 제시 예상 수익">미언급</td>
+            <td class="level" data-label="자동화 수준"><span class="badge b-full">사이트 완전</span><br><span class="badge b-kyc">가입 1회</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3"><span class="n">3</span>보조 후보 2종</h2>
+    <p class="note">가능하지만 수익성·시의성 검증이 먼저인 항목입니다.</p>
+    <div class="tablewrap smallwrap">
+      <table class="small">
+        <thead>
+          <tr><th scope="col">아이템 · 근거 영상</th><th scope="col">방식</th><th scope="col">영상 제시 수익</th><th scope="col">판단</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="아이템"><b>⑪ 이모티콘 제작·출시</b><br><code>N_PQVlarLJ0</code> · 2022.08.26 · 14:32<br><a href="https://youtu.be/N_PQVlarLJ0" target="_blank" rel="noopener">▶ 영상</a></td>
+            <td data-label="방식">마우스와 무료 프로그램만으로 이모티콘 24개를 만들어 플랫폼에 출시</td>
+            <td data-label="영상 제시 수익">“2시간에 24개” (수익 미언급)</td>
+            <td data-label="판단"><b>이미 진행 중인 LINE 이모티콘 사업과 같은 계열</b> — 새로 시작할 필요 없이 주간 루틴에 붙이면 됩니다.</td>
+          </tr>
+          <tr>
+            <td data-label="아이템"><b>⑫ 컬러링 도안 판매</b><br><code>l3hOwWltMAw</code> · 2022.12.16 · 12:43<br><a href="https://youtu.be/l3hOwWltMAw" target="_blank" rel="noopener">▶ 영상</a></td>
+            <td data-label="방식">V컬러링 마켓에 도안을 올려 판매 수익</td>
+            <td data-label="영상 제시 수익">제목 “월 100~700만원” <span class="badge b-half">인증 아님</span></td>
+            <td data-label="판단">영상 자체가 <b>V컬러링 제작 지원(PPL)</b>을 받은 홍보 영상. 수익 근거로 쓰기 어렵습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4"><span class="n">4</span>제외한 것과 이유</h2>
+    <ul class="clean">
+      <li><b>구형·단가 붕괴</b> — 2021~2022년 리워드·설문·앱설치형(Ysense, 영화 리워드, 영어학습 리워드 등)은 정책·단가가 무너져 지금은 실효성이 없습니다.</li>
+      <li><b>폰 앱테크</b> — 포인트채굴기·금털기·Multipolls·빗썸 리워드·슈퍼워크·핀다 → <b>휴대폰 앱 설치·실행·방치가 필수라 대행 불가</b>(월 3~29만 원 수준).</li>
+      <li><b>오프라인·설비형</b> — 무인카페·무인문구점·공간대여·세탁배달·도보배달 → 자본과 현장이 필요합니다.</li>
+      <li><b>투자·재테크·정부지원금</b> — 주식·부동산·청약·연금·대출이자·ETF → 부업이 아닙니다.</li>
+      <li><b>인터뷰·성공사례</b> — “월 300~2,000만 원” 사례 모음은 재현 절차가 없는 홍보성이고, 다수가 회원 전용입니다.</li>
+      <li><b>유료강의 유도</b> — 2023~2025년 다수가 <code>plan-c.kr</code>(본인 유료강의) 링크만 걸고 방법은 영상 안에서만 공개 → 링크로는 방법을 특정할 수 없습니다.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s5">
+    <h2 id="s5"><span class="n">5</span>실행 관점 메모</h2>
+    <div class="memo">
+      <div class="row g">
+        <h4>이미 있는 파이프라인에 얹는 게 가장 빠릅니다</h4>
+        <p>①·②는 지금 운영 중인 Adobe Stock·Magnific 스톡 작업에 그대로 붙고, ⑪은 LINE 이모티콘 사업과 같은 라인입니다. 새 사업을 여는 것보다 이 셋이 <b>수익 누적이 빠릅니다</b>.</p>
+      </div>
+      <div class="row">
+        <h4>0원 가능성</h4>
+        <p>①~⑩ 모두 생성 도구는 무료 또는 무료 크레딧으로 대체할 수 있습니다. 돈이 드는 곳은 <b>제휴망 가입 후 트래픽 확보 비용</b>뿐입니다.</p>
+      </div>
+      <div class="row a">
+        <h4>피클이 못 하는 부분 — 정직하게</h4>
+        <p>각 플랫폼의 <b>계정 개설·본인인증(KYC)</b>은 사용자 1회가 필요합니다. ClickBank은 여권/면허+셀카, 아마존은 승인 후 180일 3건 조건이 있습니다. <b>마켓 업로드는 로그인 세션으로 반자동까지만</b> 가능하고, <b>심사·승인은 플랫폼 몫</b>입니다.</p>
+      </div>
+      <div class="row a">
+        <h4>수익 숫자의 성격</h4>
+        <p>이 채널의 “수익 인증”은 대부분 <b>인터뷰이 진술 또는 제목 클레임</b>입니다. 그래서 표에 진술·주장·미언급을 구분해 적었습니다. 검증된 수치로 읽지 마세요.</p>
+      </div>
+      <div class="row">
+        <h4>추천 순서</h4>
+        <p><b>① → ②(퀄리티 확인 후) → ③ → ⑧⑨⑩(제휴 사이트 템플릿 1벌 재사용) → ④⑤.</b> ⑥⑦은 SNS 계정 운영이 붙는 만큼 별도 판단이 필요합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s6">
+    <h2 id="s6"><span class="n">6</span>확인 못 한 부분 · 다음 할 일</h2>
+    <ul class="clean">
+      <li><b>tinyurl 링크 7개</b>(2026년 영상)는 Cloudflare 차단으로 목적지를 확인하지 못했습니다. 방법 자체는 각 영상 자막으로 확인했고, 도구명은 슬러그 + 자막 근거입니다.</li>
+      <li><code>IJZjq_xs2q8</code>(카페24 PRO)은 설명문과 실제 링크(무관한 Chrome 확장 페이지)가 <b>불일치</b> — 표에서 제외했습니다.</li>
+      <li>③의 정산 조건, ⑧의 3건 조건, ⑨의 인증 절차는 <b>실행 직전에 플랫폼 공개 조건을 한 번 더 확인</b>합니다.</li>
+    </ul>
+    <div class="todo">
+      <ul class="clean todo">
+        <li><b>1순위 선택</b> — ① Adobe Stock AI 이미지 / ③ Noun Project SVG 중 무엇부터 테스트할지</li>
+        <li>① 진행 시: AI 이미지 6~10종 세트 생성 (기존 6종과 키워드·톤이 겹치지 않게)</li>
+        <li>③ 진행 시: <b>구글 로그인 1회</b> → Noun Project 계정 세팅 → 아이콘 30종 1차 배치</li>
+        <li>⑥ 진행 시: <b>Travelpayouts 가입·SNS 주소 등록 1회</b> → 여행 숏폼 1편 테스트 → 퀄리티 판정</li>
+        <li>⑧⑨⑩ 진행 시: 제휴 사이트 템플릿 1벌 제작 → 3곳에 재사용</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <b>개인·수익화 리서치</b> · 기준 2026-12-08 · 근거: 유튜브 「절약왕 정약용」(@jyyjyy) 공개 업로드 332개<br>
+    원문 문서 <a href="https://github.com/lookbw2010/instinct-test/blob/main/personal-revenue/youtube-automation-research.md" target="_blank" rel="noopener">personal-revenue/youtube-automation-research.md</a> · 비밀번호·계좌·주민번호는 어디에도 적지 않습니다.
+  </footer>
+
+</div>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="gate-ico" aria-hidden="true">🔒</div>
+    <h2>잠긴 페이지</h2>
+    <p class="subt">간편 비밀번호를 입력하면 열립니다.</p>
+    <input id="gateInput" type="password" inputmode="text" autocomplete="off"
+           autocapitalize="off" autocorrect="off" spellcheck="false"
+           placeholder="간편 비밀번호" aria-label="간편 비밀번호">
+    <p class="err" id="gateErr" role="alert" aria-live="polite"></p>
+    <button type="submit" class="go">열기</button>
+    <p class="tip">이 기기에서는 한 번 열면 다음에 다시 열어도 그대로 열려요. 다른 기기에서는 다시 물어봅니다.</p>
+  </form>
+</div>
+
+<script>
+(function () {
+  var HASH = 'e02a4e07d19509bcfcb3a847fc5c511b752200b3298a765a28af963a9aeb121e', B64 = 'bmNsMjAyNg==', KEY = 'banban-lock';
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gateForm');
+  var input = document.getElementById('gateInput');
+  var err = document.getElementById('gateErr');
+  var root = document.documentElement;
+
+  function remember(on) {
+    try { on ? localStorage.setItem(KEY, HASH) : localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function digest(s) {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ('00' + b.toString(16)).slice(-2);
+        }).join('');
+      });
+    }
+    return Promise.resolve(btoa(s) === B64 ? HASH : '');
+  }
+  function unlock() {
+    root.classList.remove('locked');
+    gate.hidden = true;
+    err.textContent = '';
+    input.value = '';
+  }
+  function lock() {
+    remember(false);
+    root.classList.add('locked');
+    gate.hidden = false;
+    input.value = '';
+    err.textContent = '';
+    setTimeout(function () { try { input.focus(); } catch (e) {} }, 30);
+  }
+
+  gate.hidden = !root.classList.contains('locked');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) { err.textContent = '비밀번호를 입력해 주세요.'; input.focus(); return; }
+    digest(v).then(function (h) {
+      if (h && h === HASH) { remember(true); unlock(); }
+      else {
+        err.textContent = '비밀번호가 맞지 않습니다.';
+        form.classList.add('err');
+        setTimeout(function () { form.classList.remove('err'); }, 340);
+        input.select();
+      }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lock]'), function (b) {
+    b.addEventListener('click', lock);
+  });
+})();
+</script>
+</body>
+</html>
