@@ -131,6 +131,19 @@
   .step p{font-size:15.5px}
 }
 
+/* ── B2B 밴드·품스 섹션: PC 줄바꿈·오른쪽 빈 여백 (2026-12-07) ──
+   원인: ① 제목에 강제 <br>가 있어 PC에서도 두 줄로 끊겨 오른쪽이 비었다.
+        ② 본문에 max-width:780px 가 걸려 카드 안쪽 폭(1440 기준 1168px)의 오른쪽이 비었다.
+   수정: PC(1024px~)에서는 강제 <br>를 끄고 제목이 한 줄로 흐르게 하며,
+        본문은 카드 안쪽 폭을 그대로 쓰게 한다(문단은 단어 단위로 끊김). */
+.band p, .pumss-card .desc{word-break:keep-all;text-wrap:pretty}
+@media (min-width:1024px){
+  .band h2 br, .pumss-card h2 br{display:none}
+  .band h2, .pumss-card h2{word-break:keep-all}
+  .band p{max-width:none;font-size:18px}
+  .pumss-card .desc{max-width:none;font-size:18px}
+}
+
 /* ── 상단 띠배너 / 이벤트 팝업 (기본 OFF) ── */
 .bb-ribbon{position:relative;z-index:100;display:flex;justify-content:center}
 .bb-ribbon[hidden]{display:none}
