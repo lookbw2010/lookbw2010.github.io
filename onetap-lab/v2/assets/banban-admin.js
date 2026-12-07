@@ -789,6 +789,8 @@
     $('#licBox').hidden = true;
     $('#pmExtra').hidden = true;
     $('#pmErr').textContent = '';
+    clearEditZip();
+    if (pmZipBox) pmZipBox.hidden = true;   /* ZIP 교체는 기존 플레이 [수정]에서만 */
     paintSwatches(); paintSlugPrev(); paintThumbPrev();
     playModal.hidden = false;
     try { playForm.elements.title.focus(); } catch (e) {}
@@ -822,6 +824,8 @@
     $('#playModalDesc').innerHTML = '저장하면 이 플레이의 카드·주소·썸네일이 바뀝니다. <b>[임시저장(비공개)]</b>은 공개하지 않고 저장만 하고, <b>[저장 후 공개]</b>는 바로 공개합니다.';
     $('#pmExtra').hidden = false;
     $('#pmErr').textContent = '';
+    clearEditZip();
+    if (pmZipBox) pmZipBox.hidden = false;
     paintSwatches(); paintSlugPrev(); paintThumbPrev();
     playModal.hidden = false;
     try { f.title.focus(); } catch (e) {}
@@ -859,6 +863,46 @@
     EDIT_THUMB = ''; playForm.elements.thumb.value = ''; paintThumbPrev();
   });
 
+  /* ── ZIP 파일로 내용 교체 (수정 모달 · 2026-12-07) ──
+     · 파일을 고르지 않으면 지금처럼 메타 정보(제목·설명·카테고리·URL·공개 여부)만 바뀐다.
+     · .zip 을 고르면 신규 등록과 같은 parsePkgZip() 으로 검증만 하고, 실제 덮어쓰기는 [저장] 때 한다. */
+  var EDIT_ZIP = null;
+  var pmZipBox = $('#pmZipBox'), pmZipInput = $('#pmZipInput'), pmZipResult = $('#pmZipResult'), pmZipClear = $('#pmZipClear');
+
+  function clearEditZip() {
+    EDIT_ZIP = null;
+    if (pmZipInput) pmZipInput.value = '';
+    if (pmZipResult) { pmZipResult.hidden = true; pmZipResult.className = 'zip-result'; pmZipResult.innerHTML = ''; }
+    if (pmZipClear) pmZipClear.hidden = true;
+  }
+  function pmZipMsg(html, bad) {
+    if (!pmZipResult) return;
+    pmZipResult.hidden = false;
+    pmZipResult.className = 'zip-result' + (bad ? ' bad' : '');
+    pmZipResult.innerHTML = html;
+  }
+  if (pmZipInput) pmZipInput.addEventListener('change', async function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    pmZipInput.value = '';          /* 같은 파일을 다시 골라도 change 가 나도록 */
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 ZIP을 교체할 수 없습니다'); return; }
+    EDIT_ZIP = null;
+    if (pmZipClear) pmZipClear.hidden = true;
+    pmZipMsg('⏳ ZIP을 확인하는 중… <code>' + esc(file.name || '') + '</code>', false);
+    try {
+      var pkg = await parsePkgZip(file);
+      pkg.thumb = pkg.thumbBytes ? await toDataURL(pkg.thumbBytes, pkg.thumbName) : '';
+      EDIT_ZIP = pkg;
+      if (pmZipClear) pmZipClear.hidden = false;
+      pmZipMsg(pkgSummaryHTML(pkg, true) +
+        '<br><b>[저장]하면 이 플레이의 실행 파일이 위 ZIP으로 바뀝니다.</b> 고유 주소명·노출 순서·상단 고정·통계는 그대로입니다.', false);
+    } catch (err) {
+      pmZipMsg('<b>❌ ZIP을 쓸 수 없습니다</b><br>' + esc(err.message) +
+        '<br>다른 파일을 고르거나, ZIP 없이 저장하면 위 정보만 수정됩니다.', true);
+    }
+  });
+  if (pmZipClear) pmZipClear.addEventListener('click', function () { clearEditZip(); });
+
   /* 미리보기 (저장 전 입력값 기준) */
   function currentPreviewTarget() {
     var f = playForm.elements;
@@ -882,7 +926,7 @@
     window.open(listPreviewUrl(slug), '_blank', 'noopener');
   });
 
-  function submitPlay(mode) {
+  async function submitPlay(mode) {
     if (ROLE === 'viewer') { flashSave('파트너 뷰어는 저장할 수 없습니다'); return; }
     var f = playForm.elements;
     var title = f.title.value.trim();
@@ -932,7 +976,23 @@
           renumber(list);
         }
       }
-      commit((published ? '공개 저장' : '임시저장(비공개)') + ' · ' + title);
+      /* ZIP 파일로 내용 교체 — 고르지 않았으면 위 메타 정보만 바뀐 채로 끝난다.
+         고른 경우에만 저장하고, slug·order·통계는 그대로 두고 파일만 갈아 끼운다. */
+      if (EDIT_ZIP) {
+        try {
+          await idbPut(slug, EDIT_ZIP.html);
+          try { await idbPut('files:' + slug, EDIT_ZIP.files || []); } catch (e1) {}
+          if (oldSlug !== slug) { await idbDel(oldSlug); await idbDel('files:' + oldSlug); }
+        } catch (e2) {
+          $('#pmErr').textContent = 'ZIP 저장에 실패했습니다(' + (e2 && e2.message ? e2.message : '브라우저 저장 공간') + '). 다른 ZIP으로 다시 시도하세요.';
+          return;
+        }
+        p.pkg = slug;
+        p.url = 'apps/' + slug + '/';
+        if (EDIT_ZIP.thumb) p.thumb = EDIT_ZIP.thumb;
+        p.zipAt = new Date().toISOString();
+      }
+      commit((published ? '공개 저장' : '임시저장(비공개)') + (EDIT_ZIP ? ' · ZIP 교체' : '') + ' · ' + title);
     } else {
       var maxOrder = STORE.plays.reduce(function (m, x) { return Math.max(m, x.order || 0); }, 0);
       STORE.plays.forEach(function (x) { x.order = (x.order || 0) + 1; });
@@ -1269,60 +1329,84 @@
     box.innerHTML = html;
   }
 
+  /* ZIP 파서 — 신규 등록(handleZip)과 기존 플레이 [수정] 모달의 'ZIP 파일로 내용 교체'가
+     같은 규칙을 쓴다: 경로 유지(공통 최상위 폴더 1단계만 제거) · ../ 차단 · manifest.json·index.html 필수 · 20MB 이하 */
+  async function parsePkgZip(file) {
+    if (!file) throw new Error('파일을 선택하세요.');
+    if (file.size > 20 * 1024 * 1024) throw new Error('20MB 이하 ZIP만 업로드할 수 있습니다.');
+    var buf = await file.arrayBuffer();
+    var entries = parseZip(buf);
+    var datas = {}, rawNames = [], total = 0;
+    /* ZIP 경로 유지 — 예전에는 폴더를 전부 지워 vendor/three.module.js 같은
+       하위 파일이 index.html 참조와 어긋났습니다(2026-12-07 수정).
+       공통 최상위 폴더(예: typopop/)가 하나뿐이면 그 한 단계만 벗겨 냅니다. */
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var raw = String(e.name || '').replace(/\\/g, '/');
+      if (!raw || raw.slice(-1) === '/') continue;
+      if (raw.indexOf('../') >= 0 || raw.charAt(0) === '/') throw new Error('ZIP 안에 상위 폴더로 나가는 경로가 있습니다: ' + raw);
+      datas[raw] = await extractEntry(buf, e);
+      total += datas[raw].length;
+      rawNames.push(raw);
+    }
+    if (!rawNames.length) throw new Error('ZIP 안에 파일이 없습니다.');
+    var roots = rawNames.map(function (n) { return n.split('/')[0]; });
+    var commonRoot = rawNames.every(function (n) { return n.indexOf('/') > 0 && n.split('/')[0] === roots[0]; }) ? roots[0] + '/' : '';
+    var files = {};
+    rawNames.forEach(function (n) {
+      var rel = commonRoot && n.indexOf(commonRoot) === 0 ? n.slice(commonRoot.length) : n;
+      files[rel] = datas[n];
+    });
+    var names = Object.keys(files);
+    var manRaw = files['manifest.json'];
+    if (!manRaw) throw new Error('manifest.json 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.');
+    var man;
+    try { man = JSON.parse(new TextDecoder('utf-8').decode(manRaw)); }
+    catch (err) { throw new Error('manifest.json 을 읽지 못했습니다 (JSON 형식 확인).'); }
+    var idx = files['index.html'];
+    if (!idx) throw new Error('index.html 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.');
+    var thumbName = man.thumbnail || names.filter(function (n) { return /\.(svg|png|jpe?g|webp)$/i.test(n); })[0] || '';
+    return {
+      fileName: file.name || 'package.zip',
+      size: file.size,
+      names: names,
+      total: total,
+      files: names.map(function (n) { return { name: n, data: files[n] }; }),
+      html: new TextDecoder('utf-8').decode(idx),
+      htmlBytes: idx.length,
+      thumbName: thumbName,
+      thumbBytes: thumbName && files[thumbName] ? files[thumbName] : null,
+      man: man
+    };
+  }
+
+  /* 미리보기 문구 — 신규 등록 결과 박스와 [수정] 모달의 교체 확인 박스가 같은 형식을 쓴다 */
+  function pkgSummaryHTML(pkg, withList) {
+    return '<b>✅ ZIP 확인 완료</b><br>' +
+      '<code>' + esc(pkg.fileName) + '</code> · 파일 <b>' + pkg.names.length + '개</b> · 압축 해제 <b>' + (pkg.total / 1024).toFixed(1) + 'KB</b>' +
+      (pkg.size ? ' · ZIP ' + (pkg.size / 1024).toFixed(0) + 'KB' : '') + '<br>' +
+      'manifest: <code>' + esc(pkg.man.title || '-') + '</code> / <code>' + esc(pkg.man.slug || '-') + '</code> / <code>' + esc(pkg.man.category || '-') + '</code><br>' +
+      'index.html ' + (pkg.htmlBytes / 1024).toFixed(1) + 'KB' + (pkg.thumbName ? ' · 썸네일 <code>' + esc(pkg.thumbName) + '</code>' : ' · 썸네일 없음') +
+      (withList === false ? '' : '<ul>' + pkg.names.slice(0, 8).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + (pkg.names.length > 8 ? '<li>외 ' + (pkg.names.length - 8) + '개</li>' : '') + '</ul>');
+  }
+
   async function handleZip(file) {
     if (!file) return;
-    if (file.size > 20 * 1024 * 1024) { showZipResult('20MB 이하 ZIP만 업로드할 수 있습니다.', true); return; }
     try {
-      var buf = await file.arrayBuffer();
-      var entries = parseZip(buf);
-      var files = {};
-      var total = 0;
-      /* ZIP 경로 유지 — 예전에는 `e.name.replace(/^.*\//,'')` 로 폴더를 전부 지워
-         vendor/three.min.js 같은 하위 파일이 index.html 참조와 어긋났습니다(2026-12-07 수정).
-         공통 최상위 폴더(예: typopop/)가 하나뿐이면 그 한 단계만 벗겨 냅니다. */
-      var rawNames = [], datas = {};
-      for (var i = 0; i < entries.length; i++) {
-        var e = entries[i];
-        var raw = String(e.name || '').replace(/\\/g, '/');
-        if (!raw || raw.slice(-1) === '/') continue;
-        if (raw.indexOf('../') >= 0) throw new Error('ZIP 안에 상위 폴더로 나가는 경로가 있습니다: ' + raw);
-        datas[raw] = await extractEntry(buf, e);
-        total += datas[raw].length;
-        rawNames.push(raw);
-      }
-      var roots = rawNames.map(function (n) { return n.split('/')[0]; });
-      var commonRoot = rawNames.length && rawNames.every(function (n) { return n.indexOf('/') > 0 && n.split('/')[0] === roots[0]; }) ? roots[0] + '/' : '';
-      var files = {};
-      rawNames.forEach(function (n) {
-        var rel = commonRoot && n.indexOf(commonRoot) === 0 ? n.slice(commonRoot.length) : n;
-        files[rel] = datas[n];
-      });
-      var names = Object.keys(files);
-      var manRaw = files['manifest.json'];
-      if (!manRaw) throw new Error('manifest.json 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.');
-      var man = JSON.parse(new TextDecoder('utf-8').decode(manRaw));
-      var idx = files['index.html'];
-      if (!idx) throw new Error('index.html 이 없습니다.');
-      var thumbName = man.thumbnail || names.filter(function (n) { return /\.(svg|png|jpe?g|webp)$/i.test(n); })[0];
-      var thumb = thumbName && files[thumbName] ? URL.createObjectURL(new Blob([files[thumbName]], { type: 'image/' + (thumbName.split('.').pop().replace('jpg', 'jpeg')) })) : '';
-
+      var pkg = await parsePkgZip(file);
       LAST_PKG = {
-        slug: man.slug || ('pkg-' + Date.now().toString(36).slice(-5)),
-        title: man.title || '업로드 플레이',
-        desc: man.description || '',
-        cat: man.category || 'game',
-        sub: man.sub || '',
-        thumb: thumbName && files[thumbName] ? await toDataURL(files[thumbName], thumbName) : '',
-        html: new TextDecoder('utf-8').decode(idx),
-        manifest: man,
+        slug: pkg.man.slug || ('pkg-' + Date.now().toString(36).slice(-5)),
+        title: pkg.man.title || '업로드 플레이',
+        desc: pkg.man.description || '',
+        cat: pkg.man.category || 'game',
+        sub: pkg.man.sub || '',
+        thumb: pkg.thumbBytes ? await toDataURL(pkg.thumbBytes, pkg.thumbName) : '',
+        html: pkg.html,
+        manifest: pkg.man,
         /* ZIP 원본 전체 — 나중에 어드민 [ZIP] 으로 그대로 다시 내려받기 위해 보관 */
-        files: Object.keys(files).map(function (n) { return { name: n, data: files[n] }; })
+        files: pkg.files
       };
-      showZipResult('<b>✅ 패키지 인식 완료</b><br>' +
-        '파일 ' + names.length + '개 · 압축 해제 ' + (total / 1024).toFixed(1) + 'KB<br>' +
-        'manifest: <code>' + esc(man.title || '-') + '</code> / <code>' + esc(man.slug || '-') + '</code> / <code>' + esc(man.category || '-') + '</code><br>' +
-        'index.html ' + (idx.length / 1024).toFixed(1) + 'KB' + (thumbName ? ' · 썸네일 <code>' + esc(thumbName) + '</code>' : ' · 썸네일 없음') +
-        '<ul>' + names.slice(0, 8).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + (names.length > 8 ? '<li>외 ' + (names.length - 8) + '개</li>' : '') + '</ul>');
+      showZipResult(pkgSummaryHTML(pkg, true));
 
       var form = $('#regForm');
       form.title.value = LAST_PKG.title;
@@ -1452,9 +1536,40 @@
   $('#regForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!LAST_PKG) return;
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 패키지를 등록할 수 없습니다'); return; }
     var f = e.target;
-    var slug = f.slug.value.trim();
-    if (findPlay(slug)) { alert('이미 같은 고유 주소명이 있습니다: ' + slug); return; }
+    var slug = f.slug.value.trim().toLowerCase();
+    if (!/^[a-z0-9\-]+$/.test(slug)) { alert('고유 주소명은 영문 소문자·숫자·하이픈만 됩니다. 예) hidden-picture'); return; }
+    var existing = findPlay(slug);
+    if (existing) {
+      /* 이미 같은 고유 주소명 — 막지 않고 확인을 받아 '파일만 교체'한다.
+         카드 순서(order)·상단 고정(pinned)은 그대로, 통계는 slug 기준이라 자동으로 이어진다. */
+      if (!confirm('이미 같은 고유 주소명(' + slug + ')의 플레이가 있습니다. 기존 플레이의 파일만 새 ZIP으로 교체할까요?')) return;
+      snapshot('패키지 ZIP 교체 · ' + (f.title.value.trim() || existing.title));
+      try {
+        await idbPut(slug, LAST_PKG.html);
+        try { await idbPut('files:' + slug, LAST_PKG.files || []); } catch (err) {}
+      } catch (err) {
+        alert('ZIP을 저장하지 못했습니다: ' + (err && err.message ? err.message : '브라우저 저장 공간을 확인해 주세요'));
+        return;
+      }
+      existing.pkg = slug;
+      existing.url = 'apps/' + slug + '/';
+      if (f.title.value.trim()) existing.title = f.title.value.trim();
+      if (LAST_PKG.sub) existing.sub = LAST_PKG.sub;
+      if (f.desc.value.trim()) existing.desc = f.desc.value.trim();
+      existing.cat = f.cat.value;
+      existing.published = f.published.value === '1';
+      if (LAST_PKG.thumb) existing.thumb = LAST_PKG.thumb;
+      commit('패키지 ZIP 교체 · ' + existing.title);
+      renderPlays(); renderSpecial(); renderPkgs();
+      flashSave('ZIP 교체 완료 · 카드 순서·고정은 그대로');
+      $('#registerBox').hidden = true;
+      LAST_PKG = null;
+      $('#zipResult').hidden = true;
+      showTab('plays');
+      return;
+    }
     snapshot('패키지 플레이 등록 · ' + f.title.value.trim());
     await idbPut(slug, LAST_PKG.html);
     /* 원본 파일 사본은 [ZIP] 재다운로드용 — 저장 공간이 부족해도 등록 자체는 진행 */

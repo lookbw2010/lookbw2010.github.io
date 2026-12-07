@@ -498,6 +498,12 @@
   .modal-acts .btn{min-height:44px}
   .extra-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
   .extra-row .btn{min-height:38px;font-size:12.5px}
+  /* ZIP 파일로 내용 교체 (플레이 수정 모달 · 2026-12-07) */
+  .zip-replace{margin:6px 0 14px;padding:14px 15px;border-radius:13px;background:#FAF8F3;border:1.5px dashed #D9D1C1}
+  .zip-replace .zr-title{margin:0 0 5px;font-size:14.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+  .zip-replace .zr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0 0}
+  .zip-replace .zip-result{margin:10px 0 0;word-break:break-word}
+  .zip-replace code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px;font-size:12.5px}
 
   .legal-grid{display:grid;grid-template-columns:212px minmax(0,1fr);gap:14px;align-items:start}
   .legal-menu{display:flex;flex-direction:column;gap:8px;position:sticky;top:80px}
@@ -731,7 +737,7 @@
             </select>
           </label>
         </div>
-        <p class="hint">패키지 미리보기는 등록 후 프론트 카드에서 바로 열립니다. (파일은 이 브라우저의 IndexedDB에 보관)</p>
+        <p class="hint">패키지 미리보기는 등록 후 프론트 카드에서 바로 열립니다. (파일은 이 브라우저의 IndexedDB에 보관)<br>이미 있는 <b>고유 주소명</b>으로 등록하면 확인 후 <b>기존 카드의 순서·고정을 유지한 채 파일만 교체</b>합니다.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
           <button class="btn coral" type="submit">이 플레이 등록하기</button>
           <button class="btn" type="button" id="regCancel">취소</button>
@@ -1107,6 +1113,16 @@
       <button type="button" class="btn small" id="playThumbClear">썸네일 지우기</button>
     </div>
     <p class="hint" id="playThumbNote">썸네일을 넣지 않으면 기본 일러스트가 표시됩니다. 권장 1200×900px · 500KB 이하.</p>
+    <div class="zip-replace" id="pmZipBox" hidden>
+      <p class="zr-title">ZIP 파일로 내용 교체 (선택)</p>
+      <p class="hint" style="margin:0">파일을 고르지 않으면 <b>위 정보(제목·설명·카테고리·주소·공개 여부)만</b> 수정됩니다. 새 <code>.zip</code>을 고르면 <b>[저장]할 때 이 플레이의 실행 파일</b>이 바뀝니다.</p>
+      <input id="pmZipInput" type="file" accept=".zip,application/zip" class="sr">
+      <div class="zr-row">
+        <label class="btn small" for="pmZipInput">ZIP 파일 선택</label>
+        <button type="button" class="btn small" id="pmZipClear" hidden>교체 취소</button>
+      </div>
+      <div class="zip-result" id="pmZipResult" hidden></div>
+    </div>
     <label class="field"><span>노출 순서 (선택)</span><input name="order" type="number" min="1" max="999" placeholder="새 플레이는 비워 두면 맨 앞(1번)"></label>
     <p class="hint">새로 등록하는 플레이는 별도 지정이 없으면 <b>최신 순서(맨 앞)</b>로 들어갑니다.</p>
     <p class="hint" id="pmErr" style="color:#C0403A;min-height:18px"></p>
@@ -1139,7 +1155,7 @@
 <script src="assets/banban-legal-defaults.js?v=20261205a"></script>
 <script src="assets/banban-supabase.js?v=20261205a"></script>
 <script src="assets/banban-xlsx.js?v=20261206b"></script>
-<script src="assets/banban-admin.js?v=20261207a"></script>
+<script src="assets/banban-admin.js?v=20261207b"></script>
 
 </body>
 </html>

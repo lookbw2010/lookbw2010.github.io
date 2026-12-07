@@ -332,7 +332,7 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 | 정적 플레이 | `assets/banban-app-files.js`의 파일 목록(`window.BANBAN_APP_FILES = { slug: ["index.html", "vendor/…"] }`)대로 `apps/{slug}/` 파일을 `fetch` → `makeZip()`(Store + CRC32, 외부 라이브러리 0) |
 | 목록 생성 | `python3 onetap-lab/v2/scripts/gen-app-files.py` — `apps/*/`를 훑어 13종·46파일을 다시 만든다. **플레이 폴더에 파일을 추가·삭제하면 반드시 재실행 후 커밋** |
 | 메타 보충 | 원본에 `manifest.json`이 없으면 플레이 정보(제목·설명·카테고리·슬러그·`entry:index.html`)로 최소 manifest를, `thumb.svg`가 없으면 제목·컬러로 만든 카드 썸네일을 함께 넣는다 → 그대로 다시 업로드 가능 |
-| 패키지 플레이 | 등록할 때 받은 **파일 전체**(`manifest.json` 포함, 하위 경로 유지)를 IndexedDB `banban_packages` → `files` 스토어의 **`files:{slug}`** 키에 보관하고, `[ZIP]`은 그 묶음을 그대로 다시 만든다. 이 키가 없는 예전 등록분은 저장된 `index.html` + 새로 만든 manifest로 대체 |
+| 패키지 플레이 | 등록할 때 받은 **파일 전체**(`manifest.json` 포함, 하위 경로 유지)를 IndexedDB `banban_v2_pkgs` → `files` 스토어의 **`files:{slug}`** 키에 보관하고, `[ZIP]`은 그 묶음을 그대로 다시 만든다. 이 키가 없는 예전 등록분은 저장된 `index.html` + 새로 만든 manifest로 대체 |
 | 재업로드 호환 | `parseZip()`이 예전에 `e.name.replace(/^.*\//,'')`로 폴더를 지워 `vendor/three.module.js`가 `three.module.js`로 풀리던 문제를 수정(2026-12-07). **공통 최상위 폴더가 하나뿐이면 그 한 단계만** 벗기고 나머지 경로는 유지하며, `../`가 들어간 경로는 거부한다 |
 | 권한 | `super_admin`·`editor`만 버튼 노출·실행. `viewer`는 플레이 관리 탭 자체가 없어 행 버튼도 보이지 않는다 |
 | 원본이 없는 플레이 | `apps/{slug}/`도 없고 패키지도 아닌 **B2B 제안 시안 4종**(life-edition·mancity·arsenal·tottenham)은 버튼을 비활성으로 두고 툴팁에 이유를 표시한다. 빈 ZIP·가짜 앱을 만들지 않는다 |
@@ -340,13 +340,28 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 
 **상용(회사 서버) 권장:** 업로드 때 받은 ZIP 원본을 `banban-plays/{slug}/source.zip`으로 보관하고, `GET /api/admin/plays/{slug}/zip`(editor 이상, 감사 로그)으로 스트리밍하세요. 화면의 `[ZIP]` 버튼은 그 API를 호출하기만 하면 됩니다. 브라우저에서 파일 목록을 읽을 수는 없으므로 정적 플레이 목록은 위 스크립트처럼 **빌드 산출물로 생성**하는 방식을 유지하세요.
 
+### 5.3 기존 플레이 ZIP 교체 — 2026-12-07 신설
+
+등록된 플레이의 **정보(제목·설명·순서·통계)는 그대로 두고 실행 파일만** 새 ZIP으로 바꾸는 기능입니다. 어민에서 분기마다 새 빌드를 올리거나, 잘못 올린 버전을 고칠 때 재등록(새 slug) 없이 같은 주소를 유지합니다.
+
+| 구분 | 동작 |
+|---|---|
+| 진입점 ① | 플레이 관리 `[수정]` → 모달 안 **「ZIP 파일로 내용 교체 (선택)」** → `[ZIP 파일 선택]` → 미리보기(파일명·파일 수·용량) → `[저장 후 공개]`/`[임시저장(비공개)]` |
+| 진입점 ② | `[패키지·신규 등록]`에서 **이미 있는 고유 주소명**으로 `[이 플레이 등록하기]` → `confirm` 확인 → 파일·정보 교체(카드 순서·고정 유지) |
+| 검증 | 두 경로 모두 `parsePkgZip()` 하나를 쓴다 — `../`·절대경로 차단, 공통 최상위 폴더 1단계만 제거, 하위 경로 유지, `manifest.json`+`index.html` 필수, 20MB 이하 |
+| 저장 | `idbPut(slug, html)` = 프론트가 여는 `index.html` 문자열, `idbPut('files:'+slug, files)` = `[ZIP]` 재다운로드용 원본 전체. `p.pkg = slug`, `p.url = 'apps/'+slug+'/'`로 바꿔 프론트가 패키지 경로로 열게 한다. **slug를 바꿔 저장하면 예전 `{slug}`·`files:{slug}` 키를 지운다**(백업 없이) |
+| 유지 | `order`·`pinned`·`published`(모달에서 바꾼 값 반영)·통계 이벤트(`banban_v2_stats`는 slug 기준이라 자동 유지). 모달 스냅샷(`banban_v2_snapshots`)은 **카드 정보만** 되돌리는 용도이고 IndexedDB 파일은 되돌리지 않는다 |
+| 썸네일 | ZIP 안에 `manifest.thumbnail` 또는 이미지(`svg·png·jpg·webp`)가 있으면 그 이미지를 카드 썸네일로 갱신 |
+| 권한 | `super_admin`·`editor`만. `viewer`는 수정 모달 자체가 열리지 않고, 파일 선택 시에도 거부 토스트 |
+| 한계 | 이 프로토타입은 패키지 실행 시 **`index.html` 문자열만** blob으로 연다. 하위 파일(`vendor/…`)은 `[ZIP]`·재업로드용으로만 보관되며 상대 경로 요청에 응답하지 않는다 — 상용 서버는 `banban-plays/{slug}/` 전체를 서빙하면 해결 |
+
 ### 저장 키
 | 키 | 위치 | 내용 |
 |---|---|---|
 | `banban_v2_store` | localStorage | `{version, brand, updatedAt, plays[], categories[], promo{}}` |
 | `banban_v2_stats` | localStorage | `{v, createdAt, events[]}` (최근 3,000건) |
 | `banban_v2_vid` | localStorage | 익명 방문자 ID |
-| `banban_v2_pkgs` | IndexedDB | 업로드 패키지 — `files` 스토어에 `{slug}` = `index.html` 문자열(front 미리보기용), `files:{slug}` = **원본 파일 배열** `[{name, data:Uint8Array}]`(어드민 `[ZIP]`용) |
+| `banban_v2_pkgs` | IndexedDB | 업로드 패키지 — `files` 스토어에 `{slug}` = `index.html` 문자열(front 미리보기용), `files:{slug}` = **원본 파일 배열** `[{name, data:Uint8Array}]`(어드민 `[ZIP]`·ZIP 교체용) |
 | `banban_v2_admins` | localStorage | 관리자 계정 목록(프로토타입) |
 | `banban_admin_session` | sessionStorage | `{role, at}` — 탭/창을 닫으면 사라짐 |
 | `banban_wedding_cfg_v1` | localStorage | 청첩장 빌더 값(사진 dataURL 포함) — **하객에게 전송되지 않음** |
@@ -534,6 +549,18 @@ Base: `https://banban.co.kr/api` · 어드민 인증: Cloudflare Access JWT 또�
 | 정적 플레이 | 빌드 시 만든 파일 목록(`assets/banban-app-files.js`와 같은 형식)으로 서버에서 묶거나, 배포 산출물을 그대로 zip |
 | 권한·감사 | editor 이상, `{adminId, slug, at, ip}` 감사 로그 1건 |
 | 제한 | 없는 slug·원본 없음은 `404 {code:"NO_SOURCE"}` — 빈 ZIP을 내려주지 않는다 |
+
+### 7.9-2 `POST /api/admin/plays/{slug}/zip` (editor 이상) — 2026-12-07 권장
+
+기존 플레이의 실행 파일을 **새 ZIP으로 교체**하는 API입니다. 어드민 `[수정]` 모달의 ZIP 교체·다른 slug 확인 후 덮어쓰기가 상용에서 호출할 엔드포인트입니다.
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | `multipart/form-data` — `file`(zip, ≤20MB). 검증은 7.4와 같다(`manifest.json`+`index.html` 필수, `../`·절대경로 차단). `order`·`pinned`·`published`는 **본문으로 받지 않는다**(화면의 메타 수정은 기존 `PATCH /api/admin/plays/{slug}`) |
+| 처리 | `banban-plays/{slug}/` 이전 버전을 `banban-plays/{slug}/prev/{ts}.zip`으로 1개 보관 → 새 ZIP 전개·업로드 → `source.zip` 덮어쓰기 → `updatedAt` 갱신 → 감사 로그 `{adminId, slug, bytes, at, ip}` |
+| 유지 | `order`·`pinned`·통계 집계(`slug` 기준)·발급된 링크. slug를 바꾸는 기능은 두지 않는다 |
+| 응답 | `{ok:true, slug, files:N, bytes, prev:'prev/{ts}.zip'}` · 검증 실패 `400`, 없는 slug `404` |
+| 권한 | editor 이상. `viewer`는 `403` |
 
 ### 7.9 영업인(ref) 어트리뷰션
 - 영업인 링크: `https://banban.co.kr/?ref=영업인ID`

@@ -1,0 +1,207 @@
+{
+  "steps": {
+    "s1": {
+      "typopop_before": {
+        "slug": "typopop",
+        "order": 10,
+        "pinned": false,
+        "published": true,
+        "pkg": "typopop",
+        "url": "apps/typopop/",
+        "title": "TypoPop"
+      },
+      "create_zipbox_hidden": true,
+      "edit_zipbox_visible": true,
+      "bad_no_manifest": "❌ ZIP을 쓸 수 없습니다\nmanifest.json 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.\n다른 파일을 고르거나, ZIP 없이 저장하면 위 정보만 수정됩니다.",
+      "bad_is_red": true,
+      "bad_dotdot": "❌ ZIP을 쓸 수 없습니다\nZIP 안에 상위 폴더로 나가는 경로가 있습니다: ../evil.js\n다른 파일을 고르거나, ZIP 없이 저장하면 위 정보만 수정됩니다.",
+      "preview": "✅ ZIP 확인 완료\ntypopop-replace-v1.zip · 파일 4개 · 압축 해제 0.5KB · ZIP 1KB\nmanifest: 타이포팝 / typopop / game\nindex.html 0.2KB · 썸네일 thumb.svg\nmanifest.json\nindex.html\nthumb.svg\nvendor/util.js\n\n[저장]하면 이 플레이의 실행 파일이 위 ZIP으로 바뀝니다. 고유 주소명·노출 순서·상단 고정·통계는 그대로입니다.",
+      "preview_has_name": true,
+      "preview_has_count": true,
+      "preview_has_size": true,
+      "clear_btn_visible": true,
+      "modal_overflow": 0,
+      "zip_result_overflow": 0,
+      "modal_closed": true,
+      "typopop_after": {
+        "slug": "typopop",
+        "order": 10,
+        "pinned": false,
+        "published": true,
+        "pkg": "typopop",
+        "url": "apps/typopop/",
+        "title": "TypoPop"
+      },
+      "order_kept": true,
+      "pinned_kept": true,
+      "pkg_set": true,
+      "title_kept": true,
+      "idb_marker": true,
+      "idb_files": [
+        "manifest.json",
+        "index.html",
+        "thumb.svg",
+        "vendor/util.js"
+      ],
+      "console_errors": []
+    },
+    "s2": {
+      "zip_button_enabled": true,
+      "download_names": [
+        "manifest.json",
+        "index.html",
+        "thumb.svg",
+        "vendor/util.js"
+      ],
+      "download_marker": true,
+      "download_ok": true,
+      "front_opened_url": "blob:http://127.0.0.1:8825/ab5",
+      "front_body_marker": true,
+      "front_body_title": "typopop"
+    },
+    "s3": {
+      "demo_before": {
+        "slug": "demo-star-catch",
+        "order": 1,
+        "pinned": false,
+        "published": true,
+        "pkg": "demo-star-catch",
+        "url": "apps/demo-star-catch/",
+        "title": "별똥별 잡기 V3"
+      },
+      "registered": true,
+      "demo_preview": "✅ ZIP 확인 완료\ndemo-replace-v2.zip · 파일 3개 · 압축 해제 0.4KB · ZIP 1KB\nmanifest: 별똥별 잡기 V2 / demo-star-catch / game\nindex.html 0.1KB · 썸네일 thumb.svg\nmanifest.json\nindex.html\nthumb.svg\n\n[저장]하면 이 플레이의 실행 파일이 위 ZIP으로 바뀝니다. 고유 주소명·",
+      "demo_after": {
+        "slug": "demo-star-catch",
+        "order": 1,
+        "pinned": false,
+        "published": true,
+        "pkg": "demo-star-catch",
+        "url": "apps/demo-star-catch/",
+        "title": "별똥별 잡기 V3"
+      },
+      "order_kept": true,
+      "pinned_kept": true,
+      "title_kept_from_modal": true,
+      "marker2": true,
+      "files": [
+        "manifest.json",
+        "index.html",
+        "thumb.svg"
+      ]
+    },
+    "s4": {
+      "before": {
+        "slug": "demo-star-catch",
+        "order": 1,
+        "pinned": false,
+        "published": true,
+        "pkg": "demo-star-catch",
+        "url": "apps/demo-star-catch/",
+        "title": "별똥별 잡기 V3"
+      },
+      "slug_prefilled": "demo-star-catch",
+      "confirm_message": [
+        "이미 같은 고유 주소명(demo-star-catch)의 플레이가 있습니다. 기존 플레이의 파일만 새 ZIP으로 교체할까요?"
+      ],
+      "after": {
+        "slug": "demo-star-catch",
+        "order": 1,
+        "pinned": false,
+        "published": true,
+        "pkg": "demo-star-catch",
+        "url": "apps/demo-star-catch/",
+        "title": "별똥별 잡기 V3"
+      },
+      "order_kept": true,
+      "pinned_kept": true,
+      "title": "별똥별 잡기 V3",
+      "card_count": 1,
+      "marker3": true,
+      "files": [
+        "manifest.json",
+        "index.html",
+        "thumb.svg"
+      ],
+      "overflow": 0
+    },
+    "s5": {
+      "preview": "✅ ZIP 확인 완료\ntypopop-replace-v1.zip · 파일 4개 · 압축 해제 0.5KB · ZIP 1KB\nmanifest: 타이포팝 / typopop / game\nindex.html 0.2KB · 썸네일 thumb.svg\nmanifest.json\nindex.html\nthumb.svg\nvendor/util.j",
+      "page_overflow": 0,
+      "modal_overflow": 0,
+      "box_within_card": true,
+      "sizes": [
+        [
+          "#pmZipBox label.btn",
+          104,
+          38
+        ],
+        [
+          "#pmZipClear",
+          81,
+          38
+        ],
+        [
+          "#pmSavePublish",
+          114,
+          44
+        ],
+        [
+          "#pmSaveDraft",
+          144,
+          44
+        ]
+      ],
+      "zip_box_visible": true,
+      "console_errors": []
+    },
+    "s6": {
+      "plays_panel_hidden": true,
+      "edit_buttons": 0,
+      "zip_buttons": 0,
+      "modal_hidden_after_edit_click": true,
+      "toast": "파트너 뷰어는 플레이를 등록할 수 없습니다",
+      "toast_on": true,
+      "create_modal_hidden": true
+    },
+    "s7": {
+      "before": {
+        "slug": "birthday-domino",
+        "order": 5,
+        "pinned": false,
+        "published": true,
+        "pkg": null,
+        "url": "apps/birthday-domino/",
+        "title": "도미노 데이"
+      },
+      "after": {
+        "slug": "birthday-domino",
+        "order": 5,
+        "pinned": false,
+        "published": true,
+        "pkg": null,
+        "url": "apps/birthday-domino/",
+        "title": "도미노 데이"
+      },
+      "pkg_unchanged": true,
+      "order_kept": true,
+      "sub_saved": "메타만 수정 QA",
+      "idb_keys_before": [
+        "demo-star-catch",
+        "files:demo-star-catch",
+        "files:typopop",
+        "typopop"
+      ],
+      "idb_keys_after": [
+        "demo-star-catch",
+        "files:demo-star-catch",
+        "files:typopop",
+        "typopop"
+      ],
+      "idb_unchanged": true
+    }
+  },
+  "crashes": [
+    "s1 attempt 1: TargetClosedError: Page.wait_for_timeout: Page crashed"
+  ]
+}
