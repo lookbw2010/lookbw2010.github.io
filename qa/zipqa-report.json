@@ -1,0 +1,146 @@
+{
+  "pc": {
+    "rows": 17,
+    "zip_buttons": 17,
+    "zip_enabled": 13,
+    "zip_disabled_titles": [
+      "life-edition: 앱 원본 폴더가 없어 ZIP을 만들 수 없습니다 (제안 시안·외부 주소)",
+      "mancity: 앱 원본 폴더가 없어 ZIP을 만들 수 없습니다 (제안 시안·외부 주소)",
+      "arsenal: 앱 원본 폴더가 없어 ZIP을 만들 수 없습니다 (제안 시안·외부 주소)",
+      "tottenham: 앱 원본 폴더가 없어 ZIP을 만들 수 없습니다 (제안 시안·외부 주소)"
+    ],
+    "overflow": 0,
+    "btn_overlap": [],
+    "shot": true,
+    "console_errors": [
+      "TLS support is not available",
+      "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.store%3Av2&limit=1 due to access control checks.",
+      "Failed to load resource: TLS support is not available",
+      "Failed to load resource: TLS support is not available",
+      "TLS support is not available",
+      "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.legal%3Av1&limit=1 due to access control checks.",
+      "Failed to load resource: TLS support is not available",
+      "TLS support is not available",
+      "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.counts%3Av2&limit=1 due to access control checks.",
+      "Failed to load resource: TLS support is not available",
+      "TLS support is not available",
+      "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.counts%3Av2&limit=1 due to access control checks.",
+      "Failed to load resource: TLS support is not available"
+    ]
+  },
+  "mobile": {
+    "overflow": 0,
+    "btn_overlap": [],
+    "btn_clipped": [],
+    "download": "typopop.zip",
+    "shot": true,
+    "console_errors": [
+      "TLS support is not available",
+      "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.store%3Av2&limit=1 due to access control checks.",
+      "Failed to load resource: TLS support is not available",
+      "Failed to load resource: TLS support is not available",
+      "TLS support is not available",
+      "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.legal%3Av1&limit=1 due to access control checks.",
+      "Failed to load resource: TLS support is not available",
+      "TLS support is not available",
+      "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.counts%3Av2&limit=1 due to access control checks.",
+      "Failed to load resource: TLS support is not available",
+      "TLS support is not available",
+      "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.counts%3Av2&limit=1 due to access control checks.",
+      "Failed to load resource: TLS support is not available"
+    ]
+  },
+  "zips": {
+    "typopop": {
+      "suggested": "typopop.zip",
+      "path": "/workspace/work/lookbw-hub/qa/qa-admin-zip-typopop-20261207.zip",
+      "files": 10,
+      "app_files": [
+        "app.js",
+        "assets/favicon.svg",
+        "assets/fonts/archivo-black.woff2",
+        "assets/fonts/archivo-var.woff2",
+        "assets/og.png",
+        "index.html",
+        "scene.js",
+        "styles.css"
+      ],
+      "expected_app_files": 8,
+      "manifest": {
+        "slug": "typopop",
+        "title": "TypoPop",
+        "sub": "살아 움직이는 1초 카드",
+        "description": "문장 하나를 넣으면 핵심 단어가 1초 동안 살아 움직이는 모션 타이포 카드. 우산·크리스마스·해돋이 등 14가지 모션.",
+        "category": "letter",
+        "entry": "index.html",
+        "thumbnail": "thumb.svg",
+        "version": "1.0.0",
+        "source": "banban-admin-zip",
+        "exportedAt": "2026-12-07T03:14:54.728Z"
+      },
+      "html_ok": true,
+      "thumb": true,
+      "bad": null
+    },
+    "birthday-domino": {
+      "suggested": "birthday-domino.zip",
+      "path": "/workspace/work/lookbw-hub/qa/qa-admin-zip-birthday-domino-20261207.zip",
+      "files": 6,
+      "app_files": [
+        "app.js",
+        "index.html",
+        "styles.css",
+        "vendor/three.module.js"
+      ],
+      "expected_app_files": 4,
+      "manifest": {
+        "slug": "birthday-domino",
+        "title": "도미노 데이",
+        "sub": "숫자가 넘어지며 열리는 편지",
+        "description": "생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.",
+        "category": "letter",
+        "entry": "index.html",
+        "thumbnail": "thumb.svg",
+        "version": "1.0.0",
+        "source": "banban-admin-zip",
+        "exportedAt": "2026-12-07T03:14:55.356Z"
+      },
+      "html_ok": true,
+      "thumb": true,
+      "bad": null
+    },
+    "demo-star-catch": {
+      "suggested": "demo-star-catch.zip",
+      "path": "/workspace/work/lookbw-hub/qa/qa-admin-zip-demo-star-catch-20261207.zip",
+      "files": 3,
+      "names": [
+        "manifest.json",
+        "index.html",
+        "thumb.svg"
+      ],
+      "manifest": {
+        "slug": "demo-star-catch",
+        "title": "별똥별 잡기",
+        "sub": "10초 순발력",
+        "description": "10초 동안 화면에 나타나는 별을 최대한 많이 누르는 순발력 미니게임. 설치 없이 바로 플레이.",
+        "category": "game",
+        "entry": "index.html",
+        "thumbnail": "thumb.svg",
+        "version": "1.0.0"
+      },
+      "html_ok": true,
+      "bad": null
+    }
+  },
+  "reupload": {
+    "result": "✅ 패키지 인식 완료\n파일 6개 · 압축 해제 1399.6KB\nmanifest: 도미노 데이 / birthday-domino / letter\nindex.html 17.9KB · 썸네일 thumb.svg\napp.js\nindex.html\nstyles.css\nvendor/three.module.js\nmanifest.json\nthumb.svg",
+    "vendor_kept": true,
+    "slug": "birthday-domino"
+  },
+  "pkg_shot": "failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+  "editor": {
+    "zip_buttons": 17,
+    "enabled": 13,
+    "role": "운영 관리자"
+  }
+}

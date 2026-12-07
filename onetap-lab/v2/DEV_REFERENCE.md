@@ -322,13 +322,31 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 | 프론트 반영 | `banban-app-core.js` 가 `STORE.categories` 로 필터 알약과 카드 배지(`catLabel()`)를 그린다. 선택된 필터가 삭제되면 자동으로 `전체` 로 복귀 |
 | 상용 이관 | 서버 API 가 `store` 객체를 그대로 저장·반환하면 추가 작업 없음. `categories` 필드만 있으면 된다 |
 
+### 5.2 플레이별 ZIP 내려받기 — 2026-12-07 신설
+
+어드민 한 곳에서 플레이 원본을 `.zip`으로 다시 받는 기능입니다. 기획자·외주에게 특정 플레이 하나만 떼어 줄 때, 새로 등록한 패키지의 원본을 잃지 않게 할 때 씁니다.
+
+| 구분 | 동작 |
+|---|---|
+| 진입점 | `admin.html` **플레이 관리** 각 행의 `[ZIP]`, **패키지·신규 등록 → 등록된 패키지** 각 항목의 `[ZIP]` — 둘 다 `data-zip="{slug}"` 하나로 처리(`banban-admin.js`의 `downloadPlayZip()`) |
+| 정적 플레이 | `assets/banban-app-files.js`의 파일 목록(`window.BANBAN_APP_FILES = { slug: ["index.html", "vendor/…"] }`)대로 `apps/{slug}/` 파일을 `fetch` → `makeZip()`(Store + CRC32, 외부 라이브러리 0) |
+| 목록 생성 | `python3 onetap-lab/v2/scripts/gen-app-files.py` — `apps/*/`를 훑어 13종·46파일을 다시 만든다. **플레이 폴더에 파일을 추가·삭제하면 반드시 재실행 후 커밋** |
+| 메타 보충 | 원본에 `manifest.json`이 없으면 플레이 정보(제목·설명·카테고리·슬러그·`entry:index.html`)로 최소 manifest를, `thumb.svg`가 없으면 제목·컬러로 만든 카드 썸네일을 함께 넣는다 → 그대로 다시 업로드 가능 |
+| 패키지 플레이 | 등록할 때 받은 **파일 전체**(`manifest.json` 포함, 하위 경로 유지)를 IndexedDB `banban_packages` → `files` 스토어의 **`files:{slug}`** 키에 보관하고, `[ZIP]`은 그 묶음을 그대로 다시 만든다. 이 키가 없는 예전 등록분은 저장된 `index.html` + 새로 만든 manifest로 대체 |
+| 재업로드 호환 | `parseZip()`이 예전에 `e.name.replace(/^.*\//,'')`로 폴더를 지워 `vendor/three.module.js`가 `three.module.js`로 풀리던 문제를 수정(2026-12-07). **공통 최상위 폴더가 하나뿐이면 그 한 단계만** 벗기고 나머지 경로는 유지하며, `../`가 들어간 경로는 거부한다 |
+| 권한 | `super_admin`·`editor`만 버튼 노출·실행. `viewer`는 플레이 관리 탭 자체가 없어 행 버튼도 보이지 않는다 |
+| 원본이 없는 플레이 | `apps/{slug}/`도 없고 패키지도 아닌 **B2B 제안 시안 4종**(life-edition·mancity·arsenal·tottenham)은 버튼을 비활성으로 두고 툴팁에 이유를 표시한다. 빈 ZIP·가짜 앱을 만들지 않는다 |
+| 크기 | ZIP은 Store(무압축)라 원본 용량과 거의 같다(가장 큰 도미노 1.4MB). 20MB 제한은 업로드 쪽 기준 |
+
+**상용(회사 서버) 권장:** 업로드 때 받은 ZIP 원본을 `banban-plays/{slug}/source.zip`으로 보관하고, `GET /api/admin/plays/{slug}/zip`(editor 이상, 감사 로그)으로 스트리밍하세요. 화면의 `[ZIP]` 버튼은 그 API를 호출하기만 하면 됩니다. 브라우저에서 파일 목록을 읽을 수는 없으므로 정적 플레이 목록은 위 스크립트처럼 **빌드 산출물로 생성**하는 방식을 유지하세요.
+
 ### 저장 키
 | 키 | 위치 | 내용 |
 |---|---|---|
 | `banban_v2_store` | localStorage | `{version, brand, updatedAt, plays[], categories[], promo{}}` |
 | `banban_v2_stats` | localStorage | `{v, createdAt, events[]}` (최근 3,000건) |
 | `banban_v2_vid` | localStorage | 익명 방문자 ID |
-| `banban_v2_pkgs` | IndexedDB | 업로드 패키지 `index.html` 문자열 |
+| `banban_v2_pkgs` | IndexedDB | 업로드 패키지 — `files` 스토어에 `{slug}` = `index.html` 문자열(front 미리보기용), `files:{slug}` = **원본 파일 배열** `[{name, data:Uint8Array}]`(어드민 `[ZIP]`용) |
 | `banban_v2_admins` | localStorage | 관리자 계정 목록(프로토타입) |
 | `banban_admin_session` | sessionStorage | `{role, at}` — 탭/창을 닫으면 사라짐 |
 | `banban_wedding_cfg_v1` | localStorage | 청첩장 빌더 값(사진 dataURL 포함) — **하객에게 전송되지 않음** |
@@ -506,6 +524,16 @@ Base: `https://banban.co.kr/api` · 어드민 인증: Cloudflare Access JWT 또�
 |---|---|---|
 | GET | `/api/promo` | `{ribbon, popup, slots[]}` — `on:false`면 프론트는 아무것도 렌더하지 않음 |
 | PUT | `/api/promo` | editor 이상. `on`을 `true`로 바꿀 때 `text`/`title` 필수 검증 |
+
+### 7.9-1 `GET /api/admin/plays/{slug}/zip` (editor 이상) — 2026-12-07 권장
+
+| 항목 | 내용 |
+|---|---|
+| 응답 | `application/zip` — `{slug}.zip` (`Content-Disposition: attachment`) |
+| 내용 | 업로드 때 보관한 원본 ZIP(정적 플레이면 `manifest.json`·`thumb.svg` 보충) |
+| 정적 플레이 | 빌드 시 만든 파일 목록(`assets/banban-app-files.js`와 같은 형식)으로 서버에서 묶거나, 배포 산출물을 그대로 zip |
+| 권한·감사 | editor 이상, `{adminId, slug, at, ip}` 감사 로그 1건 |
+| 제한 | 없는 slug·원본 없음은 `404 {code:"NO_SOURCE"}` — 빈 ZIP을 내려주지 않는다 |
 
 ### 7.9 영업인(ref) 어트리뷰션
 - 영업인 링크: `https://banban.co.kr/?ref=영업인ID`
@@ -722,6 +750,8 @@ frame-ancestors 'self' https://pumss.co.kr https://*.pumss.co.kr;
 - [ ] 모바일 공유 → OS 공유 시트
 
 ### 어드민
+- [ ] 플레이 행 `[ZIP]` → 내려받은 `.zip`을 Python `zipfile`로 열어 파일 수·`index.html`·`manifest.json`·하위 폴더(`vendor/…`) 확인 → 같은 ZIP을 어드민에 재업로드해 경로 유지 확인
+- [ ] 패키지 등록 → `[등록된 패키지]`의 `[ZIP]` → 등록 때와 같은 파일 수인지
 - [ ] `+ 새 플레이` → 모달에서 제목·슬러그·설명·카테고리·카드색·**실행 URL** 입력 → 등록 → 행에 URL 표시
 - [ ] 실행 URL 없이 제출하면 등록이 막히고 안내 문구 표시
 - [ ] 등록한 카드를 프론트에서 클릭 → **입력한 URL이 그대로 팝업**으로 열림

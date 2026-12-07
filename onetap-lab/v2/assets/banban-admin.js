@@ -560,6 +560,7 @@
       '<div class="switch pub"><button type="button" data-toggle="published" aria-pressed="' + !!p.published + '" aria-label="공개"></button>공개</div>' +
       '<div class="switch pin"><button type="button" data-toggle="pinned" aria-pressed="' + !!p.pinned + '" aria-label="상단 고정"></button>고정</div>' +
       '<div class="acts">' +
+        (canEdit ? '<button type="button" class="zip" data-zip="' + esc(p.slug) + '"' + (canZipPlay(p) ? ' title="이 플레이 원본을 .zip 으로 내려받기"' : ' disabled title="앱 원본 폴더가 없어 ZIP을 만들 수 없습니다 (제안 시안·외부 주소)"') + '>ZIP</button>' : '') +
         (canEdit ? '<button type="button" data-edit="' + esc(p.slug) + '">수정</button>' : '') +
         '<button type="button" data-preview="' + esc(p.slug) + '">새 창 미리보기 ↗</button>' +
         '<button type="button" data-copy="' + esc(p.slug) + '">미리보기 주소 복사</button>' +
@@ -1082,6 +1083,143 @@
     return new Blob(locals.concat([cd, new Uint8Array(eocd)]), { type: 'application/zip' });
   }
 
+  /* ══════════ 플레이별 ZIP 내려받기 (2026-12-07) ══════════
+     · 기존 정적 플레이: assets/banban-app-files.js 의 파일 목록으로 apps/{slug}/ 전체를 fetch
+     · 패키지 플레이: IndexedDB 에 저장한 원본 파일 묶음을 그대로 ZIP 으로
+     · manifest.json·thumb.svg 가 없으면 플레이 정보로 최소 메타를 만들어 함께 넣는다(재업로드 호환) */
+  var APP_FILES = window.BANBAN_APP_FILES || {};
+  function canZipPlay(p) {
+    if (!p) return false;
+    if (p.pkg) return true;
+    return !!(APP_FILES[p.slug] && APP_FILES[p.slug].length);
+  }
+  function playManifest(p) {
+    return {
+      slug: p.slug,
+      title: p.title || p.slug,
+      sub: p.sub || '',
+      description: p.desc || '',
+      category: p.cat || 'game',
+      entry: 'index.html',
+      thumbnail: 'thumb.svg',
+      version: '1.0.0',
+      source: 'banban-admin-zip',
+      exportedAt: new Date().toISOString()
+    };
+  }
+  function xmlEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c];
+    });
+  }
+  function splitTitle(s, n) {
+    var a = String(s || '').trim().split(/\s+/), lines = [], cur = '';
+    a.forEach(function (w) {
+      if (cur && (cur + ' ' + w).length > n) { lines.push(cur); cur = w; }
+      else cur = cur ? cur + ' ' + w : w;
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > 2) lines = [lines[0], lines.slice(1).join(' ')];
+    return lines.slice(0, 2);
+  }
+  function thumbSvg(p) {
+    var bg = p.tint || '#FBF1E2', fg = p.accent || '#B0813A';
+    var lines = splitTitle(p.title || p.slug, 8);
+    var sub = String(p.sub || catLabel(p.cat) || '').slice(0, 20);
+    var tspans = lines.map(function (ln, i) {
+      return '<tspan x="160" dy="' + (i === 0 ? 0 : 32) + '">' + xmlEsc(ln) + '</tspan>';
+    }).join('');
+    var y = lines.length > 1 ? 104 : 118;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">' +
+      '<rect width="320" height="240" fill="' + xmlEsc(bg) + '"/>' +
+      '<circle cx="272" cy="46" r="34" fill="' + xmlEsc(fg) + '" opacity=".12"/>' +
+      '<circle cx="44" cy="202" r="48" fill="' + xmlEsc(fg) + '" opacity=".08"/>' +
+      '<text text-anchor="middle" font-family="-apple-system,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="27" font-weight="800" fill="' + xmlEsc(fg) + '" y="' + y + '">' + tspans + '</text>' +
+      '<text x="160" y="' + (y + 40) + '" text-anchor="middle" font-family="-apple-system,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="13" font-weight="600" fill="' + xmlEsc(fg) + '" opacity=".75">' + xmlEsc(sub) + '</text>' +
+      '<text x="160" y="224" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="' + xmlEsc(fg) + '" opacity=".55">BANBAN</text>' +
+      '</svg>';
+  }
+  function withZipMeta(files, p) {
+    var enc = new TextEncoder();
+    var names = files.map(function (f) { return f.name; });
+    var out = files.slice();
+    if (names.indexOf('manifest.json') < 0) {
+      out.push({ name: 'manifest.json', data: enc.encode(JSON.stringify(playManifest(p), null, 2)) });
+    }
+    if (names.indexOf('thumb.svg') < 0) {
+      out.push({ name: 'thumb.svg', data: enc.encode(thumbSvg(p)) });
+    }
+    return out;
+  }
+  function saveBlob(blob, filename) {
+    var a = document.createElement('a');
+    var url = URL.createObjectURL(blob);
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  async function staticPlayFiles(p) {
+    var list = APP_FILES[p.slug];
+    if (!list || !list.length) throw new Error('앱 원본 폴더(apps/' + p.slug + '/)가 없습니다. 제안 시안으로만 등록된 플레이입니다.');
+    var base = (p.url && /^apps\//.test(p.url)) ? p.url : ('apps/' + p.slug + '/');
+    if (base.slice(-1) !== '/') base += '/';
+    var out = [], bytes = 0;
+    for (var i = 0; i < list.length; i++) {
+      var path = list[i];
+      var res = await fetch(base + path, { cache: 'no-store' });
+      if (!res.ok) throw new Error(path + ' 파일을 읽지 못했습니다 (HTTP ' + res.status + '). assets/banban-app-files.js 목록을 다시 생성해 주세요.');
+      var buf = new Uint8Array(await res.arrayBuffer());
+      out.push({ name: path, data: buf });
+      bytes += buf.length;
+    }
+    return { files: out, bytes: bytes };
+  }
+  async function pkgPlayFiles(p) {
+    var stored = await idbGet('files:' + p.slug);
+    if (stored && stored.length) {
+      var files = stored.map(function (f) {
+        return { name: f.name, data: f.data instanceof Uint8Array ? f.data : new Uint8Array(f.data) };
+      });
+      var bytes = files.reduce(function (n, f) { return n + f.data.length; }, 0);
+      return { files: files, bytes: bytes };
+    }
+    var html = await idbGet(p.slug);
+    if (typeof html !== 'string' || !html) throw new Error('이 브라우저 저장소에 패키지 원본이 없습니다. ZIP을 다시 등록해 주세요.');
+    return { files: [{ name: 'index.html', data: new TextEncoder().encode(html) }], bytes: html.length };
+  }
+  var ZIP_BUSY = {};
+  async function downloadPlayZip(slug, btn) {
+    var p = findPlay(slug);
+    if (!p) return;
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 ZIP을 내려받을 수 없습니다'); return; }
+    if (ZIP_BUSY[slug]) return;
+    if (!canZipPlay(p)) {
+      flashSave('이 플레이(' + p.title + ')는 앱 원본 없이 제안 시안으로만 등록되어 ZIP을 만들 수 없습니다');
+      return;
+    }
+    ZIP_BUSY[slug] = true;
+    var label = btn ? btn.textContent : 'ZIP';
+    if (btn) { btn.disabled = true; btn.textContent = 'ZIP 준비…'; }
+    try {
+      var result = p.pkg ? await pkgPlayFiles(p) : await staticPlayFiles(p);
+      var files = withZipMeta(result.files, p);
+      var blob = makeZip(files);
+      saveBlob(blob, slug + '.zip');
+      flashSave(p.title + ' — ' + files.length + '개 파일 · ' + (blob.size / 1024).toFixed(0) + 'KB ZIP을 내려받았습니다');
+    } catch (err) {
+      flashSave('ZIP을 만들지 못했습니다: ' + err.message);
+    } finally {
+      ZIP_BUSY[slug] = false;
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-zip]');
+    if (!b) return;
+    e.preventDefault();
+    downloadPlayZip(b.getAttribute('data-zip'), b);
+  });
+
   function parseZip(buf) {
     var dv = new DataView(buf), eocd = -1;
     var min = Math.max(0, buf.byteLength - 65558);
@@ -1139,13 +1277,26 @@
       var entries = parseZip(buf);
       var files = {};
       var total = 0;
+      /* ZIP 경로 유지 — 예전에는 `e.name.replace(/^.*\//,'')` 로 폴더를 전부 지워
+         vendor/three.min.js 같은 하위 파일이 index.html 참조와 어긋났습니다(2026-12-07 수정).
+         공통 최상위 폴더(예: typopop/)가 하나뿐이면 그 한 단계만 벗겨 냅니다. */
+      var rawNames = [], datas = {};
       for (var i = 0; i < entries.length; i++) {
         var e = entries[i];
-        if (e.name.endsWith('/')) continue;
-        var data = await extractEntry(buf, e);
-        files[e.name.replace(/^.*\//, '')] = data;
-        total += data.length;
+        var raw = String(e.name || '').replace(/\\/g, '/');
+        if (!raw || raw.slice(-1) === '/') continue;
+        if (raw.indexOf('../') >= 0) throw new Error('ZIP 안에 상위 폴더로 나가는 경로가 있습니다: ' + raw);
+        datas[raw] = await extractEntry(buf, e);
+        total += datas[raw].length;
+        rawNames.push(raw);
       }
+      var roots = rawNames.map(function (n) { return n.split('/')[0]; });
+      var commonRoot = rawNames.length && rawNames.every(function (n) { return n.indexOf('/') > 0 && n.split('/')[0] === roots[0]; }) ? roots[0] + '/' : '';
+      var files = {};
+      rawNames.forEach(function (n) {
+        var rel = commonRoot && n.indexOf(commonRoot) === 0 ? n.slice(commonRoot.length) : n;
+        files[rel] = datas[n];
+      });
       var names = Object.keys(files);
       var manRaw = files['manifest.json'];
       if (!manRaw) throw new Error('manifest.json 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.');
@@ -1163,7 +1314,9 @@
         sub: man.sub || '',
         thumb: thumbName && files[thumbName] ? await toDataURL(files[thumbName], thumbName) : '',
         html: new TextDecoder('utf-8').decode(idx),
-        manifest: man
+        manifest: man,
+        /* ZIP 원본 전체 — 나중에 어드민 [ZIP] 으로 그대로 다시 내려받기 위해 보관 */
+        files: Object.keys(files).map(function (n) { return { name: n, data: files[n] }; })
       };
       showZipResult('<b>✅ 패키지 인식 완료</b><br>' +
         '파일 ' + names.length + '개 · 압축 해제 ' + (total / 1024).toFixed(1) + 'KB<br>' +
@@ -1266,6 +1419,16 @@
       });
     });
   }
+  function idbGet(key) {
+    return idb().then(function (db) {
+      return new Promise(function (res) {
+        var tx = db.transaction('files', 'readonly');
+        var req = tx.objectStore('files').get(key);
+        req.onsuccess = function () { res(req.result); };
+        req.onerror = function () { res(null); };
+      });
+    }).catch(function () { return null; });
+  }
   function idbDel(key) {
     return idb().then(function (db) {
       return new Promise(function (res) {
@@ -1294,6 +1457,8 @@
     if (findPlay(slug)) { alert('이미 같은 고유 주소명이 있습니다: ' + slug); return; }
     snapshot('패키지 플레이 등록 · ' + f.title.value.trim());
     await idbPut(slug, LAST_PKG.html);
+    /* 원본 파일 사본은 [ZIP] 재다운로드용 — 저장 공간이 부족해도 등록 자체는 진행 */
+    try { await idbPut('files:' + slug, LAST_PKG.files || []); } catch (err) {}
     var art = LAST_PKG.thumb
       ? '<img src="' + LAST_PKG.thumb + '" alt="' + esc(f.title.value) + ' 썸네일" loading="lazy">'
       : '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,#FFF6E4,#FCE8DF);font:900 26px/1 sans-serif;color:#CF6544">' + esc(f.title.value.slice(0, 2)) + '</span>';
@@ -1346,6 +1511,7 @@
     $('#pkgEmpty').hidden = pkgPlays.length !== 0;
     $('#pkgList').innerHTML = pkgPlays.map(function (p) {
       return '<div class="pkg-item"><div class="t">' + thumbHTML(p) + '</div><div class="sp"><div class="nm">' + esc(p.title) + '</div><div class="sub">' + esc(p.slug) + ' · ' + (p.published ? '공개' : '비공개') + ' · IndexedDB</div></div>' +
+        '<button class="btn small zip" data-zip="' + esc(p.slug) + '" title="이 패키지 원본을 .zip 으로 내려받기">ZIP</button>' +
         '<button class="btn small danger" data-delpkg="' + esc(p.slug) + '">삭제</button></div>';
     }).join('') || '';
   }
@@ -1357,6 +1523,7 @@
     snapshot('패키지 플레이 삭제 · ' + slug);
     STORE.plays = STORE.plays.filter(function (p) { return p.slug !== slug; });
     await idbDel(slug);
+    await idbDel('files:' + slug);
     saveStore(STORE); renderPlays(); renderSpecial(); renderPkgs();
     flashSave('삭제됨');
   });

@@ -231,6 +231,7 @@
   .pkg-item .nm{font-weight:800;color:var(--ink);font-size:14.5px}
   .pkg-item .sub{font-size:11.5px;color:#9A968C}
   .pkg-item .sp{flex:1 1 auto;min-width:0}
+  @media (max-width:420px){ .pkg-item{flex-wrap:wrap} .pkg-item .sp{flex:1 1 100%} }
 
   .event-list{font-size:13px;color:#6E727B;line-height:1.9}
   .event-list b{color:var(--ink)}
@@ -446,6 +447,11 @@
   .prow .acts button:hover{background:#F7F4ED;border-color:#C7BFB0}
   .prow .acts button.danger{color:#A6433C;border-color:#E7C9C6}
   .prow .acts button.danger:hover{background:#FBEFEE}
+  .prow .acts button.zip,.pkg-item .btn.zip{color:#2C6E52;border-color:#BFDCCB;background:#F5FBF7}
+  .prow .acts button.zip:hover,.pkg-item .btn.zip:hover{background:#EAF7F0;border-color:#9CCDB4}
+  .prow .acts button.zip:disabled{color:#B4B7BE;border-color:var(--line2);background:#FAF8F3;cursor:not-allowed}
+  .prow .acts button.zip:disabled:hover{background:#FAF8F3;border-color:var(--line2)}
+  .pkg-item .btn.zip{flex:0 0 auto}
   .prow .p-title{font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
   .prow .p-desc{margin:3px 0 7px;font-size:13.5px;line-height:1.55;color:#6E727B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .prow .p-meta{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:#9A968C;font-weight:700;line-height:1.7}
@@ -1129,10 +1135,11 @@
 </div>
 
 <script src="assets/banban-data.js?v=20261205a"></script>
+<script src="assets/banban-app-files.js?v=20261207a"></script>
 <script src="assets/banban-legal-defaults.js?v=20261205a"></script>
 <script src="assets/banban-supabase.js?v=20261205a"></script>
 <script src="assets/banban-xlsx.js?v=20261206b"></script>
-<script src="assets/banban-admin.js?v=20261206b"></script>
+<script src="assets/banban-admin.js?v=20261207a"></script>
 
 </body>
 </html>
