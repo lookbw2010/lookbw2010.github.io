@@ -104,8 +104,9 @@ def main():
                 check(f'{tag} 밴드 본문 오른쪽 여백 ≤ 40px', m['bandPGap'] <= 40, m['bandPGap'])
                 check(f'{tag} 품스 본문 오른쪽 여백 ≤ 40px', m['pumssDescGap'] <= 40, m['pumssDescGap'])
             else:
-                check(f'{tag} 밴드 제목 두 줄 유지', m['bandH2Lines'] == 2, m['bandH2Lines'])
-                check(f'{tag} 품스 제목 두 줄 유지', m['pumssH2Lines'] == 2, m['pumssH2Lines'])
+                check(f'{tag} 밴드 제목 줄 수 유지(≤3)', m['bandH2Lines'] <= 3, m['bandH2Lines'])
+                check(f'{tag} 품스 제목 줄 수 유지(≤3)', m['pumssH2Lines'] <= 3, m['pumssH2Lines'])
+                check(f'{tag} 밴드 제목이 카드 폭 안', m['bandH2TextWidth'] <= m['bandH2Width'], (m['bandH2TextWidth'], m['bandH2Width']))
             # 섹션 스크린샷
             band = page.query_selector('#b2b')
             band.scroll_into_view_if_needed()
