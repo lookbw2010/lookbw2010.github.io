@@ -584,6 +584,14 @@ Base: `https://banban.co.kr/api` · 어드민 인증: Cloudflare Access JWT 또�
 3. 완성 뷰 하단 고정 바: **청첩장 링크 공유** / **수정하기**(만들기 화면으로 복귀, 값 유지)
 4. 링크를 받은 사람은 **받은 사람 모드**(수정 바 없음)로 같은 청첩장을 봅니다.
 
+### 8.1-1. 입력칸 레이아웃 · 반반 복귀 링크 (2026-12-08)
+- **날짜·시간(2열) 금지 규칙**: iOS Safari/WKWebView의 `input[type="date"]`·`input[type="time"]`은 네이티브 컨트롤 고유 최소 폭이 커서 2열 그리드 안에서 카드 밖으로 밀려납니다(사용자 지적: "모바일에서 시간 부분 깨져").
+  - 적용: `.bd-row > *`·`.bd-field`에 `min-width:0`, 입력칸에 `width:100%;max-width:100%;box-sizing:border-box`
+  - 480px 이하는 **`.bd-row.bd-row-date{grid-template-columns:1fr}` 1열**(390px에서 칸 폭 326px). PC(1440)은 2열(177.5px) 유지
+  - 공통: `assets/banban-app.css`의 `input[type=date|time|datetime-local|month]{min-width:0;max-width:100%;box-sizing:border-box}`
+- **반반으로 돌아가기**: 만들기 화면 상단 `.bd-top > .bb-home`, 완성 화면 하단 `.ownerbar > a.bb-home`. **하객 모드(`#c=`)에서는 `ownerbar` 자체가 숨겨지므로 반반 링크도 노출되지 않습니다.**
+- 검수(Playwright WebKit): 390×844·375×667·360·320에서 날짜·시간 칸이 카드 안(`rect.right <= card.right`)·내부 넘침(`scrollWidth <= clientWidth`) 0, 네이티브 고유폭 200px 에뮬레이션에서도 카드 안.
+
 ### 8.2 링크 페이로드 (`#c=`)
 ```
 https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
