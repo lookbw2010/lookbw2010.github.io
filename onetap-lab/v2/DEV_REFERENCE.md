@@ -257,7 +257,7 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 { "t":"view|play_click|app_view|share|filter|special_click",
   "ts": 1764660000000,
   "vid": "v_ab12cd34...",   // localStorage 방문자 ID (UV)
-  "src": "google|naver|kakao|pumss|ref:영업인ID|direct",
+  "src": "google|naver|kakao|pumss|ref:담당자ID|direct",
   "slug": "big-number",
   "path": "/",
   "ref": "https://..." }
@@ -286,7 +286,7 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 | `플레이별 성과` | `STORE.plays` 전체(0건 포함) + 기록에만 있는 슬러그 `play_click/app_view/share/special_click` |
 | `일자별_플레이` | 위 둘의 교차 격자 — 분모 0인 날/플레이도 0행으로 채운다(피벗용) |
 | `카테고리·필터` | 플레이의 `cat`(없는 카테고리·미등록 슬러그는 `기타`) + `filter` 이벤트의 `slug`별 건수 |
-| `유입 경로` | `view` 이벤트의 `src`(`ref:영업인ID` 표기 분리) 건수·UV |
+| `유입 경로` | `view` 이벤트의 `src`(`ref:담당자ID` 표기 분리) 건수·UV |
 | `원본 이벤트 로그` | 최근 500건, `t`→한글 라벨(`EV_LABEL`), `how·path·ref`는 메타 열로 합침 |
 
 - 상용(회사 서버) 이관 시: `/api/track` 적재분을 같은 모양으로 조회해 `buildStatsSheets()`에 넣으면 화면·파일 모두 그대로다. 개인정보는 담지 않으며 방문자ID는 익명 난수(`v_…`)뿐이다.
@@ -523,7 +523,7 @@ Base: `https://banban.co.kr/api` · 어드민 인증: Cloudflare Access JWT 또�
 - 봇 필터 + 분당 60건 제한
 
 ### 7.6 `GET /api/admin/stats` (viewer 이상)
-`?from=2026-11-26&to=2026-12-02&group=day|slug|src&ref=영업인ID`
+`?from=2026-11-26&to=2026-12-02&group=day|slug|src&ref=담당자ID`
 - viewer는 **본인 `ref`로 한정** 강제(서버에서 `ref`를 세션 값으로 덮어씀)
 
 ### 7.7 관리자 계정 (super_admin 전용)
@@ -562,10 +562,10 @@ Base: `https://banban.co.kr/api` · 어드민 인증: Cloudflare Access JWT 또�
 | 응답 | `{ok:true, slug, files:N, bytes, prev:'prev/{ts}.zip'}` · 검증 실패 `400`, 없는 slug `404` |
 | 권한 | editor 이상. `viewer`는 `403` |
 
-### 7.9 영업인(ref) 어트리뷰션
-- 영업인 링크: `https://banban.co.kr/?ref=영업인ID`
-- 플레이 링크: `https://banban.co.kr/apps/big-number/?ref=영업인ID`
-- `ref` → `src = "ref:영업인ID"` 집계 → 어드민 유입 경로에 표시
+### 7.9 담당자(ref) 어트리뷰션
+- 담당자 링크: `https://banban.co.kr/?ref=담당자ID`
+- 플레이 링크: `https://banban.co.kr/apps/big-number/?ref=담당자ID`
+- `ref` → `src = "ref:담당자ID"` 집계 → 어드민 유입 경로에 표시
 - `?mode=pumss`는 품스 개인품 임베드용: 광고 슬롯 자동 숨김 + `src=pumss`
 
 ---
@@ -657,7 +657,7 @@ https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
       "active_period": { "start": "2026-12-01", "end": "2026-12-31" },
       "active": false,                      // 노출 스위치 (기본 OFF)
       "weight": 1,                          // 동시 노출 시 우선순위
-      "audience": "all",                    // all | new | returning | pumss | ref:영업인ID
+      "audience": "all",                    // all | new | returning | pumss | ref:담당자ID
       "style": { "bg": "#17161B", "color": "#FFF7EC", "align": "center" }
     }
   ]
@@ -718,7 +718,7 @@ exception when duplicate_object then null; end $$;
 
 - 키: `store:v2`(플레이·배너), `legal:v1`(약관/FAQ), `history:v1`(스냅샷)
 - 상용(회사 DB)에서는 `plays`, `promo_slots`, `legal_docs` 테이블로 나누고 **쓰기는 서버에서만** 허용합니다.
-- 영업인 성과는 `events.src = 'ref:'||영업인ID`로 조회 (통계는 상용에서 `/api/track`).
+- 담당자 성과는 `events.src = 'ref:'||담당자ID`로 조회 (통계는 상용에서 `/api/track`).
 
 ---
 
@@ -811,7 +811,7 @@ frame-ancestors 'self' https://pumss.co.kr https://*.pumss.co.kr;
 6. R2 + `/api/admin/upload` 연결
 7. `/api/promo` 연결 → 슬롯 배열(v2) 렌더러 추가
 8. AdSense·GA4·Search Console·네이버 등록
-9. `?ref=영업인ID` 링크 발급 + 영업인별 성과 대시보드
+9. `?ref=담당자ID` 링크 발급 + 담당자별 성과 대시보드
 
 ---
 

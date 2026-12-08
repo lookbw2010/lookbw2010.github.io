@@ -2417,10 +2417,10 @@
       return { k: k, n: D.srcs[k].n, uv: sumVids(D.srcs[k].vids) };
     }).sort(function (a, b) { return b.n - a.n; });
     var total = list.reduce(function (a, b) { return a + b.n; }, 0);
-    var rows = [head(['유입원 / 영업인 (?ref=)', '건수(PV)', 'UV', '비중(%)'])];
+    var rows = [head(['유입원 / 담당자 (?ref=)', '건수(PV)', 'UV', '비중(%)'])];
     if (!list.length) rows.push(['(기록 없음)', 0, 0, { v: 0, s: 3 }]);
     list.forEach(function (s) {
-      var label = /^ref:/.test(s.k) ? s.k.replace(/^ref:/, '') + ' (?ref= 영업인)' : s.k;
+      var label = /^ref:/.test(s.k) ? s.k.replace(/^ref:/, '') + ' (?ref= 담당자)' : s.k;
       rows.push([label, s.n, s.uv, { v: rate(s.n, total), s: 3 }]);
     });
     if (list.length) {

@@ -248,7 +248,7 @@ exception when duplicate_object then null; end $$;
   | 4 `플레이별 성과` | 순위 · 플레이명 · 슬러그 · 카테고리 · 공개상태 · 상단고정 · 순방문(UV) · 클릭수 · 열림수 · 공유수 · 공유율(%) · `'반했어요'` 누적 · 총 이벤트 — **등록된 모든 플레이(0건 포함)**, 총 이벤트 내림차순 |
   | 5 `일자별_플레이` | `날짜 · 플레이명 · 슬러그 · 카테고리 · UV · 클릭 · 열림 · 공유` — 피벗/필터용 완전 격자(날짜 × 플레이) |
   | 6 `카테고리·필터` | 카테고리별 플레이 수·클릭·열림·공유·공유율·`'반했어요'` + 프론트 필터 탭 클릭 수(`filter` 이벤트)와 비중(%) |
-  | 7 `유입 경로` | `src` / `?ref=영업인ID`별 건수(PV)·UV·비중(%) + 합계 |
+  | 7 `유입 경로` | `src` / `?ref=담당자ID`별 건수(PV)·UV·비중(%) + 합계 |
   | 8 `원본 이벤트 로그` | 최근 **최대 500건** — 일시 · 이벤트 유형 · 코드 · 플레이명 · 슬러그 · 유입원 · 메타(공유방식·경로·리퍼러) · 익명 방문자ID |
 
   - **모든 역할(파트너 뷰어 포함)** 이 내려받을 수 있습니다. 통계 초기화는 기존대로 슈퍼 관리자·운영 관리자만.
@@ -287,7 +287,7 @@ exception when duplicate_object then null; end $$;
 1. **저장 어댑터 교체**: `assets/banban-supabase.js`의 `PROJECT_URL`/REST 호출 → 회사 API(`/api/plays`, `/api/promo`, `/api/legal`)로. 화면 코드는 그대로.
 2. **인증**: `admin.html`의 데모 비밀번호 제거 → Cloudflare Access(Zero Trust) 또는 Supabase Auth/사내 SSO + **서버 role 검증**.
 3. **업로드**: ZIP·배너 이미지 → 회사 스토리지(R2/S3) 업로드, URL만 저장. **업로드한 ZIP 원본은 `banban-plays/{slug}/source.zip`으로 보관**하고 `GET /api/admin/plays/{slug}/zip`(editor 이상)으로 다시 내려주세요 — 지금 어드민 `[ZIP]` 버튼과 같은 동작이며, 기획자·외주가 특정 플레이 하나만 받아 갈 때 필요합니다. 파일 목록은 `assets/banban-app-files.js`처럼 **빌드 시 생성해 두는 방식**을 권장합니다(브라우저는 폴더 목록을 읽을 수 없음).
-4. **통계**: `localStorage` 이벤트 → `POST /api/track` 적재, `?ref=영업인ID` 리포트 연결.
+4. **통계**: `localStorage` 이벤트 → `POST /api/track` 적재, `?ref=담당자ID` 리포트 연결.
 5. **짧은 주소**: `/w/{코드}` 라우팅(익명·7일 만료 캐시) — 선택.
 6. **GA4·AdSense·Search Console**: `banban.co.kr` 등록, `ads.txt`, 동의 문구는 `privacy.html`(어드민 편집)에서.
 7. **개인정보**: RSVP·청첩장은 계속 무저장 유지. 리드 수집을 넣을 경우에만 목적·보유기간·파기 절차를 방침에 추가.
