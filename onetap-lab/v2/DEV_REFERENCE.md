@@ -2,7 +2,7 @@
 
 > 대상: 사내 개발팀 · 목적: `banban.co.kr` 도메인 + Cloudflare Pages + KV/Supabase 위에 그대로 얹기
 > 현재 상태: **프론트·어드민 실동작 프로토타입** (정적 HTML/CSS/JS, 서버 없음, localStorage + BroadcastChannel 동기화)
-> 최종 갱신: 2026-12-03
+> 최종 갱신: 2026-12-08
 
 ---
 
