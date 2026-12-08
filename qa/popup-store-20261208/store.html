@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>TAMBURINS × 반반 — 성수 온라인 팝업</title>
+<style>
+@font-face{
+  font-family:"Pretendard";
+  src:url("../../db-personal-pum/fonts/PretendardVariable.woff2") format("woff2-variations");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+:root{
+  --ink:#151110;
+  --ink-2:#302A23;
+  --paper:#F7F2E7;
+  --paper-2:#FCF9F3;
+  --paper-3:#EFE7D8;
+  --line:rgba(21,17,16,.13);
+  --line-2:rgba(21,17,16,.07);
+  --gold:#A87C43;
+  --gold-l:#D8B47C;
+  --gold-d:#7C5A2C;
+  --mute:#7B7264;
+  --mute-2:#9C9385;
+  --night:#16120E;
+  --ivory:#F4EDDF;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  --serif:"Noto Serif CJK KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+.wrap{position:relative;min-height:100vh;background:var(--paper);display:flex;flex-direction:column}
+
+/* ── 상단 바 ─────────────────────────── */
+.bar{
+  position:sticky;top:0;z-index:30;
+  height:46px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;background:var(--night);
+  border-bottom:1px solid rgba(244,237,223,.14);
+}
+.bar .back{
+  display:inline-flex;align-items:center;gap:7px;color:var(--ivory);
+  font-size:17px;font-weight:600;letter-spacing:-.01em;text-decoration:none;
+  min-height:44px;padding:0 6px;margin-left:-6px;
+}
+.bar .back .arw{font-size:19px;line-height:1;transform:translateY(-1px)}
+.bar .wm{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--serif);font-size:12.5px;font-weight:600;color:var(--ivory);
+  letter-spacing:.42em;text-indent:.42em;
+}
+.bar .share{
+  width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(244,237,223,.24);
+  border-radius:50%;background:none;color:var(--ivory);cursor:pointer;
+}
+.bar .share svg{width:15px;height:15px}
+
+/* ── 카운트다운 ──────────────────────── */
+.count{
+  background:var(--night);color:var(--ivory);
+  padding:0 18px 12px;
+}
+.count-in{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid rgba(244,237,223,.16);
+  padding-top:11px;
+}
+.count .lbl{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:14px;font-weight:500;color:rgba(244,237,223,.82);letter-spacing:-.01em;white-space:nowrap;
+}
+.count .lbl svg{width:13px;height:13px;opacity:.82;flex:0 0 auto}
+.count .time{
+  display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.count .dday{
+  font-family:var(--serif);font-size:16px;font-weight:700;color:var(--gold-l);letter-spacing:.04em;
+}
+.count .digits{font-size:15px;font-weight:600;color:rgba(244,237,223,.92);letter-spacing:.02em}
+.count .digits em{font-style:normal;color:rgba(244,237,223,.45);margin:0 1px}
+
+/* ── 히어로 ──────────────────────────── */
+.hero{
+  position:relative;overflow:hidden;background:var(--night);color:var(--ivory);
+  padding:24px 22px 0;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(150% 130% at 104% -10%, rgba(222,172,104,.34) 0%, rgba(170,118,52,.13) 36%, rgba(22,18,14,0) 66%),
+    radial-gradient(90% 70% at -6% 108%, rgba(120,86,44,.16) 0%, rgba(22,18,14,0) 60%);
+  pointer-events:none;
+}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#16120E 30%,rgba(22,18,14,.94) 48%,rgba(22,18,14,.62) 68%,rgba(22,18,14,.10) 92%);
+}
+.hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.hero-in{position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;font-weight:600;letter-spacing:.26em;color:var(--gold-l);
+  text-transform:uppercase;
+}
+.hero-meta{
+  position:relative;z-index:2;margin:7px 0 0;font-size:12px;font-weight:500;
+  letter-spacing:.02em;color:rgba(244,237,223,.6);font-variant-numeric:tabular-nums;
+}
+.eyebrow:before{content:"";width:16px;height:1px;background:var(--gold-l);opacity:.8}
+.hero h1{
+  margin:13px 0 0;font-family:var(--serif);font-weight:600;
+  font-size:32px;line-height:1.34;letter-spacing:-.03em;color:#FBF5E8;
+  max-width:300px;position:relative;z-index:2;
+}
+.hero h1 em{font-style:normal;color:var(--gold-l)}
+.hero .sub{
+  margin:12px 0 0;font-size:16px;line-height:1.55;color:rgba(244,237,223,.72);
+  letter-spacing:-.01em;max-width:262px;position:relative;z-index:2;
+  padding-bottom:8px;
+}
+.bottle{
+  position:absolute;right:-10px;bottom:6px;width:112px;z-index:0;pointer-events:none;
+  opacity:.95;
+}
+.bottle svg{display:block;width:100%;height:auto}
+
+/* ── 질문 ────────────────────────────── */
+.qsec{padding:18px 22px 0;background:var(--paper)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold-d);
+}
+.step b{font-family:var(--serif);font-size:14px;letter-spacing:.02em}
+.bars{display:inline-flex;gap:5px;align-items:center}
+.bars i{display:block;width:26px;height:2px;background:rgba(21,17,16,.14);border-radius:2px}
+.bars i.on{background:var(--ink)}
+.qsec h2{
+  margin:7px 0 0;font-size:26px;line-height:1.34;font-weight:700;letter-spacing:-.04em;
+  color:var(--ink);word-break:keep-all;
+}
+.qsec h2 span{color:var(--mute);font-weight:600}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:10px}
+.choice{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  text-align:left;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:4px;padding:0 0 9px;cursor:pointer;overflow:hidden;
+  font-family:var(--sans);transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.choice .art{position:relative;display:block;width:100%;aspect-ratio:16/5.2;background:#E9E2D4;overflow:hidden}
+.choice .art svg{position:absolute;inset:0;width:100%;height:100%}
+.choice .tx{padding:10px 12px 0}
+.choice b{display:block;font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.35}
+.choice small{display:block;margin-top:3px;font-size:13.5px;color:var(--mute);letter-spacing:-.01em}
+.choice .tick{
+  position:absolute;top:9px;right:9px;width:22px;height:22px;border-radius:50%;
+  background:var(--ink);color:var(--paper-2);display:none;place-items:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.22);
+}
+.choice .tick svg{width:12px;height:12px}
+.choice.is-on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset, 0 8px 20px rgba(21,17,16,.10)}
+.choice.is-on .tick{display:grid}
+
+/* ── 결과 미리보기 ───────────────────── */
+.peek{margin:12px 22px 0;padding-bottom:10px}
+.peek-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.peek-head .lb{font-size:11.5px;font-weight:700;letter-spacing:.18em;color:#8A8070;text-transform:uppercase}
+.peek-head .more{font-size:12.5px;font-weight:600;color:var(--gold-d);letter-spacing:-.01em}
+.peek-card{
+  margin-top:8px;display:flex;align-items:center;gap:12px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:4px;
+  padding:7px 13px;
+}
+.peek-card .mini{
+  flex:0 0 auto;width:40px;height:48px;border-radius:2px;overflow:hidden;
+  background:linear-gradient(160deg,#3A2C1C,#191410 70%);
+  display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(216,180,124,.24);
+}
+.peek-card .mini svg{width:23px;height:auto}
+.peek-card .tt{flex:1 1 auto;min-width:0}
+.peek-card .nm{
+  font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.16em;color:var(--ink);
+  display:flex;align-items:center;gap:7px;
+}
+.peek-card .nm i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--gold-d);
+  border:1px solid rgba(168,124,67,.42);border-radius:2px;padding:1px 5px;font-family:var(--sans)}
+.peek-card .nt{margin-top:3px;font-size:15px;color:var(--mute);letter-spacing:-.01em;line-height:1.4}
+.peek-card .chev{flex:0 0 auto;color:var(--mute-2)}
+
+/* ── 하단 CTA ────────────────────────── */
+.cta{
+  position:sticky;bottom:0;z-index:25;margin-top:auto;
+  background:rgba(247,242,231,.94);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:10px 22px 10px;
+  box-shadow:0 -10px 26px rgba(21,17,16,.06);
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  height:50px;border-radius:3px;border:1px solid var(--ink);
+  font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:-.02em;
+  text-decoration:none;cursor:pointer;
+}
+.btn.pri{background:var(--ink);color:#FBF5E8;box-shadow:0 10px 22px rgba(21,17,16,.20)}
+.btn.pri svg{width:16px;height:16px}
+.btn.sec{
+  margin-top:7px;height:42px;background:transparent;border-color:rgba(21,17,16,.26);
+  color:var(--ink);font-size:18px;font-weight:600;
+}
+.btn.sec .free{
+  font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--gold-d);
+  border:1px solid rgba(168,124,67,.4);border-radius:2px;padding:2px 5px;
+}
+.cta .fine{
+  margin:6px 0 0;text-align:center;font-size:11.5px;color:var(--mute);letter-spacing:-.01em;
+}
+.cta .demo{
+  margin:3px 0 0;text-align:center;font-size:10.5px;color:var(--mute-2);letter-spacing:.02em;
+}
+.cta .demo b{font-weight:600;color:#8C8272}
+
+/* ── 넓은 화면(PC 팝업 460) ──────────── */
+@media (min-width:420px){
+  .bar{padding:0 20px}
+  .count{padding:0 20px 12px}
+  .hero{padding:22px 24px 0}
+  .hero h1{max-width:310px}
+  .qsec{padding:18px 24px 0}
+  .peek{margin:10px 24px 0}
+  .cta{padding:10px 24px 10px}
+}
+/* ── 세로 여유(390×844) ──────────────── */
+@media (min-height:836px){
+  .hero{padding-top:26px}
+  .qsec{padding-top:22px}
+  .qsec h2{margin-top:9px}
+  .choices{margin-top:12px}
+  .peek{margin-top:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+
+  <!-- 반반 복귀 · 브랜드 바 -->
+  <div class="bar">
+    <a class="back" href="#"><span class="arw" aria-hidden="true">←</span>반반</a>
+    <span class="wm">TAMBURINS</span>
+    <button class="share" type="button" aria-label="공유하기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+    </button>
+  </div>
+
+  <!-- 기간 한정 카운트다운 -->
+  <div class="count">
+    <div class="count-in">
+      <span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10"/><path d="M8 3v3.2c0 2.1 4 3.6 4 5.8 0-2.2 4-3.7 4-5.8V3"/><path d="M8 21v-3.2c0-2.1 4-3.6 4-5.8 0 2.2 4 3.7 4 5.8V21"/></svg>성수 온라인 팝업 종료까지</span>
+      <span class="time"><span class="dday" data-dday>D-06</span><span class="digits" data-countdown>14<em>:</em>22<em>:</em>10</span></span>
+    </div>
+  </div>
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="bottle" aria-hidden="true">
+      <svg viewBox="0 0 140 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="liq" x1="0" y1="90" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#E7B96F" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#8A5A22" stop-opacity=".12"/>
+          </linearGradient>
+          <radialGradient id="halo" cx=".5" cy=".45" r=".5">
+            <stop offset="0" stop-color="#F0C784" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#F0C784" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="70" cy="130" rx="58" ry="86" fill="url(#halo)" opacity=".45"/>
+        <path d="M28 96c0-13 9-19 22-21h40c13 2 22 8 22 21v104c0 12-8 20-20 20H48c-12 0-20-8-20-20z" fill="url(#liq)"/>
+        <g stroke="#E3C48F" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M53 9h34v27H53z"/>
+          <path d="M53 29h34" stroke-opacity=".55"/>
+          <path d="M58 36v15M82 36v15"/>
+          <path d="M58 51h24"/>
+          <path d="M28 96c0-13 9-19 22-21h40c13 2 22 8 22 21v104c0 12-8 20-20 20H48c-12 0-20-8-20-20z"/>
+          <path d="M44 118h52v60H44z" stroke-opacity=".7"/>
+          <path d="M52 132h36M56 142h28M52 152h36" stroke-opacity=".45"/>
+          <path d="M34 88v118" stroke-opacity=".3"/>
+        </g>
+        <text x="70" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="6.4" letter-spacing="1.9" fill="#E3C48F" fill-opacity=".85">CHAMO</text>
+        <text x="70" y="204" text-anchor="middle" font-family="Georgia,serif" font-size="5" letter-spacing="1.5" fill="#E3C48F" fill-opacity=".45">TAMBURINS</text>
+      </svg>
+    </div>
+
+    <div class="hero-in">
+      <span class="eyebrow">TAMBURINS × BANBAN</span>
+      <p class="hero-meta">성수 쇼룸 · 12.01 — 12.14 · 14일 한정</p>
+      <h1>세 가지 질문으로<br>찾는, 나의 <em>겨울 향</em></h1>
+      <p class="sub">향 대신 겨울의 장면을 고르세요.</p>
+    </div>
+  </section>
+
+  <!-- 질문 -->
+  <section class="qsec">
+    <div class="qhead">
+      <span class="step"><b>01</b> / 03</span>
+      <span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+    </div>
+    <h2>겨울 아침, 가장 먼저<br><span>손이 가는 것은?</span></h2>
+
+    <div class="choices">
+      <button type="button" class="choice is-on">
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 200 62" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E8D0"/><stop offset=".55" stop-color="#E4D0A9"/><stop offset="1" stop-color="#CBAB7B"/></linearGradient>
+              <radialGradient id="a1g" cx=".74" cy=".06" r=".5"><stop offset="0" stop-color="#FFF8E6" stop-opacity=".9"/><stop offset="1" stop-color="#FFF8E6" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="200" height="62" fill="url(#a1)"/>
+            <rect width="200" height="62" fill="url(#a1g)"/>
+            <g stroke="#6B4E28" stroke-opacity=".5" stroke-width="1.5" fill="none" stroke-linecap="round">
+              <path d="M85 26h19a2.4 2.4 0 0 1 2.4 2.4v8.2a5.4 5.4 0 0 1-5.4 5.4H88a5.4 5.4 0 0 1-5.4-5.4v-8.2A2.4 2.4 0 0 1 85 26z"/>
+              <path d="M106.6 29.6h3a3.6 3.6 0 0 1 0 7.2h-3"/>
+              <path d="M86 49h19"/>
+              <path d="M90 19c-2.6-3.4 2.6-5.2 0-8.6M97 19c-2.6-3.4 2.6-5.2 0-8.6"/>
+            </g>
+          </svg>
+        </span>
+        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <span class="tx"><b>따뜻한 우유 한 잔</b><small>부엌 · 낮은 온도</small></span>
+      </button>
+
+      <button type="button" class="choice">
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 200 62" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="a2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAEDEB"/><stop offset=".55" stop-color="#CDD5D5"/><stop offset="1" stop-color="#A9B4B7"/></linearGradient>
+              <radialGradient id="a2g" cx=".26" cy=".08" r=".5"><stop offset="0" stop-color="#FCFEFD" stop-opacity=".9"/><stop offset="1" stop-color="#FCFEFD" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="200" height="62" fill="url(#a2)"/>
+            <rect width="200" height="62" fill="url(#a2g)"/>
+            <g stroke="#4E5B5F" stroke-opacity=".45" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="78" y="18" width="26" height="24" rx="1.4"/>
+              <path d="M91 18v24M78 30h26"/>
+              <path d="M129 17v13M123 20.5l12 6M135 20.5l-12 6"/>
+              <circle cx="116" cy="46" r="1.3" stroke="none" fill="#4E5B5F" fill-opacity=".35"/>
+              <circle cx="138" cy="40" r="1" stroke="none" fill="#4E5B5F" fill-opacity=".3"/>
+            </g>
+          </svg>
+        </span>
+        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <span class="tx"><b>찬 유리창에 손끝</b><small>창가 · 서늘한 공기</small></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 결과 미리보기 -->
+  <section class="peek">
+    <div class="peek-head">
+      <span class="lb">결과 미리보기</span>
+      <span class="more">네 가지 겨울 향 →</span>
+    </div>
+    <div class="peek-card">
+      <span class="mini" aria-hidden="true">
+        <svg viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#E3C48F" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85">
+            <path d="M15 5h10v7H15z"/><path d="M15 10.5h10"/>
+            <path d="M16.6 12v3.4M23.4 12v3.4"/><path d="M17 15.4h6"/>
+            <path d="M10 23c0-3.4 2.4-5 6-5.4h8c3.6.4 6 2 6 5.4v27c0 3.4-2.2 5.4-5.4 5.4H15.4C12.2 55.4 10 53.4 10 50z"/>
+            <path d="M14 28h12v14H14z" stroke-opacity=".6"/>
+            <path d="M16 32h8M17 35.5h6M16 39h8" stroke-opacity=".4"/>
+          </g>
+        </svg>
+      </span>
+      <span class="tt">
+        <span class="nm">CHAMO<i>겨울 향</i></span>
+        <span class="nt">카모마일 · 앰버 · 블론드 우드</span>
+      </span>
+      <span class="chev" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </span>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <a class="btn pri" href="#">현장 샘플 교환권 받기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="btn sec" href="#">온라인 시향 키트 신청 <span class="free">무료</span></a>
+    <p class="fine">성수 쇼룸 B1 · 연무장5길 8 · 11:00–21:00 · 1인 1매</p>
+    <p class="demo">반반 스페셜 제작 <b>시안</b> · 실제 브랜드 캠페인이 아닙니다</p>
+  </div>
+
+</div>
+</body>
+</html>
