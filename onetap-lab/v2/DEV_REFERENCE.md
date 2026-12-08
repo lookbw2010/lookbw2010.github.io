@@ -18,7 +18,7 @@
 | 통계 | `localStorage['banban_v2_stats']`에 이벤트 적재, 어드민 대시보드 집계 | `POST /api/track` → KV/ClickHouse/Supabase |
 | **어드민 로그인·권한(RBAC)** | **아이디 + 비밀번호** → 역할 매칭, `sessionStorage` 유지, 역할별 탭/버튼 제어 | Cloudflare Access(Zero Trust) 또는 Supabase Auth + 서버 role 검증 |
 | **관리자 계정 관리** | `localStorage['banban_v2_admins']` 목록 · 초대 모달 · 정지/삭제 | `GET/POST/PATCH/DELETE /api/admin/users` |
-| **배너·팝업 슬롯** | `store.promo` (기본 전부 OFF) — 문구 + **이미지 파일/URL**, 켰을 때만 노출 | `GET /api/promo` (CDN 캐시 60s) |
+| **배너·팝업 다중 목록** | `store.promo.ribbons[]`·`popups[]` (기본 빈 목록) — 여러 개 등록, 기간·순서·노출 ON/OFF, 이미지 파일/URL | `GET /api/promo` → `{ribbons:[], popups:[]}` (CDN 캐시 60s) |
 | **약관·개인정보·FAQ** | 어드민 `[약관·FAQ 관리]` → `banban_kv('legal:v1')` + localStorage → `terms.html`·`privacy.html`·`faq.html`·모달 | `GET/PUT /api/legal` |
 | **변경 스냅샷·롤백** | `banban_v2_snapshots` + `banban_kv('history:v1')` 최근 10개 | `GET /api/history` |
 | **비공개 미리보기** | `?preview=1` / `?preview={slug}` / 실행주소 `?preview=1` + 상단 안내 바 (통계 제외) | 동일 |
@@ -292,10 +292,11 @@ document.documentElement.style.setProperty('--app-h', Math.round(innerHeight) + 
 - 상용(회사 서버) 이관 시: `/api/track` 적재분을 같은 모양으로 조회해 `buildStatsSheets()`에 넣으면 화면·파일 모두 그대로다. 개인정보는 담지 않으며 방문자ID는 익명 난수(`v_…`)뿐이다.
 
 ```jsonc
-// Promo 슬롯 (5.1 / 9장 참고)
+// 배너·팝업 다중 목록 (9장 참고)
 "promo": {
-  "ribbon": { "on": false, "text": "", "link": "", "bg": "#17161B", "color": "#FFF7EC", "target": "_self", "image": "" },
-  "popup":  { "on": false, "title": "", "body": "", "image": "", "link": "", "target": "_self", "from": "", "to": "" }
+  "version": 2,
+  "ribbons": [],   // { id, on, title, body, image, link, target, from, to, order, updatedAt, bg, color }
+  "popups": []     // { id, on, title, body, image, link, target, from, to, order, updatedAt }
 }
 ```
 
@@ -534,11 +535,14 @@ Base: `https://banban.co.kr/api` · 어드민 인증: Cloudflare Access JWT 또�
 | PATCH | `/api/admin/users/:id` | `{role}` 또는 `{status:'active'|'paused'}` |
 | DELETE | `/api/admin/users/:id` | 권한 회수(감사 로그 필수) |
 
-### 7.8 배너·팝업
+### 7.8 배너·팝업 (다중 목록)
 | 메서드 | 경로 | 설명 |
 |---|---|---|
-| GET | `/api/promo` | `{ribbon, popup, slots[]}` — `on:false`면 프론트는 아무것도 렌더하지 않음 |
-| PUT | `/api/promo` | editor 이상. `on`을 `true`로 바꿀 때 `text`/`title` 필수 검증 |
+| GET | `/api/promo` | `{ ribbons:[], popups:[] }` — 전체를 내려주면 프론트가 기간·순서 규칙으로 1개를 고른다(서버에서 오늘 노출분만 걸러 내려도 동일) |
+| POST | `/api/promo/ribbons` · `/api/promo/popups` | editor 이상. `{on,title,body,image,link,target,from,to}` → `{id}`. `order` 는 서버가 맨 뒤로 채번 |
+| PATCH | `/api/promo/ribbons/{id}` · `/api/promo/popups/{id}` | editor 이상. 부분 수정(노출·기간·순서 포함). `on:true` 로 바꿀 때 `title`(배너는 문구) 또는 `image` 필수 검증 |
+| DELETE | `/api/promo/ribbons/{id}` · `/api/promo/popups/{id}` | editor 이상. 삭제 + 감사 로그 `{adminId, kind, id, at, ip}` |
+| PUT | `/api/promo/order` | editor 이상. `{kind:'ribbons'|'popups', ids:[...]}` — ▲▼ 이동 결과를 한 번에 저장(항목별 `order` 를 1..n 으로 정규화) |
 
 ### 7.9-1 `GET /api/admin/plays/{slug}/zip` (editor 이상) — 2026-12-07 권장
 
@@ -607,67 +611,111 @@ https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
 
 ---
 
-## 9. 배너 · 팝업 슬롯 스키마 (Banner & Promo Slot)
+## 9. 배너 · 팝업 다중 목록 스키마 (Banner & Promo, 2026-12-08 개편)
 
-프론트는 **기본값 OFF**라서 지금 화면에는 아무 배너·팝업도 뜨지 않습니다. 어드민 **[배너·팝업]** 탭에서 켰을 때만 노출됩니다.
+상단 띠배너와 중앙 팝업을 **각각 여러 개 등록**해 두고, 그중 **오늘 조건을 만족하는 1개**만 프론트에 노출합니다.
+기본값은 **빈 배열**이라 아무것도 등록하지 않으면 프론트에 아무것도 뜨지 않습니다.
 
-### 9.1 현재 구현 스키마
-```jsonc
-"promo": {
-  "version": 1,
-  "ribbon": {                    // 상단 띠배너
-    "on": false,
-    "text": "이번 주 새 플레이 3종이 열렸어요",
-    "link": "https://banban.co.kr/apps/",   // 선택
-    "bg": "#17161B",
-    "color": "#FFF7EC",
-    "target": "_self"            // _self | _blank
-  },
-  "popup": {                     // 이벤트 팝업(모달)
-    "on": false,
-    "title": "반반 오픈 기념 이벤트",
-    "body": "첫 방문 하객에게 선물을 드려요.",
-    "image": "https://cdn.banban.co.kr/event/2026-open.jpg",  // 선택
-    "link": "https://banban.co.kr/event",
-    "target": "_blank",
-    "from": "2026-12-01",        // 선택 · 비우면 상시
-    "to": "2026-12-31"
-  }
-}
-```
-- 닫으면 `sessionStorage`에 기억 → 같은 세션에서 다시 뜨지 않음(`banban_ribbon_off`, `banban_popup_off`).
-- 노출 판정: `on === true` **그리고** `from ≤ 오늘 ≤ to` **그리고** `text`/`title` 존재.
-- 프론트 렌더 위치: `index.html`의 `#bbRibbon`(본문 최상단), `#bbPromoPop`(모달 컨테이너). 둘 다 `hidden` 기본.
-
-### 9.2 미래 확장 — 화보·이벤트 슬롯 통합 스키마
-배너·팝업을 늘리지 않고 **슬롯 배열**로 일반화할 때의 권장 형태입니다(현재 미구현, 데이터만 호환되게 설계).
+### 9.1 데이터 구조 (`store:v2` 안의 `promo`)
 
 ```jsonc
 "promo": {
   "version": 2,
-  "slots": [
+  "ribbons": [                       // 상단 띠배너 목록 (order 가 작을수록 먼저)
     {
-      "id": "slot_open_event",              // 고유 ID
-      "type": "ribbon",                     // ribbon | popup | feature(화보·배너형 카드)
-      "title": "반반 오픈 기념 이벤트",       // 관리용 이름 = 노출 제목
-      "body": "첫 방문 하객에게 선물을 드려요.",
-      "image_url": "https://cdn.banban.co.kr/event/open.jpg",   // 화보/팝업 이미지
-      "link": "https://banban.co.kr/event", // 클릭 이동
-      "target": "_blank",                   // _self | _blank
-      "active_period": { "start": "2026-12-01", "end": "2026-12-31" },
-      "active": false,                      // 노출 스위치 (기본 OFF)
-      "weight": 1,                          // 동시 노출 시 우선순위
-      "audience": "all",                    // all | new | returning | pumss | ref:담당자ID
-      "style": { "bg": "#17161B", "color": "#FFF7EC", "align": "center" }
+      "id": "rb_lq3k8x2a",           // 항목 고유 ID — 팝업 숨김 키·감사 로그에 쓰인다(변경 금지)
+      "on": true,                    // 노출 스위치
+      "title": "이번 주 새 플레이 3종이 열렸어요",   // 관리용 제목 = 화면에 보이는 문구
+      "body": "",                    // 배너에서는 미사용(팝업 본문용 칸)
+      "image": "https://cdn.banban.co.kr/banner/2026-week49.jpg", // 선택
+      "link": "https://banban.co.kr/apps/",                     // 선택
+      "target": "_self",             // _self | _blank
+      "from": "2026-12-08",          // 선택 · 비우면 제한 없음
+      "to": "2026-12-31",            // 선택 · 비우면 제한 없음
+      "order": 1,                    // 노출 우선순위(작을수록 먼저)
+      "updatedAt": 1765000000000,
+      "bg": "#17161B",               // ribbon 전용 스타일
+      "color": "#FFF7EC"
+    }
+  ],
+  "popups": [                        // 중앙 팝업 목록 (같은 필드 + body 사용, bg·color 없음)
+    {
+      "id": "pp_lq3k9ab1",
+      "on": true,
+      "title": "반반 오픈 기념 이벤트",
+      "body": "첫 방문하신 분께 새 플레이 3종을 먼저 보여 드려요.",
+      "image": "",
+      "link": "https://banban.co.kr/event",
+      "target": "_blank",
+      "from": "",
+      "to": "",
+      "order": 1,
+      "updatedAt": 1765000000000
     }
   ]
 }
 ```
-- `type: 'feature'`가 화보 슬롯(리스트 상단 대형 카드)입니다. `image_url`+`link`+`active_period`만으로 렌더 가능하도록 설계되어, 프론트는 슬롯 배열을 **타입별 렌더러 하나씩** 붙이면 확장이 끝납니다.
-- `GET /api/promo`가 `active && 기간 내` 슬롯만 내려주고, 프론트는 `type`별로 렌더 → 운영 중 배너를 추가해도 프론트 배포가 필요 없습니다.
-- **현재 화면에는 어떤 슬롯도 켜지 않았습니다(전부 `false`).**
 
----
+| 필드 | 형식 | 설명 |
+|---|---|---|
+| `id` | string | 항목 고유 ID(`rb_`·`pp_` + 난수). 팝업 숨김 키와 감사 로그가 이 값을 쓴다 |
+| `on` | boolean | 노출 스위치. **기본 `false`** — 켜야 프론트에 나온다 |
+| `title` | string | 관리용 제목이면서 화면에 보이는 문구(배너) / 팝업 제목 |
+| `body` | string | 팝업 본문(줄바꿈 `\n` 허용). 배너에서는 비워 둔다 |
+| `image` | string | 이미지 URL 또는 업로드 dataURL |
+| `link` · `target` | string | 클릭 이동 주소와 창(`_self`·`_blank`) |
+| `from` · `to` | `YYYY-MM-DD` | 노출 기간. 비우면 제한 없음(`from ≤ 오늘 ≤ to`) |
+| `order` | number | 노출 우선순위. 작을수록 먼저, 같으면 먼저 등록한 항목 |
+| `updatedAt` | epoch ms | 마지막 수정 시각 |
+
+### 9.2 프론트 노출 규칙 (`assets/banban-app-core.js`)
+
+| 종류 | 조건 | 노출 |
+|---|---|---|
+| 상단 띠배너 | `on === true` · (`title` 또는 `image` 있음) · 기간 안 · 이 세션에서 ✕를 누르지 않음 | 조건을 만족하는 **가장 order 가 작은 1개** |
+| 중앙 팝업 | `on === true` · `title` 있음 · 기간 안 · `오늘 그만 보기`를 누르지 않음 · 이 세션에서 ✕를 누르지 않음 | 조건을 만족하는 **가장 order 가 작은 1개** |
+
+- 닫기 동작
+  - 띠배너 ✕ → `sessionStorage['banban_ribbon_off_{id}']='1'` (그 세션 동안 그 배너만 숨김)
+  - 팝업 ✕ · 배경 클릭 · ESC → `sessionStorage['banban_popup_off_{id}']='1'`
+  - 팝업 **[오늘 그만 보기]** → `localStorage['banban_popup_hide_{id}'] = 'YYYY-MM-DD'` (그날 하루 숨김, 다음 날 자동 해제)
+  - 한 번 닫으면 같은 방문에서 다음 팝업을 이어서 띄우지 않는다.
+- 모달 잠금은 기존 규칙 그대로 `setLock('promo', …)`(열린 것 id 목록 방식) — 닫으면 잔여 잠금 0, ESC는 최상단 팝업만 닫는다.
+- 렌더 위치: `index.html`의 `#bbRibbon`(본문 최상단)·`#bbPromoPop`(모달 컨테이너). 둘 다 `hidden` 기본.
+- 띠배너가 뜨면 `--bb-ribbon-h`에 높이를 넣어 우측 상단 문의 버튼이 가리지 않게 내려간다.
+
+### 9.3 어드민 `[배너·팝업]` (`admin.html` · `assets/banban-admin.js`)
+
+| 기능 | 내용 |
+|---|---|
+| 목록 | **① 상단 띠배너**와 **② 중앙 팝업**을 카드 목록으로 분리. 썸네일·상태 배지·순서·기간·링크 표시 |
+| 등록 | `[+ 배너 등록]` / `[+ 팝업 등록]` → 모달(문구/제목·본문·이미지 파일 업로드·URL·링크·열기·기간·노출 ON) → `[저장]` |
+| 수정 | 행의 `[수정]` → 같은 모달에 기존 값 채움(이미지 dataURL은 파일 칸이 아니라 미리보기로) |
+| 삭제 | 행의 `[삭제]` → 확인창 → 삭제. 직전 상태는 스냅샷에 남아 **최근 변경 기록**에서 되돌릴 수 있다 |
+| 노출 | 행의 `노출 ON/OFF` 토글. 문구·이미지가 없으면 켜지 않고 모달을 연다 |
+| 순서 | `▲`/`▼` — 순서 값을 1..n 으로 정리한 뒤 이웃과 맞바꾼다(맨 위 ▲·맨 아래 ▼ 비활성) |
+| 상태 배지 | **노출 중**(on+기간 안) / **예약 대기**(on+시작일 전) / **기간 종료**(on+종료일 후) / **꺼짐**(on=false) |
+| 권한 | `super_admin`·`editor` 모두 허용, `viewer`는 탭 자체가 보이지 않고(해시로 열어도 패널 숨김) 저장 시 차단 |
+| 롤백 | 스냅샷(`history:v1`)에 `promo` 전체가 함께 저장돼 `[이 버전으로 롤백]`으로 배너·팝업 목록도 되돌아간다 |
+
+### 9.4 예전 저장본 마이그레이션
+
+- 2026-12-08 이전 저장본은 `promo.ribbon`·`promo.popup` **단일 객체**였습니다.
+- `banban-data.js`의 `BANBAN_PROMO.normalize()`가 단일 객체를 **배열 1번 항목**으로 옮기고(`text` → `title`, `id` 자동 발급) `version: 2`로 맞춥니다. 프론트·어드민 모두 저장본을 읽을 때 이 함수를 거치므로, 켜 두었던 배너·팝업이 사라지지 않습니다.
+- 이미 배열이면 항목 필드만 보정하고 **배열·항목 참조를 그대로 유지**합니다(수정·삭제가 엉뚱한 사본에 적용되지 않도록).
+- 새로 만드는 기본값은 `{ version: 2, ribbons: [], popups: [] }` — 빈 목록입니다.
+
+### 9.5 화보·이벤트 슬롯으로 확장할 때
+
+`ribbons`·`popups`와 같은 모양의 배열을 하나 더 두고 `type`별 렌더러를 붙이면 됩니다(현재 미구현, 데이터만 호환).
+
+```jsonc
+"slots": [
+  { "id": "slot_open_event", "type": "feature", "on": false, "title": "…", "body": "…",
+    "image": "…", "link": "…", "target": "_blank", "from": "2026-12-01", "to": "2026-12-31",
+    "order": 1, "audience": "all" }
+]
+```
 
 ## 10. Cloudflare Pages 배포
 
@@ -789,7 +837,7 @@ frame-ancestors 'self' https://pumss.co.kr https://*.pumss.co.kr;
 - [ ] 순서 ▲/▼·번호 입력 → 프론트 즉시 반영
 - [ ] 스페셜 공개+고정 → 프론트 상단 골드 쇼케이스
 - [ ] 관리자 초대/정지/삭제 → 목록·localStorage 반영, 새로고침 후 유지
-- [ ] 배너·팝업 기본 OFF → 프론트에 아무것도 없음 / ON → 띠·팝업 노출, 닫으면 세션 동안 재노출 없음
+- [ ] 배너·팝업 빈 목록 → 프론트에 아무것도 없음 / 등록+ON → 띠·팝업 노출(여러 개면 순서 1개) / ✕·ESC 닫으면 잠금 0, `오늘 그만 보기`는 그날 하루 숨김
 - [ ] 로그아웃 → 게이트로 복귀
 
 ### 청첩장

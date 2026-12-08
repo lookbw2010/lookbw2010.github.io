@@ -75,9 +75,18 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   /* ── 저장소 ── */
+  /* 배너·팝업 저장본을 v2(ribbons[]/popups[])로 맞춘다. 예전 단일 ribbon/popup 저장본은
+     배열 1번 항목으로 옮겨져 기존에 켜 둔 배너·팝업이 사라지지 않는다. */
+  function ensurePromo(store) {
+    if (!window.BANBAN_PROMO) return false;
+    var before = JSON.stringify(store.promo || null);
+    store.promo = window.BANBAN_PROMO.normalize(store.promo);
+    return JSON.stringify(store.promo) !== before;
+  }
   function migrate(store) {
     var changed = false;
     (store.plays || []).forEach(function (p) { if (p.cat === 'b2b') { p.cat = 'special'; changed = true; } });
+    if (ensurePromo(store)) changed = true;
     if (changed) saveStore(store, true);
     return store;
   }
@@ -447,92 +456,147 @@
     }
   }
 
-  /* ── 상단 띠배너 · 이벤트 팝업 (기본 OFF → 아무것도 뜨지 않는다) ── */
-  function inPeriod(p) {
-    if (!p) return false;
-    var now = Date.now();
-    if (p.from) { var f = new Date(p.from + 'T00:00:00').getTime(); if (!isNaN(f) && now < f) return false; }
-    if (p.to) { var t = new Date(p.to + 'T23:59:59').getTime(); if (!isNaN(t) && now > t) return false; }
-    return true;
+  /* ── 상단 띠배너 · 중앙 팝업 (여러 개 등록 → 우선순위 1개만 노출 · 기본 빈 목록) ── */
+  var PR = window.BANBAN_PROMO || null;
+  function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function promoItems(kind) {
+    var p = STORE.promo || {};
+    var list = Array.isArray(p[kind]) ? p[kind] : [];
+    return PR ? PR.sort(list) : list.slice();
   }
+  /* 오늘 노출 조건 — on === true · 문구/제목 또는 이미지 있음 · from~to 안(비우면 제한 없음) */
+  function activePromo(kind) {
+    var day = PR ? PR.today() : '';
+    return promoItems(kind).filter(function (it) {
+      if (!it || it.on !== true) return false;
+      if (!String(it.title || '').trim() && !it.image) return false;
+      return PR ? PR.inPeriod(it, day) : true;
+    });
+  }
+
   /* 이벤트 팝업 닫기 함수 (ESC는 한 번만 등록해 쓴다 — renderPromo가 여러 번 돌아도
      keydown 리스너가 쌓이지 않도록) */
   var popupShut = null;
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && popupShut) { e.stopPropagation(); popupShut(); }
   });
-  function renderPromo() {
-    var promo = STORE.promo || {};
-    var rib = promo.ribbon || {};
-    var ribEl = document.getElementById('bbRibbon');
-    var seenRibbon = false;
-    try { seenRibbon = sessionStorage.getItem('banban_ribbon_off') === '1'; } catch (e) {}
-    if (ribEl) {
-      if (rib.on && (rib.text || rib.image) && !seenRibbon) {
-        ribEl.hidden = false;
-        ribEl.style.background = rib.bg || '#17161B';
-        ribEl.style.color = rib.color || '#FFF7EC';
-        var inner = rib.text ? (rib.link
-          ? '<a href="' + esc(rib.link) + '" target="' + (rib.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">' + esc(rib.text) + '</a>'
-          : '<span>' + esc(rib.text) + '</span>') : '';
-        ribEl.innerHTML = '<span class="rb-in">' +
-          (rib.image ? '<img class="rb-img" src="' + esc(rib.image) + '" alt="' + esc(rib.text || '배너 이미지') + '">' : '') +
-          inner +
-          '<button type="button" class="rb-x" aria-label="배너 닫기">✕</button></span>';
-        ribEl.querySelector('.rb-x').addEventListener('click', function () {
-          ribEl.hidden = true;
-          document.documentElement.style.setProperty('--bb-ribbon-h', '0px');
-          try { sessionStorage.setItem('banban_ribbon_off', '1'); } catch (e) {}
-        });
-        /* 띠배너가 있으면 우측 상단 문의 버튼이 가리지 않게 아래로 내린다 */
-        requestAnimationFrame(function () {
-          document.documentElement.style.setProperty('--bb-ribbon-h', ribEl.offsetHeight + 'px');
-        });
-        if (rib.image && rib.link) {
-          ribEl.querySelector('.rb-img').addEventListener('click', function () {
-            if (rib.target === '_blank') window.open(rib.link, '_blank', 'noopener');
-            else location.href = rib.link;
-          });
-          ribEl.querySelector('.rb-img').style.cursor = 'pointer';
-        }
-      } else {
-        ribEl.hidden = true;
-        document.documentElement.style.setProperty('--bb-ribbon-h', '0px');
-      }
-    }
 
-    var pop = promo.popup || {};
-    var popEl = document.getElementById('bbPromoPop');
-    var seenPop = false;
-    try { seenPop = sessionStorage.getItem('banban_popup_off') === '1'; } catch (e) {}
-    if (popEl) {
-      if (pop.on && pop.title && inPeriod(pop) && !seenPop) {
-        popEl.hidden = false;
-        popEl.innerHTML =
-          '<div class="pp-card" role="dialog" aria-modal="true" aria-labelledby="ppTitle">' +
-            '<button type="button" class="pp-x" aria-label="팝업 닫기">✕</button>' +
-            (pop.image ? '<img class="pp-img" src="' + esc(pop.image) + '" alt="">' : '') +
-            '<div class="pp-body"><h2 id="ppTitle">' + esc(pop.title) + '</h2>' +
-            (pop.body ? '<p>' + esc(pop.body).replace(/\n/g, '<br>') + '</p>' : '') +
-            (pop.link ? '<a class="btn btn-ink pp-cta" href="' + esc(pop.link) + '" target="' + (pop.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">자세히 보기</a>' : '') +
-            '</div>' +
-          '</div>';
-        setLock('promo', true);
-        var shut = function () {
-          popEl.hidden = true;
-          popupShut = null;
-          setLock('promo', false);
-          try { sessionStorage.setItem('banban_popup_off', '1'); } catch (e) {}
-        };
-        popupShut = shut;
-        popEl.querySelector('.pp-x').addEventListener('click', shut);
-        popEl.addEventListener('click', function (e) { if (e.target === popEl) shut(); });
-      } else {
-        popEl.hidden = true;
-        popupShut = null;
-        setLock('promo', false);
+  var curRibId = null, curPopId = null, popupClosedOnce = false;
+
+  function renderRibbon() {
+    var ribEl = document.getElementById('bbRibbon');
+    if (!ribEl) return;
+    var list = activePromo('ribbons'), pick = null;
+    for (var i = 0; i < list.length; i++) {
+      if (sget('banban_ribbon_off_' + list[i].id) === '1') continue;   /* 이 세션에서 닫은 배너 */
+      pick = list[i];
+      break;
+    }
+    if (!pick) {
+      ribEl.hidden = true;
+      curRibId = null;
+      document.documentElement.style.setProperty('--bb-ribbon-h', '0px');
+      return;
+    }
+    if (!ribEl.hidden && curRibId === pick.id) {
+      document.documentElement.style.setProperty('--bb-ribbon-h', ribEl.offsetHeight + 'px');
+      return;
+    }
+    curRibId = pick.id;
+    ribEl.hidden = false;
+    ribEl.style.background = pick.bg || '#17161B';
+    ribEl.style.color = pick.color || '#FFF7EC';
+    var inner = pick.title ? (pick.link
+      ? '<a href="' + esc(pick.link) + '" target="' + (pick.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">' + esc(pick.title) + '</a>'
+      : '<span>' + esc(pick.title) + '</span>') : '';
+    ribEl.innerHTML = '<span class="rb-in">' +
+      (pick.image ? '<img class="rb-img" src="' + esc(pick.image) + '" alt="' + esc(pick.title || '배너 이미지') + '">' : '') +
+      inner +
+      '<button type="button" class="rb-x" aria-label="배너 닫기">✕</button></span>';
+    ribEl.querySelector('.rb-x').addEventListener('click', function () {
+      ribEl.hidden = true;
+      curRibId = null;
+      document.documentElement.style.setProperty('--bb-ribbon-h', '0px');
+      sset('banban_ribbon_off_' + pick.id, '1');
+    });
+    /* 띠배너가 있으면 우측 상단 문의 버튼이 가리지 않게 아래로 내린다 */
+    requestAnimationFrame(function () {
+      document.documentElement.style.setProperty('--bb-ribbon-h', ribEl.offsetHeight + 'px');
+    });
+    if (pick.image && pick.link) {
+      var im = ribEl.querySelector('.rb-img');
+      if (im) {
+        im.addEventListener('click', function () {
+          if (pick.target === '_blank') window.open(pick.link, '_blank', 'noopener');
+          else location.href = pick.link;
+        });
+        im.style.cursor = 'pointer';
       }
     }
+  }
+
+  function renderPromoPopup() {
+    var popEl = document.getElementById('bbPromoPop');
+    if (!popEl) return;
+    if (popupClosedOnce) {                       /* 한 번 닫으면 다음 팝업을 이어서 띄우지 않는다 */
+      if (!popEl.hidden) { popEl.hidden = true; }
+      popupShut = null;
+      curPopId = null;
+      setLock('promo', false);
+      return;
+    }
+    var day = PR ? PR.today() : '';
+    var list = activePromo('popups'), pick = null;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (sget('banban_popup_off_' + it.id) === '1') continue;         /* ✕ — 이 세션에서 닫음 */
+      if (day && lget('banban_popup_hide_' + it.id) === day) continue; /* 오늘 그만 보기 */
+      pick = it;
+      break;
+    }
+    if (!pick) {
+      if (!popEl.hidden) { popEl.hidden = true; popupShut = null; }
+      curPopId = null;
+      setLock('promo', false);
+      return;
+    }
+    if (!popEl.hidden && curPopId === pick.id) { setLock('promo', true); return; }
+    curPopId = pick.id;
+    popEl.hidden = false;
+    popEl.innerHTML =
+      '<div class="pp-card" role="dialog" aria-modal="true" aria-labelledby="ppTitle">' +
+        '<button type="button" class="pp-x" aria-label="팝업 닫기">✕</button>' +
+        (pick.image ? '<img class="pp-img" src="' + esc(pick.image) + '" alt="">' : '') +
+        '<div class="pp-body"><h2 id="ppTitle">' + esc(pick.title) + '</h2>' +
+        (pick.body ? '<p>' + esc(pick.body).replace(/\n/g, '<br>') + '</p>' : '') +
+        (pick.link ? '<a class="btn btn-ink pp-cta" href="' + esc(pick.link) + '" target="' + (pick.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">자세히 보기</a>' : '') +
+        '<button type="button" class="pp-today">오늘 그만 보기</button>' +
+        '</div>' +
+      '</div>';
+    setLock('promo', true);
+    var close = function (hideToday) {
+      popupClosedOnce = true;
+      popEl.hidden = true;
+      popupShut = null;
+      curPopId = null;
+      setLock('promo', false);
+      if (hideToday) lset('banban_popup_hide_' + pick.id, day || '1');
+      else sset('banban_popup_off_' + pick.id, '1');
+    };
+    popupShut = function () { close(false); };
+    popEl.querySelector('.pp-x').addEventListener('click', function () { close(false); });
+    var todayBtn = popEl.querySelector('.pp-today');
+    if (todayBtn) todayBtn.addEventListener('click', function () { close(true); });
+    /* 배경 클릭 닫기 — 다시 그릴 때마다 리스너가 쌓이지 않도록 onclick 으로 교체 */
+    popEl.onclick = function (e) { if (e.target === popEl) close(false); };
+  }
+
+  function renderPromo() {
+    renderRibbon();
+    renderPromoPopup();
   }
 
   /* ── 클릭 위임: 플레이 열기 · 스페셜 안내 · 링크 복사 ── */

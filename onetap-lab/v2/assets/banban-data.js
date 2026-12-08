@@ -169,13 +169,94 @@
     }
   ];
 
-  /* 운영 확장용 슬롯 — 기본값은 전부 OFF라서 프론트에 아무것도 뜨지 않는다.
-     어드민 [배너·팝업] 탭에서 켜면 그때만 노출된다.
-     ribbon : 상단 띠배너 / popup : 이벤트 팝업 (기간·링크·이미지 포함) */
-  var PROMO = {
-    version: 1,
-    ribbon: { on: false, text: '', link: '', bg: '#17161B', color: '#FFF7EC', target: '_self', image: '' },
-    popup: { on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '' }
+  /* 운영 확장용 슬롯 — 상단 띠배너(ribbons[])·중앙 팝업(popups[])을 여러 개 등록한다.
+     기본값은 빈 배열이라 프론트에 아무것도 뜨지 않고, 어드민 [배너·팝업] 탭에서
+     등록·수정·삭제·노출 ON/OFF·순서를 관리한다. 항목 필드:
+       id · on(노출) · title(관리용 제목/문구) · body(팝업 본문) · image · link · target ·
+       from·to(YYYY-MM-DD, 비우면 제한 없음) · order(작을수록 우선) · updatedAt
+       (+ ribbon 전용 스타일 bg·color)
+     예전 단일 ribbon/popup 저장본은 normalizePromo()가 배열 1번 항목으로 옮겨 준다. */
+  var PROMO = { version: 2, ribbons: [], popups: [] };
+
+  var PROMO_FIELDS = {
+    ribbon: ['id', 'on', 'title', 'body', 'image', 'link', 'target', 'from', 'to', 'order', 'updatedAt', 'bg', 'color'],
+    popup: ['id', 'on', 'title', 'body', 'image', 'link', 'target', 'from', 'to', 'order', 'updatedAt']
+  };
+  var PROMO_DEF = {
+    ribbon: { id: '', on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '', order: 1, updatedAt: 0, bg: '#17161B', color: '#FFF7EC' },
+    popup: { id: '', on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '', order: 1, updatedAt: 0 }
+  };
+  function promoNewId(kind) {
+    return (kind === 'ribbon' ? 'rb_' : 'pp_') + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  }
+  function promoItem(src, kind, i) {
+    src = (src && typeof src === 'object') ? src : {};
+    var o = {}, d = PROMO_DEF[kind], f = PROMO_FIELDS[kind], k, j;
+    for (k in d) o[k] = d[k];
+    for (j = 0; j < f.length; j++) { k = f[j]; if (src[k] !== undefined && src[k] !== null) o[k] = src[k]; }
+    if (!o.title && src.text) o.title = String(src.text);      /* 예전 ribbon.text 호환 */
+    if (!o.id) o.id = (kind === 'ribbon' ? 'rb_' : 'pp_') + 'legacy' + (i + 1);
+    o.id = String(o.id);
+    o.on = o.on === true;
+    o.order = Number(o.order) || (i + 1);
+    o.updatedAt = Number(o.updatedAt) || 0;
+    o.title = String(o.title || '');
+    o.body = String(o.body || '');
+    o.image = String(o.image || '');
+    o.link = String(o.link || '');
+    o.target = o.target === '_blank' ? '_blank' : '_self';
+    o.from = String(o.from || '').slice(0, 10);
+    o.to = String(o.to || '').slice(0, 10);
+    if (kind === 'ribbon') { o.bg = String(o.bg || '#17161B'); o.color = String(o.color || '#FFF7EC'); }
+    return o;
+  }
+  function promoFilled(o) {
+    return !!(o && typeof o === 'object' && (o.on === true || String(o.title || '').trim() || String(o.body || '').trim() || String(o.image || '').trim()));
+  }
+  /* 우선순위(작을수록 먼저) → 같으면 먼저 등록한 것이 먼저 */
+  function promoSort(list) {
+    return (list || []).slice().sort(function (a, b) {
+      var ao = Number(a.order) || 0, bo = Number(b.order) || 0;
+      if (ao !== bo) return ao - bo;
+      return (Number(a.updatedAt) || 0) - (Number(b.updatedAt) || 0);
+    });
+  }
+  /* 저장본을 v2(배열)로 맞춘다 — 이미 배열이면 항목 필드만 보정 */
+  function normalizePromo(promo) {
+    var p = (promo && typeof promo === 'object') ? promo : {};
+    var out = { version: 2, ribbons: [], popups: [] };
+    if (Array.isArray(p.ribbons)) out.ribbons = p.ribbons.map(function (it, i) { return promoItem(it, 'ribbon', i); });
+    if (Array.isArray(p.popups)) out.popups = p.popups.map(function (it, i) { return promoItem(it, 'popup', i); });
+    if (!out.ribbons.length && promoFilled(p.ribbon)) out.ribbons.push(promoItem(p.ribbon, 'ribbon', 0));
+    if (!out.popups.length && promoFilled(p.popup)) out.popups.push(promoItem(p.popup, 'popup', 0));
+    return out;
+  }
+  function promoToday(d) {
+    d = d || new Date();
+    var p = function (n) { return ('0' + n).slice(-2); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function promoInPeriod(it, day) {
+    if (!it) return false;
+    day = day || promoToday();
+    var from = String(it.from || '').slice(0, 10), to = String(it.to || '').slice(0, 10);
+    if (from && day < from) return false;
+    if (to && day > to) return false;
+    return true;
+  }
+  /* 목록 상태 배지 — live(노출 중) / scheduled(예약 대기) / ended(기간 종료) / off(꺼짐) */
+  function promoStatus(it, day) {
+    if (!it || it.on !== true) return { key: 'off', label: '꺼짐' };
+    day = day || promoToday();
+    var from = String(it.from || '').slice(0, 10), to = String(it.to || '').slice(0, 10);
+    if (from && day < from) return { key: 'scheduled', label: '예약 대기' };
+    if (to && day > to) return { key: 'ended', label: '기간 종료' };
+    return { key: 'live', label: '노출 중' };
+  }
+  window.BANBAN_PROMO = {
+    def: PROMO_DEF, fields: PROMO_FIELDS, newId: promoNewId, item: promoItem,
+    normalize: normalizePromo, sort: promoSort, today: promoToday,
+    inPeriod: promoInPeriod, status: promoStatus
   };
 
   /* 카테고리 — 어드민 [플레이 관리 → 카테고리 관리]에서 추가·이름 수정·순서·삭제가 가능하다.

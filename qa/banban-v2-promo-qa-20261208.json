@@ -1,0 +1,229 @@
+{
+  "base": "http://127.0.0.1:8791",
+  "out": "work/qa-banban-promo-20261208",
+  "today": "2026-12-08",
+  "admin_pc_gate_ok": true,
+  "empty_ribbon": true,
+  "empty_popup": true,
+  "mobile_view_btn": 2,
+  "ribbon_rows": [
+    {
+      "title": "이번 주 새 플레이 3종이 열렸어요",
+      "badge": "노출 중",
+      "order": "순서 1번째",
+      "on": "true"
+    },
+    {
+      "title": "12월 20일 겨울 이벤트 안내",
+      "badge": "예약 대기",
+      "order": "순서 2번째",
+      "on": "true"
+    },
+    {
+      "title": "지난여름 이벤트 배너",
+      "badge": "기간 종료",
+      "order": "순서 3번째",
+      "on": "true"
+    },
+    {
+      "title": "준비 중인 배너",
+      "badge": "꺼짐",
+      "order": "순서 4번째",
+      "on": "false"
+    }
+  ],
+  "ribbon_4_created": {
+    "ok": true,
+    "detail": "4"
+  },
+  "badge_live": {
+    "ok": true,
+    "detail": "['노출 중', '예약 대기', '기간 종료', '꺼짐']"
+  },
+  "badge_scheduled": {
+    "ok": true,
+    "detail": ""
+  },
+  "badge_ended": {
+    "ok": true,
+    "detail": ""
+  },
+  "badge_off": {
+    "ok": true,
+    "detail": ""
+  },
+  "count_bn": "4",
+  "reorder_to_3": "준비 중인 배너",
+  "reorder_ok": {
+    "ok": true,
+    "detail": "['이번 주 새 플레이 3종이 열렸어요', '12월 20일 겨울 이벤트 안내', '준비 중인 배너', '지난여름 이벤트 배너']"
+  },
+  "up_disabled_first": true,
+  "down_disabled_last": true,
+  "edit_prefill": "이번 주 새 플레이 3종이 열렸어요",
+  "edit_ok": {
+    "ok": true,
+    "detail": "이번 주 새 플레이 3종이 열렸어요 (수정)"
+  },
+  "delete_dialog": "[배너] \"지난여름 이벤트 배너\"을(를) 삭제할까요?\n삭제 후 [최근 변경 기록]에서 되돌릴 수 있습니다.",
+  "delete_ok": {
+    "ok": true,
+    "detail": "3"
+  },
+  "toggle_badge": "노출 중",
+  "toggle_ok": {
+    "ok": true,
+    "detail": "true"
+  },
+  "popup_rows": [
+    {
+      "title": "반반 오픈 기념 이벤트",
+      "badge": "노출 중",
+      "order": "순서 1번째",
+      "on": "true"
+    },
+    {
+      "title": "새해 맞이 이벤트",
+      "badge": "예약 대기",
+      "order": "순서 2번째",
+      "on": "true"
+    }
+  ],
+  "popup_2_created": {
+    "ok": true,
+    "detail": "2"
+  },
+  "count_pp": "2",
+  "popup_edit_prefill": "반반 오픈 기념 이벤트",
+  "popup_modal_closed": true,
+  "snap_count": 10,
+  "snap0": {
+    "label": "팝업 등록 · 새해 맞이 이벤트",
+    "ribbons": 3,
+    "popups": 1
+  },
+  "snapshot_promo": {
+    "ok": true,
+    "detail": ""
+  },
+  "admin_pc_hOver": 0,
+  "admin_pc_errors": [],
+  "admin_pc_blocked_reqs": 25,
+  "admin_pc_console_0": {
+    "ok": true,
+    "detail": "[]"
+  },
+  "editor_tab": {
+    "hidden": false,
+    "selected": "true"
+  },
+  "editor_can_list": true,
+  "viewer_tab": {
+    "hidden": true
+  },
+  "viewer_after_login": {
+    "tabHidden": true,
+    "panelHidden": true
+  },
+  "viewer_hash_panel": true,
+  "editor_allowed": {
+    "ok": true,
+    "detail": "{'hidden': False, 'selected': 'true'}"
+  },
+  "viewer_blocked": {
+    "ok": true,
+    "detail": "{'tabHidden': True, 'panelHidden': True} hash=True"
+  },
+  "admin_mo_hOver": 0,
+  "admin_mo_errors": [],
+  "admin_mo_console_0": {
+    "ok": true,
+    "detail": "[]"
+  },
+  "front_ribbon": {
+    "hidden": false,
+    "text": "이번 주 새 플레이 3종이 열렸어요 (수정) ✕"
+  },
+  "front_popup": {
+    "hidden": false,
+    "title": "반반 오픈 기념 이벤트",
+    "lock": true,
+    "today": true
+  },
+  "front_ribbon_top1": {
+    "ok": true,
+    "detail": "이번 주 새 플레이 3종이 열렸어요 (수정) ✕"
+  },
+  "front_popup_top1": {
+    "ok": true,
+    "detail": "반반 오픈 기념 이벤트"
+  },
+  "esc_close": {
+    "hidden": true,
+    "lock": false,
+    "bodyTop": ""
+  },
+  "esc_close_ok": {
+    "ok": true,
+    "detail": "{'hidden': True, 'lock': False, 'bodyTop': ''}"
+  },
+  "ribbon_close": {
+    "hidden": true,
+    "h": "0px"
+  },
+  "ribbon_close_ok": {
+    "ok": true,
+    "detail": "{'hidden': True, 'h': '0px'}"
+  },
+  "front_pc_hOver": 0,
+  "front_pc_errors": [],
+  "front_pc_console_0": {
+    "ok": true,
+    "detail": "[]"
+  },
+  "x_session_hide": {
+    "ok": true,
+    "detail": "shown=True closed={'hidden': True, 'lock': False} reload_hidden=True"
+  },
+  "today_keys": [
+    [
+      "banban_popup_hide_pp_mxe1xi1l49y",
+      "2026-12-08"
+    ]
+  ],
+  "today_hide": {
+    "keys": [
+      [
+        "banban_popup_hide_pp_mxe1xi1l49y",
+        "2026-12-08"
+      ]
+    ],
+    "reload_hidden": true
+  },
+  "today_hide_ok": {
+    "ok": true,
+    "detail": "[['banban_popup_hide_pp_mxe1xi1l49y', '2026-12-08']] / today=2026-12-08 / hidden=True"
+  },
+  "front_mo_after_close": {
+    "lock": false,
+    "hOver": 0
+  },
+  "front_mo_errors": [],
+  "front_mo_console_0": {
+    "ok": true,
+    "detail": "[]"
+  },
+  "after_cleanup": {
+    "ribbons": 0,
+    "popups": 0
+  },
+  "after_cleanup_counts": {
+    "bn": "0",
+    "pp": "0"
+  },
+  "cleanup_ok": {
+    "ok": true,
+    "detail": "{'ribbons': 0, 'popups': 0}"
+  },
+  "pass": true
+}

@@ -1643,134 +1643,311 @@
     flashSave('삭제됨');
   });
 
-  /* ══════════ 배너 · 팝업 ══════════ */
-  var PDEF = (window.BANBAN_DEFAULTS && window.BANBAN_DEFAULTS.promo) || {
-    ribbon: { on: false, text: '', link: '', bg: '#17161B', color: '#FFF7EC', target: '_self', image: '' },
-    popup: { on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '' }
+  /* ══════════ 배너 · 팝업 (다중 목록 · 등록 · 수정 · 삭제 · 순서 · 기간) ══════════
+     · 데이터: STORE.promo.ribbons[] / popups[] (banban-data.js 의 BANBAN_PROMO 가 스키마·정규화 담당)
+     · 프론트(index.html)는 이 목록에서 오늘 노출 조건을 만족하는 '가장 순서가 빠른 1개'만 보여 준다. */
+  var PR = window.BANBAN_PROMO || null;
+  var PDF = PR ? PR.def : {
+    ribbon: { id: '', on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '', order: 1, updatedAt: 0, bg: '#17161B', color: '#FFF7EC' },
+    popup: { id: '', on: false, title: '', body: '', image: '', link: '', target: '_self', from: '', to: '', order: 1, updatedAt: 0 }
   };
-  function promo() {
-    if (!STORE.promo) STORE.promo = clone(PDEF);
-    if (!STORE.promo.ribbon) STORE.promo.ribbon = clone(PDEF.ribbon);
-    if (!STORE.promo.popup) STORE.promo.popup = clone(PDEF.popup);
+  /* 종류별 화면 요소 — ribbon(띠배너) / popup(중앙 팝업) */
+  var PK = {
+    ribbon: {
+      list: 'ribbons', one: '배너', modal: '#bnModal', form: '#bnForm', prev: '#bnImgPrev',
+      file: '#bnFile', img: '#bnImage', err: '#bnErr', preview: '#bnPreview', modalTitle: '#bnModalTitle',
+      box: '#bnList', empty: '#bnEmpty', count: '#bnCount', add: '#bnAdd'
+    },
+    popup: {
+      list: 'popups', one: '팝업', modal: '#ppModal', form: '#ppForm', prev: '#ppImgPrev',
+      file: '#ppFile', img: '#ppImage', err: '#ppErr', preview: '#ppPreview', modalTitle: '#ppModalTitle',
+      box: '#ppList', empty: '#ppEmpty', count: '#ppCount', add: '#ppAdd'
+    }
+  };
+  var KINDS = ['ribbon', 'popup'];
+  var pImg = { ribbon: '', popup: '' };
+  var pEditing = { kind: 'ribbon', id: null };
+
+  function promoData() {
+    if (!STORE.promo || typeof STORE.promo !== 'object') STORE.promo = { version: 2, ribbons: [], popups: [] };
+    var p = STORE.promo;
+    /* 예전 단일 ribbon/popup 저장본이면 여기서 한 번 배열로 옮긴다. 이미 배열이면 그대로 쓴다(항목 참조 유지). */
+    if (!Array.isArray(p.ribbons) || !Array.isArray(p.popups) || p.ribbon || p.popup) {
+      STORE.promo = PR ? PR.normalize(p) : { version: 2, ribbons: Array.isArray(p.ribbons) ? p.ribbons : [], popups: Array.isArray(p.popups) ? p.popups : [] };
+    }
     return STORE.promo;
+  }
+  function promoList(kind) {
+    var arr = promoData()[PK[kind].list];
+    return PR ? PR.sort(arr) : arr.slice().sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+  }
+  function promoFind(kind, id) {
+    var arr = promoData()[PK[kind].list];
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function promoNewKind(kind) { return PR ? PR.newId(kind) : (kind === 'ribbon' ? 'rb_' : 'pp_') + Date.now().toString(36); }
+  function promoStatusOf(it) { return PR ? PR.status(it) : (it && it.on ? { key: 'live', label: '노출 중' } : { key: 'off', label: '꺼짐' }); }
+  function promoPeriodText(it) {
+    if (!it.from && !it.to) return '기간 제한 없음';
+    return (it.from || '시작일 없음') + ' ~ ' + (it.to || '종료일 없음');
   }
   function imgPrev(box, src) {
     if (!box) return;
     box.innerHTML = src ? '<img src="' + esc(src) + '" alt="등록된 이미지 미리보기">' : '<span class="none">등록된 이미지가 없습니다.</span>';
   }
-  function paintPromo() {
-    var pr = promo(), r = pr.ribbon, o = pr.popup;
-    $('#promoRibbonText').value = r.text || '';
-    $('#promoRibbonLink').value = r.link || '';
-    $('#promoRibbonBg').value = r.bg || '#17161B';
-    $('#promoRibbonColor').value = r.color || '#FFF7EC';
-    $('#promoRibbonImage').value = /^data:/.test(r.image || '') ? '' : (r.image || '');
-    imgPrev($('#ribbonImgPrev'), r.image || '');
-    $('#ribbonToggle').setAttribute('aria-pressed', String(!!r.on));
-    $('#ribbonToggle').textContent = r.on ? '노출 ON' : '노출 OFF';
-    $('#ribbonState').textContent = r.on ? 'ON' : 'OFF';
-    $('#ribbonState').style.color = r.on ? '#2C7A58' : '#8E9099';
-    var prev = $('#ribbonPreview');
-    prev.style.background = r.bg || '#17161B';
-    prev.style.color = r.color || '#FFF7EC';
-    prev.style.borderStyle = 'solid';
-    prev.innerHTML = r.image
-      ? '<img src="' + esc(r.image) + '" alt="" style="max-height:90px;object-fit:contain">' + (r.text ? '<div style="padding:8px 0 2px">' + esc(r.text) + '</div>' : '')
-      : esc(r.text || '띠배너 문구를 입력하면 여기에 보입니다.');
-
-    $('#promoPopTitle').value = o.title || '';
-    $('#promoPopBody').value = o.body || '';
-    $('#promoPopImage').value = /^data:/.test(o.image || '') ? '' : (o.image || '');
-    imgPrev($('#popImgPrev'), o.image || '');
-    $('#promoPopLink').value = o.link || '';
-    $('#promoPopTarget').value = o.target || '_self';
-    $('#promoPopFrom').value = o.from || '';
-    $('#promoPopTo').value = o.to || '';
-    $('#popupToggle').setAttribute('aria-pressed', String(!!o.on));
-    $('#popupToggle').textContent = o.on ? '노출 ON' : '노출 OFF';
-    $('#popupState').textContent = o.on ? 'ON' : 'OFF';
-    $('#popupState').style.color = o.on ? '#2C7A58' : '#8E9099';
+  function promoGuard() {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return false; }
+    return true;
   }
-  var PROMO_BIND = [
-    ['#promoRibbonText', 'ribbon', 'text'], ['#promoRibbonLink', 'ribbon', 'link'],
-    ['#promoRibbonBg', 'ribbon', 'bg'], ['#promoRibbonColor', 'ribbon', 'color'],
-    ['#promoPopTitle', 'popup', 'title'], ['#promoPopBody', 'popup', 'body'],
-    ['#promoPopImage', 'popup', 'image'], ['#promoPopLink', 'popup', 'link'],
-    ['#promoPopTarget', 'popup', 'target'], ['#promoPopFrom', 'popup', 'from'], ['#promoPopTo', 'popup', 'to']
-  ];
-  PROMO_BIND.forEach(function (b) {
-    var el = $(b[0]);
-    if (!el) return;
-    if (b[0] === '#promoRibbonImage') return;
-    el.addEventListener('input', function () {
-      if (ROLE === 'viewer') return;
-      promo()[b[1]][b[2]] = el.value;
-      if (b[0] === '#promoRibbonText' || b[0] === '#promoRibbonBg' || b[0] === '#promoRibbonColor') paintPromo();
-      saveSoon();
+
+  function promoRow(kind, it, i, n) {
+    var st = promoStatusOf(it);
+    var title = String(it.title || '').trim();
+    return '<div class="pv-item' + (st.key === 'off' ? ' is-off' : '') + '" data-kind="' + kind + '" data-id="' + esc(it.id) + '">' +
+      '<div class="pv-thumb' + (kind === 'popup' ? ' sq' : '') + '">' +
+        (it.image ? '<img src="' + esc(it.image) + '" alt="">' : '<b>' + esc(title ? title.slice(0, 14) : '이미지 없음') + '</b>') +
+      '</div>' +
+      '<div class="pv-main">' +
+        '<div class="pv-top"><span class="pv-badge ' + st.key + '">' + st.label + '</span>' +
+          '<span class="pv-order">순서 ' + (i + 1) + '번째</span></div>' +
+        '<div class="pv-title">' + esc(title || (kind === 'ribbon' ? '(문구 없음)' : '(제목 없음)')) + '</div>' +
+        '<div class="pv-sub">' + esc(promoPeriodText(it)) + ' · ' + (it.link ? '링크 ' + (it.target === '_blank' ? '새 탭' : '같은 창') : '링크 없음') + '</div>' +
+      '</div>' +
+      '<div class="pv-acts">' +
+        '<span class="pv-mv">' +
+          '<button type="button" data-mv="up" aria-label="순서 위로" title="순서 위로"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+          '<button type="button" data-mv="down" aria-label="순서 아래로" title="순서 아래로"' + (i === n - 1 ? ' disabled' : '') + '>▼</button>' +
+        '</span>' +
+        '<button type="button" class="tgl" data-on aria-pressed="' + (it.on === true) + '">' + (it.on ? '노출 ON' : '노출 OFF') + '</button>' +
+        '<button type="button" class="btn small" data-edit>수정</button>' +
+        '<button type="button" class="btn small danger" data-del>삭제</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function paintPromoList(kind) {
+    var cfg = PK[kind], arr = promoList(kind);
+    var box = $(cfg.box), empty = $(cfg.empty), cnt = $(cfg.count);
+    if (cnt) cnt.textContent = arr.length;
+    if (empty) empty.hidden = arr.length !== 0;
+    if (box) box.innerHTML = arr.map(function (it, i) { return promoRow(kind, it, i, arr.length); }).join('');
+  }
+  /* 탭을 열거나 저장할 때 두 목록을 함께 다시 그린다 */
+  function paintPromo() {
+    paintPromoList('ribbon');
+    paintPromoList('popup');
+  }
+
+  /* ── 등록/수정 모달 ── */
+  function paintPromoPreview(kind) {
+    var cfg = PK[kind], form = $(cfg.form), box = $(cfg.preview);
+    if (!form || !box) return;
+    var title = String(form.elements.title.value || '');
+    var body = form.elements.body ? String(form.elements.body.value || '') : '';
+    if (kind === 'ribbon') {
+      box.style.background = form.elements.bg.value || '#17161B';
+      box.style.color = form.elements.color.value || '#FFF7EC';
+      box.style.borderStyle = 'solid';
+      box.innerHTML = (pImg.ribbon ? '<img src="' + esc(pImg.ribbon) + '" alt="" style="max-height:90px;object-fit:contain">' : '') +
+        (title ? '<div style="padding:2px 0">' + esc(title) + '</div>' : (pImg.ribbon ? '' : '띠배너 문구를 입력하면 여기에 보입니다.'));
+    } else {
+      box.style.background = '';
+      box.style.color = '';
+      box.style.borderStyle = '';
+      box.style.textAlign = 'left';
+      box.innerHTML = (pImg.popup ? '<img src="' + esc(pImg.popup) + '" alt="" style="max-height:130px;object-fit:contain;margin:0 auto 8px;display:block;border-radius:8px">' : '') +
+        (title ? '<b style="display:block;font-size:16px;color:#17161B">' + esc(title) + '</b>' : '') +
+        (body ? '<div style="margin-top:6px;font-weight:600">' + esc(body).replace(/\n/g, '<br>') + '</div>' : '') +
+        (!pImg.popup && !title && !body ? '팝업 제목을 입력하면 여기에 보입니다.' : '');
+    }
+  }
+  function openPromoModal(kind, id) {
+    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); return; }
+    var cfg = PK[kind], form = $(cfg.form), modal = $(cfg.modal);
+    if (!form || !modal) return;
+    var it = id ? promoFind(kind, id) : null;
+    var d = it || PDF[kind];
+    pEditing = { kind: kind, id: it ? it.id : null };
+    pImg[kind] = String(d.image || '');
+    form.reset();
+    form.elements.title.value = d.title || '';
+    if (form.elements.body) form.elements.body.value = d.body || '';
+    if (form.elements.link) form.elements.link.value = d.link || '';
+    if (form.elements.target) form.elements.target.value = d.target === '_blank' ? '_blank' : '_self';
+    if (form.elements.from) form.elements.from.value = d.from || '';
+    if (form.elements.to) form.elements.to.value = d.to || '';
+    if (form.elements.on) form.elements.on.checked = d.on === true;
+    if (form.elements.bg) form.elements.bg.value = d.bg || '#17161B';
+    if (form.elements.color) form.elements.color.value = d.color || '#FFF7EC';
+    $(cfg.img).value = /^data:/.test(pImg[kind]) ? '' : pImg[kind];
+    $(cfg.file).value = '';
+    imgPrev($(cfg.prev), pImg[kind]);
+    $(cfg.err).textContent = '';
+    $(cfg.modalTitle).textContent = (kind === 'ribbon' ? '상단 띠배너' : '중앙 팝업') + (it ? ' 수정' : ' 등록');
+    paintPromoPreview(kind);
+    modal.hidden = false;
+    try { form.elements.title.focus({ preventScroll: true }); } catch (e) {}
+    /* 자동 포커스가 모달 내용을 아래로 스크롤시키면 제목이 가려지므로 항상 맨 위에서 연다 */
+    requestAnimationFrame(function () {
+      var card = modal.querySelector('.modal-card');
+      if (card) card.scrollTop = 0;
     });
-    el.addEventListener('change', function () {
-      if (ROLE === 'viewer') return;
-      promo()[b[1]][b[2]] = el.value;
-      paintPromo();
-      saveSoon();
-    });
-  });
-  /* 이미지 주소 입력 */
-  $('#promoRibbonImage').addEventListener('input', function () {
-    if (ROLE === 'viewer') return;
-    promo().ribbon.image = this.value.trim();
-    imgPrev($('#ribbonImgPrev'), this.value.trim());
+  }
+  function closePromoModal(kind) {
+    var cfg = PK[kind || pEditing.kind];
+    if (!cfg) return;
+    var m = $(cfg.modal);
+    if (m) m.hidden = true;
+  }
+  function promoErr(kind, msg) {
+    var el = $(PK[kind].err);
+    if (el) el.textContent = msg || '';
+  }
+  function savePromo(kind, e) {
+    if (e) e.preventDefault();
+    if (!promoGuard()) return;
+    var cfg = PK[kind], form = $(cfg.form);
+    var title = String(form.elements.title.value || '').trim();
+    var from = form.elements.from ? String(form.elements.from.value || '') : '';
+    var to = form.elements.to ? String(form.elements.to.value || '') : '';
+    var on = form.elements.on ? form.elements.on.checked === true : false;
+    if (from && to && from > to) { promoErr(kind, '종료일이 시작일보다 빠릅니다. 기간을 다시 확인해 주세요.'); form.elements.to.focus(); return; }
+    if (on && !title && !pImg[kind]) {
+      promoErr(kind, (kind === 'ribbon' ? '문구나 이미지 중 하나' : '제목') + '는 있어야 노출할 수 있습니다.');
+      form.elements.title.focus();
+      return;
+    }
+    promoErr(kind, '');
+    var arr = promoData()[cfg.list];
+    var it = pEditing.id ? promoFind(kind, pEditing.id) : null;
+    var isNew = !it;
+    snapshot((kind === 'ribbon' ? '배너' : '팝업') + (isNew ? ' 등록 · ' : ' 수정 · ') + (title || '새 항목'), true);
+    if (!it) {
+      it = clone(PDF[kind]);
+      it.id = promoNewKind(kind);
+      it.order = arr.length + 1;
+      it.updatedAt = Date.now();
+      arr.push(it);
+    }
+    it.title = title;
+    if (form.elements.body) it.body = String(form.elements.body.value || '').trim();
+    it.image = pImg[kind] || '';
+    if (form.elements.link) it.link = String(form.elements.link.value || '').trim();
+    if (form.elements.target) it.target = form.elements.target.value === '_blank' ? '_blank' : '_self';
+    if (form.elements.from) it.from = from;
+    if (form.elements.to) it.to = to;
+    if (form.elements.bg) it.bg = form.elements.bg.value || '#17161B';
+    if (form.elements.color) it.color = form.elements.color.value || '#FFF7EC';
+    it.on = on;
+    it.updatedAt = Date.now();
+    closePromoModal(kind);
+    commit((kind === 'ribbon' ? '배너' : '팝업') + (isNew ? ' 등록 · 프론트에 반영' : ' 수정 · 프론트에 반영'));
     paintPromo();
-    saveSoon();
+  }
+
+  function togglePromo(kind, id) {
+    if (!promoGuard()) return;
+    var it = promoFind(kind, id);
+    if (!it) return;
+    if (!it.on && !String(it.title || '').trim() && !it.image) {
+      flashSave(PK[kind].one + ' 문구나 이미지를 먼저 등록하세요');
+      openPromoModal(kind, id);
+      return;
+    }
+    snapshot(PK[kind].one + ' ' + (it.on ? 'OFF' : 'ON') + ' · ' + (it.title || id), true);
+    it.on = !it.on;
+    it.updatedAt = Date.now();
+    commit(it.on ? PK[kind].one + ' 노출 ON · 프론트에 반영' : PK[kind].one + ' 노출 OFF');
+    paintPromo();
+  }
+  function movePromo(kind, id, dir) {
+    if (!promoGuard()) return;
+    var arr = promoList(kind);
+    var i = -1;
+    for (var k = 0; k < arr.length; k++) if (arr[k].id === id) { i = k; break; }
+    var j = dir === 'up' ? i - 1 : i + 1;
+    if (i < 0 || j < 0 || j >= arr.length) return;
+    /* 순서 값을 1..n 으로 정리한 뒤 이웃과 맞바꾼다 */
+    arr.forEach(function (it, n) { it.order = n + 1; });
+    var a = arr[i], b = arr[j], tmp = a.order;
+    a.order = b.order;
+    b.order = tmp;
+    a.updatedAt = b.updatedAt = Date.now();
+    snapshot(PK[kind].one + ' 순서 변경 · ' + (a.title || a.id), true);
+    commit(PK[kind].one + ' 노출 순서 변경');
+    paintPromo();
+  }
+  function deletePromo(kind, id) {
+    if (!promoGuard()) return;
+    var it = promoFind(kind, id);
+    if (!it) return;
+    if (!confirm('[' + PK[kind].one + '] "' + (it.title || '(제목 없음)') + '"을(를) 삭제할까요?\n삭제 후 [최근 변경 기록]에서 되돌릴 수 있습니다.')) return;
+    snapshot(PK[kind].one + ' 삭제 · ' + (it.title || id), true);
+    var store = promoData();
+    store[PK[kind].list] = store[PK[kind].list].filter(function (x) { return x.id !== id; });
+    commit(PK[kind].one + ' 삭제');
+    paintPromo();
+  }
+
+  /* 목록 클릭 위임 — 수정 / 삭제 / ON·OFF / 순서 */
+  document.addEventListener('click', function (e) {
+    var add = e.target.closest('[data-promo-add]');
+    if (add) { openPromoModal(add.getAttribute('data-promo-add'), null); return; }
+    var closeBtn = e.target.closest('[data-promo-close]');
+    if (closeBtn) { closePromoModal(closeBtn.getAttribute('data-promo-close')); return; }
+    var row = e.target.closest('.pv-item');
+    if (!row) return;
+    var kind = row.getAttribute('data-kind'), id = row.getAttribute('data-id');
+    if (!PK[kind] || !id) return;
+    if (e.target.closest('[data-edit]')) { openPromoModal(kind, id); return; }
+    if (e.target.closest('[data-del]')) { deletePromo(kind, id); return; }
+    if (e.target.closest('[data-on]')) { togglePromo(kind, id); return; }
+    var mv = e.target.closest('[data-mv]');
+    if (mv && !mv.disabled) movePromo(kind, id, mv.getAttribute('data-mv'));
   });
-  /* 이미지 파일 업로드 */
-  function bindImageFile(inputId, target) {
-    var el = $(inputId);
-    if (!el) return;
-    el.addEventListener('change', function () {
-      if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); el.value = ''; return; }
-      var file = el.files && el.files[0];
+
+  /* 모달 입력 — 미리보기 갱신 + 이미지 파일 */
+  KINDS.forEach(function (kind) {
+    var cfg = PK[kind], form = $(cfg.form);
+    if (!form) return;
+    form.addEventListener('submit', function (e) { savePromo(kind, e); });
+    ['title', 'body', 'bg', 'color'].forEach(function (k) {
+      if (!form.elements[k]) return;
+      form.elements[k].addEventListener('input', function () { paintPromoPreview(kind); });
+    });
+    $(cfg.img).addEventListener('input', function () {
+      pImg[kind] = this.value.trim();
+      imgPrev($(cfg.prev), pImg[kind]);
+      paintPromoPreview(kind);
+    });
+    $(cfg.file).addEventListener('change', function () {
+      var el = this, file = el.files && el.files[0];
       el.value = '';
       if (!file) return;
-      if (!/^image\//.test(file.type)) { flashSave('이미지 파일만 올릴 수 있습니다'); return; }
-      if (file.size > 3 * 1024 * 1024) { flashSave('3MB 이하 이미지만 올릴 수 있습니다'); return; }
+      if (!/^image\//.test(file.type)) { promoErr(kind, '이미지 파일만 올릴 수 있습니다.'); return; }
+      if (file.size > 3 * 1024 * 1024) { promoErr(kind, '3MB 이하 이미지만 올릴 수 있습니다.'); return; }
       if (file.size > 500 * 1024) flashSave('500KB 이하를 권장합니다 · 지금 ' + Math.round(file.size / 1024) + 'KB');
       var fr = new FileReader();
       fr.onload = function () {
-        snapshot('배너 이미지 변경', true);
-        if (target === 'ribbon') promo().ribbon.image = String(fr.result || '');
-        else promo().popup.image = String(fr.result || '');
-        paintPromo();
-        commit('이미지 등록 · 프론트에 반영');
+        pImg[kind] = String(fr.result || '');
+        $(cfg.img).value = '';
+        imgPrev($(cfg.prev), pImg[kind]);
+        paintPromoPreview(kind);
+        promoErr(kind, '');
       };
       fr.readAsDataURL(file);
     });
-  }
-  bindImageFile('#promoRibbonFile', 'ribbon');
-  bindImageFile('#promoPopFile', 'popup');
+    var modal = $(cfg.modal);
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closePromoModal(kind); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    KINDS.forEach(function (kind) {
+      var m = $(PK[kind].modal);
+      if (m && !m.hidden) closePromoModal(kind);
+    });
+  });
 
-  function promoGuard() {
-    if (ROLE === 'viewer') { flashSave('파트너 뷰어는 변경할 수 없습니다'); paintPromo(); return false; }
-    return true;
-  }
-  $('#ribbonToggle').addEventListener('click', function () {
-    if (!promoGuard()) return;
-    var r = promo().ribbon;
-    if (!r.on && !String(r.text || '').trim() && !r.image) { flashSave('띠배너 문구나 이미지를 먼저 등록하세요'); $('#promoRibbonText').focus(); return; }
-    snapshot('띠배너 ' + (r.on ? 'OFF' : 'ON'), true);
-    r.on = !r.on;
-    commit(r.on ? '상단 띠배너 노출 ON · 프론트에 반영' : '상단 띠배너 OFF');
-    paintPromo();
-  });
-  $('#popupToggle').addEventListener('click', function () {
-    if (!promoGuard()) return;
-    var o = promo().popup;
-    if (!o.on && !String(o.title || '').trim()) { flashSave('팝업 제목을 먼저 입력하세요'); $('#promoPopTitle').focus(); return; }
-    snapshot('이벤트 팝업 ' + (o.on ? 'OFF' : 'ON'), true);
-    o.on = !o.on;
-    commit(o.on ? '이벤트 팝업 노출 ON · 프론트에 반영' : '이벤트 팝업 OFF');
-    paintPromo();
-  });
   $('#promoOpenFront').addEventListener('click', function () { window.open('index.html', '_blank', 'noopener'); });
 
   /* ══════════ 관리자 계정 관리 ══════════ */

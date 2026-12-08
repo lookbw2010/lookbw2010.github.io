@@ -550,6 +550,46 @@
     .modal-card.wide{padding:18px}
   }
 
+
+  /* ── 배너·팝업 다중 목록 (ribbons[] / popups[]) ── */
+  .pv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  .pv-head h2{margin:0 0 4px}
+  .pv-head .desc{margin:0}
+  .pv-count{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:#F0ECE3;color:#6E685C;font-size:12.5px;font-weight:900;vertical-align:2px}
+  .pv-list{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+  .pv-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .pv-item.is-off{background:#FBFAF6;border-style:dashed}
+  .pv-thumb{width:112px;height:46px;border-radius:10px;overflow:hidden;background:#F2EEE5;display:grid;place-items:center;color:#A89E8C;font-size:11.5px;font-weight:800;text-align:center;line-height:1.3;padding:4px;word-break:break-all}
+  .pv-thumb.sq{width:56px;height:56px}
+  .pv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pv-main{min-width:0}
+  .pv-top{display:flex;align-items:center;gap:8px;margin:0 0 3px}
+  .pv-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:900;background:#F1EDE4;color:#6E685C}
+  .pv-badge.live{background:#E4F5EC;color:#2C7A58}
+  .pv-badge.scheduled{background:#FFF3DA;color:#8A6A2A}
+  .pv-badge.ended{background:#FBEAEA;color:#A6433C}
+  .pv-order{font-size:11.5px;font-weight:800;color:#A9A49A}
+  .pv-title{font-size:16px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pv-sub{font-size:12.5px;color:#8E9099;font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pv-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .pv-item .tgl{min-height:38px}
+  .pv-mv{display:flex;flex-direction:column;gap:2px}
+  .pv-mv button{width:30px;height:19px;border:1px solid var(--line2);background:#fff;border-radius:6px;font-size:9px;line-height:1;color:#6E727B;padding:0}
+  .pv-mv button:disabled{opacity:.35;cursor:default}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:#4C4F58;margin:4px 0 2px}
+  .chk input{width:18px;height:18px}
+  @media (max-width:900px){
+    .pv-item{grid-template-columns:auto minmax(0,1fr);gap:10px}
+    .pv-thumb{width:88px;height:38px}
+    .pv-thumb.sq{width:48px;height:48px}
+    .pv-acts{grid-column:1 / -1;justify-content:flex-start}
+    .pv-title,.pv-sub{white-space:normal}
+    .pv-mv{flex-direction:row;gap:6px}
+    .pv-mv button{width:40px;height:40px;font-size:11px}
+  }
+
+  /* 긴 등록/수정 모달 — 저장·취소 버튼을 항상 보이게 카드 하단에 고정 */
+  .modal-card .modal-acts.sticky{position:sticky;bottom:0;background:#fff;box-shadow:0 -10px 16px -6px rgba(255,255,255,.96)}
 </style>
 <link rel="stylesheet" href="assets/banban-art.css?v=20261204f">
 </head>
@@ -850,71 +890,55 @@
     <div class="panel-head">
       <div>
         <h1>배너 · 팝업 관리</h1>
-        <p>문구뿐 아니라 <b>이미지 파일 업로드 · 이미지 주소</b>도 등록할 수 있습니다. 기본값은 모두 OFF라서 켜기 전에는 프론트에 아무것도 뜨지 않습니다.</p>
+        <p>상단 띠배너와 중앙 팝업을 <b>각각 여러 개</b> 등록하고 순서·기간·링크·이미지를 관리합니다. 기본값은 빈 목록이라 노출을 켜기 전에는 프론트에 아무것도 뜨지 않습니다.</p>
       </div>
       <div class="acts"><button class="btn small" id="promoOpenFront" type="button">프론트 열기 ↗</button></div>
     </div>
 
-    <p class="role-note editor">운영 관리자 권한입니다. 배너·팝업 문구와 이미지, 노출을 관리할 수 있습니다.</p>
+    <p class="role-note editor">운영 관리자 권한입니다. 배너·팝업의 등록·수정·삭제와 노출 ON/OFF·순서를 관리할 수 있습니다.</p>
 
+    <!-- ① 상단 띠배너 목록 -->
     <div class="card-block">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-        <h2 style="margin:0">① 상단 띠배너</h2>
-        <span class="acc-state" id="ribbonState">OFF</span>
-        <button type="button" class="tgl" id="ribbonToggle" aria-pressed="false">노출 OFF</button>
+      <div class="pv-head">
+        <div>
+          <h2>① 상단 띠배너 <span class="pv-count" id="bnCount">0</span></h2>
+          <p class="desc">프론트 맨 위에 <b>한 줄</b>로 나옵니다. 여러 개가 켜져 있으면 <b>순서가 가장 빠른 1개</b>만 보입니다.</p>
+        </div>
+        <button class="btn dark" type="button" data-promo-add="ribbon">+ 배너 등록</button>
       </div>
-      <div class="grid2">
-        <label class="field"><span>문구</span><input id="promoRibbonText" type="text" maxlength="60" placeholder="예: 이번 주 새 플레이 3종이 열렸어요"></label>
-        <label class="field"><span>링크 (선택)</span><input id="promoRibbonLink" type="text" maxlength="200" placeholder="https://... 또는 #services"></label>
-        <label class="field"><span>배경색</span><input id="promoRibbonBg" type="color" value="#17161B"></label>
-        <label class="field"><span>글자색</span><input id="promoRibbonColor" type="color" value="#FFF7EC"></label>
-      </div>
-      <label class="field"><span>배너 이미지 파일 업로드 (선택)</span><input id="promoRibbonFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
-      <label class="field"><span>또는 배너 이미지 주소(URL)</span><input id="promoRibbonImage" type="text" maxlength="300" placeholder="https://.../banner.jpg"></label>
-      <div class="img-prev" id="ribbonImgPrev"><span class="none">등록된 이미지가 없습니다.</span></div>
-      <p class="hint">미리보기</p>
-      <div class="promo-preview" id="ribbonPreview">띠배너 문구를 입력하면 여기에 보입니다.</div>
+      <div class="pv-list" id="bnList"></div>
+      <p class="empty-note" id="bnEmpty">등록된 배너가 없습니다. [+ 배너 등록]으로 추가하세요.</p>
       <div class="guide">
         <b>권장 사이즈 · 포맷</b>
         <ul>
           <li>상단 띠 배너: <b>1200 × 120px</b> (모바일 <b>750 × 120px</b>) · JPG / PNG / WebP · <b>500KB 이하</b></li>
           <li>글자는 이미지 왼쪽 1/3 안에 넣으면 모바일에서 잘리지 않습니다.</li>
+          <li>기간을 비워 두면 <b>노출을 켠 동안 계속</b> 나옵니다. 방문자가 ✕를 누르면 그 세션에서는 다시 뜨지 않습니다.</li>
         </ul>
       </div>
     </div>
 
+    <!-- ② 중앙 팝업 목록 -->
     <div class="card-block">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-        <h2 style="margin:0">② 이벤트 팝업</h2>
-        <span class="acc-state" id="popupState">OFF</span>
-        <button type="button" class="tgl" id="popupToggle" aria-pressed="false">노출 OFF</button>
+      <div class="pv-head">
+        <div>
+          <h2>② 중앙 팝업 <span class="pv-count" id="ppCount">0</span></h2>
+          <p class="desc">화면 가운데 카드로 뜹니다. 여러 개가 켜져 있으면 <b>순서가 가장 빠른 1개</b>만 보이고, 방문자가 <b>오늘 그만 보기</b>를 누른 팝업은 그날 하루 뜨지 않습니다.</p>
+        </div>
+        <button class="btn dark" type="button" data-promo-add="popup">+ 팝업 등록</button>
       </div>
-      <div class="grid2">
-        <label class="field"><span>제목</span><input id="promoPopTitle" type="text" maxlength="40" placeholder="예: 반반 오픈 기념 이벤트"></label>
-        <label class="field"><span>이미지 URL (선택)</span><input id="promoPopImage" type="text" maxlength="300" placeholder="https://.../event.jpg"></label>
-      </div>
-      <label class="field"><span>팝업 이미지 파일 업로드 (선택)</span><input id="promoPopFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
-      <div class="img-prev" id="popImgPrev"><span class="none">등록된 이미지가 없습니다.</span></div>
-      <label class="field"><span>내용</span><textarea id="promoPopBody" rows="3" maxlength="200" placeholder="팝업에 보일 안내 문구"></textarea></label>
-      <div class="grid2">
-        <label class="field"><span>링크 (선택)</span><input id="promoPopLink" type="text" maxlength="200" placeholder="https://..."></label>
-        <label class="field"><span>링크 열기</span>
-          <select id="promoPopTarget"><option value="_self">같은 창</option><option value="_blank">새 탭</option></select>
-        </label>
-        <label class="field"><span>시작일 (선택)</span><input id="promoPopFrom" type="date"></label>
-        <label class="field"><span>종료일 (선택)</span><input id="promoPopTo" type="date"></label>
-      </div>
-      <p class="hint">기간을 비워 두면 노출을 켠 동안 계속 보입니다. 한 번 닫으면 그 세션에서는 다시 뜨지 않습니다.</p>
+      <div class="pv-list" id="ppList"></div>
+      <p class="empty-note" id="ppEmpty">등록된 팝업이 없습니다. [+ 팝업 등록]으로 추가하세요.</p>
       <div class="guide">
         <b>권장 사이즈 · 포맷</b>
         <ul>
-          <li>레이어 팝업 배너: <b>800 × 1000px</b>(4:5) 또는 <b>800 × 800px</b>(1:1) · JPG / PNG / WebP · <b>500KB 이하</b></li>
+          <li>레이어 팝업 배너: <b>800 × 800px</b>(1:1) 또는 <b>800 × 1000px</b>(4:5) · JPG / PNG / WebP · <b>500KB 이하</b></li>
           <li>모바일에서는 카드 폭에 맞춰 줄어들므로, 핵심 문구는 위쪽 40% 안에 넣어 주세요.</li>
+          <li>기간을 비워 두면 노출을 켠 동안 계속 나옵니다. ✕는 이 세션에서만, <b>오늘 그만 보기</b>는 그날 하루 동안 숨깁니다.</li>
         </ul>
       </div>
     </div>
   </section>
-
   <!-- ══════════ 관리자 계정 ══════════ -->
   <section class="panel" id="panel-admins" role="tabpanel" hidden>
     <div class="panel-head">
@@ -1150,12 +1174,71 @@
   </div>
 </div>
 
-<script src="assets/banban-data.js?v=20261205a"></script>
+<!-- ══════════ 배너 등록 / 수정 모달 ══════════ -->
+<div class="modal-back" id="bnModal" hidden role="dialog" aria-modal="true" aria-labelledby="bnModalTitle">
+  <form class="modal-card wide" id="bnForm" novalidate>
+    <h2 id="bnModalTitle">상단 띠배너 등록</h2>
+    <p class="desc">띠배너 <b>문구</b>와 이미지, 기간을 정합니다. 문구나 이미지 중 하나는 있어야 노출할 수 있습니다.</p>
+    <label class="field"><span>문구 *</span><input name="title" type="text" maxlength="60" placeholder="예: 이번 주 새 플레이 3종이 열렸어요"></label>
+    <div class="grid2">
+      <label class="field"><span>링크 (선택)</span><input name="link" type="text" maxlength="200" placeholder="https://... 또는 #services"></label>
+      <label class="field"><span>링크 열기</span><select name="target"><option value="_self">같은 창</option><option value="_blank">새 탭</option></select></label>
+      <label class="field"><span>배경색</span><input name="bg" type="color" value="#17161B"></label>
+      <label class="field"><span>글자색</span><input name="color" type="color" value="#FFF7EC"></label>
+    </div>
+    <label class="field"><span>배너 이미지 파일 업로드 (선택)</span><input id="bnFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+    <label class="field"><span>또는 배너 이미지 주소(URL)</span><input name="image" id="bnImage" type="text" maxlength="300" placeholder="https://.../banner.jpg"></label>
+    <div class="img-prev" id="bnImgPrev"><span class="none">등록된 이미지가 없습니다.</span></div>
+    <p class="hint">미리보기</p>
+    <div class="promo-preview" id="bnPreview">띠배너 문구를 입력하면 여기에 보입니다.</div>
+    <div class="grid2">
+      <label class="field"><span>시작일 (선택)</span><input name="from" type="date"></label>
+      <label class="field"><span>종료일 (선택)</span><input name="to" type="date"></label>
+    </div>
+    <p class="hint">기간을 비워 두면 노출을 켠 동안 계속 나옵니다.</p>
+    <label class="chk"><input name="on" type="checkbox"> <span>저장과 함께 바로 노출 (ON)</span></label>
+    <p class="hint" id="bnErr" style="color:#C0403A;min-height:18px"></p>
+    <div class="modal-acts sticky">
+      <button class="btn" type="button" data-promo-close="ribbon">취소</button>
+      <button class="btn dark" type="submit">저장</button>
+    </div>
+  </form>
+</div>
+
+<!-- ══════════ 팝업 등록 / 수정 모달 ══════════ -->
+<div class="modal-back" id="ppModal" hidden role="dialog" aria-modal="true" aria-labelledby="ppModalTitle">
+  <form class="modal-card wide" id="ppForm" novalidate>
+    <h2 id="ppModalTitle">중앙 팝업 등록</h2>
+    <p class="desc">팝업 제목·내용·이미지와 기간을 정합니다. 제목은 있어야 노출할 수 있습니다.</p>
+    <label class="field"><span>제목 *</span><input name="title" type="text" maxlength="40" placeholder="예: 반반 오픈 기념 이벤트"></label>
+    <label class="field"><span>내용</span><textarea name="body" rows="3" maxlength="200" placeholder="팝업에 보일 안내 문구"></textarea></label>
+    <label class="field"><span>팝업 이미지 파일 업로드 (선택)</span><input id="ppFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+    <label class="field"><span>또는 팝업 이미지 주소(URL)</span><input name="image" id="ppImage" type="text" maxlength="300" placeholder="https://.../event.jpg"></label>
+    <div class="img-prev" id="ppImgPrev"><span class="none">등록된 이미지가 없습니다.</span></div>
+    <div class="grid2">
+      <label class="field"><span>링크 (선택)</span><input name="link" type="text" maxlength="200" placeholder="https://..."></label>
+      <label class="field"><span>링크 열기</span><select name="target"><option value="_self">같은 창</option><option value="_blank">새 탭</option></select></label>
+      <label class="field"><span>시작일 (선택)</span><input name="from" type="date"></label>
+      <label class="field"><span>종료일 (선택)</span><input name="to" type="date"></label>
+    </div>
+    <p class="hint">기간을 비워 두면 노출을 켠 동안 계속 나옵니다. 방문자가 ✕를 누르면 이 세션에서, [오늘 그만 보기]를 누르면 그날 하루 동안 다시 뜨지 않습니다.</p>
+    <p class="hint">미리보기</p>
+    <div class="promo-preview" id="ppPreview">팝업 제목을 입력하면 여기에 보입니다.</div>
+    <label class="chk"><input name="on" type="checkbox"> <span>저장과 함께 바로 노출 (ON)</span></label>
+    <p class="hint" id="ppErr" style="color:#C0403A;min-height:18px"></p>
+    <div class="modal-acts sticky">
+      <button class="btn" type="button" data-promo-close="popup">취소</button>
+      <button class="btn dark" type="submit">저장</button>
+    </div>
+  </form>
+</div>
+
+<script src="assets/banban-data.js?v=20261208b"></script>
 <script src="assets/banban-app-files.js?v=20261207a"></script>
 <script src="assets/banban-legal-defaults.js?v=20261205a"></script>
 <script src="assets/banban-supabase.js?v=20261205a"></script>
 <script src="assets/banban-xlsx.js?v=20261206b"></script>
-<script src="assets/banban-admin.js?v=20261208a"></script>
+<script src="assets/banban-admin.js?v=20261208b"></script>
 
 </body>
 </html>

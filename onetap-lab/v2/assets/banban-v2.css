@@ -179,6 +179,10 @@
   border:0;cursor:pointer;background:rgba(23,22,27,.55);color:#fff;font-size:12px;
 }
 .bb-promo .pp-cta{width:100%}
+.bb-promo .pp-today{
+  display:block;width:100%;margin:6px 0 0;padding:8px 0;border:0;background:none;cursor:pointer;
+  color:#8E9099;font-size:13.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;
+}
 
 /* ── 공통: iOS 세로 스크롤 잠금 (모달 열림 동안만 고정) ── */
 html.bb-scroll-lock{overflow:hidden}
