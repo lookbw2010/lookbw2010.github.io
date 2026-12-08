@@ -1,0 +1,12 @@
+{
+  "note": "수동 URL 등록(저장 후 공개) · ZIP 신규 등록(저장 후 공개) 두 경로 확인 — 2026-12-08, 로컬 onetap-lab/v2 + Chromium 1440x900",
+  "zip_box_visible_no_zip_flow": true,
+  "manual_created": {"slug": "qa-manual-url", "published": true, "url": "https://example.com/qa/", "order": 1, "pkg": null, "sub": "주소 직접 입력"},
+  "front_card": 1,
+  "deleted": true,
+  "zip_publish": {"slug": "qa-pub-play", "published": true, "url": "apps/qa-pub-play/", "pkg": "qa-pub-play", "order": 1},
+  "front_card2": 1,
+  "deleted2": true,
+  "page_overflow": 0,
+  "errors": []
+}
