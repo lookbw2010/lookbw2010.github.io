@@ -49,7 +49,7 @@ def open_admin(ctx, vp, tag, rec):
     return pg, errs
 
 
-def add_item(pg, kind, title, link="", body="", frm="", to="", on=True):
+def add_item(pg, kind, title, link="", body="", frm="", to="", on=True, image=""):
     pre = PFX[kind]
     pg.click(f'[data-promo-add="{kind}"]')
     pg.wait_for_selector(f'#{pre}Modal:not([hidden])', timeout=5000)
@@ -59,6 +59,8 @@ def add_item(pg, kind, title, link="", body="", frm="", to="", on=True):
         pg.fill(f'{form} textarea[name="body"]', body)
     if link:
         pg.fill(f'{form} input[name="link"]', link)
+    if image:
+        pg.fill(f'{form} input[name="image"]', image)
     if frm:
         pg.fill(f'{form} input[name="from"]', frm)
     if to:
@@ -332,6 +334,28 @@ def run():
             pg.once("dialog", lambda d: d.accept())
             pg.click("#bnList .pv-item [data-del], #ppList .pv-item [data-del]")
             pg.wait_for_timeout(350)
+        # ── 4-1) 제목 없이 이미지+링크만 있는 팝업 (이미지 전용 이벤트 카드) ──
+        add_item(pg, "popup", "", link="#services", image="/onetap-lab/v2/assets/art/jar.jpg", on=True)
+        pg.wait_for_timeout(300)
+        imgrec = rows(pg, "popup")
+        rec["image_only_row"] = imgrec
+        ip = ctx.new_page()
+        ip.set_viewport_size({"width": 1440, "height": 900})
+        ierr = []
+        ip.on("console", lambda m: ierr.append(m.text) if m.type == "error" else None)
+        ip.on("pageerror", lambda e: ierr.append("pageerror: " + str(e)))
+        ip.goto(FRONT, wait_until="load", timeout=40000)
+        ip.wait_for_timeout(1600)
+        rec["image_only_popup"] = ip.evaluate("() => { const p = document.querySelector('#bbPromoPop'); const im = p.querySelector('.pp-img'); return {hidden: p.hidden, img: !!im, h2: !!p.querySelector('#ppTitle'), lock: document.documentElement.classList.contains('bb-scroll-lock')}; }")
+        check(rec, "image_only_popup_ok", rec["image_only_popup"]["img"] and rec["image_only_popup"]["h2"] is False, str(rec["image_only_popup"]) + " / realErr=" + str(real(ierr))[:120])
+        ip.close()
+        pg.bring_to_front()
+        pg.click('.tab[data-tab="promo"]')
+        pg.wait_for_timeout(300)
+        pg.once("dialog", lambda d: d.accept())
+        pg.click("#ppList .pv-item [data-del]")
+        pg.wait_for_timeout(400)
+
         rec["after_cleanup"] = pg.evaluate("() => { const p = JSON.parse(localStorage.getItem('banban_v2_store')||'{}').promo || {}; return {ribbons: (p.ribbons||[]).length, popups: (p.popups||[]).length}; }")
         rec["after_cleanup_counts"] = {"bn": pg.inner_text("#bnCount"), "pp": pg.inner_text("#ppCount")}
         check(rec, "cleanup_ok", rec["after_cleanup"]["ribbons"] == 0 and rec["after_cleanup"]["popups"] == 0, str(rec["after_cleanup"]))

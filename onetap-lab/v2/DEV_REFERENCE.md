@@ -673,7 +673,7 @@ https://banban.co.kr/apps/wedding-invite/#c=eyJnIjoi…   ← base64url(JSON)
 | 종류 | 조건 | 노출 |
 |---|---|---|
 | 상단 띠배너 | `on === true` · (`title` 또는 `image` 있음) · 기간 안 · 이 세션에서 ✕를 누르지 않음 | 조건을 만족하는 **가장 order 가 작은 1개** |
-| 중앙 팝업 | `on === true` · `title` 있음 · 기간 안 · `오늘 그만 보기`를 누르지 않음 · 이 세션에서 ✕를 누르지 않음 | 조건을 만족하는 **가장 order 가 작은 1개** |
+| 중앙 팝업 | `on === true` · (`title` 또는 `image` 있음) · 기간 안 · `오늘 그만 보기`를 누르지 않음 · 이 세션에서 ✕를 누르지 않음 | 조건을 만족하는 **가장 order 가 작은 1개** |
 
 - 닫기 동작
   - 띠배너 ✕ → `sessionStorage['banban_ribbon_off_{id}']='1'` (그 세션 동안 그 배너만 숨김)

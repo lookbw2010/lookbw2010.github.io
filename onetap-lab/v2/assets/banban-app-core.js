@@ -476,7 +476,6 @@
       return PR ? PR.inPeriod(it, day) : true;
     });
   }
-
   /* 이벤트 팝업 닫기 함수 (ESC는 한 번만 등록해 쓴다 — renderPromo가 여러 번 돌아도
      keydown 리스너가 쌓이지 않도록) */
   var popupShut = null;
@@ -567,10 +566,11 @@
     curPopId = pick.id;
     popEl.hidden = false;
     popEl.innerHTML =
-      '<div class="pp-card" role="dialog" aria-modal="true" aria-labelledby="ppTitle">' +
+      '<div class="pp-card" role="dialog" aria-modal="true"' + (pick.title ? ' aria-labelledby="ppTitle"' : ' aria-label="이벤트 팝업"') + '>' +
         '<button type="button" class="pp-x" aria-label="팝업 닫기">✕</button>' +
-        (pick.image ? '<img class="pp-img" src="' + esc(pick.image) + '" alt="">' : '') +
-        '<div class="pp-body"><h2 id="ppTitle">' + esc(pick.title) + '</h2>' +
+        (pick.image ? '<img class="pp-img" src="' + esc(pick.image) + '" alt="' + esc(pick.title || '이벤트 이미지') + '">' : '') +
+        '<div class="pp-body">' +
+        (pick.title ? '<h2 id="ppTitle">' + esc(pick.title) + '</h2>' : '') +
         (pick.body ? '<p>' + esc(pick.body).replace(/\n/g, '<br>') + '</p>' : '') +
         (pick.link ? '<a class="btn btn-ink pp-cta" href="' + esc(pick.link) + '" target="' + (pick.target === '_blank' ? '_blank' : '_self') + '" rel="noopener">자세히 보기</a>' : '') +
         '<button type="button" class="pp-today">오늘 그만 보기</button>' +

@@ -187,14 +187,14 @@
   },
   "today_keys": [
     [
-      "banban_popup_hide_pp_mxe20wip3on",
+      "banban_popup_hide_pp_mxe23z6d3jx",
       "2026-12-08"
     ]
   ],
   "today_hide": {
     "keys": [
       [
-        "banban_popup_hide_pp_mxe20wip3on",
+        "banban_popup_hide_pp_mxe23z6d3jx",
         "2026-12-08"
       ]
     ],
@@ -202,7 +202,7 @@
   },
   "today_hide_ok": {
     "ok": true,
-    "detail": "[['banban_popup_hide_pp_mxe20wip3on', '2026-12-08']] / today=2026-12-08 / hidden=True"
+    "detail": "[['banban_popup_hide_pp_mxe23z6d3jx', '2026-12-08']] / today=2026-12-08 / hidden=True"
   },
   "front_mo_after_close": {
     "lock": false,
@@ -212,6 +212,24 @@
   "front_mo_console_0": {
     "ok": true,
     "detail": "[]"
+  },
+  "image_only_row": [
+    {
+      "title": "(제목 없음)",
+      "badge": "노출 중",
+      "order": "순서 1번째",
+      "on": "true"
+    }
+  ],
+  "image_only_popup": {
+    "hidden": false,
+    "img": true,
+    "h2": false,
+    "lock": true
+  },
+  "image_only_popup_ok": {
+    "ok": true,
+    "detail": "{'hidden': False, 'img': True, 'h2': False, 'lock': True} / realErr=[]"
   },
   "after_cleanup": {
     "ribbons": 0,
