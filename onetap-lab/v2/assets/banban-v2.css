@@ -138,6 +138,11 @@
         PC(1024px~)에서는 한 줄로 이어지며 본문은 카드 안쪽 폭을 그대로 쓴다. */
 .band p, .pumss-card .desc{word-break:keep-all;text-wrap:pretty}
 .band h2 .h2-br, .pumss-card h2 .h2-br{display:block}
+
+/* ── B2B 밴드·품스 본문: 3문장을 각각 새 줄에서 시작 (2026-12-08) ──
+   본문 HTML의 `<br class="sent-br">` 가 의도된 강제 줄바꿈이다(PC·모바일 공통).
+   브라우저 기본 br 동작을 그대로 쓰므로 별도 규칙이 없고, 끄려면 display:none 하나만 주면 된다.
+   12-07 기준(본문 18px·max-width 없음·가운뎃점 표기)은 그대로 유지한다. */
 @media (min-width:1024px){
   .band h2 .h2-br, .pumss-card h2 .h2-br{display:inline}
   .band h2, .pumss-card h2{word-break:keep-all}
