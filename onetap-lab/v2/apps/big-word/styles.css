@@ -259,6 +259,14 @@ body {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+/* 편지 본문 안전장치 — 작은 폰(360×640·320×568)에서 카드가 무대를 넘어
+   받는 사람 줄이 잘리는 일이 없도록 높이를 제한하고, 넘을 때만 카드 안에서 스크롤한다. */
+#letter .lBody, .mkLetter .lBody {
+  max-height: min(36vh, 300px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
 .lSign {
   margin: 8px 0 0;
   font-size: 17px;
@@ -267,6 +275,25 @@ body {
   text-align: right;
 }
 .lActions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* 받는 화면 카드가 무대보다 커져도 잘리지 않게 — 넘칠 때만 카드 안에서 스크롤 */
+#letter {
+  max-height: min(78vh, 620px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── 만들기 미리보기 편지 카드 ──
+   블록 탑이 정렬되면 무대 바로 아래에 받는 사람 화면과 같은 카드로 열린다.
+   미리보기에서도 긴 편지(최대 200자)가 잘리거나 넘치지 않게 카드 안에서 줄바꿈한다. */
+.mkLetter {
+  margin: 10px 16px 0;
+  padding: 15px 17px 16px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+.mkLetter .lPhrase { font-size: 24px; }
 
 /* ══════════ 버튼 ══════════ */
 .btn {
@@ -425,11 +452,25 @@ input[type="text"]:focus, textarea:focus {
   .stageGlow, .letter { transition-duration: 0.01s; }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 380px) {
   .appTitle { font-size: 20px; }
   .sub { font-size: 16px; }
+  /* 작은 폰(320·360)에서 편지 카드가 무대를 넘지 않게 글자·여백·본문 높이를 한 단계 줄인다 */
+  .letter { padding: 12px 14px; }
+  #letter .lBody, .mkLetter .lBody { max-height: min(28vh, 200px); }
+  .lTo { font-size: 15.5px; margin-bottom: 4px; }
+  .lPhrase { font-size: 21px; margin-bottom: 7px; }
+  .lBody { font-size: 16.5px; line-height: 1.55; }
+  .lSign { font-size: 15.5px; margin-top: 6px; }
+  .letter .lActions { margin-top: 10px; }
+  .letter .lActions .btn { min-height: 46px; font-size: 16px; padding: 10px 12px; }
 }
 
 @media (min-width: 620px) {
   .stage { min-height: 520px; }
+}
+
+/* 320·340 같은 아주 작은 폰: 카드가 무대의 80%를 넘지 않게 본문 높이를 더 줄인다 */
+@media (max-width: 340px) {
+  #letter .lBody, .mkLetter .lBody { max-height: min(22vh, 160px); }
 }

@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C1220'/%3E%3Crect x='13' y='22' width='24' height='24' rx='6' fill='%238B5CF6'/%3E%3Crect x='13' y='18' width='24' height='6' rx='3' fill='%23B99BFF'/%3E%3Crect x='38' y='22' width='6' height='24' rx='3' fill='%236D3FD6'/%3E%3Crect x='40' y='13' width='12' height='12' rx='3' fill='%23F2C230'/%3E%3C/svg%3E">
 <script src="../../assets/app-height.js?v=20261204f"></script>
-<link rel="stylesheet" href="./styles.css?v=13">
+<link rel="stylesheet" href="./styles.css?v=20">
 <title>오늘의 한 줄 — 3D 글자 블록 탑 | 반반 BANBAN</title>
 <meta name="description" content="알록달록한 3D 글자 블록이 아슬아슬 쌓인 탑. 톡 누르면 블록이 와르르 무너져 한 줄로 정렬되고 숨어 있던 문구가 드러납니다.">
 <link rel="canonical" href="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/apps/big-word/">
@@ -100,6 +100,15 @@
     <canvas class="gl" id="mkGl" aria-hidden="true"></canvas>
     <div class="stageGlow" id="mkStageGlow" aria-hidden="true"></div>
   </div>
+
+  <!-- 정렬이 끝나면 받는 사람 화면과 같은 편지 카드가 이 자리에 열린다 -->
+  <section class="letter mkLetter" id="mkLetter" aria-live="polite" hidden>
+    <p class="lTo" id="mkLTo"></p>
+    <p class="lPhrase" id="mkLPhrase"></p>
+    <p class="lBody" id="mkLBody"></p>
+    <p class="lSign" id="mkLSign"></p>
+  </section>
+
   <div class="mkBar">
     <button type="button" class="chip" id="previewBtn">👆 미리 눌러보기</button>
     <span class="mkNote" id="mkNote">받는 사람 화면 그대로</span>
@@ -124,8 +133,8 @@
     <div class="chips" id="phraseChips"></div>
 
     <label class="field">
-      <span class="lab">편지 <em>블록이 정리된 뒤 열려요</em><b class="count" id="bodyCount">0 / 200</b></span>
-      <textarea id="bodyInput" rows="4" maxlength="200" placeholder="받는 사람에게 전하고 싶은 마음을 적어주세요."></textarea>
+      <span class="lab">편지 <em>블록이 정리된 뒤 열려요</em><b class="count" id="bodyCount">0 / 120</b></span>
+      <textarea id="bodyInput" rows="4" maxlength="120" placeholder="받는 사람에게 전하고 싶은 마음을 적어주세요."></textarea>
     </label>
 
     <p class="note">편지는 서버에 저장하지 않고 링크 안에만 담겨요. 링크를 아는 사람만 열 수 있습니다.</p>
@@ -146,7 +155,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./vendor/three.min.js?v=20261204f"></script>
-<script src="./app.js?v=13"></script>
+<script src="./app.js?v=16"></script>
 
 <!-- ── 반반 공통: 광고 슬롯 + 플레이 안내 ── -->
 <div class="bb-ad" id="bbAd" aria-label="광고 영역">

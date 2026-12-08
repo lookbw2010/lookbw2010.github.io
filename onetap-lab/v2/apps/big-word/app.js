@@ -159,7 +159,7 @@
       to: cut(o.t, 16),
       from: cut(o.f, 16),
       phrase: phrase,
-      body: String(o.b == null ? '' : o.b).replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, 200)
+      body: String(o.b == null ? '' : o.b).replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, 120)
     };
   }
   function b64url(str) {
@@ -1202,6 +1202,20 @@
     }
   };
 
+  /* 편지 카드가 화면 아래를 차지한 만큼 블록 줄을 위로 올린다.
+     긴 편지에서도 카드가 블록 줄을 덮지 않게 하는 카메라 보정(받는 화면 전용). */
+  Stage.prototype.fitLetter = function (cardH) {
+    if (!this.ok) return;
+    var H = this.H > 0 ? this.H : 1;
+    var visible = 2 * this.camZ * Math.tan(this.fov * Math.PI / 360);
+    var ratio = clamp((cardH + 20) / H, 0, 0.72);     // 카드가 차지하는 화면 비율
+    var f = clamp((1 - ratio) * 0.5, 0.1, 0.5);        // 블록이 놓일 자리(남은 영역의 가운데)
+    var drop = (0.5 - f) * visible - 0.62;             // 시선을 그만큼 아래로 → 블록은 위로
+    this.camTarget.lookY = (this.rowY || 0.4) - 0.62 - Math.max(0, drop);
+    this.camTarget.pitch = 0.135;
+    this.camTarget.camY = this.camTarget.lookY + this.camZ * Math.tan(0.135);
+  };
+
   Stage.prototype.reset = function () {
     this.clearBlocks();
     this.sparks.items.forEach(function (it) { it.alive = false; });
@@ -1317,22 +1331,29 @@
     } catch (e) { return false; }
   }
 
-  function showLetter(m) {
-    var to = $('#lTo'), bits = [];
+  /* 받는 사람 화면 편지 카드와 만들기 미리보기 카드가 같은 규칙으로 채워진다.
+     받는 사람·보내는 사람·편지 본문이 비어 있으면 받는 화면과 똑같이 감춘다. */
+  function paintLetterCard(els, m) {
+    m = m || {};
+    var bits = [];
     bits.push(m.to ? m.to + ' 님에게 도착한 한 줄' : '도착한 한 줄');
     if (m.from) bits.push(m.from + ' 님이 보냄');
-    to.textContent = bits.join(' · ');
-    $('#lPhrase').textContent = m.phrase || FALLBACK;
-    var body = $('#lBody');
-    body.textContent = m.body || '';
-    body.hidden = !m.body;
-    var sign = $('#lSign');
-    sign.textContent = m.from ? '— ' + m.from + ' 드림' : '';
-    sign.hidden = !m.from;
+    els.to.textContent = bits.join(' · ');
+    els.phrase.textContent = m.phrase || FALLBACK;
+    els.body.textContent = m.body || '';
+    els.body.hidden = !m.body;
+    els.sign.textContent = m.from ? '— ' + m.from + ' 드림' : '';
+    els.sign.hidden = !m.from;
+  }
+
+  function showLetter(m) {
+    paintLetterCard({ to: $('#lTo'), phrase: $('#lPhrase'), body: $('#lBody'), sign: $('#lSign') }, m);
 
     receiveView.classList.add('done');
     $('#stackCta').classList.add('hide');
     letterEl.hidden = false;
+    /* 카드 높이만큼 블록 줄을 위로 올려 서로 가리지 않게 한다 */
+    if (rcv && rcv.ok) rcv.fitLetter(letterEl.offsetHeight);
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { letterEl.classList.add('show'); });
     });
@@ -1412,6 +1433,46 @@
   var phraseInput, bodyInput, toInput, fromInput, linkBox, linkOut;
   var draft = { to: '', from: '', phrase: 'HAPPY DAY', body: '' };
 
+  /* ── 만들기 미리보기 편지 카드 ──
+     블록 탑이 정렬되면 받는 사람 화면과 같은 카드가 무대 아래에 열린다. */
+  var mkLetterEl = null, mkLetterT = null;
+  function mkLetterOpen() { return !!mkLetterEl && !mkLetterEl.hidden; }
+  function showMkLetter(m) {
+    mkLetterEl = mkLetterEl || $('#mkLetter');
+    paintLetterCard({
+      to: $('#mkLTo'), phrase: $('#mkLPhrase'), body: $('#mkLBody'), sign: $('#mkLSign')
+    }, m);
+    clearTimeout(mkLetterT);
+    mkLetterEl.hidden = false;
+    mkLetterEl.classList.remove('show');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        mkLetterEl.classList.add('show');
+        /* 카드가 화면 밖으로 밀려 있으면 보이는 자리까지만 부드럽게 올린다 */
+        try {
+          var box = mkLetterEl.getBoundingClientRect();
+          if (box.bottom > (window.innerHeight || 0) - 8) {
+            mkLetterEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        } catch (e) { }
+      });
+    });
+  }
+  function hideMkLetter() {
+    mkLetterEl = mkLetterEl || $('#mkLetter');
+    if (!mkLetterEl) return;
+    clearTimeout(mkLetterT);
+    var el = mkLetterEl;
+    el.classList.remove('show');
+    mkLetterT = setTimeout(function () { el.hidden = true; }, 260);
+  }
+  function resetMkPreview() {
+    hideMkLetter();
+    $('#mkStageGlow').classList.remove('on');
+    $('#previewBtn').textContent = '👆 미리 눌러보기';
+    $('#mkNote').textContent = '받는 사람 화면 그대로';
+  }
+
   function openMake() {
     receiveView.hidden = true;
     makeView.hidden = false;
@@ -1422,18 +1483,17 @@
       if (!mkv && THREE) {
         mkv = new Stage($('#mkGl'), { mini: true });
         if (!mkv.ok) { mkv = null; return; }
-        mkv.onDone = function () {
+        mkv.onDone = function (model) {
           $('#mkNote').textContent = '이렇게 도착해요 ✓';
           $('#previewBtn').textContent = '↻ 다시 보기';
           $('#mkStageGlow').classList.add('on');
+          showMkLetter(model || normModel({ t: draft.to, f: draft.from, p: draft.phrase || FALLBACK, b: draft.body }));
         };
       }
       if (mkv) {
         mkv.resize();
         mkv.setModel(normModel({ t: draft.to, f: draft.from, p: draft.phrase || FALLBACK, b: draft.body }));
-        $('#mkStageGlow').classList.remove('on');
-        $('#previewBtn').textContent = '👆 미리 눌러보기';
-        $('#mkNote').textContent = '받는 사람 화면 그대로';
+        resetMkPreview();
       }
     });
   }
@@ -1470,7 +1530,7 @@
 
     function paintCounts() {
       $('#phraseCount').textContent = phraseInput.value.length + ' / 12';
-      $('#bodyCount').textContent = bodyInput.value.length + ' / 200';
+      $('#bodyCount').textContent = bodyInput.value.length + ' / 120';
     }
 
     /* ✕ 지우기 버튼 */
@@ -1519,10 +1579,9 @@
       timer = setTimeout(function () {
         if (mkv) {
           mkv.setModel(normModel({ t: draft.to, f: draft.from, p: draft.phrase || FALLBACK, b: draft.body }));
-          $('#mkStageGlow').classList.remove('on');
         }
-        $('#previewBtn').textContent = '👆 미리 눌러보기';
-        $('#mkNote').textContent = '받는 사람 화면 그대로';
+        /* 입력을 고치면 열려 있던 미리보기 카드는 닫고 다시 쌓인 탑부터 보여준다 */
+        resetMkPreview();
       }, now ? 0 : 200);
     }
     window.__syncPreview = function (now) { syncPreview(now); };
@@ -1540,13 +1599,20 @@
     });
 
     function previewTap() {
-      if (!mkv) return;
       Sfx.ensure();
+      if (!mkv) {
+        /* 3D를 열 수 없는 브라우저에서도 편지 카드는 그대로 미리 볼 수 있게 */
+        if (mkLetterOpen()) { resetMkPreview(); }
+        else {
+          showMkLetter(normModel({ t: draft.to, f: draft.from, p: draft.phrase || FALLBACK, b: draft.body }));
+          $('#previewBtn').textContent = '↻ 다시 보기';
+          $('#mkNote').textContent = '이렇게 도착해요 ✓';
+        }
+        return;
+      }
       if (mkv.state === 'done') {
         mkv.reset();
-        $('#mkStageGlow').classList.remove('on');
-        $('#previewBtn').textContent = '👆 미리 눌러보기';
-        $('#mkNote').textContent = '받는 사람 화면 그대로';
+        resetMkPreview();
       } else if (mkv.state === 'stack') {
         Sfx.thunk();
         mkv.tap();

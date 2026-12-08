@@ -1,0 +1,687 @@
+{
+ "tag": "after",
+ "targets": [
+  {
+   "name": "PC-Chromium",
+   "vw": 1440,
+   "stub": false,
+   "no_three": false,
+   "consoleErrors": [],
+   "pageErrors": [],
+   "before": {
+    "vw": 1440,
+    "vh": 900,
+    "docSW": 1440,
+    "bodySW": 1440,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "",
+    "phrase": "",
+    "bodyLen": 0,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 440,
+     "t": -516,
+     "r": 1000,
+     "b": 4,
+     "w": 560,
+     "h": 520
+    },
+    "hOverflow": 0
+   },
+   "after": {
+    "vw": 1440,
+    "vh": 900,
+    "docSW": 1440,
+    "bodySW": 1440,
+    "cardVis": true,
+    "card": {
+     "l": 456,
+     "t": 14,
+     "r": 984,
+     "b": 295,
+     "w": 528,
+     "h": 281
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 474,
+     "t": 128,
+     "r": 966,
+     "b": 243,
+     "w": 492,
+     "h": 115
+    },
+    "bodySH": {
+     "sh": 115,
+     "ch": 115,
+     "sw": 492,
+     "cw": 492
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "이렇게 도착해요 ✓",
+    "btn": "↻ 다시 보기",
+    "stage": {
+     "l": 440,
+     "t": -516,
+     "r": 1000,
+     "b": 4,
+     "w": 560,
+     "h": 520
+    },
+    "hOverflow": 0
+   },
+   "scrollAtShot": 0,
+   "viewportShot": true,
+   "afterReset": {
+    "vw": 1440,
+    "vh": 900,
+    "docSW": 1440,
+    "bodySW": 1440,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 440,
+     "t": -390,
+     "r": 1000,
+     "b": 130,
+     "w": 560,
+     "h": 520
+    },
+    "hOverflow": 0
+   },
+   "afterEdit": {
+    "vw": 1440,
+    "vh": 900,
+    "docSW": 1440,
+    "bodySW": 1440,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 440,
+     "t": -462,
+     "r": 1000,
+     "b": 58,
+     "w": 560,
+     "h": 520
+    },
+    "hOverflow": 0
+   },
+   "link": "http://127.0.0.1:8841/onetap-lab/v2/apps/big-word/?m=eyJ2IjoxLCJ0Ijoi6rmA7Iuc7JmE7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWEIiwiZiI6IuuztOybkOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oCIsInAiOiLsg53snbzstpXtlZjtlbTsmpTqs6Drp4jsm4wiLCJiIjoi7Iuc7JmE7JWELCDsmKTripgg7Iqk66y0IOyCtOydtCDrkJjsl4jqtazrgpguIOyWtOumtCDsoIEg64Sk6rCAIOyymOydjCDqsbjsnYzrp4jrpbwg65eQ7J2EIOuVjOu2gO2EsCDsp4DquIjquYzsp4AsIOyVhOu5oOuKlCDrhKTqsIAg7J6Q652864qUIOuqqOyKteydhCDrp6Tsnbwg7KGw6riI7JSpIOyngOy8nOu0pOuegOuLpC4g6rCA64GU7J2AIOyEnO2ItOqzoCDqsIDrgZTsnYAg6rOg7KeR7Iqk65-s7Jug7KeA66eMIOq3uCDrqqjrk6Ag7Iic6rCE7J20IOyngOq4iOydmCDrqYvsp4Qg64SI66W8IOunjOuTpOyXiCJ9",
+   "receive": {
+    "shown": true,
+    "letter": {
+     "l": 456,
+     "t": 543,
+     "r": 984,
+     "b": 886,
+     "w": 528,
+     "h": 343
+    },
+    "stage": {
+     "l": 440,
+     "t": 87,
+     "r": 1000,
+     "b": 894,
+     "w": 560,
+     "h": 807
+    },
+    "scrollH": 900,
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "docSW": 1440,
+    "vw": 1440
+   }
+  },
+  {
+   "name": "MO-Chromium",
+   "vw": 390,
+   "stub": false,
+   "no_three": false,
+   "consoleErrors": [],
+   "pageErrors": [],
+   "before": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "bodySW": 390,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "",
+    "phrase": "",
+    "bodyLen": 0,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 0,
+     "t": -20,
+     "r": 390,
+     "b": 280,
+     "w": 390,
+     "h": 300
+    },
+    "hOverflow": 0
+   },
+   "after": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "bodySW": 390,
+    "cardVis": true,
+    "card": {
+     "l": 16,
+     "t": 290,
+     "r": 374,
+     "b": 683,
+     "w": 358,
+     "h": 393
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 34,
+     "t": 458,
+     "r": 356,
+     "b": 631,
+     "w": 322,
+     "h": 173
+    },
+    "bodySH": {
+     "sh": 173,
+     "ch": 173,
+     "sw": 322,
+     "cw": 322
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "이렇게 도착해요 ✓",
+    "btn": "↻ 다시 보기",
+    "stage": {
+     "l": 0,
+     "t": -20,
+     "r": 390,
+     "b": 280,
+     "w": 390,
+     "h": 300
+    },
+    "hOverflow": 0
+   },
+   "scrollAtShot": 0,
+   "viewportShot": true,
+   "afterReset": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "bodySW": 390,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 0,
+     "t": 83,
+     "r": 390,
+     "b": 383,
+     "w": 390,
+     "h": 300
+    },
+    "hOverflow": 0
+   },
+   "afterEdit": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "bodySW": 390,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 0,
+     "t": -369,
+     "r": 390,
+     "b": -69,
+     "w": 390,
+     "h": 300
+    },
+    "hOverflow": 0
+   },
+   "link": "http://127.0.0.1:8841/onetap-lab/v2/apps/big-word/?m=eyJ2IjoxLCJ0Ijoi6rmA7Iuc7JmE7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWEIiwiZiI6IuuztOybkOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oCIsInAiOiLsg53snbzstpXtlZjtlbTsmpTqs6Drp4jsm4wiLCJiIjoi7Iuc7JmE7JWELCDsmKTripgg7Iqk66y0IOyCtOydtCDrkJjsl4jqtazrgpguIOyWtOumtCDsoIEg64Sk6rCAIOyymOydjCDqsbjsnYzrp4jrpbwg65eQ7J2EIOuVjOu2gO2EsCDsp4DquIjquYzsp4AsIOyVhOu5oOuKlCDrhKTqsIAg7J6Q652864qUIOuqqOyKteydhCDrp6Tsnbwg7KGw6riI7JSpIOyngOy8nOu0pOuegOuLpC4g6rCA64GU7J2AIOyEnO2ItOqzoCDqsIDrgZTsnYAg6rOg7KeR7Iqk65-s7Jug7KeA66eMIOq3uCDrqqjrk6Ag7Iic6rCE7J20IOyngOq4iOydmCDrqYvsp4Qg64SI66W8IOunjOuTpOyXiCJ9",
+   "receive": {
+    "shown": true,
+    "letter": {
+     "l": 16,
+     "t": 375,
+     "r": 374,
+     "b": 830,
+     "w": 358,
+     "h": 455
+    },
+    "stage": {
+     "l": 0,
+     "t": 87,
+     "r": 390,
+     "b": 838,
+     "w": 390,
+     "h": 751
+    },
+    "scrollH": 844,
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "docSW": 390,
+    "vw": 390
+   }
+  },
+  {
+   "name": "MO-WebKit-noGL",
+   "vw": 390,
+   "stub": true,
+   "no_three": false,
+   "consoleErrors": [
+    "TLS support is not available",
+    "Failed to load resource: TLS support is not available"
+   ],
+   "pageErrors": [
+    "InvalidStateError: Failed to start the audio device",
+    "/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=value&key=eq.counts%3Av2&limit=1 due to access control checks.",
+    "receive: /dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=value&key=eq.counts%3Av2&limit=1 due to access control checks."
+   ],
+   "before": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "bodySW": 390,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "",
+    "phrase": "",
+    "bodyLen": 0,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 0,
+     "t": 83,
+     "r": 390,
+     "b": 383,
+     "w": 390,
+     "h": 300
+    },
+    "hOverflow": 0
+   },
+   "after": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "bodySW": 390,
+    "cardVis": true,
+    "card": {
+     "l": 16,
+     "t": 393,
+     "r": 374,
+     "b": 759,
+     "w": 358,
+     "h": 366
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 34,
+     "t": 534,
+     "r": 356,
+     "b": 707,
+     "w": 322,
+     "h": 173
+    },
+    "bodySH": {
+     "sh": 173,
+     "ch": 173,
+     "sw": 322,
+     "cw": 322
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "이렇게 도착해요 ✓",
+    "btn": "↻ 다시 보기",
+    "stage": {
+     "l": 0,
+     "t": 83,
+     "r": 390,
+     "b": 383,
+     "w": 390,
+     "h": 300
+    },
+    "hOverflow": 0
+   },
+   "scrollAtShot": 0,
+   "viewportShot": true,
+   "afterReset": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "bodySW": 390,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 0,
+     "t": 83,
+     "r": 390,
+     "b": 383,
+     "w": 390,
+     "h": 300
+    },
+    "hOverflow": 0
+   },
+   "afterEdit": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "bodySW": 390,
+    "cardVis": false,
+    "card": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "bodyHidden": false,
+    "bodyBox": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bodySH": {
+     "sh": 0,
+     "ch": 0,
+     "sw": 0,
+     "cw": 0
+    },
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "signHidden": false,
+    "letterVisOnReceive": null,
+    "note": "받는 사람 화면 그대로",
+    "btn": "👆 미리 눌러보기",
+    "stage": {
+     "l": 0,
+     "t": 83,
+     "r": 390,
+     "b": 383,
+     "w": 390,
+     "h": 300
+    },
+    "hOverflow": 0
+   },
+   "link": "http://127.0.0.1:8841/onetap-lab/v2/apps/big-word/?m=eyJ2IjoxLCJ0Ijoi6rmA7Iuc7JmE7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWE65Ok7JWEIiwiZiI6IuuztOybkOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oOyVhOu5oCIsInAiOiLsg53snbzstpXtlZjtlbTsmpTqs6Drp4jsm4wiLCJiIjoi7Iuc7JmE7JWELCDsmKTripgg7Iqk66y0IOyCtOydtCDrkJjsl4jqtazrgpguIOyWtOumtCDsoIEg64Sk6rCAIOyymOydjCDqsbjsnYzrp4jrpbwg65eQ7J2EIOuVjOu2gO2EsCDsp4DquIjquYzsp4AsIOyVhOu5oOuKlCDrhKTqsIAg7J6Q652864qUIOuqqOyKteydhCDrp6Tsnbwg7KGw6riI7JSpIOyngOy8nOu0pOuegOuLpC4g6rCA64GU7J2AIOyEnO2ItOqzoCDqsIDrgZTsnYAg6rOg7KeR7Iqk65-s7Jug7KeA66eMIOq3uCDrqqjrk6Ag7Iic6rCE7J20IOyngOq4iOydmCDrqYvsp4Qg64SI66W8IOunjOuTpOyXiCJ9",
+   "receive": {
+    "shown": true,
+    "letter": {
+     "l": 16,
+     "t": 402,
+     "r": 374,
+     "b": 830,
+     "w": 358,
+     "h": 428
+    },
+    "stage": {
+     "l": 0,
+     "t": 87,
+     "r": 390,
+     "b": 838,
+     "w": 390,
+     "h": 751
+    },
+    "scrollH": 844,
+    "to": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120,
+    "sign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "docSW": 390,
+    "vw": 390
+   }
+  }
+ ]
+}

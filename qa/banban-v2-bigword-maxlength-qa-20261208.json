@@ -1,0 +1,554 @@
+{
+ "bodyLen": 120,
+ "body": "시완아, 오늘 스무 살이 되었구나. 어릴 적 네가 처음 걸음마를 뗐을 때부터 지금까지, 아빠는 네가 자라는 모습을 매일 조금씩 지켜봤란다. 가끔은 서툴고 가끔은 고집스러웠지만 그 모든 순간이 지금의 멋진 너를 만들었",
+ "to": "김시완아들아들아들아들아들아들아들",
+ "from": "보원아빠아빠아빠아빠아빠아빠아빠",
+ "phrase": "생일축하해요고마워",
+ "targets": [
+  {
+   "label": "PC 1440x900",
+   "vw": 1440,
+   "vh": 900,
+   "consoleErrors": [],
+   "input": {
+    "to": "김시완아들아들아들아들아들아들아",
+    "from": "보원아빠아빠아빠아빠아빠아빠아빠",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120
+   },
+   "make": {
+    "vw": 1440,
+    "vh": 900,
+    "docSW": 1440,
+    "mkCard": {
+     "l": 456,
+     "t": 14,
+     "r": 984,
+     "b": 295,
+     "w": 528,
+     "h": 281
+    },
+    "mkBodyCut": 0,
+    "mkBodyLen": 120,
+    "mkTo": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "mkPhrase": "생일축하해요고마워",
+    "mkSign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "mkStage": {
+     "l": 440,
+     "t": -516,
+     "r": 1000,
+     "b": 4,
+     "w": 560,
+     "h": 520
+    },
+    "inputLen": 120,
+    "counted": "120 / 120",
+    "rShown": false,
+    "rLetter": null,
+    "rBodyCut": 0,
+    "rBodyLen": 0,
+    "rStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "rActions": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "linkLen": 653,
+   "receive": {
+    "vw": 1440,
+    "vh": 900,
+    "docSW": 1440,
+    "mkCard": null,
+    "mkBodyCut": 0,
+    "mkBodyLen": 0,
+    "mkTo": "",
+    "mkPhrase": "",
+    "mkSign": "",
+    "mkStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inputLen": 0,
+    "counted": "0 / 120",
+    "rShown": true,
+    "rLetter": {
+     "l": 456,
+     "t": 543,
+     "r": 984,
+     "b": 886,
+     "w": 528,
+     "h": 343
+    },
+    "rBodyCut": 0,
+    "rBodyLen": 120,
+    "rStage": {
+     "l": 440,
+     "t": 87,
+     "r": 1000,
+     "b": 894,
+     "w": 560,
+     "h": 807
+    },
+    "rActions": {
+     "l": 473,
+     "t": 818,
+     "r": 967,
+     "b": 872,
+     "w": 494,
+     "h": 54
+    }
+   }
+  },
+  {
+   "label": "MO 390x844",
+   "vw": 390,
+   "vh": 844,
+   "consoleErrors": [],
+   "input": {
+    "to": "김시완아들아들아들아들아들아들아",
+    "from": "보원아빠아빠아빠아빠아빠아빠아빠",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120
+   },
+   "make": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "mkCard": {
+     "l": 16,
+     "t": 290,
+     "r": 374,
+     "b": 683,
+     "w": 358,
+     "h": 393
+    },
+    "mkBodyCut": 0,
+    "mkBodyLen": 120,
+    "mkTo": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "mkPhrase": "생일축하해요고마워",
+    "mkSign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "mkStage": {
+     "l": 0,
+     "t": -20,
+     "r": 390,
+     "b": 280,
+     "w": 390,
+     "h": 300
+    },
+    "inputLen": 120,
+    "counted": "120 / 120",
+    "rShown": false,
+    "rLetter": null,
+    "rBodyCut": 0,
+    "rBodyLen": 0,
+    "rStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "rActions": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "linkLen": 653,
+   "receive": {
+    "vw": 390,
+    "vh": 844,
+    "docSW": 390,
+    "mkCard": null,
+    "mkBodyCut": 0,
+    "mkBodyLen": 0,
+    "mkTo": "",
+    "mkPhrase": "",
+    "mkSign": "",
+    "mkStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inputLen": 0,
+    "counted": "0 / 120",
+    "rShown": true,
+    "rLetter": {
+     "l": 16,
+     "t": 375,
+     "r": 374,
+     "b": 830,
+     "w": 358,
+     "h": 455
+    },
+    "rBodyCut": 0,
+    "rBodyLen": 120,
+    "rStage": {
+     "l": 0,
+     "t": 87,
+     "r": 390,
+     "b": 838,
+     "w": 390,
+     "h": 751
+    },
+    "rActions": {
+     "l": 33,
+     "t": 762,
+     "r": 357,
+     "b": 816,
+     "w": 324,
+     "h": 54
+    }
+   }
+  },
+  {
+   "label": "MO 375x667",
+   "vw": 375,
+   "vh": 667,
+   "consoleErrors": [],
+   "input": {
+    "to": "김시완아들아들아들아들아들아들아",
+    "from": "보원아빠아빠아빠아빠아빠아빠아빠",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120
+   },
+   "make": {
+    "vw": 375,
+    "vh": 667,
+    "docSW": 375,
+    "mkCard": {
+     "l": 16,
+     "t": 314,
+     "r": 359,
+     "b": 639,
+     "w": 343,
+     "h": 325
+    },
+    "mkBodyCut": 0,
+    "mkBodyLen": 120,
+    "mkTo": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "mkPhrase": "생일축하해요고마워",
+    "mkSign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "mkStage": {
+     "l": 0,
+     "t": 4,
+     "r": 375,
+     "b": 304,
+     "w": 375,
+     "h": 300
+    },
+    "inputLen": 120,
+    "counted": "120 / 120",
+    "rShown": false,
+    "rLetter": null,
+    "rBodyCut": 0,
+    "rBodyLen": 0,
+    "rStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "rActions": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "linkLen": 653,
+   "receive": {
+    "vw": 375,
+    "vh": 667,
+    "docSW": 375,
+    "mkCard": null,
+    "mkBodyCut": 0,
+    "mkBodyLen": 0,
+    "mkTo": "",
+    "mkPhrase": "",
+    "mkSign": "",
+    "mkStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inputLen": 0,
+    "counted": "0 / 120",
+    "rShown": true,
+    "rLetter": {
+     "l": 16,
+     "t": 276,
+     "r": 359,
+     "b": 653,
+     "w": 343,
+     "h": 377
+    },
+    "rBodyCut": 0,
+    "rBodyLen": 120,
+    "rStage": {
+     "l": 0,
+     "t": 84,
+     "r": 375,
+     "b": 661,
+     "w": 375,
+     "h": 577
+    },
+    "rActions": {
+     "l": 31,
+     "t": 594,
+     "r": 344,
+     "b": 640,
+     "w": 313,
+     "h": 46
+    }
+   }
+  },
+  {
+   "label": "MO 360x640",
+   "vw": 360,
+   "vh": 640,
+   "consoleErrors": [],
+   "input": {
+    "to": "김시완아들아들아들아들아들아들아",
+    "from": "보원아빠아빠아빠아빠아빠아빠아빠",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120
+   },
+   "make": {
+    "vw": 360,
+    "vh": 640,
+    "docSW": 360,
+    "mkCard": {
+     "l": 16,
+     "t": 301,
+     "r": 344,
+     "b": 626,
+     "w": 328,
+     "h": 325
+    },
+    "mkBodyCut": 0,
+    "mkBodyLen": 120,
+    "mkTo": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "mkPhrase": "생일축하해요고마워",
+    "mkSign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "mkStage": {
+     "l": 0,
+     "t": -9,
+     "r": 360,
+     "b": 291,
+     "w": 360,
+     "h": 300
+    },
+    "inputLen": 120,
+    "counted": "120 / 120",
+    "rShown": false,
+    "rLetter": null,
+    "rBodyCut": 0,
+    "rBodyLen": 0,
+    "rStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "rActions": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "linkLen": 653,
+   "receive": {
+    "vw": 360,
+    "vh": 640,
+    "docSW": 360,
+    "mkCard": null,
+    "mkBodyCut": 0,
+    "mkBodyLen": 0,
+    "mkTo": "",
+    "mkPhrase": "",
+    "mkSign": "",
+    "mkStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inputLen": 0,
+    "counted": "0 / 120",
+    "rShown": true,
+    "rLetter": {
+     "l": 16,
+     "t": 249,
+     "r": 344,
+     "b": 626,
+     "w": 328,
+     "h": 377
+    },
+    "rBodyCut": 0,
+    "rBodyLen": 120,
+    "rStage": {
+     "l": 0,
+     "t": 84,
+     "r": 360,
+     "b": 634,
+     "w": 360,
+     "h": 550
+    },
+    "rActions": {
+     "l": 31,
+     "t": 567,
+     "r": 329,
+     "b": 613,
+     "w": 298,
+     "h": 46
+    }
+   }
+  },
+  {
+   "label": "MO 320x568",
+   "vw": 320,
+   "vh": 568,
+   "consoleErrors": [],
+   "input": {
+    "to": "김시완아들아들아들아들아들아들아",
+    "from": "보원아빠아빠아빠아빠아빠아빠아빠",
+    "phrase": "생일축하해요고마워",
+    "bodyLen": 120
+   },
+   "make": {
+    "vw": 320,
+    "vh": 568,
+    "docSW": 320,
+    "mkCard": {
+     "l": 16,
+     "t": 212,
+     "r": 304,
+     "b": 558,
+     "w": 288,
+     "h": 346
+    },
+    "mkBodyCut": 54,
+    "mkBodyLen": 120,
+    "mkTo": "김시완아들아들아들아들아들아들아 님에게 도착한 한 줄 · 보원아빠아빠아빠아빠아빠아빠아빠 님이 보냄",
+    "mkPhrase": "생일축하해요고마워",
+    "mkSign": "— 보원아빠아빠아빠아빠아빠아빠아빠 드림",
+    "mkStage": {
+     "l": 0,
+     "t": -98,
+     "r": 320,
+     "b": 202,
+     "w": 320,
+     "h": 300
+    },
+    "inputLen": 120,
+    "counted": "120 / 120",
+    "rShown": false,
+    "rLetter": null,
+    "rBodyCut": 0,
+    "rBodyLen": 0,
+    "rStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "rActions": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "linkLen": 653,
+   "receive": {
+    "vw": 320,
+    "vh": 568,
+    "docSW": 320,
+    "mkCard": null,
+    "mkBodyCut": 0,
+    "mkBodyLen": 0,
+    "mkTo": "",
+    "mkPhrase": "",
+    "mkSign": "",
+    "mkStage": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inputLen": 0,
+    "counted": "0 / 120",
+    "rShown": true,
+    "rLetter": {
+     "l": 16,
+     "t": 156,
+     "r": 304,
+     "b": 554,
+     "w": 288,
+     "h": 398
+    },
+    "rBodyCut": 54,
+    "rBodyLen": 120,
+    "rStage": {
+     "l": 0,
+     "t": 84,
+     "r": 320,
+     "b": 562,
+     "w": 320,
+     "h": 478
+    },
+    "rActions": {
+     "l": 31,
+     "t": 495,
+     "r": 289,
+     "b": 541,
+     "w": 258,
+     "h": 46
+    }
+   }
+  }
+ ]
+}
