@@ -1,0 +1,99 @@
+{
+ "pass": [
+  "[star-letter] 시트: ←반반 홈 링크 노출",
+  "[star-letter] 시트: 닫기 버튼과 겹침 없음",
+  "[star-letter] 시트: 가로 넘침 없음",
+  "[zoom-letter] 시트: ←반반 홈 링크 노출",
+  "[zoom-letter] 시트: 닫기 버튼과 겹침 없음",
+  "[zoom-letter] 시트: 가로 넘침 없음",
+  "[typopop] 상단 ←반반 클릭 → 반반 메인 이동",
+  "[wedding-invite] 상단 ←반반 클릭 → 반반 메인 이동",
+  "[PC1440] 청첩장 날짜·시간 칸이 카드 안",
+  "[PC1440] 가로 넘침 없음",
+  "[POPUP460] 청첩장 날짜·시간 칸이 카드 안",
+  "[POPUP460] 가로 넘침 없음"
+ ],
+ "fail": [
+  "star-letter sheet fail",
+  "zoom-letter sheet fail",
+  "birthday-domino sheet fail"
+ ],
+ "data": {
+  "sheet_star-letter": {
+   "shown": true,
+   "home": {
+    "l": 14,
+    "r": 83.7,
+    "t": 14,
+    "b": 44
+   },
+   "close": {
+    "l": 332,
+    "r": 376,
+    "t": 14,
+    "b": 58
+   },
+   "text": "←반반 홈",
+   "overlap": false,
+   "docSW": 390
+  },
+  "sheet_zoom-letter": {
+   "shown": true,
+   "home": {
+    "l": 14,
+    "r": 83.7,
+    "t": 14,
+    "b": 44
+   },
+   "close": {
+    "l": 332,
+    "r": 376,
+    "t": 14,
+    "b": 58
+   },
+   "text": "←반반 홈",
+   "overlap": false,
+   "docSW": 390
+  },
+  "desk_PC1440": {
+   "cols": "177.5px 177.5px",
+   "date": {
+    "l": 538,
+    "r": 715.5,
+    "w": 177.5
+   },
+   "time": {
+    "l": 724.5,
+    "r": 902,
+    "w": 177.5
+   },
+   "card": {
+    "l": 521,
+    "r": 919
+   },
+   "docSW": 1440,
+   "vw": 1440,
+   "home": true
+  },
+  "desk_POPUP460": {
+   "cols": "366px",
+   "date": {
+    "l": 47,
+    "r": 413,
+    "w": 366
+   },
+   "time": {
+    "l": 47,
+    "r": 413,
+    "w": 366
+   },
+   "card": {
+    "l": 31,
+    "r": 429
+   },
+   "docSW": 460,
+   "vw": 460,
+   "home": true
+  }
+ }
+}

@@ -471,11 +471,20 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 }
 .bd-card .hint{margin:7px 0 11px;font-size:12.5px;color:#8b978a;line-height:1.65}
 .bd-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.bd-field{display:block;margin:0 0 9px}
+.bd-row>*{min-width:0}
+.bd-field{display:block;margin:0 0 9px;min-width:0}
 .bd-field span{display:block;font-size:12px;font-weight:600;color:#7b8a7c;margin:0 0 5px;letter-spacing:.02em}
 .bd-field input,.bd-field textarea{
-  width:100%;min-height:46px;padding:0 12px;border:1.5px solid #E3DBCB;border-radius:11px;
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  min-height:46px;padding:0 12px;border:1.5px solid #E3DBCB;border-radius:11px;
   background:#FDFBF7;color:var(--ink);font-size:16px;font-family:var(--sans);
+}
+/* iOS Safari/WKWebView: 날짜·시간 입력칸은 네이티브 컨트롤 고유 폭이 커서
+   2열 그리드 안에서 카드 밖으로 삐져나옵니다. 칸 폭에 정확히 맞추고,
+   좁은 화면에서는 날짜·시간을 세로로 떨어뜨려 절대 넘치지 않게 합니다. */
+.bd-field input[type="date"],.bd-field input[type="time"]{
+  display:block;width:100%;max-width:100%;min-width:0;
+  padding:0 10px;line-height:1.15;text-align:left;
 }
 .bd-field textarea{min-height:104px;padding:11px 12px;line-height:1.75;resize:vertical}
 .bd-field input:focus,.bd-field textarea:focus{outline:none;border-color:#B79A62;background:#fff}
@@ -546,6 +555,27 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 .rsvp-send .btn-primary{background:var(--olive-deep);color:#fff;border-color:var(--olive-deep)}
 .rsvp-send .btn-line{background:#fff;border:1.5px solid var(--line);color:var(--olive-deep)}
 
+/* ── 반반으로 돌아가기 (만들기 화면 상단 / 완성 미리보기 좌상단) ── */
+.bd-top{display:flex;align-items:center;justify-content:flex-start;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.bd-home{
+  color:#6b7a6d;border-color:rgba(107,122,109,.3);background:rgba(255,255,255,.72);
+}
+/* 완성 화면 하단 컨트롤 안의 '← 반반' (하객에게는 ownerbar 자체가 안 보입니다) */
+.ownerbar a.bb-home{
+  color:#EFE9DC;border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.10);
+  min-height:44px;padding:0 13px;font-size:13px;
+}
+.ownerbar a.bb-home:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4)}
+
+/* ── 좁은 화면(모바일) ──
+   날짜·시간은 iOS 날짜 피커 고유 폭 때문에 2열에 넣으면 칸을 밀어냅니다.
+   480px 이하에서는 날짜·시간을 세로 1열로 떨어뜨려 절대 넘치지 않게 합니다. */
+@media (max-width:480px){
+  .bd-row.bd-row-date{grid-template-columns:1fr;gap:0}
+  .bd-title{font-size:26px}
+  .bd-card{padding:16px 15px 13px}
+}
+
 </style>
 <title>모바일 청첩장 — RSVP·지도·계좌까지 한 화면 | 반반 BANBAN</title>
 <meta name="description" content="참석 여부·계좌·지도·일정 저장까지 담은 모바일 청첩장 샘플. 큰 글씨 모드와 방명록, 퀵패스까지 한 화면에서 확인해 보세요.">
@@ -561,13 +591,16 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 <meta property="og:image:alt" content="모바일 청첩장 — RSVP·지도·계좌까지 한 화면">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/assets/thumbs/smart-wedding-card.jpg">
-<link rel="stylesheet" href="../../assets/banban-app.css?v=20261204f">
+<link rel="stylesheet" href="../../assets/banban-app.css?v=20261208a">
 </head>
 <body>
 <div class="stage" id="stage">
 
   <!-- ══════════ 청첩장 만들기 ══════════ -->
   <section class="builder" id="builder" aria-label="모바일 청첩장 만들기">
+    <div class="bd-top">
+      <a class="bb-home bd-home" href="../../index.html" aria-label="반반 홈으로 돌아가기"><span class="arw" aria-hidden="true">←</span>반반</a>
+    </div>
     <div class="bd-head">
       <div class="bd-mark">BANBAN · WEDDING</div>
       <h1 class="bd-title">두 사람의 청첩장을<br>3분 만에</h1>
@@ -586,7 +619,7 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 
       <div class="bd-card">
         <h3><i>2</i>예식 일시 · 장소</h3>
-        <div class="bd-row">
+        <div class="bd-row bd-row-date">
           <label class="bd-field"><span>날짜</span><input id="bdDate" type="date"></label>
           <label class="bd-field"><span>시간</span><input id="bdTime" type="time"></label>
         </div>
@@ -1019,6 +1052,7 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
   </div><!-- /#inviteShell -->
 
   <div class="ownerbar" id="ownerBar" hidden>
+    <a class="bb-home" id="ownerHome" href="../../index.html"><span class="arw" aria-hidden="true">←</span>반반</a>
     <button type="button" id="ownerShare" class="pri">링크 공유</button>
     <button type="button" id="ownerEdit">수정</button>
   </div>
@@ -2000,6 +2034,6 @@ body.has-owner .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 </script>
 
 <!-- 하객 화면에는 반반 브랜드 푸터·광고를 넣지 않습니다 (순수 청첩장 화면) -->
-<script src="../../assets/banban-app.js?v=20261205d"></script>
+<script src="../../assets/banban-app.js?v=20261208a"></script>
 </body>
 </html>

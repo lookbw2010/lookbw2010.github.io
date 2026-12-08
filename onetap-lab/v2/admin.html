@@ -159,9 +159,12 @@
   .card-block h2{margin:0 0 6px;font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
   .card-block .desc{margin:0 0 16px;font-size:14px;color:#6E727B;line-height:1.65}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid2>*{min-width:0}
   .field{display:block;margin:0 0 12px}
   .field span{display:block;font-size:12.5px;font-weight:800;color:#6E727B;margin:0 0 6px;letter-spacing:.02em}
-  .field input,.field select,.field textarea{width:100%;min-height:46px;padding:0 12px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);font-size:15px}
+  .field input,.field select,.field textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:46px;padding:0 12px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);font-size:15px}
+  /* iOS WebKit 날짜 입력칸: 네이티브 컨트롤 고유 폭으로 칸을 밀어내지 않게 */
+  .field input[type="date"],.field input[type="time"]{display:block;padding:0 10px;line-height:1.15;text-align:left}
   .field textarea{min-height:84px;padding:10px 12px;line-height:1.6}
   .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
   .hint{font-size:12.5px;color:#9A968C;margin:6px 0 0;line-height:1.6}
@@ -429,10 +432,11 @@
   /* ═══════════ 배너·팝업 ═══════════ */
   .tgl{min-height:36px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font-size:13px;font-weight:800;color:#4C4F58}
   .tgl[aria-pressed="true"]{background:#17161B;border-color:#17161B;color:#fff}
-  .promo-preview{padding:12px 16px;border-radius:11px;border:1px dashed var(--line2);background:#FAF8F3;font-size:14px;font-weight:700;color:#6E727B;text-align:center}
+  .promo-preview{padding:12px 16px;margin:0 0 12px;border-radius:11px;border:1px dashed var(--line2);background:#FAF8F3;font-size:14px;font-weight:700;color:#6E727B;text-align:center}
 
   /* ═══════════ 2026-12-03 추가: 미리보기 · 롤백 · 이미지 · 약관 · Supabase ═══════════ */
-  .sb-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(142,187,255,.14);color:#BBD6FF;font-size:12px;font-weight:800;white-space:nowrap}
+  .sb-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(142,187,255,.14);color:#BBD6FF;font-size:12px;font-weight:800;white-space:nowrap;min-width:0;max-width:100%}
+  .sb-pill #liveText{overflow:hidden;text-overflow:ellipsis}
   .sb-pill i{width:7px;height:7px;border-radius:50%;background:#8EBBFF;display:inline-block}
   .sb-pill.ok{background:rgba(122,211,174,.16);color:#7AD3AE}.sb-pill.ok i{background:#7AD3AE}
   .sb-pill.warn{background:rgba(243,226,188,.16);color:#F3E2BC}.sb-pill.warn i{background:#E3BE74}

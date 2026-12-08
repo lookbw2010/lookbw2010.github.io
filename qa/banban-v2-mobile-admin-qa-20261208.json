@@ -1,0 +1,254 @@
+{
+ "pass": [
+  "[390] 어드민 로그인",
+  "[390] 배너 모달 열림",
+  "[390] 배너: 날짜칸이 모달 안",
+  "[390] 배너: 날짜칸 내부 넘침 없음",
+  "[390] 배너: 1열(모바일)",
+  "[390] 배너: 모달 가로 넘침 없음",
+  "[390] 팝업 모달 열림",
+  "[390] 팝업: 날짜칸이 모달 안",
+  "[390] 팝업: 날짜칸 내부 넘침 없음",
+  "[390] 팝업: 1열(모바일)",
+  "[390] 팝업: 모달 가로 넘침 없음",
+  "[360] 어드민 로그인",
+  "[360] 배너 모달 열림",
+  "[360] 배너: 날짜칸이 모달 안",
+  "[360] 배너: 날짜칸 내부 넘침 없음",
+  "[360] 배너: 1열(모바일)",
+  "[360] 배너: 모달 가로 넘침 없음",
+  "[360] 팝업 모달 열림",
+  "[360] 팝업: 날짜칸이 모달 안",
+  "[360] 팝업: 날짜칸 내부 넘침 없음",
+  "[360] 팝업: 1열(모바일)",
+  "[360] 팝업: 모달 가로 넘침 없음",
+  "[375] 어드민 로그인",
+  "[375] 배너 모달 열림",
+  "[375] 배너: 날짜칸이 모달 안",
+  "[375] 배너: 날짜칸 내부 넘침 없음",
+  "[375] 배너: 1열(모바일)",
+  "[375] 배너: 모달 가로 넘침 없음",
+  "[375] 팝업 모달 열림",
+  "[375] 팝업: 날짜칸이 모달 안",
+  "[375] 팝업: 날짜칸 내부 넘침 없음",
+  "[375] 팝업: 1열(모바일)",
+  "[375] 팝업: 모달 가로 넘침 없음"
+ ],
+ "fail": [
+  "[390] 콘솔 에러 없음 :: ['/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.store%3Av2&limit=1 due to access control checks.', '/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.legal%3Av1&limit=1 due to access control checks.']",
+  "[360] 콘솔 에러 없음 :: ['/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.store%3Av2&limit=1 due to access control checks.', '/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.legal%3Av1&limit=1 due to access control checks.']",
+  "[375] 콘솔 에러 없음 :: ['/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.store%3Av2&limit=1 due to access control checks.', '/dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv?select=key,value,updated_at&key=eq.legal%3Av1&limit=1 due to access control checks.']"
+ ],
+ "data": {
+  "ribbon_390": {
+   "card": {
+    "l": 18,
+    "r": 372,
+    "sw": 354,
+    "cw": 354
+   },
+   "cols": "318px",
+   "dates": [
+    {
+     "name": "from",
+     "l": 36,
+     "r": 354,
+     "w": 318,
+     "sw": 315,
+     "cw": 315,
+     "minW": "0px",
+     "box": "border-box"
+    },
+    {
+     "name": "to",
+     "l": 36,
+     "r": 354,
+     "w": 318,
+     "sw": 315,
+     "cw": 315,
+     "minW": "0px",
+     "box": "border-box"
+    }
+   ],
+   "over": [],
+   "innerOverflow": [],
+   "docSW": 390,
+   "vw": 390
+  },
+  "popup_390": {
+   "card": {
+    "l": 18,
+    "r": 372,
+    "sw": 354,
+    "cw": 354
+   },
+   "cols": "318px",
+   "dates": [
+    {
+     "name": "from",
+     "l": 36,
+     "r": 354,
+     "w": 318,
+     "sw": 315,
+     "cw": 315,
+     "minW": "0px",
+     "box": "border-box"
+    },
+    {
+     "name": "to",
+     "l": 36,
+     "r": 354,
+     "w": 318,
+     "sw": 315,
+     "cw": 315,
+     "minW": "0px",
+     "box": "border-box"
+    }
+   ],
+   "over": [],
+   "innerOverflow": [],
+   "docSW": 390,
+   "vw": 390
+  },
+  "ribbon_360": {
+   "card": {
+    "l": 18,
+    "r": 342,
+    "sw": 324,
+    "cw": 324
+   },
+   "cols": "288px",
+   "dates": [
+    {
+     "name": "from",
+     "l": 36,
+     "r": 324,
+     "w": 288,
+     "sw": 285,
+     "cw": 285,
+     "minW": "0px",
+     "box": "border-box"
+    },
+    {
+     "name": "to",
+     "l": 36,
+     "r": 324,
+     "w": 288,
+     "sw": 285,
+     "cw": 285,
+     "minW": "0px",
+     "box": "border-box"
+    }
+   ],
+   "over": [],
+   "innerOverflow": [],
+   "docSW": 360,
+   "vw": 360
+  },
+  "popup_360": {
+   "card": {
+    "l": 18,
+    "r": 342,
+    "sw": 324,
+    "cw": 324
+   },
+   "cols": "288px",
+   "dates": [
+    {
+     "name": "from",
+     "l": 36,
+     "r": 324,
+     "w": 288,
+     "sw": 285,
+     "cw": 285,
+     "minW": "0px",
+     "box": "border-box"
+    },
+    {
+     "name": "to",
+     "l": 36,
+     "r": 324,
+     "w": 288,
+     "sw": 285,
+     "cw": 285,
+     "minW": "0px",
+     "box": "border-box"
+    }
+   ],
+   "over": [],
+   "innerOverflow": [],
+   "docSW": 360,
+   "vw": 360
+  },
+  "ribbon_375": {
+   "card": {
+    "l": 18,
+    "r": 357,
+    "sw": 339,
+    "cw": 339
+   },
+   "cols": "303px",
+   "dates": [
+    {
+     "name": "from",
+     "l": 36,
+     "r": 339,
+     "w": 303,
+     "sw": 300,
+     "cw": 300,
+     "minW": "0px",
+     "box": "border-box"
+    },
+    {
+     "name": "to",
+     "l": 36,
+     "r": 339,
+     "w": 303,
+     "sw": 300,
+     "cw": 300,
+     "minW": "0px",
+     "box": "border-box"
+    }
+   ],
+   "over": [],
+   "innerOverflow": [],
+   "docSW": 375,
+   "vw": 375
+  },
+  "popup_375": {
+   "card": {
+    "l": 18,
+    "r": 357,
+    "sw": 339,
+    "cw": 339
+   },
+   "cols": "303px",
+   "dates": [
+    {
+     "name": "from",
+     "l": 36,
+     "r": 339,
+     "w": 303,
+     "sw": 300,
+     "cw": 300,
+     "minW": "0px",
+     "box": "border-box"
+    },
+    {
+     "name": "to",
+     "l": 36,
+     "r": 339,
+     "w": 303,
+     "sw": 300,
+     "cw": 300,
+     "minW": "0px",
+     "box": "border-box"
+    }
+   ],
+   "over": [],
+   "innerOverflow": [],
+   "docSW": 375,
+   "vw": 375
+  }
+ }
+}

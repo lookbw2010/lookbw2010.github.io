@@ -196,3 +196,40 @@ html.bb-foot-open .bb-sheet-close{display:block}
 }
 html.bb-preview-on body{padding-top:34px}
 html.bb-preview-on.bb-sheet-mode body{padding-top:34px}
+
+/* ══════════ 플레이 상단 '← 반반' 복귀 링크 ══════════
+   모바일에서 플레이 도중 반반 메인으로 바로 돌아갈 수 있게 각 플레이 상단 바 왼쪽에
+   작게 붙입니다. 플레이마다 밝은/어두운 배경이 달라 색은 currentColor를 따르고,
+   터치 영역은 ::after로 44px까지 넓혀 레이아웃을 흔들지 않습니다. */
+.bb-home{
+  position:relative;display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+  min-height:32px;padding:0 11px 0 9px;border-radius:999px;
+  border:1px solid rgba(140,140,150,.34);background:rgba(140,140,150,.10);
+  color:inherit;text-decoration:none;
+  font:800 12.5px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+  letter-spacing:-.01em;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .16s ease,border-color .16s ease,transform .12s ease;
+}
+.bb-home::after{content:"";position:absolute;left:-4px;right:-4px;top:-7px;bottom:-7px;border-radius:999px}
+.bb-home .arw{font-size:12.5px;line-height:1;margin-top:-.5px;opacity:.8}
+.bb-home:hover{background:rgba(140,140,150,.18);border-color:rgba(140,140,150,.5)}
+.bb-home:active{transform:scale(.97)}
+.bb-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* 푸터 시트 좌상단 '반반 홈' — 시트를 열었을 때만 보입니다 */
+.bb-sheet-home{position:fixed;left:14px;top:14px;z-index:95}
+html:not(.bb-foot-open) .bb-sheet-home{display:none!important}
+/* 상단 바 왼쪽 그룹(반반 링크 + 플레이 이름) */
+.bb-top-left{display:flex;align-items:center;gap:8px;min-width:0}
+@media (max-width:400px){
+  .bb-home{min-height:30px;padding:0 9px 0 8px;font-size:12px;gap:3px}
+  .bb-top-left{gap:6px}
+}
+
+/* ══════════ 날짜·시간 입력칸 iOS WebKit 안전장치 ══════════
+   iOS Safari/WKWebView의 input[type=date|time]은 고유 최소 폭이 커서
+   2열 그리드·플렉스 안에서 오른쪽으로 삐져나옵니다(칸 밖으로 넘침).
+   폼 컨트롤은 언제나 칸 폭을 넘지 않게 고정합니다. */
+input[type="date"],input[type="time"],input[type="datetime-local"],input[type="month"]{
+  min-width:0;max-width:100%;box-sizing:border-box;
+}

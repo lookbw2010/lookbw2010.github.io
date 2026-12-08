@@ -212,6 +212,14 @@
     close.textContent = '✕';
     document.body.appendChild(close);
 
+    /* 푸터 시트 좌상단 '반반 홈' — 시트를 열었을 때 바로 메인으로 돌아갈 수 있게 */
+    var sheetHome = document.createElement('a');
+    sheetHome.className = 'bb-sheet-home bb-home';
+    sheetHome.href = abs('index.html');
+    sheetHome.setAttribute('aria-label', '반반 홈으로 돌아가기');
+    sheetHome.innerHTML = '<span class="arw" aria-hidden="true">←</span>반반 홈';
+    document.body.appendChild(sheetHome);
+
     /* 푸터를 스크롤로 볼 수 있으면 탭을 띄우지 않는다 → 본문을 가리지 않음 */
     function needTab() {
       if (isSheet) return true;

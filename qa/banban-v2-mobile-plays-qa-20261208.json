@@ -1,0 +1,753 @@
+{
+ "pass": [
+  "[390] big-number: 가로 넘침 없음",
+  "[390] big-number: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] big-word: 가로 넘침 없음",
+  "[390] big-word: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] birthday-domino: 가로 넘침 없음 (JS차단·정적 레이아웃)",
+  "[390] birthday-domino: 날짜칸(dateNative) 부모 안",
+  "[390] orbit-story: 가로 넘침 없음",
+  "[390] orbit-story: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] same-picture: 가로 넘침 없음",
+  "[390] same-picture: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] spin-flip: 가로 넘침 없음",
+  "[390] spin-flip: 상단 ←반반 노출·화면 안",
+  "[390] spin-flip: 상단 칸 겹침 없음",
+  "[390] spin-flip: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] spiral-mind: 가로 넘침 없음",
+  "[390] spiral-mind: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] spot-difference: 가로 넘침 없음",
+  "[390] spot-difference: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] star-letter: 가로 넘침 없음",
+  "[390] star-letter: 상단 ←반반 노출·화면 안",
+  "[390] star-letter: 상단 칸 겹침 없음",
+  "[390] star-letter: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] tax-refund-1min: 가로 넘침 없음",
+  "[390] tax-refund-1min: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] typopop: 가로 넘침 없음",
+  "[390] typopop: 상단 ←반반 노출·화면 안",
+  "[390] typopop: 상단 칸 겹침 없음",
+  "[390] typopop: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[390] wedding-invite: 가로 넘침 없음",
+  "[390] wedding-invite: 상단 ←반반 노출·화면 안",
+  "[390] wedding-invite: 상단 칸 겹침 없음",
+  "[390] wedding-invite: 날짜칸(bdDate) 부모 안",
+  "[390] wedding-invite: 날짜칸(bdTime) 부모 안",
+  "[390] zoom-letter: 가로 넘침 없음",
+  "[390] zoom-letter: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] big-number: 가로 넘침 없음",
+  "[375] big-number: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] big-word: 가로 넘침 없음",
+  "[375] big-word: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] birthday-domino: 가로 넘침 없음 (JS차단·정적 레이아웃)",
+  "[375] birthday-domino: 날짜칸(dateNative) 부모 안",
+  "[375] orbit-story: 가로 넘침 없음",
+  "[375] orbit-story: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] same-picture: 가로 넘침 없음",
+  "[375] same-picture: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] spin-flip: 가로 넘침 없음",
+  "[375] spin-flip: 상단 ←반반 노출·화면 안",
+  "[375] spin-flip: 상단 칸 겹침 없음",
+  "[375] spin-flip: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] spiral-mind: 가로 넘침 없음",
+  "[375] spiral-mind: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] spot-difference: 가로 넘침 없음",
+  "[375] spot-difference: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] star-letter: 가로 넘침 없음",
+  "[375] star-letter: 상단 ←반반 노출·화면 안",
+  "[375] star-letter: 상단 칸 겹침 없음",
+  "[375] star-letter: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] tax-refund-1min: 가로 넘침 없음",
+  "[375] tax-refund-1min: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] typopop: 가로 넘침 없음",
+  "[375] typopop: 상단 ←반반 노출·화면 안",
+  "[375] typopop: 상단 칸 겹침 없음",
+  "[375] typopop: 시트 홈링크는 닫힌 상태에서 숨김",
+  "[375] wedding-invite: 가로 넘침 없음",
+  "[375] wedding-invite: 상단 ←반반 노출·화면 안",
+  "[375] wedding-invite: 상단 칸 겹침 없음",
+  "[375] wedding-invite: 날짜칸(bdDate) 부모 안",
+  "[375] wedding-invite: 날짜칸(bdTime) 부모 안",
+  "[375] zoom-letter: 가로 넘침 없음",
+  "[375] zoom-letter: 시트 홈링크는 닫힌 상태에서 숨김"
+ ],
+ "fail": [],
+ "data": {
+  "big-number_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-big-number.png"
+  },
+  "big-word_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-big-word.png"
+  },
+  "birthday-domino_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": {
+    "l": 18,
+    "r": 74.2,
+    "t": 13,
+    "b": 43,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": null,
+   "row": [
+    {
+     "tag": "div.bb-top-left",
+     "l": 18,
+     "r": 193,
+     "t": 13,
+     "b": 43
+    },
+    {
+     "tag": "button.menuBtn",
+     "l": 338,
+     "r": 380,
+     "t": 7,
+     "b": 49
+    }
+   ],
+   "dates": [
+    {
+     "id": "dateNative",
+     "w": 0,
+     "r": 0,
+     "parR": 0,
+     "sw": 0,
+     "cw": 0,
+     "over": false
+    }
+   ],
+   "blocked": true,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-birthday-domino-nojs.png"
+  },
+  "orbit-story_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-orbit-story.png"
+  },
+  "same-picture_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-same-picture.png"
+  },
+  "spin-flip_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": {
+    "l": 16,
+    "r": 72.2,
+    "t": 18,
+    "b": 48,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "row": [
+    {
+     "tag": "div.bb-top-left",
+     "l": 16,
+     "r": 150.8,
+     "t": 18,
+     "b": 48
+    },
+    {
+     "tag": "div.top-actions",
+     "l": 264.1,
+     "r": 374,
+     "t": 14,
+     "b": 52
+    }
+   ],
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-spin-flip.png"
+  },
+  "spiral-mind_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-spiral-mind.png"
+  },
+  "spot-difference_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-spot-difference.png"
+  },
+  "star-letter_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": {
+    "l": 16,
+    "r": 72.2,
+    "t": 20,
+    "b": 50,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "row": [
+    {
+     "tag": "div.bb-top-left",
+     "l": 16,
+     "r": 178.8,
+     "t": 20,
+     "b": 50
+    },
+    {
+     "tag": "div.top-actions",
+     "l": 244.5,
+     "r": 374,
+     "t": 14,
+     "b": 56
+    }
+   ],
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-star-letter.png"
+  },
+  "tax-refund-1min_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-tax-refund-1min.png"
+  },
+  "typopop_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": {
+    "l": 16,
+    "r": 72.2,
+    "t": 11,
+    "b": 41,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "row": [
+    {
+     "tag": "div.bb-top-left",
+     "l": 16,
+     "r": 181.4,
+     "t": 11,
+     "b": 41
+    },
+    {
+     "tag": "div.lang",
+     "l": 294.9,
+     "r": 374,
+     "t": 13.5,
+     "b": 38.5
+    }
+   ],
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-typopop.png"
+  },
+  "wedding-invite_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": {
+    "l": 16,
+    "r": 72.2,
+    "t": 12,
+    "b": 42,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": null,
+   "row": [
+    {
+     "tag": "div.bd-top",
+     "l": 0,
+     "r": 390,
+     "t": 0,
+     "b": 42
+    },
+    {
+     "tag": "div.bd-head",
+     "l": 0,
+     "r": 390,
+     "t": 42,
+     "b": 250
+    },
+    {
+     "tag": "form",
+     "l": 0,
+     "r": 390,
+     "t": 250,
+     "b": 2007.6
+    }
+   ],
+   "dates": [
+    {
+     "id": "bdDate",
+     "w": 326,
+     "r": 358,
+     "parR": 358,
+     "sw": 324,
+     "cw": 324,
+     "over": false
+    },
+    {
+     "id": "bdTime",
+     "w": 326,
+     "r": 358,
+     "parR": 358,
+     "sw": 324,
+     "cw": 324,
+     "over": false
+    }
+   ],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-wedding-invite.png"
+  },
+  "zoom-letter_390": {
+   "docSW": 390,
+   "bodySW": 390,
+   "vw": 390,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-390-zoom-letter.png"
+  },
+  "big-number_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-big-number.png"
+  },
+  "big-word_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-big-word.png"
+  },
+  "birthday-domino_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": {
+    "l": 18,
+    "r": 74.2,
+    "t": 13,
+    "b": 43,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": null,
+   "row": [
+    {
+     "tag": "div.bb-top-left",
+     "l": 18,
+     "r": 193,
+     "t": 13,
+     "b": 43
+    },
+    {
+     "tag": "button.menuBtn",
+     "l": 323,
+     "r": 365,
+     "t": 7,
+     "b": 49
+    }
+   ],
+   "dates": [
+    {
+     "id": "dateNative",
+     "w": 0,
+     "r": 0,
+     "parR": 0,
+     "sw": 0,
+     "cw": 0,
+     "over": false
+    }
+   ],
+   "blocked": true,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-birthday-domino-nojs.png"
+  },
+  "orbit-story_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-orbit-story.png"
+  },
+  "same-picture_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-same-picture.png"
+  },
+  "spin-flip_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": {
+    "l": 16,
+    "r": 72.2,
+    "t": 18,
+    "b": 48,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "row": [
+    {
+     "tag": "div.bb-top-left",
+     "l": 16,
+     "r": 150.8,
+     "t": 18,
+     "b": 48
+    },
+    {
+     "tag": "div.top-actions",
+     "l": 249.1,
+     "r": 359,
+     "t": 14,
+     "b": 52
+    }
+   ],
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-spin-flip.png"
+  },
+  "spiral-mind_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-spiral-mind.png"
+  },
+  "spot-difference_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-spot-difference.png"
+  },
+  "star-letter_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": {
+    "l": 16,
+    "r": 72.2,
+    "t": 20,
+    "b": 50,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "row": [
+    {
+     "tag": "div.bb-top-left",
+     "l": 16,
+     "r": 178.8,
+     "t": 20,
+     "b": 50
+    },
+    {
+     "tag": "div.top-actions",
+     "l": 229.5,
+     "r": 359,
+     "t": 14,
+     "b": 56
+    }
+   ],
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-star-letter.png"
+  },
+  "tax-refund-1min_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-tax-refund-1min.png"
+  },
+  "typopop_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": {
+    "l": 16,
+    "r": 72.2,
+    "t": 11,
+    "b": 41,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "row": [
+    {
+     "tag": "div.bb-top-left",
+     "l": 16,
+     "r": 181.4,
+     "t": 11,
+     "b": 41
+    },
+    {
+     "tag": "div.lang",
+     "l": 279.9,
+     "r": 359,
+     "t": 13.5,
+     "b": 38.5
+    }
+   ],
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-typopop.png"
+  },
+  "wedding-invite_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": {
+    "l": 16,
+    "r": 72.2,
+    "t": 12,
+    "b": 42,
+    "display": "flex",
+    "text": "←반반"
+   },
+   "overlaps": [],
+   "sheetHome": null,
+   "row": [
+    {
+     "tag": "div.bd-top",
+     "l": 0,
+     "r": 375,
+     "t": 0,
+     "b": 42
+    },
+    {
+     "tag": "div.bd-head",
+     "l": 0,
+     "r": 375,
+     "t": 42,
+     "b": 250
+    },
+    {
+     "tag": "form",
+     "l": 0,
+     "r": 375,
+     "t": 250,
+     "b": 2001
+    }
+   ],
+   "dates": [
+    {
+     "id": "bdDate",
+     "w": 311,
+     "r": 343,
+     "parR": 343,
+     "sw": 309,
+     "cw": 309,
+     "over": false
+    },
+    {
+     "id": "bdTime",
+     "w": 311,
+     "r": 343,
+     "parR": 343,
+     "sw": 309,
+     "cw": 309,
+     "over": false
+    }
+   ],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-wedding-invite.png"
+  },
+  "zoom-letter_375": {
+   "docSW": 375,
+   "bodySW": 375,
+   "vw": 375,
+   "pill": null,
+   "overlaps": [],
+   "sheetHome": {
+    "display": "none",
+    "w": 0,
+    "href": "http://127.0.0.1:8817/onetap-lab/v2/index.html"
+   },
+   "dates": [],
+   "blocked": false,
+   "shot": "/workspace/work/lookbw-hub/qa/banban-v2-mobile-20261208/qa-375-zoom-letter.png"
+  }
+ }
+}

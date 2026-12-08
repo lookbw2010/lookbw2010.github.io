@@ -604,6 +604,7 @@ body.mode-keep #cvGold { opacity: 1; }
   cursor: pointer;
 }
 .menu-item b { margin-left: auto; font-size: 15px; color: #9A8A66; }
+a.menu-item { text-decoration: none; }
 .menu-note {
   margin: 14px 2px 4px;
   font-size: 13.5px;
