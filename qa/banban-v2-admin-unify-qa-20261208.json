@@ -1,0 +1,346 @@
+{
+  "steps": {
+    "s1": {
+      "tabs": [
+        {
+          "key": "plays",
+          "label": "플레이 관리 17",
+          "hidden": false
+        },
+        {
+          "key": "special",
+          "label": "스페셜 컬렉션 4",
+          "hidden": false
+        },
+        {
+          "key": "stats",
+          "label": "실시간 통계",
+          "hidden": false
+        },
+        {
+          "key": "legal",
+          "label": "약관·FAQ 관리",
+          "hidden": false
+        },
+        {
+          "key": "promo",
+          "label": "배너·팝업",
+          "hidden": false
+        },
+        {
+          "key": "admins",
+          "label": "관리자 계정",
+          "hidden": false
+        },
+        {
+          "key": "settings",
+          "label": "설정",
+          "hidden": false
+        }
+      ],
+      "tab_keys": [
+        "plays",
+        "special",
+        "stats",
+        "legal",
+        "promo",
+        "admins",
+        "settings"
+      ],
+      "pkg_tab_removed": true,
+      "pkg_text_removed": true,
+      "panel_pkg_removed": true,
+      "tabs_overflow": 0,
+      "tab_sizes": [
+        [
+          "plays",
+          148,
+          46
+        ],
+        [
+          "special",
+          156,
+          46
+        ],
+        [
+          "stats",
+          111,
+          46
+        ],
+        [
+          "legal",
+          132,
+          46
+        ],
+        [
+          "promo",
+          97,
+          46
+        ],
+        [
+          "admins",
+          111,
+          46
+        ],
+        [
+          "settings",
+          66,
+          46
+        ]
+      ],
+      "hash_after_pkg": "#plays",
+      "plays_panel_visible_on_pkg": true,
+      "selected_tab_on_pkg": "plays",
+      "hash_after_pkg_hashchange": "#plays",
+      "plays_visible_after_hashchange": true,
+      "console_errors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "s2": {
+      "zip_box_visible_on_create": true,
+      "zip_box_rect": {
+        "top": 159,
+        "left": 424,
+        "h": 145
+      },
+      "save_buttons": [
+        "임시저장(비공개)",
+        "저장 후 공개"
+      ],
+      "bad_zip_msg": "❌ ZIP을 쓸 수 없습니다\nmanifest.json 이 없습니다. ZIP 루트에 manifest.json · index.html 을 넣어 주세요.\n다른 파일을 고르거나, ZIP 없이 위 정보만으로 저장할 수 있습니다.",
+      "bad_zip_red": true,
+      "zip_preview": "✅ ZIP 확인 완료\nqa-new-play.zip · 파일 3개 · 압축 해제 0.8KB · ZIP 1KB\nmanifest: QA 자동 채움 플레이 / qa-new-play / game\nindex.html 0.3KB · 썸네일 thumb.svg\nmanifest.json\nindex.html\nthumb.svg\n\n아래 입력칸을 ZIP 값으로 채웠습니다. 저장 전에 확인·수정하세요.",
+      "clear_visible": true,
+      "autofill": {
+        "title": "QA 자동 채움 플레이",
+        "slug": "qa-new-play",
+        "sub": "ZIP 자동 채움",
+        "desc": "ZIP manifest 에서 제목·부제·설명·카테고리·썸네일이 그대로 채워지는지 보는 테스트 패키지.",
+        "cat": "game",
+        "url": "apps/qa-new-play/",
+        "slugPrev": "…/apps/qa-new-play",
+        "thumbKind": "thumb",
+        "thumbImg": true
+      },
+      "autofill_ok": true,
+      "modal_overflow": 0,
+      "page_overflow": 0,
+      "modal_closed": true,
+      "state_after_draft": {
+        "slug": "qa-new-play",
+        "order": 1,
+        "pinned": false,
+        "published": false,
+        "pkg": "qa-new-play",
+        "url": "apps/qa-new-play/",
+        "title": "QA 자동 채움 플레이",
+        "sub": "ZIP 자동 채움"
+      },
+      "draft_private": true,
+      "draft_is_first": true,
+      "draft_pkg": true,
+      "row_visible": true,
+      "row_badge": "비공개",
+      "row_first": "qa-new-play",
+      "idb_marker": true,
+      "idb_files": [
+        "manifest.json",
+        "index.html",
+        "thumb.svg"
+      ],
+      "front_public_card": 0,
+      "front_preview_card": 1,
+      "front_preview_bar": 1,
+      "deleted": true,
+      "console_errors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "s3": {
+      "before": {
+        "slug": "typopop",
+        "order": 10,
+        "pinned": false,
+        "published": true,
+        "pkg": null,
+        "url": "apps/typopop/",
+        "title": "TypoPop",
+        "sub": "살아 움직이는 1초 카드"
+      },
+      "edit_zip_box_visible": true,
+      "edit_zip_title": "ZIP 파일로 내용 교체 (선택)",
+      "edit_zip_msg": "✅ ZIP 확인 완료\nqa-typopop-replace.zip · 파일 3개 · 압축 해제 0.7KB · ZIP 1KB\nmanifest: 타이포팝 QA 교체 / typopop / game\nindex.html 0.3KB · 썸네일 thumb.svg\nmanifest.json\nindex.html\nthumb.svg\n\n[저장]하면 이 플레이의 실행 파일이 위 ZIP으로 바뀝니다. 고유 주소명·노출 순서·상단 고정·통계는 그대로입니다.",
+      "after": {
+        "slug": "typopop",
+        "order": 10,
+        "pinned": false,
+        "published": true,
+        "pkg": "typopop",
+        "url": "apps/typopop/",
+        "title": "TypoPop",
+        "sub": "살아 움직이는 1초 카드"
+      },
+      "order_kept": true,
+      "pinned_kept": true,
+      "title_kept": true,
+      "pkg_set": true,
+      "idb_marker": true,
+      "console_errors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "s4": {
+      "before": {
+        "slug": "typopop",
+        "order": 10,
+        "pinned": false,
+        "published": true,
+        "pkg": "typopop",
+        "url": "apps/typopop/",
+        "title": "TypoPop",
+        "sub": "살아 움직이는 1초 카드"
+      },
+      "dup_warning": "✅ ZIP 확인 완료\nqa-dup-slug.zip · 파일 3개 · 압축 해제 0.7KB · ZIP 1KB\nmanifest: 타이포팝 중복 slug / typopop / game\nindex.html 0.3KB · 썸네일 thumb.svg\nmanifest.json\nindex.html\nthumb.svg\n\n아래 입력칸을 ZIP 값으로 채웠습니다. 저장 전에 확인·수정하세요.\n⚠️ 이미 TypoPop(typopop) 플레이가 있습니다. 그대로 저장하면 확인 후 카드 순서·고정은 그대로 두고 파일만 교체합니다. 새 플레이로 만들려면 고유 주소명을 바꾸세요.",
+      "dup_warning_shown": true,
+      "slug_filled": "typopop",
+      "dismiss_dialogs": [
+        "이미 \"TypoPop\"(typopop) 플레이가 있습니다.\n\n[확인] 기존 카드의 순서·상단 고정·통계는 그대로 두고 실행 파일만 새 ZIP으로 교체합니다.\n[취소] 교체하지 않습니다. 새 플레이로 등록하려면 고유 주소명을 다른 이름으로 바꿔 주세요."
+      ],
+      "dismiss_err": "교체를 취소했습니다. 새 플레이로 등록하려면 고유 주소명을 바꿔 주세요.",
+      "modal_still_open": true,
+      "count_after_dismiss": 1,
+      "accept_dialogs": [
+        "이미 \"TypoPop\"(typopop) 플레이가 있습니다.\n\n[확인] 기존 카드의 순서·상단 고정·통계는 그대로 두고 실행 파일만 새 ZIP으로 교체합니다.\n[취소] 교체하지 않습니다. 새 플레이로 등록하려면 고유 주소명을 다른 이름으로 바꿔 주세요."
+      ],
+      "modal_closed": true,
+      "after": {
+        "slug": "typopop",
+        "order": 10,
+        "pinned": false,
+        "published": true,
+        "pkg": "typopop",
+        "url": "apps/typopop/",
+        "title": "TypoPop",
+        "sub": "살아 움직이는 1초 카드"
+      },
+      "order_kept": true,
+      "pinned_kept": true,
+      "title_kept": true,
+      "card_count": 1,
+      "idb_marker_dup": true,
+      "page_overflow": 0
+    },
+    "s5": {
+      "details_exists": true,
+      "closed_by_default": true,
+      "summary_text": "패키지 보관함 · 데모 ZIP\n이 브라우저에 올린 ZIP 패키지와 테스트용 데모 ZIP",
+      "opened": true,
+      "pkg_rows": 1,
+      "pkg_titles": [
+        "TypoPop"
+      ],
+      "pkg_empty_hidden": true,
+      "demo_zip_names": [
+        "manifest.json",
+        "index.html",
+        "thumb.svg"
+      ],
+      "demo_zip_manifest": {
+        "slug": "demo-star-catch",
+        "title": "별똥별 잡기",
+        "sub": "10초 순발력",
+        "description": "10초 동안 화면에 나타나는 별을 최대한 많이 누르는 순발력 미니게임. 설치 없이 바로 플레이.",
+        "category": "game",
+        "entry": "index.html",
+        "thumbnail": "thumb.svg",
+        "version": "1.0.0"
+      },
+      "demo_modal_slug": "demo-star-catch",
+      "demo_modal_title": "별똥별 잡기",
+      "demo_modal_msg": "✅ ZIP 확인 완료\ndemo-star-catch.zip · 파일 3개 · 압축 해제 3.1KB · ZIP 3KB\nmanifest: 별똥별 잡기 / demo-star-catch / game\nindex.html 2.1KB · 썸네일 thumb.svg\nmanifest.json\nindex.html\nthumb.svg\n\n아래 입력칸을 ZIP 값으로 채웠습니다. 저장",
+      "console_errors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "s6": {
+      "pkg_tab_removed": true,
+      "tabs_overflow": 0,
+      "page_overflow": 0,
+      "zip_box_visible": true,
+      "zip_box_in_view": {
+        "top": 195,
+        "bottom": 381,
+        "vh": 844
+      },
+      "autofill_title": "QA 자동 채움 플레이",
+      "modal_overflow": 0,
+      "page_overflow_modal": 0,
+      "box_within_card": true,
+      "sizes": [
+        [
+          "#pmZipBox label.btn",
+          104,
+          38
+        ],
+        [
+          "#pmZipClear",
+          77,
+          38
+        ],
+        [
+          "#pmSaveDraft",
+          145,
+          44
+        ],
+        [
+          "#pmSavePublish",
+          114,
+          44
+        ]
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "s7": {
+      "visible_tabs": [
+        "stats",
+        "admins"
+      ],
+      "pkg_tab_absent": true,
+      "modal_hidden": true,
+      "toast": "파트너 뷰어는 플레이를 등록할 수 없습니다",
+      "hash_after_pkg": "#plays",
+      "panel": [
+        "panel-plays"
+      ]
+    }
+  },
+  "crashes": []
+}
