@@ -2754,7 +2754,7 @@
     if ((v.updatedAt || 0) <= (STORE.updatedAt || 0)) return;
     STORE = clone(v);
     try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
-    renderPlays(); renderSpecial(); paintCounterSwitch(); flashSave('다른 PC의 변경을 불러왔습니다');
+    renderPlays(); renderSpecial(); paintCounterSwitch(); paintPromo(); flashSave('다른 PC의 변경을 불러왔습니다');
   }
   function adoptCloudLegal(v) {
     if (!v || !v.docs) return;

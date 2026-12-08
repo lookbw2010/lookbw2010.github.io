@@ -187,14 +187,14 @@
   },
   "today_keys": [
     [
-      "banban_popup_hide_pp_mxe1xi1l49y",
+      "banban_popup_hide_pp_mxe20wip3on",
       "2026-12-08"
     ]
   ],
   "today_hide": {
     "keys": [
       [
-        "banban_popup_hide_pp_mxe1xi1l49y",
+        "banban_popup_hide_pp_mxe20wip3on",
         "2026-12-08"
       ]
     ],
@@ -202,7 +202,7 @@
   },
   "today_hide_ok": {
     "ok": true,
-    "detail": "[['banban_popup_hide_pp_mxe1xi1l49y', '2026-12-08']] / today=2026-12-08 / hidden=True"
+    "detail": "[['banban_popup_hide_pp_mxe20wip3on', '2026-12-08']] / today=2026-12-08 / hidden=True"
   },
   "front_mo_after_close": {
     "lock": false,
