@@ -635,12 +635,27 @@
     return u.href;
   }
 
+  /* 플레이 팝업 창 옵션 — 반반 페이지가 놓인 화면(멀티 모니터 포함)의 가운데에 뜨도록 좌표를 계산한다. */
+  function popupFeatures() {
+    var w = 460;
+    var h = Math.min(820, Math.max(560, (screen.availHeight || 820) - 48));
+    var sx = typeof window.screenX === 'number' ? window.screenX : (window.screenLeft || 0);
+    var sy = typeof window.screenY === 'number' ? window.screenY : (window.screenTop || 0);
+    var ow = window.outerWidth || window.innerWidth || w;
+    var oh = window.outerHeight || window.innerHeight || h;
+    var availLeft = (screen && typeof screen.availLeft === 'number') ? screen.availLeft : 0;
+    var availTop = (screen && typeof screen.availTop === 'number') ? screen.availTop : 0;
+    var left = Math.max(availLeft, Math.round(sx + (ow - w) / 2));
+    var top = Math.max(availTop, Math.round(sy + (oh - h) / 2));
+    return 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes';
+  }
+
   /* ZIP으로 등록한 플레이는 이 브라우저(IndexedDB)에 보관된 HTML을 그대로 연다.
      · 어드민 [패키지·신규 등록]에서 올린 파일은 서버가 아니라 이 기기에만 있으므로,
        apps/… 주소가 아니라 저장된 실행 파일로 연다. */
   function openPkgPlay(p, fallback) {
     var isPC = window.innerWidth >= 768;
-    var w = isPC ? window.open('', 'banban_' + p.slug, 'width=460,height=820,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes') : null;
+    var w = isPC ? window.open('', 'banban_' + p.slug, popupFeatures()) : null;
     if (isPC && !w) { showToast(p.slug, fallback); return; }
     var done = false, timer = 0;
     function go(html) {
@@ -682,7 +697,7 @@
     var pl = findPlay(slug);
     if (pl && pl.pkg && /^apps\//.test(pl.url || '')) { openPkgPlay(pl, abs); return; }
     if (window.innerWidth >= 768) {
-      var w = window.open(abs, 'banban_' + slug, 'width=460,height=820,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes');
+      var w = window.open(abs, 'banban_' + slug, popupFeatures());
       if (!w) showToast(slug, abs);
       else { try { w.focus(); } catch (e) {} }
     } else {
