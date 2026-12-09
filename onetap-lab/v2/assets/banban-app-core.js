@@ -888,6 +888,11 @@
     if (modal.hidden) return;
     modal.hidden = true;
     setLock('modal', false);
+    /* 닫을 때 주소창 해시도 함께 지운다 — 남겨 두면 새로고침 시 openFromHash()가 같은 팝업을 다시 연다 */
+    var h = (location.hash || '').replace('#', '');
+    if (h && META[h] && history.replaceState) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   mX.addEventListener('click', closeModal);
