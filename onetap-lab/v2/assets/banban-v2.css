@@ -32,9 +32,11 @@
   box-shadow:0 2px 4px rgba(184,150,90,.12), 0 22px 44px rgba(184,150,90,.18);
 }
 .card.card-special .m-badge{border-color:#E7D7B4;color:#8A6A2A;background:#FBF5E7}
-/* 스페셜 메타 줄: ✦ SPECIAL + ♥ N번 반했어요 */
-.card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 9px;min-height:18px}
-.card-meta .m-badge.special{margin:0}
+/* 스페셜 메타 줄: ✦ SPECIAL + ♥ N번 반했어요
+   2026-12-09: 일반 카드(.card-count)와 줄 높이(24px)·아래 여백(7px)을 완전히 같게 맞춰
+   두 카드의 <h3> 타이틀 시작선을 0px 차이로 정렬한다. */
+.card-meta{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;margin:0 0 7px;height:24px;min-height:24px}
+.card-meta .m-badge.special{margin:0;height:24px;padding:0 10px;font-size:10px;line-height:1;letter-spacing:.14em}
 .card-meta .card-count{margin:0}
 .lic-badge{
   display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;
@@ -254,7 +256,8 @@ html.bb-preview-on .fab{top:calc(20px + var(--bb-preview-h, 44px) + var(--bb-rib
 
 .card-count{
   display:flex;align-items:center;gap:5px;
-  height:18px;margin:0 0 7px;
+  /* 2026-12-09: 스페셜 카드 .card-meta(배지 24px)와 같은 줄 높이로 맞춰 h3 시작선 정렬 */
+  height:24px;margin:0 0 7px;
   font-size:12px;font-weight:800;letter-spacing:-.015em;color:#8E8078;
   white-space:nowrap;font-variant-numeric:tabular-nums;
   overflow:hidden;text-overflow:ellipsis;
@@ -271,4 +274,7 @@ html.bb-count-off .hero-count{display:none!important}
 @media (max-width:768px){
   .hero-count{font-size:13px;margin:12px 0 8px;padding:7px 13px 7px 11px;gap:6px}
   .card-count{font-size:12.5px;height:19px;margin:0 0 8px}
+  /* 모바일은 카드가 [본문|썸네일] 좌우 배치라 폭이 좁다 — 배지는 원래 크기대로 두고 줄만 겹치지 않게 잡는다 */
+  .card-meta{flex-wrap:wrap;height:auto;min-height:29px;gap:6px;margin:0 0 8px}
+  .card-meta .m-badge.special{height:auto;min-height:28px;padding:5px 9px}
 }
