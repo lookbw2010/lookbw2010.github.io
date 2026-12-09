@@ -186,9 +186,21 @@
     return sum;
   }
   var HEART = '<span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12c-1.8 4.3-9.3 9-9.3 9z"/></svg></span>';
-  /* 카드 한 줄 — 높이를 고정해 카드마다 카드 높이가 들썩이지 않게 한다 */
+  /* 카드 한 줄 — 높이를 고정해 카드마다 카드 높이가 들썩이지 않게 한다.
+     스페셜 카드는 어드민에서 '반했어요' 카운터 표시를 켠 플레이만 숫자를 함께 보여 준다. */
   function countLine(p) {
-    if (!countersOn() || p.cat === 'special') return '';
+    if (p.cat === 'special') {
+      var spN = countOf(p.slug);
+      var spShow = countersOn() && p.showCount === true && spN > 0;
+      return '<div class="card-meta">' +
+        '<span class="m-badge special">✦ SPECIAL</span>' +
+        (spShow
+          ? '<span class="card-count" data-count="' + esc(p.slug) + '">' + HEART +
+            '<span class="cc-tx"><b>' + fmtCount(spN) + '</b>번 반했어요</span></span>'
+          : '') +
+        '</div>';
+    }
+    if (!countersOn()) return '';
     var n = countOf(p.slug);
     return '<div class="card-count' + (n ? '' : ' is-zero') + '" data-count="' + esc(p.slug) + '"' +
       (n ? '' : ' aria-hidden="true"') + '>' + HEART + '<span class="cc-tx"><b>' + fmtCount(n) + '</b>번 반했어요</span></div>';
@@ -285,7 +297,6 @@
   var CAP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l14 8-6.2 2.2L9 21z"/></svg>';
   var MCTA = '바로 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   var COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H16"/></svg>';
-  var RIBBON = '<span class="special-ribbon">✦ SPECIAL</span>';
   var PRIVATE_BADGE = '<span class="priv-badge">비공개</span>';
 
   function playCard(p) {
@@ -312,7 +323,6 @@
       '<button type="button" class="share-btn" data-share="' + esc(p.slug) + '">' + COPY + '링크 복사</button>';
     return '' +
       '<article class="card' + (isSpecial ? ' card-special' : '') + '" data-cat="' + esc(p.cat) + '" data-slug="' + esc(p.slug) + '" style="' + styleVars(p) + '">' +
-        (isSpecial ? RIBBON : '') +
         (!p.published ? PRIVATE_BADGE : '') +
         visualOpen +
           (p.thumb ? '<img class="card-thumb" src="' + esc(p.thumb) + '" alt="" loading="lazy" decoding="async">' : p.art) + ARROW +
@@ -320,7 +330,7 @@
         visualClose +
         '<div class="card-body">' +
           countLine(p) +
-          '<span class="m-badge' + (isSpecial ? ' special' : '') + '">' + (isSpecial ? '✦ SPECIAL' : catLabel(p.cat)) + '</span>' +
+          (isSpecial ? '' : '<span class="m-badge">' + catLabel(p.cat) + '</span>') +
           '<h3>' + titleOpen + esc(p.title) + sub + titleClose + '</h3>' +
           '<p>' + esc(p.desc) + '</p>' +
           '<div class="tags">' + tags + '</div>' +

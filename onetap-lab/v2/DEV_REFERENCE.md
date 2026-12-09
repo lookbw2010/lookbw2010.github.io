@@ -13,7 +13,7 @@
 | 플레이 목록 | `localStorage['banban_v2_store']` + **Supabase `banban_kv('store:v2')`** (실패 시 로컬 폴백) | `GET /api/plays` (회사 DB) |
 | 공개/고정/카테고리/제목 수정 | 어드민에서 자동 저장 + `BroadcastChannel`로 열린 프론트 즉시 반영 | `PUT /api/plays` + 선택적 WebSocket/SSE |
 | **노출 순서 조정** | 어드민 행의 `▲/▼` 또는 순서 번호 입력 → 즉시 저장·반영 | `PUT /api/plays/order` (배열 순서 일괄 저장) |
-| **스페셜(SPECIAL) 컬렉션** | 카테고리 `special`, 공개+고정 시 프론트 상단 골드 쇼케이스 | 동일 필드 |
+| **스페셜(SPECIAL) 컬렉션** | 카테고리 `special`, 골드 **2px 테두리**(#C9A154) + 크림 배경, 썸네일 아래 `✦ SPECIAL` 배지(일반 카드와 윗선 동일). 어드민 '반했어요' 카운터 표시를 켠 플레이만 같은 줄에 `♥ N번 반했어요` 노출 | 동일 필드(`showCount`) |
 | 새 플레이 등록 | **[+ 새 플레이] 모달**(제목·슬러그·설명·카테고리·카드색·**실행 URL 필수**) · 행마다 URL 수정·삭제 · ZIP 업로드 | `POST /api/admin/upload` → R2/S3 저장 |
 | 통계 | `localStorage['banban_v2_stats']`에 이벤트 적재, 어드민 대시보드 집계 | `POST /api/track` → KV/ClickHouse/Supabase |
 | **어드민 로그인·권한(RBAC)** | **아이디 + 비밀번호** → 역할 매칭, `sessionStorage` 유지, 역할별 탭/버튼 제어 | Cloudflare Access(Zero Trust) 또는 Supabase Auth + 서버 role 검증 |

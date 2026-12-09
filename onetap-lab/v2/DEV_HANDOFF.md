@@ -361,3 +361,12 @@ exception when duplicate_object then null; end $$;
   - 제보 경로 재현 → 수정 후 같은 경로에서 잠금 없음·스크롤 정상 확인
 
 - **문의**: 반반 기획/운영 (`pumss@pumss.co.kr`)
+
+## 10. 변경 이력 — 2026-12-09 (스페셜 카드 정렬·골드 테두리·'반했어요' 토글)
+
+| # | 요청 | 반영 |
+|---|---|---|
+| 1 | 스페셜 카드 상단 리본 때문에 썸네일 윗선이 어긋난다 | `.special-ribbon` 렌더링과 `.card.card-special{padding-top:44px}`(모바일 34px)·`.priv-badge{top:40px}` 오프셋을 제거. 이제 일반·스페셜 카드의 썸네일 시작선이 같습니다. |
+| 2 | 스페셜 카드 외곽 강조 | `.card.card-special` = `border:2px solid #C9A154`(hover `#B58B3C`) + `linear-gradient(180deg,#FFFDF8,#FDF6E8)` 배경 + 골드 그림자 유지. `box-sizing:border-box`라 1px→2px 차이로 높이가 늘지 않습니다. |
+| 3 | 썸네일 아래 `✦ SPECIAL` + `반했어요` 나란히 | 카드 본문 첫 줄을 `.card-meta` 한 줄로 묶어 `✦ SPECIAL` 배지와 `♥ N번 반했어요`를 나란히 표시. 기존 본문 안 중복 배지는 제거. |
+| 4 | 어드민 스페셜 '반했어요' 노출 토글 | 플레이 추가·수정 모달에 `#fShowCount` 체크박스(카테고리 `special`일 때만 노출, 기본 미체크) → `p.showCount`로 저장·복원. 프론트는 `countersOn() && showCount === true && n > 0`일 때만 숫자를 보여 줍니다. 히어로 누적(`visibleTotal`)은 기존처럼 일반(비스페셜) 플레이만 합산합니다. |

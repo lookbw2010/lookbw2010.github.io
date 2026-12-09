@@ -803,6 +803,8 @@
     $('#playModalTitle').textContent = '새 플레이 등록';
     $('#playModalDesc').innerHTML = '카드에 보일 정보와 <b>실제로 열릴 실행 파일 주소</b>를 입력하세요. <b>ZIP을 올리면 아래 칸이 자동으로 채워집니다.</b> 저장은 <b>[임시저장(비공개)]</b>과 <b>[저장 후 공개]</b> 두 가지뿐입니다.';
     $('#licBox').hidden = true;
+    $('#fShowCount').checked = false;
+    $('#showCountBox').hidden = true;
     $('#pmExtra').hidden = true;
     $('#pmErr').textContent = '';
     clearEditZip();
@@ -837,6 +839,8 @@
     f.licExpires.value = lic.expires || '';
     f.licPartner.value = lic.partner || '';
     $('#licBox').hidden = p.cat !== 'special';
+    $('#fShowCount').checked = p.showCount === true;
+    $('#showCountBox').hidden = p.cat !== 'special';
     $('#playModalTitle').textContent = '플레이 수정 · ' + p.title;
     $('#playModalDesc').innerHTML = '저장하면 이 플레이의 카드·주소·썸네일이 바뀝니다. <b>[임시저장(비공개)]</b>은 공개하지 않고 저장만 하고, <b>[저장 후 공개]</b>는 바로 공개합니다.';
     $('#pmExtra').hidden = false;
@@ -861,7 +865,10 @@
     });
   });
   playForm.elements.slug.addEventListener('input', paintSlugPrev);
-  playForm.elements.cat.addEventListener('change', function () { $('#licBox').hidden = this.value !== 'special'; });
+  playForm.elements.cat.addEventListener('change', function () {
+    $('#licBox').hidden = this.value !== 'special';
+    $('#showCountBox').hidden = this.value !== 'special';
+  });
   playForm.elements.thumb.addEventListener('input', function () {
     EDIT_THUMB = this.value.trim();
     paintThumbPrev();
@@ -1070,6 +1077,7 @@
       p.url = url;
       p.thumb = EDIT_THUMB || '';
       p.published = published;
+      p.showCount = cat === 'special' ? !!f.showCount.checked : false;
       p.tint = tint.tint; p.accent = tint.accent; p.cta1 = tint.cta1; p.cta2 = tint.cta2;
       if (cat === 'special') {
         p.license = {
@@ -1114,7 +1122,8 @@
         cap: title, url: url, thumb: EDIT_THUMB || '',
         tint: tint.tint, accent: tint.accent, cta1: tint.cta1, cta2: tint.cta2,
         art: '<span class="art" aria-hidden="true" style="display:grid;place-items:center;background:linear-gradient(150deg,' + tint.tint + ',' + tint.accent + '22);font:900 30px/1 sans-serif;color:' + tint.accent + '">NEW</span>',
-        published: published, pinned: false, order: 1
+        published: published, pinned: false, order: 1,
+        showCount: cat === 'special' ? !!f.showCount.checked : false
       };
       if (EDIT_ZIP) {
         np.pkg = slug;

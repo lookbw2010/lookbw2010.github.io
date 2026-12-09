@@ -17,27 +17,23 @@
 .share-btn:hover{color:#17161B;border-color:#D3CBBC;background:#FFFDF8}
 .share-btn svg{width:13px;height:13px}
 
-/* ── 스페셜(SPECIAL) 컬렉션 — 은은한 샴페인 골드 ── */
+/* ── 스페셜(SPECIAL) 컬렉션 — 골드 2px 테두리 (2026-12-09)
+   상단 리본을 없애고 모든 카드의 썸네일 윗선을 일자로 맞춘다.
+   ✦ SPECIAL 배지는 썸네일 아래 메타 줄(.card-meta)에서 '반했어요'와 나란히 표시한다. */
 .card.card-special{
-  padding-top:44px;
-  border-color:#E7D7B4;
+  border:2px solid #C9A154;
+  background:linear-gradient(180deg,#FFFDF8 0%,#FDF6E8 100%);
   box-shadow:0 1px 2px rgba(184,150,90,.10), 0 12px 30px rgba(184,150,90,.13);
 }
 .card.card-special:hover{
-  border-color:#DCC79A;
+  border-color:#B58B3C;
   box-shadow:0 2px 4px rgba(184,150,90,.12), 0 22px 44px rgba(184,150,90,.18);
 }
-.special-ribbon{
-  position:absolute;top:0;left:0;right:0;z-index:6;
-  display:flex;align-items:center;justify-content:center;
-  height:32px;padding:0 12px;
-  background:linear-gradient(90deg,#FAF4E6 0%,#F2E2C0 42%,#FBF6EA 70%,#F2E2C0 100%);
-  border-bottom:1px solid #E9D8B5;
-  border-radius:var(--radius) var(--radius) 0 0;
-  font-size:10.5px;font-weight:900;letter-spacing:.26em;text-indent:.26em;
-  color:#8A6A2A;white-space:nowrap;
-}
 .card.card-special .m-badge{border-color:#E7D7B4;color:#8A6A2A;background:#FBF5E7}
+/* 스페셜 메타 줄: ✦ SPECIAL + ♥ N번 반했어요 */
+.card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 9px;min-height:18px}
+.card-meta .m-badge.special{margin:0}
+.card-meta .card-count{margin:0}
 .lic-badge{
   display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;
   font-size:11.5px;font-weight:800;letter-spacing:-.01em;background:#F1EDE4;color:#6E685C;
@@ -100,14 +96,11 @@
   .showcase .card-body h3{font-size:22px}
   .showcase .card-body p{font-size:14.5px}
   .card-foot{display:none}
-  /* 모바일 스페셜 카드: 상단 골드 띠를 유지하되 높이만 낮춘다
-     12-04: 모바일에서 윤곽이 흐리다는 피드백 → 골드 테두리·그림자를 한 단계 보강(PC는 그대로) */
+  /* 모바일 스페셜 카드: 골드 2px 테두리·그림자를 한 단계 보강(PC는 그대로) */
   .card.card-special{
-    padding-top:34px;
-    border-color:#D8BF8E;
+    border-color:#C9A154;
     box-shadow:0 2px 6px rgba(184,150,90,.16), 0 10px 26px rgba(184,150,90,.16);
   }
-  .special-ribbon{height:26px;border-radius:24px 24px 0 0;font-size:9.5px;letter-spacing:.2em}
   .bb-toast{left:16px;right:16px;bottom:16px;transform:none;max-width:none;font-size:14px}
 }
 
@@ -213,7 +206,6 @@ html.bb-scroll-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidde
   background:rgba(23,22,27,.86);color:#FFE9A8;font-size:10.5px;font-weight:900;letter-spacing:.04em;
   box-shadow:0 4px 12px rgba(0,0,0,.18);
 }
-.card.card-special .priv-badge{top:40px}
 .card-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* ── 더보기 (숫자 넘버링 대신) ── */
