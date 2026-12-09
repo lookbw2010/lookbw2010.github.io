@@ -103,6 +103,9 @@
     border-color:#C9A154;
     box-shadow:0 2px 6px rgba(184,150,90,.16), 0 10px 26px rgba(184,150,90,.16);
   }
+  /* 모바일은 카드가 [본문 | 썸네일] 좌우 배치라 왼쪽 위 배지가 '✦ SPECIAL' 줄을 가린다.
+     배지를 썸네일 쪽(오른 위)으로 옮겨 겹침을 없앤다. */
+  .card.card-special .priv-badge{left:auto;right:10px}
   .bb-toast{left:16px;right:16px;bottom:16px;transform:none;max-width:none;font-size:14px}
 }
 
