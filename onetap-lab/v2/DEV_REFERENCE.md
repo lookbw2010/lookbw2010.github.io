@@ -18,6 +18,7 @@
 | 메서드 · 경로 | 권한 | 한 줄 설명 |
 |---|---|---|
 | `GET /api/plays` | 공개 | 공개 플레이 목록(`?all=1` 어드민). 스페셜은 `published && pinned`만 상단 노출 |
+| `GET /api/store/{key}` · `PUT /api/store/{key}` | 공개 / editor+ | 키 단위 문서 조회·저장 — 어댑터 `pull`·`push`가 부르는 곳(`store:v2`·`legal:v1`·`history:v1`·`counts:v2`) |
 | `PUT /api/plays` | editor+ | `slug` 기준 upsert(부분 수정). 스페셜 `pinned` 변경은 super만 |
 | `PUT /api/plays/order` | editor+ | `{order:[slug…]}` 배열 순서대로 일괄 저장, 실패 시 전체 롤백 |
 | `POST /api/admin/upload` | editor+ | 배너·팝업 이미지 업로드 → R2/S3 URL만 저장 |
