@@ -21,6 +21,8 @@
    상단 리본을 없애고 모든 카드의 썸네일 윗선을 일자로 맞춘다.
    ✦ SPECIAL 배지는 썸네일 아래 메타 줄(.card-meta)에서 '반했어요'와 나란히 표시한다. */
 .card.card-special{
+  /* 1px 테두리인 일반 카드와 썸네일 시작선을 1px 단위로 맞추기 위해 패딩 1px 보정 (border 2px + padding 9px = 11px) */
+  padding:9px 9px 5px;
   border:2px solid #C9A154;
   background:linear-gradient(180deg,#FFFDF8 0%,#FDF6E8 100%);
   box-shadow:0 1px 2px rgba(184,150,90,.10), 0 12px 30px rgba(184,150,90,.13);
