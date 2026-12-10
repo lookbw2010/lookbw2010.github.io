@@ -1,0 +1,12 @@
+{
+  "slug": "frost-wipe",
+  "title": "창문 성에 닦기",
+  "sub": "성에 · 빗방울 닦기",
+  "description": "뿌연 겨울 창문의 성에와 비 오는 창의 빗방울을 손끝으로 문질러 닦으면, 그 뒤로 따뜻한 도시의 불빛이 하나둘 드러납니다. 점수도 타이머도 없는 무념무상 힐링 플레이.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": ["힐링", "무념무상", "성에", "빗방울", "겨울", "창문"],
+  "createdAt": "2026-12-11"
+}
