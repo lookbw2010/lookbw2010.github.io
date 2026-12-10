@@ -29,7 +29,7 @@
 <body data-bb-sheet="1">
 
 <div class="sky" aria-hidden="true"></div>
-<svg class="land" viewBox="0 0 390 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<svg class="land" viewBox="0 0 390 220" preserveAspectRatio="none" aria-hidden="true" focusable="false" preserveAspectRatio="none">
   <defs>
     <linearGradient id="ridgeFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1a1c2e"/><stop offset=".35" stop-color="#0c0f1c"/>
@@ -49,6 +49,7 @@
       <stop offset="1" stop-color="#8a5a86" stop-opacity="0"/>
     </linearGradient>
     <filter id="bh" x="-12%" y="-40%" width="124%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="bn" x="-12%" y="-40%" width="124%" height="200%"><feGaussianBlur stdDeviation=".35"/></filter>
     <filter id="br" x="-12%" y="-40%" width="124%" height="200%"><feGaussianBlur stdDeviation=".18"/></filter>
     <filter id="brefl" x="-12%" y="-40%" width="124%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
     <filter id="tb" x="-30%" y="-10%" width="160%" height="130%"><feGaussianBlur stdDeviation=".35"/></filter>
@@ -59,13 +60,15 @@
       <stop offset="1" stop-color="#02030a" stop-opacity=".96"/>
     </linearGradient>
     <linearGradient id="waterGlow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffb07a" stop-opacity=".16"/>
-      <stop offset=".45" stop-color="#e0855e" stop-opacity=".05"/>
+      <stop offset="0" stop-color="#ffb07a" stop-opacity="0"/>
+      <stop offset=".10" stop-color="#ffb07a" stop-opacity=".14"/>
+      <stop offset=".48" stop-color="#e0855e" stop-opacity=".045"/>
       <stop offset="1" stop-color="#8a5a86" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="lakeClip"><rect x="0" y="58" width="390" height="162"/></clipPath>
     <path id="fir" d="M 23.0 0 L 24.0 -5.4 L 24.6 -0.6 L 25.1 7.2 L 24.1 9.6 L 25.6 10.6 L 27.3 15.4 L 28.6 23.2 L 25.9 25.6 L 27.2 26.6 L 30.1 31.4 L 32.0 39.2 L 27.7 41.6 L 28.8 42.6 L 32.8 47.4 L 35.5 55.2 L 29.5 57.6 L 30.4 58.6 L 35.5 63.4 L 39.0 71.2 L 31.3 73.6 L 32.0 74.6 L 38.2 79.4 L 42.5 87.2 L 33.1 89.6 L 33.6 90.6 L 40.9 95.4 L 46.0 103.2 L 35.0 105.6 L 11.0 105.6 L 0.0 103.2 L 5.1 95.4 L 12.4 90.6 L 12.9 89.6 L 3.5 87.2 L 7.8 79.4 L 14.0 74.6 L 14.7 73.6 L 7.0 71.2 L 10.5 63.4 L 15.6 58.6 L 16.5 57.6 L 10.5 55.2 L 13.2 47.4 L 17.2 42.6 L 18.3 41.6 L 14.0 39.2 L 15.9 31.4 L 18.8 26.6 L 20.1 25.6 L 17.4 23.2 L 18.7 15.4 L 20.4 10.6 L 21.9 9.6 L 20.9 7.2 L 21.4 -0.6 L 22.0 -5.4 Z"/>
     <path id="pRidge" d="M -40 250 L -40 51.528336328765405 L 0 51.079612605532716 L 14 49.765919299786546 L 26 46.18705606947315 L 36 38.2262965473945 L 46 29.217951946631665 L 54 35.123702384798776 L 62 44.60744434777363 L 70 48.566837225790415 L 78 49.521795729884055 L 86 46.89216070391883 L 94 39.946474313540406 L 102 44.6056306122939 L 110 48.9574357756588 L 118 48.25032265297949 L 126 41.37110956324234 L 134 34.242749184913336 L 142 40.66248155285793 L 150 47.04172617868994 L 158 50.43425334116268 L 166 47.30854065566527 L 174 39.21525658880859 L 182 33.46481444331627 L 190 38.16397924927637 L 198 44.64228178712828 L 206 48.15582115264555 L 214 46.6579490265621 L 222 37.95094835959784 L 230 28.393883063318444 L 238 22.681863040459866 L 246 30.385433070500163 L 254 40.75797760165097 L 262 46.81093412720134 L 270 50.54163578777341 L 278 46.900317900891366 L 286 40.78405609906814 L 294 33.681959988608476 L 302 26.27541775751558 L 310 32.344743948361206 L 318 40.490576494219646 L 326 47.837864250016764 L 334 49.885091359929376 L 342 46.227966923560246 L 350 36.64184715716591 L 358 29.013037370892306 L 366 22.794559265920824 L 374 30.731638879786324 L 382 40.153133393329654 L 390 45.15165322734636 L 420 50.727563187525995 L 430 250 Z"/>
+    <path id="pFront" d="M -40 250 L -40 55.59793937579984 L 0 55.227720309061084 L 18 54.16199992848566 L 34 51.97492056646894 L 48 48.65921721747269 L 62 53.351160029840294 L 78 55.369425162344115 L 92 52.01494748756511 L 108 48.006100984164014 L 124 52.68326763619545 L 140 54.403816756732354 L 156 50.84525602995853 L 172 47.10243499661855 L 188 51.48311771581997 L 204 55.352501226228355 L 220 51.67870325971986 L 236 46.67923394167946 L 252 50.45080249998143 L 268 55.59707345064318 L 284 53.28642530236275 L 300 48.45004742509218 L 316 52.13906810678697 L 330 54.44088407120197 L 344 50.79471521562471 L 358 47.997062781696755 L 372 51.53897177263036 L 386 55.542356940548814 L 420 55.842135969012 L 430 250 Z"/>
     <path id="pHaze" d="M -40 250 L -40 53.398752890638306 L 0 49.01704907883564 L 20 41.17792797703189 L 40 32.450597230317534 L 60 25.087407589711656 L 80 39.44437016684399 L 100 51.098082786157676 L 120 45.360674790155606 L 140 36.31211055715863 L 160 43.91009427809927 L 180 39.896891348503914 L 200 29.98896192655619 L 220 23.322907852933902 L 240 34.72714680199254 L 260 43.0970443715693 L 280 37.41520251087735 L 300 26.9439808736932 L 320 37.48688841420704 L 340 45.79686049851411 L 360 36.88454146090558 L 380 29.733965925851496 L 420 39.15020804001776 L 430 250 Z"/>
   </defs>
 
@@ -73,6 +76,7 @@
 
   <g filter="url(#bh)" opacity=".8"><use href="#pHaze" fill="url(#hazeFill)"/></g>
   <g filter="url(#br)"><use href="#pRidge" fill="url(#ridgeFill)"/></g>
+  <g filter="url(#bn)"><use href="#pFront" fill="#04060e"/></g>
 
   <rect x="0" y="58" width="390" height="162" fill="url(#water)"/>
   <g clip-path="url(#lakeClip)">
@@ -93,20 +97,20 @@
 
   <path d="M -40 232 L -40 206 Q 50 198 112 205 T 216 209 Q 306 213 430 203 L 430 232 Z" fill="#02030a"/>
   <g filter="url(#tb)" fill="#02030a">
-    <use href="#fir" transform="translate(-31.0,82.0) scale(1.000)"/>
-    <use href="#fir" transform="translate(5.1,110.0) scale(0.820)"/>
-    <use href="#fir" transform="translate(28.8,92.0) scale(0.920)"/>
-    <use href="#fir" transform="translate(58.8,132.0) scale(0.660)"/>
-    <use href="#fir" transform="translate(76.1,114.0) scale(0.780)"/>
-    <use href="#fir" transform="translate(102.0,154.0) scale(0.520)"/>
-    <use href="#fir" transform="translate(123.3,174.0) scale(0.380)"/>
-    <use href="#fir" transform="translate(375.0,80.0) scale(1.000)"/>
-    <use href="#fir" transform="translate(347.1,112.0) scale(0.820)"/>
-    <use href="#fir" transform="translate(318.8,90.0) scale(0.920)"/>
-    <use href="#fir" transform="translate(300.8,134.0) scale(0.660)"/>
-    <use href="#fir" transform="translate(278.1,112.0) scale(0.780)"/>
-    <use href="#fir" transform="translate(264.0,156.0) scale(0.520)"/>
-    <use href="#fir" transform="translate(249.3,176.0) scale(0.380)"/>
+    <use href="#fir" transform="translate(-33.9,80.0) scale(1.040)"/>
+    <use href="#fir" transform="translate(6.7,108.0) scale(0.840)"/>
+    <use href="#fir" transform="translate(31.9,90.0) scale(0.960)"/>
+    <use href="#fir" transform="translate(62.4,130.0) scale(0.680)"/>
+    <use href="#fir" transform="translate(79.6,112.0) scale(0.800)"/>
+    <use href="#fir" transform="translate(105.6,152.0) scale(0.540)"/>
+    <use href="#fir" transform="translate(126.8,172.0) scale(0.400)"/>
+    <use href="#fir" transform="translate(376.1,78.0) scale(1.040)"/>
+    <use href="#fir" transform="translate(344.7,110.0) scale(0.840)"/>
+    <use href="#fir" transform="translate(313.9,88.0) scale(0.960)"/>
+    <use href="#fir" transform="translate(296.4,132.0) scale(0.680)"/>
+    <use href="#fir" transform="translate(273.6,110.0) scale(0.800)"/>
+    <use href="#fir" transform="translate(259.6,154.0) scale(0.540)"/>
+    <use href="#fir" transform="translate(244.8,174.0) scale(0.400)"/>
   </g>
 </svg>
 <canvas id="sky" aria-hidden="true"></canvas>
