@@ -1,0 +1,16 @@
+{
+  "slug": "sopoong-cat-letter",
+  "title": "소풍 냥이의 안부 편지",
+  "sub": "광교카페 소풍 · 냥이에게 안부를",
+  "description": "광교카페 소풍의 냥이 네 마리 중 한 마리를 골라 짧은 안부를 링크로 전하는 편지 카드. 설치·회원가입 없이 바로 열리고, 적은 내용은 서버에 저장되지 않습니다.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": [
+    "광교카페 소풍",
+    "안부 편지",
+    "고양이",
+    "공유"
+  ]
+}
