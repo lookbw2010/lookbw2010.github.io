@@ -137,6 +137,9 @@ body{
 #shareBtn{color:rgba(255,232,190,.86);border-color:rgba(255,214,150,.32)}
 #shareBtn:hover{color:#FFE9BE;border-color:rgba(255,214,150,.6)}
 
+/* 푸터 시트 좌상단 '반반 홈' — 밝은 시트 위에서 글자가 보이도록 */
+.bb-sheet-home{color:#545861!important;background:rgba(23,22,27,.04)!important;border-color:rgba(23,22,27,.16)!important}
+
 /* ── 공통 토스트 위치 보정 (도구 버튼을 가리지 않게) ── */
 .bb-note{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 
