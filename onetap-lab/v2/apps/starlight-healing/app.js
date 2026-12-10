@@ -41,17 +41,21 @@
   var bgx = bg.getContext('2d');
 
   /* ── 별자리 별 (정규화 좌표: x 0~1, y 0~1 = 하늘 영역 안) ── */
+  /* 24개 별을 밤하늘 위쪽 끝부터 하단 산맥 바로 위까지 고르게 흩어 놓는다.
+     (정규화 y 0 = 상단 여백 아래, 1 = 산맥 바로 위 — 위·아래 75~80% 영역에 고르게) */
   var STAR_DEFS = [
-    [0.205, 0.120, 2.6, 1.00], [0.330, 0.088, 2.0, 0.86],
-    [0.262, 0.212, 2.4, 0.94], [0.404, 0.196, 1.8, 0.74],
-    [0.487, 0.262, 2.6, 1.00], [0.582, 0.222, 1.7, 0.70],
-    [0.662, 0.300, 2.2, 0.90], [0.752, 0.386, 2.5, 0.97],
-    [0.600, 0.392, 1.9, 0.82], [0.492, 0.428, 2.6, 1.00],
-    [0.356, 0.392, 1.7, 0.72], [0.248, 0.500, 2.1, 0.88],
-    [0.372, 0.540, 2.4, 0.95], [0.518, 0.524, 2.0, 0.85],
-    [0.663, 0.516, 1.8, 0.74], [0.728, 0.622, 2.2, 0.89],
-    [0.300, 0.648, 1.8, 0.73], [0.468, 0.652, 2.5, 0.98],
-    [0.168, 0.352, 1.5, 0.62], [0.812, 0.196, 1.6, 0.66]
+    [0.128, 0.019, 2.4, 0.94], [0.372, 0.046, 1.9, 0.82],
+    [0.612, 0.012, 2.6, 1.00], [0.842, 0.076, 1.7, 0.70],
+    [0.955, 0.217, 2.1, 0.86], [0.756, 0.181, 2.4, 0.95],
+    [0.548, 0.245, 1.8, 0.74], [0.318, 0.292, 2.2, 0.90],
+    [0.098, 0.258, 1.6, 0.66], [0.206, 0.433, 2.5, 0.98],
+    [0.436, 0.375, 1.7, 0.72], [0.622, 0.443, 2.6, 1.00],
+    [0.822, 0.356, 1.9, 0.82], [0.930, 0.527, 2.2, 0.89],
+    [0.712, 0.565, 2.4, 0.95], [0.506, 0.599, 2.0, 0.85],
+    [0.276, 0.569, 1.7, 0.73], [0.062, 0.642, 2.1, 0.88],
+    [0.166, 0.764, 2.4, 0.96], [0.386, 0.811, 1.8, 0.74],
+    [0.596, 0.736, 2.6, 1.00], [0.792, 0.708, 1.7, 0.70],
+    [0.944, 0.806, 2.2, 0.90], [0.508, 0.988, 2.0, 0.86]
   ];
   var STARS = [];
   var SKY_TOP = 0, SKY_BOT = 0;
@@ -265,8 +269,9 @@
   var LINK_GOAL = 7;
 
   function placeStars() {
-    SKY_TOP = H * 0.090;
-    SKY_BOT = H * 0.672;
+    /* 별자리 영역 = 상단 여백(9%) 아래부터 하단 산맥 띠(약 11%) 바로 위까지 → 화면 높이의 약 77% */
+    SKY_TOP = H * 0.085;
+    SKY_BOT = H * 0.860;
     STARS = STAR_DEFS.map(function (d, i) {
       return {
         i: i,
@@ -564,6 +569,45 @@
   cv.addEventListener('pointerup', onUp);
   cv.addEventListener('pointercancel', onUp);
   cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* ── iOS Safari·인앱 웹뷰: 화면 자체가 밀려 내려오는 바운스·당겨서 새로고침·핀치 확대 차단 ──
+     · iOS는 CSS touch-action:none 만으로는 Safari가 제스처를 가져가므로,
+       touchstart·touchmove의 기본 동작을 직접 막아야 확실하다(첫 touchmove를 막아야 스크롤이 시작되지 않는다).
+     · 예외: '? 플레이 방법' 시트(#bbFoot) 내부 스크롤 · 입력 요소 · 버튼/링크/FAQ 탭
+       → 이들 위에서는 기본 동작을 그대로 두어 시트 스크롤과 탭이 100% 정상 동작한다. */
+  var footEl = null;
+  function footNode() {
+    /* app.js가 푸터(#bbFoot)보다 먼저 실행되므로 필요한 순간에 찾는다 */
+    if (!footEl || !footEl.isConnected) footEl = document.getElementById('bbFoot');
+    return footEl;
+  }
+  function touchAllowed(el) {
+    if (!el || !el.closest) return false;
+    if (el.closest('input,textarea,select,[contenteditable="true"]')) return true;
+    var f = footNode();
+    if (f && document.documentElement.classList.contains('bb-foot-open') && f.contains(el)) return true;
+    return false;
+  }
+  function stopGesture(e) {
+    if (!e.cancelable) return;
+    if (touchAllowed(e.target)) return;
+    e.preventDefault();
+  }
+  /* 버튼·링크·FAQ 탭은 touchstart 기본 동작을 건드리지 않는다(탭 반응 유지) */
+  function stopTouchStart(e) {
+    if (!e.cancelable) return;
+    var el = e.target;
+    if (!el || !el.closest) return;
+    if (touchAllowed(el)) return;
+    if (el.closest('a,button,summary,details,label,[role="button"]')) return;
+    e.preventDefault();
+  }
+  document.addEventListener('touchstart', stopTouchStart, { passive: false });
+  document.addEventListener('touchmove', stopGesture, { passive: false });
+  /* iOS 전용 두 손가락 확대 제스처 — 확대된 화면이 밀려 보이는 현상까지 막는다 */
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
+    document.addEventListener(n, function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  });
 
   /* ────────────────────────────── 7. 그리기 ────────────────────────────── */
   function drawGlowStar(s, lit, flash, t) {

@@ -5,19 +5,30 @@
 
 *,*::before,*::after{box-sizing:border-box}
 
+/* ── iOS Safari·인앱 웹뷰: 화면 전체가 위아래로 밀리는 바운스·당겨서 새로고침 완전 차단 ──
+   iOS는 overflow:hidden 만으로는 손가락으로 긁을 때 뷰포트가 출렁이며 내려온다.
+   ① html·body를 뷰포트에 못 박고(position:fixed) 문서 스크롤 자체를 없앤다.
+   ② overscroll-behavior로 당겨서 새로고침·스크롤 연쇄를 끊는다.
+   ③ app.js가 touchstart·touchmove 기본 동작을 막는다(플레이 방법 시트 내부 스크롤만 예외).
+   ④ iOS는 inline style로 풀리는 경우가 있어 overflow는 !important로 고정한다. */
 html,body{
+  position:fixed;
+  inset:0;
+  width:100%;
   height:100%;
   margin:0;
+  padding:0;
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  -webkit-overflow-scrolling:auto;
   background:#04070F;
   color:#F4F1E8;
   -webkit-text-size-adjust:100%;
 }
-html{overflow:hidden}
 body{
-  overflow:hidden;
-  overscroll-behavior:none;
   -webkit-tap-highlight-color:transparent;
   -webkit-user-select:none;user-select:none;
+  touch-action:manipulation;
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
 }
 
@@ -30,10 +41,12 @@ body{
     linear-gradient(180deg,#010206 0%,#02040B 15%,#030612 30%,#050918 46%,#060B20 60%,#080D26 73%,#0B1030 84%,#0E1230 92%,#080A18 100%);
 }
 
-/* ── 하단 산·호수 (벡터 레이어) ── */
+/* ── 하단 산·호수 (벡터 레이어) ──
+   화면 최하단 8~12% 높이의 낮고 아담한 띠로 내려, 그 위 밤하늘(별자리 영역)을
+   화면의 75~80%까지 넓게 쓴다. */
 .land{
   position:fixed;left:0;right:0;bottom:0;
-  width:100%;height:clamp(180px,24vh,240px);
+  width:100%;height:clamp(64px,11vh,104px);
   display:block;z-index:2;pointer-events:none;
 }
 
@@ -91,7 +104,7 @@ body{
 /* ── 안내 한 줄 ── */
 .hint{
   position:fixed;z-index:20;left:50%;transform:translateX(-50%);
-  bottom:calc(96px + env(safe-area-inset-bottom));
+  bottom:calc(100px + env(safe-area-inset-bottom));
   margin:0;text-align:center;white-space:nowrap;
   font-size:13px;font-weight:500;letter-spacing:.05em;
   color:rgba(240,238,230,.44);
@@ -101,16 +114,16 @@ body{
 }
 .hint.gone{opacity:0}
 
-/* ── 하단 도구 (조용한 원형 버튼 3개) ── */
+/* ── 하단 도구 (조용한 원형 버튼 3개) — 바닥 쪽에 컴팩트하게 ── */
 .dock{
   position:fixed;z-index:20;left:50%;transform:translateX(-50%);
-  bottom:calc(20px + env(safe-area-inset-bottom));
-  display:flex;align-items:center;gap:16px;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:14px;
 }
 .orb{
   position:relative;
   display:grid;place-items:center;
-  width:50px;height:50px;padding:0;
+  width:46px;height:46px;padding:0;
   border-radius:50%;
   border:1px solid rgba(228,232,246,.30);
   background:rgba(8,12,26,.26);
@@ -122,7 +135,7 @@ body{
   transition:border-color .22s ease,background .22s ease,color .22s ease,transform .16s ease;
 }
 .orb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
-.orb svg{width:22px;height:22px;display:block;pointer-events:none}
+.orb svg{width:21px;height:21px;display:block;pointer-events:none}
 .orb:hover{border-color:rgba(255,226,168,.48);background:rgba(12,18,36,.4);color:rgba(255,240,214,.95)}
 .orb:active{transform:scale(.95)}
 .orb:focus-visible{outline:2px solid rgba(255,226,168,.9);outline-offset:3px}
@@ -156,17 +169,19 @@ body{
 
 /* ── 작은 화면 미세 조정 ── */
 @media (max-width:360px){
-  .dock{gap:13px;bottom:calc(16px + env(safe-area-inset-bottom))}
-  .orb{width:46px;height:46px}
+  .dock{gap:12px;bottom:calc(10px + env(safe-area-inset-bottom))}
+  .orb{width:44px;height:44px}
   .orb svg{width:20px;height:20px}
-  .hint{font-size:12px;bottom:calc(86px + env(safe-area-inset-bottom))}
+  .hint{font-size:12px;bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 
 /* ── 가로 모드(짧은 높이): 도구·안내를 조금 올린다 ── */
 @media (max-height:520px){
-  .dock{bottom:calc(10px + env(safe-area-inset-bottom));gap:12px}
-  .orb{width:44px;height:44px}
-  .hint{bottom:calc(66px + env(safe-area-inset-bottom));font-size:12px}
+  .dock{bottom:calc(8px + env(safe-area-inset-bottom));gap:12px}
+  .orb{width:42px;height:42px}
+  .orb svg{width:19px;height:19px}
+  .hint{bottom:calc(58px + env(safe-area-inset-bottom));font-size:12px}
+  .land{height:clamp(48px,13vh,72px)}
 }
 
 /* ── 모션 최소화 환경 ── */
