@@ -275,7 +275,7 @@ html.bb-foot-open .bb-sheet-close{display:block}
 html.bb-foot-open .bb-sheet-home{display:inline-flex}
 
 .bb-note{
-  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));
+  position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));
   transform:translate(-50%,14px);z-index:90;
   max-width:min(560px,calc(100vw - 32px));padding:13px 20px;border-radius:14px;
   background:rgba(17,20,28,.92);color:#fff;
@@ -864,6 +864,9 @@ html.bb-foot-open .bb-sheet-home{display:inline-flex}
   var noteEl = $('#note'), noteTimer = 0;
   function say(msg, ms) {
     noteEl.textContent = msg;
+    /* 안내가 뜰 때 아래쪽 힌트는 잠시 접어 두 겹으로 겹치지 않게 한다 */
+    clearTimeout(hintTimer);
+    hintEl.classList.remove('on');
     noteEl.classList.add('on');
     clearTimeout(noteTimer);
     noteTimer = setTimeout(function () { noteEl.classList.remove('on'); }, ms || 2600);
