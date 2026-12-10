@@ -387,7 +387,7 @@
   var auroTmp = document.createElement('canvas');
 
   function drawAurora(g) {
-    var x0 = W * 1.45, x1 = W * 3.55, aw = x1 - x0;
+    var x0 = W * 1.72, x1 = W * 3.62, aw = x1 - x0;
     if (aw <= 0) return;
     var sc = 0.62;
     var cw = Math.max(2, Math.round(aw * sc)), ch = Math.max(2, Math.round(H * sc));
@@ -466,9 +466,9 @@
     a.globalCompositeOperation = 'destination-in';
     var mg = a.createLinearGradient(0, 0, cw, 0);
     mg.addColorStop(0, 'rgba(0,0,0,0)');
-    mg.addColorStop(0.16, 'rgba(0,0,0,1)');
-    mg.addColorStop(0.66, 'rgba(0,0,0,1)');
-    mg.addColorStop(0.94, 'rgba(0,0,0,0)');
+    mg.addColorStop(0.15, 'rgba(0,0,0,1)');
+    mg.addColorStop(0.62, 'rgba(0,0,0,1)');
+    mg.addColorStop(0.90, 'rgba(0,0,0,0)');
     mg.addColorStop(1, 'rgba(0,0,0,0)');
     a.fillStyle = mg;
     a.fillRect(0, 0, cw, ch);
