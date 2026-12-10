@@ -9,19 +9,19 @@
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070C1C'/%3E%3Ccircle cx='32' cy='32' r='4.6' fill='%23FFE7B0'/%3E%3Cg stroke='%23FFD27A' stroke-width='2.1' stroke-linecap='round' opacity='.9'%3E%3Cpath d='M32 12v9M32 43v9M12 32h9M43 32h9'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=20261211c">
-<title>밤하늘 별 잇기 — 손끝으로 잇는 작은 별자리 | 반반 BANBAN</title>
-<meta name="description" content="밤하늘에 흩어진 별을 손끝으로 이으면 황금빛 선이 이어지고 오르골 소리가 울립니다. 점수도 타이머도 없이, 그냥 이어 보세요.">
+<link rel="stylesheet" href="./styles.css?v=20261211d">
+<title>밤하늘 별 잇기 — 네 개의 밤하늘을 잇는 별자리 | 반반 BANBAN</title>
+<meta name="description" content="별을 잇고, 빈 하늘을 밀면 강변·은하수·오로라·새벽, 네 개의 밤하늘이 이어집니다. 점수도 타이머도 없이 손끝으로 잇는 작은 별자리.">
 <link rel="canonical" href="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/apps/starlight-healing/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="반반 BANBAN">
-<meta property="og:title" content="밤하늘 별 잇기 — 손끝으로 잇는 작은 별자리 | 반반 BANBAN">
-<meta property="og:description" content="밤하늘에 흩어진 별을 손끝으로 이으면 황금빛 선이 이어지고 오르골 소리가 울립니다. 점수도 타이머도 없이, 그냥 이어 보세요.">
+<meta property="og:title" content="밤하늘 별 잇기 — 네 개의 밤하늘을 잇는 별자리 | 반반 BANBAN">
+<meta property="og:description" content="별을 잇고, 빈 하늘을 밀면 강변·은하수·오로라·새벽, 네 개의 밤하늘이 이어집니다. 점수도 타이머도 없이 손끝으로 잇는 작은 별자리.">
 <meta property="og:url" content="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/apps/starlight-healing/">
 <meta property="og:image" content="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/apps/starlight-healing/thumb.jpg">
 <meta property="og:image:width" content="1260">
 <meta property="og:image:height" content="784">
-<meta property="og:image:alt" content="밤하늘 별 잇기 — 손끝으로 잇는 작은 별자리">
+<meta property="og:image:alt" content="밤하늘 별 잇기 — 네 개의 밤하늘을 잇는 별자리">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lookbw2010-github-io.pages.dev/onetap-lab/v2/apps/starlight-healing/thumb.jpg">
 <link rel="stylesheet" href="../../assets/banban-app.css?v=20261208a">
@@ -29,94 +29,6 @@
 <body data-bb-sheet="1">
 
 <div class="sky" aria-hidden="true"></div>
-<svg class="land" viewBox="0 0 390 102" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="ridgeFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1a1c2e"/><stop offset=".35" stop-color="#0c0f1c"/>
-      <stop offset="1" stop-color="#03050c"/>
-    </linearGradient>
-    <linearGradient id="hazeFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4a3f5e" stop-opacity=".55"/><stop offset="1" stop-color="#181a2c" stop-opacity=".5"/>
-    </linearGradient>
-    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1d2546"/><stop offset=".12" stop-color="#101632"/>
-      <stop offset=".40" stop-color="#070b18"/><stop offset="1" stop-color="#02030a"/>
-    </linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffa066" stop-opacity="0"/>
-      <stop offset=".52" stop-color="#ffa066" stop-opacity=".30"/>
-      <stop offset=".80" stop-color="#d97a52" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#8a5a86" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="bh" x="-12%" y="-40%" width="124%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-    <filter id="bn" x="-12%" y="-40%" width="124%" height="200%"><feGaussianBlur stdDeviation=".35"/></filter>
-    <filter id="br" x="-12%" y="-40%" width="124%" height="200%"><feGaussianBlur stdDeviation=".18"/></filter>
-    <filter id="brefl" x="-12%" y="-40%" width="124%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
-    <filter id="tb" x="-30%" y="-10%" width="160%" height="130%"><feGaussianBlur stdDeviation=".35"/></filter>
-    <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#050912" stop-opacity="0"/>
-      <stop offset=".18" stop-color="#050912" stop-opacity=".35"/>
-      <stop offset=".55" stop-color="#03060e" stop-opacity=".88"/>
-      <stop offset="1" stop-color="#02030a" stop-opacity=".96"/>
-    </linearGradient>
-    <linearGradient id="waterGlow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffb07a" stop-opacity="0"/>
-      <stop offset=".10" stop-color="#ffb07a" stop-opacity=".14"/>
-      <stop offset=".48" stop-color="#e0855e" stop-opacity=".045"/>
-      <stop offset="1" stop-color="#8a5a86" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="lakeClip"><rect x="0" y="58" width="390" height="162"/></clipPath>
-    <path id="fir" d="M 23.0 0 L 24.0 -5.4 L 24.6 -0.6 L 25.1 7.2 L 24.1 9.6 L 25.6 10.6 L 27.3 15.4 L 28.6 23.2 L 25.9 25.6 L 27.2 26.6 L 30.1 31.4 L 32.0 39.2 L 27.7 41.6 L 28.8 42.6 L 32.8 47.4 L 35.5 55.2 L 29.5 57.6 L 30.4 58.6 L 35.5 63.4 L 39.0 71.2 L 31.3 73.6 L 32.0 74.6 L 38.2 79.4 L 42.5 87.2 L 33.1 89.6 L 33.6 90.6 L 40.9 95.4 L 46.0 103.2 L 35.0 105.6 L 11.0 105.6 L 0.0 103.2 L 5.1 95.4 L 12.4 90.6 L 12.9 89.6 L 3.5 87.2 L 7.8 79.4 L 14.0 74.6 L 14.7 73.6 L 7.0 71.2 L 10.5 63.4 L 15.6 58.6 L 16.5 57.6 L 10.5 55.2 L 13.2 47.4 L 17.2 42.6 L 18.3 41.6 L 14.0 39.2 L 15.9 31.4 L 18.8 26.6 L 20.1 25.6 L 17.4 23.2 L 18.7 15.4 L 20.4 10.6 L 21.9 9.6 L 20.9 7.2 L 21.4 -0.6 L 22.0 -5.4 Z"/>
-    <path id="pRidge" d="M -40 250 L -40 51.528336328765405 L 0 51.079612605532716 L 14 49.765919299786546 L 26 46.18705606947315 L 36 38.2262965473945 L 46 29.217951946631665 L 54 35.123702384798776 L 62 44.60744434777363 L 70 48.566837225790415 L 78 49.521795729884055 L 86 46.89216070391883 L 94 39.946474313540406 L 102 44.6056306122939 L 110 48.9574357756588 L 118 48.25032265297949 L 126 41.37110956324234 L 134 34.242749184913336 L 142 40.66248155285793 L 150 47.04172617868994 L 158 50.43425334116268 L 166 47.30854065566527 L 174 39.21525658880859 L 182 33.46481444331627 L 190 38.16397924927637 L 198 44.64228178712828 L 206 48.15582115264555 L 214 46.6579490265621 L 222 37.95094835959784 L 230 28.393883063318444 L 238 22.681863040459866 L 246 30.385433070500163 L 254 40.75797760165097 L 262 46.81093412720134 L 270 50.54163578777341 L 278 46.900317900891366 L 286 40.78405609906814 L 294 33.681959988608476 L 302 26.27541775751558 L 310 32.344743948361206 L 318 40.490576494219646 L 326 47.837864250016764 L 334 49.885091359929376 L 342 46.227966923560246 L 350 36.64184715716591 L 358 29.013037370892306 L 366 22.794559265920824 L 374 30.731638879786324 L 382 40.153133393329654 L 390 45.15165322734636 L 420 50.727563187525995 L 430 250 Z"/>
-    <path id="pFront" d="M -40 250 L -40 55.59793937579984 L 0 55.227720309061084 L 18 54.16199992848566 L 34 51.97492056646894 L 48 48.65921721747269 L 62 53.351160029840294 L 78 55.369425162344115 L 92 52.01494748756511 L 108 48.006100984164014 L 124 52.68326763619545 L 140 54.403816756732354 L 156 50.84525602995853 L 172 47.10243499661855 L 188 51.48311771581997 L 204 55.352501226228355 L 220 51.67870325971986 L 236 46.67923394167946 L 252 50.45080249998143 L 268 55.59707345064318 L 284 53.28642530236275 L 300 48.45004742509218 L 316 52.13906810678697 L 330 54.44088407120197 L 344 50.79471521562471 L 358 47.997062781696755 L 372 51.53897177263036 L 386 55.542356940548814 L 420 55.842135969012 L 430 250 Z"/>
-    <path id="pHaze" d="M -40 250 L -40 53.398752890638306 L 0 49.01704907883564 L 20 41.17792797703189 L 40 32.450597230317534 L 60 25.087407589711656 L 80 39.44437016684399 L 100 51.098082786157676 L 120 45.360674790155606 L 140 36.31211055715863 L 160 43.91009427809927 L 180 39.896891348503914 L 200 29.98896192655619 L 220 23.322907852933902 L 240 34.72714680199254 L 260 43.0970443715693 L 280 37.41520251087735 L 300 26.9439808736932 L 320 37.48688841420704 L 340 45.79686049851411 L 360 36.88454146090558 L 380 29.733965925851496 L 420 39.15020804001776 L 430 250 Z"/>
-  </defs>
-  <!-- 산·호수 그림은 220 높이로 그려 두고 세로만 0.44로 눌러
-       화면 최하단 8~12%의 낮고 아담한 띠로 내린다(별자리 영역을 넓게 쓰기 위해) -->
-  <g transform="scale(1,0.44)">
-
-  <rect x="0" y="0" width="390" height="116" fill="url(#glow)"/>
-
-  <g filter="url(#bh)" opacity=".8"><use href="#pHaze" fill="url(#hazeFill)"/></g>
-  <g filter="url(#br)"><use href="#pRidge" fill="url(#ridgeFill)"/></g>
-  <g filter="url(#bn)"><use href="#pFront" fill="#04060e"/></g>
-
-  <rect x="0" y="58" width="390" height="162" fill="url(#water)"/>
-  <g clip-path="url(#lakeClip)">
-    <g opacity=".42" filter="url(#brefl)"><use href="#pRidge" transform="translate(0,116) scale(1,-1)"/></g>
-    <rect x="0" y="58" width="390" height="162" fill="url(#veil)"/>
-  </g>
-
-  <rect x="0" y="58" width="390" height="34" fill="url(#waterGlow)"/>
-  <g stroke="#ffd0a0" stroke-linecap="round">
-    <line x1="150" y1="60" x2="240" y2="60" stroke-width="1.3" opacity=".34"/>
-    <line x1="122" y1="65" x2="268" y2="65" stroke-width="2" opacity=".11"/>
-    <line x1="166" y1="71" x2="224" y2="71" stroke-width=".9" opacity=".18"/>
-  </g>
-  <g fill="#e8eeff" opacity=".38">
-    <rect x="198" y="59" width=".9" height="4.5"/>
-    <rect x="152" y="59.4" width=".8" height="3.2"/>
-  </g>
-
-  <path d="M -40 232 L -40 206 Q 50 198 112 205 T 216 209 Q 306 213 430 203 L 430 232 Z" fill="#02030a"/>
-  <g filter="url(#tb)" fill="#02030a">
-    <use href="#fir" transform="translate(-33.9,80.0) scale(1.040)"/>
-    <use href="#fir" transform="translate(6.7,108.0) scale(0.840)"/>
-    <use href="#fir" transform="translate(31.9,90.0) scale(0.960)"/>
-    <use href="#fir" transform="translate(62.4,130.0) scale(0.680)"/>
-    <use href="#fir" transform="translate(79.6,112.0) scale(0.800)"/>
-    <use href="#fir" transform="translate(105.6,152.0) scale(0.540)"/>
-    <use href="#fir" transform="translate(126.8,172.0) scale(0.400)"/>
-    <use href="#fir" transform="translate(376.1,78.0) scale(1.040)"/>
-    <use href="#fir" transform="translate(344.7,110.0) scale(0.840)"/>
-    <use href="#fir" transform="translate(313.9,88.0) scale(0.960)"/>
-    <use href="#fir" transform="translate(296.4,132.0) scale(0.680)"/>
-    <use href="#fir" transform="translate(273.6,110.0) scale(0.800)"/>
-    <use href="#fir" transform="translate(259.6,154.0) scale(0.540)"/>
-    <use href="#fir" transform="translate(244.8,174.0) scale(0.400)"/>
-  </g>
-  </g>
-</svg>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="grain" id="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
@@ -128,7 +40,24 @@
   </a>
 </div>
 
-<p class="hint" id="hint">별을 손끝으로 이어 보세요</p>
+<!-- ── 구역 인디케이터: 4개 점 + 좌우 화살표 ── -->
+<div class="zones" id="zones" role="group" aria-label="밤하늘 구역 이동">
+  <button type="button" class="zarrow" id="zPrev" aria-label="이전 밤하늘 구역">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+  </button>
+  <div class="zdots" id="zDots">
+    <button type="button" class="zdot" data-zone="0" aria-label="1구역 깊은 밤 · 강변"></button>
+    <button type="button" class="zdot" data-zone="1" aria-label="2구역 은하수 성운"></button>
+    <button type="button" class="zdot" data-zone="2" aria-label="3구역 북극 오로라"></button>
+    <button type="button" class="zdot" data-zone="3" aria-label="4구역 새벽 여명"></button>
+  </div>
+  <button type="button" class="zarrow" id="zNext" aria-label="다음 밤하늘 구역">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+<p class="zname" id="zName" aria-hidden="true">깊은 밤 · 강변</p>
+
+<p class="hint" id="hint">별을 손끝으로 이어 보세요<span>빈 하늘을 좌우로 밀면 밤하늘이 이어집니다</span></p>
 
 <div class="dock" role="group" aria-label="플레이 도구">
   <button type="button" class="orb" id="soundBtn" aria-pressed="true" aria-label="소리 끄기">
@@ -144,9 +73,9 @@
 </div>
 
 <p class="sr" id="live" aria-live="polite"></p>
-<p class="sr">밤하늘에 흩어진 별을 손가락이나 마우스로 지나가며 이으면 황금빛 선으로 이어지고 은은한 오르골 소리가 납니다. 점수와 타이머는 없습니다.</p>
+<p class="sr">밤하늘에 흩어진 별을 손가락이나 마우스로 지나가며 이으면 황금빛 선으로 이어지고 은은한 오르골 소리가 납니다. 별이 없는 빈 하늘을 좌우로 밀거나 위쪽의 구역 표시·화살표를 누르면 강변, 은하수 성운, 북극 오로라, 새벽 여명 네 개의 밤하늘로 넘어갑니다. 점수와 타이머는 없습니다.</p>
 
-<script src="./app.js?v=20261211c"></script>
+<script src="./app.js?v=20261211d"></script>
 
 <!-- ── 반반 공통: 광고 슬롯 + 플레이 안내 ── -->
 <div class="bb-ad" id="bbAd" aria-label="광고 영역">
@@ -156,13 +85,14 @@
   <div class="bb-in">
     <p class="bb-kicker">BANBAN · 반반</p>
     <h2>밤하늘 별 잇기</h2>
-    <p class="bb-sub">손끝으로 잇는 작은 별자리 · 반반의 인터랙티브 플레이</p>
+    <p class="bb-sub">손끝으로 잇는 작은 별자리 · 네 개의 밤하늘 · 반반의 인터랙티브 플레이</p>
     <h3><span class="bb-num">1</span>플레이 방법</h3>
-    <p class="bb-guide">화면에 흩어진 별 사이로 손끝을 천천히 지나가 보세요. 지나간 별들이 황금빛 선으로 이어지고, 별이 하나씩 이어질 때마다 은은한 오르골 화음이 울립니다. 손을 떼도 이은 선은 그대로 남아서, 몇 번을 나눠 이어도 하나의 별자리가 됩니다. 별이 일곱 번 이어지면 황금빛 별똥별이 스르르 떨어지고 별가루가 퍼집니다. 점수도, 시간도, 적어야 하는 것도 없습니다. 잘 그려야 하는 것도 아니고 순서도 없습니다. 그냥 손끝이 가는 대로 이어 보세요. 소리는 첫 터치에서 켜지고, 아래 스피커 버튼으로 언제든 끌 수 있습니다. 처음부터 다시 그리고 싶으면 가운데 다시 그리기 버튼을 누르면 됩니다.</p>
-    <div class="bb-tips"><b>활용 팁</b> — 잠들기 전 불을 끄고 몇 분, 머리가 복잡할 때 잠깐 멍하니 이어 보기 좋습니다. 이어 놓은 별자리는 저장되지 않으니 마음에 들면 화면을 캡처해 두세요.</div>
+    <p class="bb-guide">화면에 흩어진 별 사이로 손끝을 천천히 지나가 보세요. 지나간 별들이 황금빛 선으로 이어지고, 별이 하나씩 이어질 때마다 은은한 오르골 화음이 울립니다. 손을 떼도 이은 선은 그대로 남아서, 몇 번을 나눠 이어도 하나의 별자리가 됩니다. 별이 없는 빈 하늘을 좌우로 밀면 밤하늘이 스르르 옆으로 흐르고, 화면 위쪽의 네 점과 화살표를 누르면 한 번에 다음 구역으로 건너갑니다. 별자리는 네 구역에 걸쳐 이어져 있어, 구역 경계를 넘어 별을 이어도 됩니다. 한 구역에서 여덟 번 넘게 이어 별자리를 완성하면 별똥별이 떨어지고 다음 밤하늘로 부드럽게 안내합니다. 점수도, 시간도, 적어야 하는 것도 없습니다. 잘 그려야 하는 것도 아니고 순서도 없습니다. 그냥 손끝이 가는 대로 이어 보세요. 소리는 첫 터치에서 켜지고, 아래 스피커 버튼으로 언제든 끌 수 있습니다. 처음부터 다시 그리고 싶으면 가운데 다시 그리기 버튼을 누르면 됩니다.</p>
+    <div class="bb-tips"><b>네 개의 밤하늘</b> — ① 강변 산맥 아래 깊은 밤 ② 보랏빛 은하수 성운 ③ 청록빛으로 일렁이는 북극 오로라 ④ 초승달이 뜬 새벽 여명. 잠들기 전 불을 끄고 몇 분, 머리가 복잡할 때 잠깐 멍하니 이어 보기 좋습니다. 이어 놓은 별자리는 저장되지 않으니 마음에 들면 화면을 캡처해 두세요.</div>
     <h3><span class="bb-num">2</span>자주 묻는 질문</h3>
     <div class="bb-faq">
       <details><summary>별이 안 이어질 때는 어떻게 하나요?</summary><div class="bb-a">별 위를 빠르게 지나가면 건너뛸 수 있습니다. 손끝을 조금 천천히, 별에 닿듯 지나가 보세요.</div></details>
+<details><summary>다른 밤하늘로는 어떻게 가나요?</summary><div class="bb-a">별이 없는 빈 하늘을 좌우로 밀어 보세요. 화면 위쪽 점 네 개를 누르거나 좌우 화살표를 눌러도 바로 이동합니다.</div></details>
 <details><summary>소리가 들리지 않아요.</summary><div class="bb-a">첫 터치 뒤에 소리가 켜집니다. 휴대폰이 무음 모드이거나 볼륨이 0이면 들리지 않으니 확인해 보세요.</div></details>
 <details><summary>이어 놓은 별자리가 저장되나요?</summary><div class="bb-a">아니요. 그림은 기기나 서버 어디에도 저장하지 않고, 새로고침하면 처음 밤하늘로 돌아갑니다. 소리 켜짐·꺼짐만 이 브라우저에 기억합니다.</div></details>
 <details><summary>친구에게 보내려면?</summary><div class="bb-a">아래 공유 버튼을 누르면 이 플레이 주소가 복사되거나 공유 창이 열립니다.</div></details>
