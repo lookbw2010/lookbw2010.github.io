@@ -1,0 +1,12 @@
+{
+  "slug": "starlight-healing",
+  "title": "밤하늘 별 잇기",
+  "sub": "손끝으로 잇는 밤하늘",
+  "description": "딥 인디고 밤하늘에 흩어진 별을 손끝으로 이으면 황금빛 선이 이어지고 오르골 화음이 울립니다. 별이 이어질수록 별똥별과 별가루가 퍼지는, 점수도 타이머도 없는 무념무상 힐링 플레이.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": ["힐링", "무념무상", "별자리", "오르골", "밤하늘"],
+  "createdAt": "2026-12-11"
+}

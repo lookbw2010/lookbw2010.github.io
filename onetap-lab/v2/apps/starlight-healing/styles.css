@@ -1,0 +1,172 @@
+/* ══════════════════════════════════════════════════════════════
+   밤하늘 별 잇기 (starlight-healing) · 반반 BANBAN V2
+   딥 미드나잇 인디고 밤하늘 · 은하수 · 황금빛 별자리 · 무념무상
+   ══════════════════════════════════════════════════════════════ */
+
+*,*::before,*::after{box-sizing:border-box}
+
+html,body{
+  height:100%;
+  margin:0;
+  background:#04070F;
+  color:#F4F1E8;
+  -webkit-text-size-adjust:100%;
+}
+html{overflow:hidden}
+body{
+  overflow:hidden;
+  overscroll-behavior:none;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+}
+
+/* ── 하늘 바탕 (CSS) ── */
+.sky{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(122% 46% at 50% 81%,rgba(255,150,80,.135),rgba(255,150,80,0) 64%),
+    radial-gradient(96% 54% at 50% 88%,rgba(120,92,164,.10),rgba(0,0,0,0) 72%),
+    linear-gradient(180deg,#010206 0%,#02040B 15%,#030612 30%,#050918 46%,#060B20 60%,#080D26 73%,#0B1030 84%,#0E1230 92%,#080A18 100%);
+}
+
+/* ── 하단 산·호수 (벡터 레이어) ── */
+.land{
+  position:fixed;left:0;right:0;bottom:0;
+  width:100%;height:clamp(180px,24vh,240px);
+  display:block;z-index:2;pointer-events:none;
+}
+
+/* ── 별·연결 캔버스 ── */
+#sky{
+  position:fixed;inset:0;
+  display:block;width:100%;height:100%;
+  touch-action:none;
+  -webkit-touch-callout:none;
+  cursor:crosshair;
+  z-index:1;
+}
+
+/* ── 필름 그레인 (그라데이션 밴딩 제거) ── */
+.grain{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  opacity:.34;mix-blend-mode:soft-light;
+  background-repeat:repeat;background-size:150px 150px;
+}
+
+/* ── 비네트 ── */
+.vignette{
+  position:fixed;inset:0;z-index:4;pointer-events:none;
+  background:
+    radial-gradient(ellipse 78% 62% at 50% 34%,rgba(0,0,0,0) 42%,rgba(2,4,10,.34) 100%),
+    linear-gradient(to bottom,rgba(2,4,10,.52) 0%,rgba(2,4,10,0) 16%,rgba(2,4,10,0) 74%,rgba(2,4,10,.46) 100%);
+}
+
+/* 광고 자리 — 전체 화면형 플레이에서는 화면 밖 흐름에만 두고 보이지 않게 */
+#bbAd{display:none!important}
+
+/* ── 상단 복귀 ── */
+.top{
+  position:fixed;z-index:20;
+  top:calc(10px + env(safe-area-inset-top));
+  left:calc(10px + env(safe-area-inset-left));
+  display:flex;align-items:center;
+}
+.home{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:44px;padding:0 12px 0 8px;border-radius:999px;
+  color:rgba(246,244,236,.92);text-decoration:none;
+  background:transparent;border:0;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .2s ease,background .2s ease;
+}
+.home svg{width:23px;height:23px;display:block;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.home span{
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  opacity:.52;padding-top:1px;
+}
+.home:active{background:rgba(255,255,255,.07)}
+.home:focus-visible{outline:2px solid rgba(255,226,168,.85);outline-offset:2px}
+
+/* ── 안내 한 줄 ── */
+.hint{
+  position:fixed;z-index:20;left:50%;transform:translateX(-50%);
+  bottom:calc(96px + env(safe-area-inset-bottom));
+  margin:0;text-align:center;white-space:nowrap;
+  font-size:13px;font-weight:500;letter-spacing:.05em;
+  color:rgba(240,238,230,.44);
+  text-shadow:0 1px 12px rgba(0,0,0,.7);
+  transition:opacity 1.1s ease;
+  pointer-events:none;
+}
+.hint.gone{opacity:0}
+
+/* ── 하단 도구 (조용한 원형 버튼 3개) ── */
+.dock{
+  position:fixed;z-index:20;left:50%;transform:translateX(-50%);
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:16px;
+}
+.orb{
+  position:relative;
+  display:grid;place-items:center;
+  width:50px;height:50px;padding:0;
+  border-radius:50%;
+  border:1px solid rgba(228,232,246,.30);
+  background:rgba(8,12,26,.26);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  color:rgba(246,244,236,.80);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:0 2px 18px rgba(0,0,0,.28), inset 0 0 18px rgba(160,180,255,.05);
+  transition:border-color .22s ease,background .22s ease,color .22s ease,transform .16s ease;
+}
+.orb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.orb svg{width:22px;height:22px;display:block;pointer-events:none}
+.orb:hover{border-color:rgba(255,226,168,.48);background:rgba(12,18,36,.4);color:rgba(255,240,214,.95)}
+.orb:active{transform:scale(.95)}
+.orb:focus-visible{outline:2px solid rgba(255,226,168,.9);outline-offset:3px}
+
+/* 소리: 켜짐/꺼짐 아이콘 교체 + 꺼짐일 때 조금 더 가라앉은 색 */
+.orb .i-off{display:none}
+.orb[aria-pressed="false"] .i-on{display:none}
+.orb[aria-pressed="false"] .i-off{display:block}
+.orb[aria-pressed="false"]{color:rgba(240,238,230,.5);border-color:rgba(228,232,246,.20)}
+
+/* 공유 버튼 — 살짝 황금빛 */
+#shareBtn{color:rgba(255,232,190,.86);border-color:rgba(255,214,150,.32)}
+#shareBtn:hover{color:#FFE9BE;border-color:rgba(255,214,150,.6)}
+
+/* ── 공통 토스트 위치 보정 (도구 버튼을 가리지 않게) ── */
+.bb-note{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+
+/* ── 스크린리더 전용 ── */
+.sr{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* ── 플레이 방법 탭: 밤하늘 위에서 눈에 덜 띄게 ── */
+.bb-tab{background:rgba(10,14,28,.78)!important;box-shadow:0 4px 18px rgba(0,0,0,.34)!important}
+.bb-tab i{background:#E7C685!important;color:#0A0E1C!important}
+.bb-tab:hover{background:rgba(16,22,42,.92)!important}
+
+/* ── 작은 화면 미세 조정 ── */
+@media (max-width:360px){
+  .dock{gap:13px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .orb{width:46px;height:46px}
+  .orb svg{width:20px;height:20px}
+  .hint{font-size:12px;bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+
+/* ── 가로 모드(짧은 높이): 도구·안내를 조금 올린다 ── */
+@media (max-height:520px){
+  .dock{bottom:calc(10px + env(safe-area-inset-bottom));gap:12px}
+  .orb{width:44px;height:44px}
+  .hint{bottom:calc(66px + env(safe-area-inset-bottom));font-size:12px}
+}
+
+/* ── 모션 최소화 환경 ── */
+@media (prefers-reduced-motion:reduce){
+  .orb,.home,.hint{transition:none}
+}
