@@ -500,8 +500,8 @@
     burstDust(cx, cy, REDUCE ? 30 : 100, 180, true);
     for (var m = 0; m < (REDUCE ? 1 : 2); m++) {
       spawnMeteor(m * 950, {
-        x: rand(W * 0.60, W * 0.98),
-        y: rand(-H * 0.16, H * 0.00),
+        x: rand(W * 1.02, W * 1.22),
+        y: rand(-H * 0.22, -H * 0.06),
         ang: Math.PI * (0.60 + rand(-0.04, 0.04)),
         speed: rand(340, 450),
         max: 2.8
@@ -778,8 +778,8 @@
       ctx.lineCap = 'round';
 
       /* 넓은 잔광 */
-      ctx.strokeStyle = 'rgba(255,198,126,' + (0.05 * fade).toFixed(3) + ')';
-      ctx.lineWidth = m.w * 3.0;
+      ctx.strokeStyle = 'rgba(255,198,126,' + (0.045 * fade * fade).toFixed(3) + ')';
+      ctx.lineWidth = m.w * 2.2;
       ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
 
       /* 가는 심 */
