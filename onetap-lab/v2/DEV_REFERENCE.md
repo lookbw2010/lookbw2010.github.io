@@ -7,7 +7,7 @@
 | # | 지금(프로토타입) | 상용에서 | 위치 |
 |---|---|---|---|
 | 1 | 시연 도메인 `https://lookbw2010-github-io.pages.dev/onetap-lab/v2/` | `https://banban.co.kr/` — 17개 HTML의 `canonical`·`og:url`·`og:image` 일괄 치환 후 카카오 공유 디버거 1회 조회 | 각 `index.html`의 `<head>` |
-| 2 | 클라이언트 데모 계정 3종 `admin`/`ncl2026`(슈퍼) · `editor`/`editor2026`(운영) · `partner`/`partner2026`(뷰어) | 삭제하고 사내 SSO·Cloudflare Access로 교체. `/api/admin/*`는 서버가 role 검증(프런트 숨김은 보조) | `assets/banban-admin.js` 역할 정의 |
+| 2 | 클라이언트 데모 계정 3종 `admin`/[비공개 처리](슈퍼) · `editor`/[비공개 처리](운영) · `partner`/[비공개 처리](뷰어) | 삭제하고 사내 SSO·Cloudflare Access로 교체. `/api/admin/*`는 서버가 role 검증(프런트 숨김은 보조) | `assets/banban-admin.js` 역할 정의 |
 | 3 | Supabase REST + `banban_kv` 한 테이블 | `pull(key)`·`push(key,value)`·`subscribe(key,cb)`·`status()` **4개 함수만** 회사 API로 교체. 키 `store:v2`·`legal:v1`·`history:v1`·`counts:v2` 유지 | `assets/banban-supabase.js` |
 
 - 화면 코드가 쓰는 것은 이 4개뿐입니다(`banban-app-core.js` 로드·구독, `banban-admin.js` 저장·백업). 연결 실패 시 localStorage 폴백은 유지 — 오프라인에서도 화면이 뜨는 근거입니다.

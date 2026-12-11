@@ -4,7 +4,7 @@
 
 상태: 🟢 라이브 28 · 🖼️ 시안 있음 25 · 📝 텍스트만 16 · ⏸️ 보류·중단 3
 
-웹 열람: https://lookbw2010.github.io/idea-archive/ (비밀번호 ncl2026)
+웹 열람: https://lookbw2010.github.io/idea-archive/ (비밀번호 [비공개 처리])
 
 ---
 

@@ -88,7 +88,7 @@ exception when duplicate_object then null; end $$;
 ## 4단계: 확인 (30초)
 
 1. 프론트: `https://lookbw2010-github-io.pages.dev/onetap-lab/v2/`
-2. 어드민: `.../admin.html` → 비밀번호 `ncl2026`
+2. 어드민: `.../admin.html` → 비밀번호 `[비공개 처리]`
 3. 우측 상단 배지가 **`Supabase 실시간 연결`** 인지 확인
    - `테이블 없음` → 2단계 SQL을 다시 실행
    - `권한 오류 (401/403)` → 키 오타·RLS 정책 확인

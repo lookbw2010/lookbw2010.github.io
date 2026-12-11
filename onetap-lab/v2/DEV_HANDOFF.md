@@ -13,7 +13,7 @@
 - 확인: 카카오 공유 디버거에서 새 주소 1회 조회 → 카톡·문자 미리보기 썸네일
 
 **② 어드민 인증 교체**
-- `assets/banban-admin.js`의 데모 계정 3종 삭제 — `admin`/`ncl2026`(슈퍼) · `editor`/`editor2026`(운영) · `partner`/`partner2026`(뷰어)
+- `assets/banban-admin.js`의 데모 계정 3종 삭제 — `admin`/[비공개 처리](슈퍼) · `editor`/[비공개 처리](운영) · `partner`/[비공개 처리](뷰어)
 - 사내 SSO·Cloudflare Access로 교체. `/api/admin/*`는 **서버가 role 검증**(프런트 숨김은 보조 수단)
 - 확인: 데모 비밀번호로 로그인 불가 · `/api/me`가 준 role로만 화면이 열림
 
