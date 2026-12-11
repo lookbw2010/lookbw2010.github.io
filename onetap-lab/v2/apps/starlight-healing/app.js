@@ -1584,6 +1584,35 @@
     hideHint();
   });
 
+  /* ── 반반 복귀 링크 — 실행 위치로 자동 분기 ─────────────────────────────
+     어드민이 ZIP을 올리면 저장된 HTML 하나를 blob: URL로 연다. blob: 문서에서는
+     location.hostname 이 비고 location.origin 만 부모 페이지(상용이면
+     https://banban.co.kr)를 가리키며, '../../' 상대경로도 해석되지 않아 링크가 죽는다.
+     실행 위치로 사이트 루트를 구해 상단 ·하단 복귀/정책 링크를 절대 주소로 바꾼다.
+     (정적 배포에서는 상대경로가 가리키던 값과 같다.) */
+  var BB_SITE = (function () {
+    var O = String(location.origin || '');
+    var H = '';
+    try { H = O && O !== 'null' ? new URL(O).hostname : ''; } catch (e) { H = ''; }
+    if (!H) H = String(location.hostname || '');
+    if (/(^|\.)banban\.co\.kr$/i.test(H)) return 'https://banban.co.kr/';
+    if (/lookbw2010/i.test(H)) return O + '/onetap-lab/v2/';
+    if (location.protocol === 'blob:') return O.replace(/\/+$/, '') + '/';
+    try { return new URL('../../', location.href).href; }
+    catch (e) { return O.replace(/\/+$/, '') + '/'; }
+  })();
+  (function fixSiteLinks() {
+    if (location.protocol !== 'blob:' && location.protocol !== 'file:') return;
+    function run() {
+      var list = document.querySelectorAll('a[href^="../../"]');
+      for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('href', BB_SITE + list[i].getAttribute('href').replace(/^(\.\.\/)+/, ''));
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
+  })();
+
   function doShare() {
     var url = location.href.split('#')[0];
     var title = '밤하늘 별 잇기 — 반반';

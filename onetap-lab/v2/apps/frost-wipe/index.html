@@ -590,13 +590,21 @@ html.bb-foot-open .bb-sheet-home{display:inline-flex}
   var BARE = /[?&]bare=1/.test(location.search);   /* QA용: 유리층 없이 창밖만 */
 
   var SITE = (function () {
-    /* 정적 배포(/onetap-lab/v2/apps/frost-wipe/)면 형제 경로로, 어드민이 blob으로 열면 공개 주소로 */
-    try {
-      if (location.protocol === 'blob:' || location.pathname.indexOf('/apps/frost-wipe/') < 0) {
-        return 'https://lookbw2010-github-io.pages.dev/onetap-lab/v2/';
-      }
-      return new URL('../../', location.href).href;
-    } catch (e) { return 'https://lookbw2010-github-io.pages.dev/onetap-lab/v2/'; }
+    /* 실행 위치로 반반 사이트 루트를 정한다(어드민이 ZIP을 blob:으로 열 때 포함).
+       blob: 문서에서는 location.hostname 이 비고 origin 만 부모(상용이면
+       https://banban.co.kr)를 가리키며 상대경로도 해석되지 않는다.
+         · banban.co.kr 계열      → https://banban.co.kr/
+         · lookbw2010 계열(시연판) → <origin>/onetap-lab/v2/
+         · 그 외                  → blob:이면 origin 루트, 정적 배포면 ../../ */
+    var O = String(location.origin || '');
+    var H = '';
+    try { H = O && O !== 'null' ? new URL(O).hostname : ''; } catch (e) { H = ''; }
+    if (!H) H = String(location.hostname || '');
+    if (/(^|\.)banban\.co\.kr$/i.test(H)) return 'https://banban.co.kr/';
+    if (/lookbw2010/i.test(H)) return O + '/onetap-lab/v2/';
+    if (location.protocol === 'blob:') return O.replace(/\/+$/, '') + '/';
+    try { return new URL('../../', location.href).href; }
+    catch (e) { return O.replace(/\/+$/, '') + '/'; }
   })();
   var APP_URL = SITE + 'apps/frost-wipe/';
 
