@@ -57,7 +57,7 @@ body[data-stage="2"] #stage1{display:none}
 /* 가게 카드 */
 .shop{position:relative; flex:0 0 auto; background:var(--paper); border:2px solid var(--line); border-radius:22px; padding:7px 7px 0; box-shadow:0 8px 18px rgba(150,110,60,.10)}
 .shop-photo{position:relative; border-radius:15px; overflow:hidden; background:#EDE2D2}
-.shop-photo>img{display:block; width:100%; height:clamp(112px,21vh,178px); object-fit:cover; object-position:50% 62%}
+.shop-photo>img{display:block; width:100%; height:clamp(104px,18.5vh,164px); object-fit:cover; object-position:50% 58%}
 .shop-note{position:absolute; left:10px; bottom:10px; z-index:2; margin:0; padding:7px 11px 6px; background:#FDF2D5; border-radius:7px; transform:rotate(-2.4deg);
   font-size:11.5px; line-height:1.35; font-weight:700; color:#6B4A2C; box-shadow:0 3px 8px rgba(120,80,30,.2)}
 .shop-note::before{content:"💗"; position:absolute; left:50%; top:-11px; transform:translateX(-50%) rotate(2deg); font-size:15px}
@@ -73,7 +73,7 @@ body[data-stage="2"] #stage1{display:none}
 .shop-cap h1 .nx{color:#422917}
 
 /* 진행 바 */
-.bar{position:relative; flex:0 0 auto; display:flex; align-items:center; gap:8px; background:var(--paper); border:2px solid var(--line); border-radius:15px; padding:8px 11px 9px; overflow:hidden}
+.bar{position:relative; flex:0 0 auto; display:flex; align-items:center; gap:8px; background:var(--paper); border:2px solid var(--line); border-radius:15px; padding:7px 11px 8px; overflow:hidden}
 .bar .paw{flex:0 0 auto; width:22px; height:22px; display:block}
 .bar .bar-t{font-size:clamp(13px,3.6vw,15px); font-weight:800; letter-spacing:-.5px; line-height:1.22; color:#4B3323}
 .bar .bar-t b{font-weight:900}
@@ -494,77 +494,96 @@ body[data-stage="2"] #stage1{display:none}
     while (trayIn.querySelector('.tk')) trayIn.removeChild(trayIn.querySelector('.tk'));
 
     var narrow = W < 320;
-    var catSh = clamp(W * 0.312, 74, 138);
-    var catR  = catSh * 0.395;
-    var useProps = narrow ? [PROPS[0], PROPS[1], PROPS[3], PROPS[4], PROPS[6], PROPS[7], PROPS[8]] : PROPS;
+    var useProps = narrow ? [PROPS[0], PROPS[1], PROPS[3], PROPS[5], PROPS[7], PROPS[8]] : PROPS;
     var i, b, el;
 
-    /* ① 모든 몸체의 크기·질량 먼저 계산 */
-    var specs = [];
-    for (i = 0; i < CATS.length; i++){
-      specs.push({ cat:CATS[i], isCat:true, r:catR, sw:Math.min(catSh, W*0.92), sh:catSh,
-                   upright:true, m: catR*catR/1000 });
-    }
-    for (i = 0; i < useProps.length; i++){
-      var p = useProps[i];
-      var sh = clamp(W * p.h, 24, 126), sw = sh * p.ar, pr = sh * p.cr;
-      specs.push({ prop:p, isCat:false, r:pr, sw:sw, sh:sh, upright: !!p.upright, m: pr*pr/1000 });
-    }
-
-    /* ② 지터드 그리드로 고르게 배치 (시안처럼 트레이를 꽉 채운다) */
-    var n = specs.length;
-    var cols = Math.max(3, Math.round(Math.sqrt(n * (W / Math.max(1, H)))));
-    var rows = Math.ceil(n / cols);
-    var cw = W / cols, ch = H / rows;
-    var cells = [];
-    for (var rr2 = 0; rr2 < rows; rr2++) for (var cc = 0; cc < cols; cc++) cells.push([cc, rr2]);
-    /* 섞기 (시드 고정) */
+    /* 시드 고정 난수 */
     var seed = 20261213;
     function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
-    for (i = cells.length - 1; i > 0; i--){ var jj = Math.floor(rnd() * (i + 1)); var t = cells[i]; cells[i] = cells[jj]; cells[jj] = t; }
-    /* 큰 것(고양이) 먼저 중앙 쪽 셀로 */
-    specs.sort(function(a, c){ return c.sh * c.sw - a.sh * a.sw; });
-    for (i = 0; i < n; i++){
-      var cell = cells[i % cells.length];
-      var cx0 = (cell[0] + 0.5) * cw, cy0 = (cell[1] + 0.5) * ch;
-      var jx = (rnd() - 0.5) * cw * 0.34, jy = (rnd() - 0.5) * ch * 0.34;
-      specs[i].x = clamp(cx0 + jx, specs[i].sh * 0.42, W - specs[i].sh * 0.42);
-      specs[i].y = clamp(cy0 + jy, specs[i].sh * 0.42, H - specs[i].sh * 0.42);
-      specs[i].vx = 0; specs[i].vy = 0;
-      specs[i].rot = specs[i].upright ? (rnd() - 0.5) * 0.24 : (rnd() - 0.5) * 2.6;
-      specs[i].av = specs[i].upright ? 0 : (rnd() - 0.5) * 1.1;
-    }
 
-    /* ③ 겹침 완화 (시각 반지름 기준 40회) */
-    for (var it = 0; it < 60; it++){
-      var moved = false;
+    /* 크기 배율 k를 줄여 가며 트레이에 다 들어가는 배치를 찾는다 */
+    var best = null;
+    for (var ki = 0; ki < 7; ki++){
+      var k = 1 - ki * 0.045;
+      var catSh = clamp(W * 0.306 * k, 62, 140);
+      var catR  = catSh * 0.395;
+      var specs = [];
+      for (i = 0; i < CATS.length; i++){
+        specs.push({ cat:CATS[i], isCat:true, r:catR, sw:catSh, sh:catSh,
+                     upright:true, m: catR*catR/1000 });
+      }
+      for (i = 0; i < useProps.length; i++){
+        var p = useProps[i];
+        var psh = clamp(W * p.h * k, 22, 130), psw = psh * p.ar, pr = psh * p.cr;
+        specs.push({ prop:p, isCat:false, r:pr, sw:psw, sh:psh, upright: !!p.upright, m: pr*pr/1000 });
+      }
+      specs.sort(function(a, c){ return c.sh * c.sw - a.sh * a.sw; });
+
+      var n = specs.length;
+      var cols = Math.max(3, Math.round(Math.sqrt(n * (W / Math.max(1, H)))));
+      var rows = Math.ceil(n / cols);
+      var cw = W / cols, ch = H / rows;
+      var cells = [];
+      for (var rr = 0; rr < rows; rr++) for (var cc = 0; cc < cols; cc++) cells.push([cc, rr]);
+      seed = 20261213;
+      for (i = cells.length - 1; i > 0; i--){ var jj = Math.floor(rnd() * (i + 1)); var t = cells[i]; cells[i] = cells[jj]; cells[jj] = t; }
+
       for (i = 0; i < n; i++){
-        for (var j2 = i + 1; j2 < n; j2++){
-          var A = specs[i], C = specs[j2];
-          var ra = Math.max(A.sw, A.sh) * 0.44, rc2 = Math.max(C.sw, C.sh) * 0.44;
-          var dx2 = C.x - A.x, dy2 = C.y - A.y, dd = Math.hypot(dx2, dy2);
-          var want = ra + rc2;
-          if (dd > 0.01 && dd < want){
-            var push = (want - dd) * 0.5;
-            var ux = dx2 / dd, uy = dy2 / dd;
-            A.x -= ux * push; A.y -= uy * push;
-            C.x += ux * push; C.y += uy * push;
-            moved = true;
+        var sp0 = specs[i];
+        sp0.hx = Math.max(sp0.sw * 0.5, 8);           /* 벽 여백: 스프라이트 반폭 */
+        sp0.hy = Math.max(sp0.sh * 0.5, 8);
+        var cell = cells[i % cells.length];
+        var cx0 = (cell[0] + 0.5) * cw, cy0 = (cell[1] + 0.5) * ch;
+        var jx = (rnd() - 0.5) * cw * 0.30, jy = (rnd() - 0.5) * ch * 0.30;
+        sp0.x = clamp(cx0 + jx, sp0.hx + 2, Math.max(sp0.hx + 2, W - sp0.hx - 2));
+        sp0.y = clamp(cy0 + jy, sp0.hy + 2, Math.max(sp0.hy + 2, H - sp0.hy - 2));
+        sp0.vx = 0; sp0.vy = 0;
+        sp0.rot = sp0.upright ? (rnd() - 0.5) * 0.22 : (rnd() - 0.5) * 2.4;
+        sp0.av = sp0.upright ? 0 : (rnd() - 0.5) * 1.0;
+      }
+
+      /* 겹침 완화: 시각 반지름 기준 */
+      for (var it = 0; it < 80; it++){
+        var moved = false;
+        for (i = 0; i < n; i++){
+          for (var j2 = i + 1; j2 < n; j2++){
+            var A = specs[i], C = specs[j2];
+            var ra = Math.max(A.sw, A.sh) * 0.43, rc = Math.max(C.sw, C.sh) * 0.43;
+            var dx = C.x - A.x, dy = C.y - A.y, dd = Math.hypot(dx, dy);
+            var want = ra + rc;
+            if (dd > 0.01 && dd < want){
+              var push = Math.min((want - dd) * 0.52, 9);
+              var ux = dx / dd, uy = dy / dd;
+              A.x -= ux * push; A.y -= uy * push;
+              C.x += ux * push; C.y += uy * push;
+              moved = true;
+            }
           }
         }
-        var b2 = specs[i];
-        var half = Math.max(b2.sw, b2.sh) * 0.42;
-        b2.x = clamp(b2.x, half, Math.max(half, W - half));
-        b2.y = clamp(b2.y, half, Math.max(half, H - half));
+        for (i = 0; i < n; i++){
+          var bb = specs[i];
+          bb.x = clamp(bb.x, bb.hx + 1, Math.max(bb.hx + 1, W - bb.hx - 1));
+          bb.y = clamp(bb.y, bb.hy + 1, Math.max(bb.hy + 1, H - bb.hy - 1));
+        }
+        if (!moved) break;
       }
-      if (!moved) break;
+
+      /* 여백 안에 모두 들어갔는지 */
+      var fit = true;
+      for (i = 0; i < n; i++){
+        var q = specs[i];
+        if (q.x - q.hx < -0.5 || q.x + q.hx > W + 0.5 || q.y - q.hy < -0.5 || q.y + q.hy > H + 0.5) fit = false;
+      }
+      best = { specs:specs, fit:fit };
+      if (fit) break;
     }
 
-    /* ④ DOM 생성 */
-    for (i = 0; i < n; i++){
-      var sp = specs[i];
-      b = { cat:sp.cat, prop:sp.prop, r:sp.r, sw:sp.sw, sh:sp.sh, x:sp.x, y:sp.y, vx:0, vy:0,
-            rot:sp.rot, av:sp.av, upright:sp.upright, m:sp.m, isCat:sp.isCat, awake:false };
+    var specs2 = best.specs;
+    for (i = 0; i < specs2.length; i++){
+      var sp = specs2[i];
+      b = { cat:sp.cat, prop:sp.prop, r:sp.r, sw:sp.sw, sh:sp.sh, hx:sp.hx, hy:sp.hy,
+            x:sp.x, y:sp.y, vx:0, vy:0, rot:sp.rot, av:sp.av, upright:sp.upright, m:sp.m,
+            isCat:sp.isCat, awake:false };
       if (sp.isCat){
         b.awake = !!awake[sp.cat.k];
         el = makeCatEl(sp.cat);
@@ -576,12 +595,12 @@ body[data-stage="2"] #stage1{display:none}
       el.style.width = sp.sw + 'px'; el.style.height = sp.sh + 'px';
       bodies.push(b);
     }
-    /* 고양이를 앞쪽(나중 z)으로: 배열 순서 유지, 렌더에서 y로 정렬 */
 
     if (prev){
       for (i = 0; i < bodies.length && i < prev.length; i++){
-        bodies[i].x = clamp(prev[i].fx * W, bodies[i].r, W - bodies[i].r);
-        bodies[i].y = clamp(prev[i].fy * H, bodies[i].r, H - bodies[i].r);
+        var pb = bodies[i];
+        pb.x = clamp(prev[i].fx * W, pb.hx, Math.max(pb.hx, W - pb.hx));
+        pb.y = clamp(prev[i].fy * H, pb.hy, Math.max(pb.hy, H - pb.hy));
       }
     }
     render();
@@ -603,10 +622,11 @@ body[data-stage="2"] #stage1{display:none}
           b.rot += (0 - b.rot) * Math.min(1, h * 6);
           if (Math.abs(b.rot) < 0.002) b.rot = 0;
         }
-        if (b.x < b.r){ b.x = b.r; if (b.vx < 0) b.vx = -b.vx * 0.50; }
-        if (b.x > W - b.r){ b.x = W - b.r; if (b.vx > 0) b.vx = -b.vx * 0.50; }
-        if (b.y < b.r){ b.y = b.r; if (b.vy < 0) b.vy = -b.vy * 0.50; }
-        if (b.y > H - b.r){ b.y = H - b.r; if (b.vy > 0) b.vy = -b.vy * 0.50; }
+        var wx = b.hx || b.r, wy = b.hy || b.r;
+        if (b.x < wx){ b.x = wx; if (b.vx < 0) b.vx = -b.vx * 0.50; }
+        if (b.x > W - wx){ b.x = W - wx; if (b.vx > 0) b.vx = -b.vx * 0.50; }
+        if (b.y < wy){ b.y = wy; if (b.vy < 0) b.vy = -b.vy * 0.50; }
+        if (b.y > H - wy){ b.y = H - wy; if (b.vy > 0) b.vy = -b.vy * 0.50; }
         var sp = Math.hypot(b.vx, b.vy);
         if (sp > 2400){ b.vx *= 2400 / sp; b.vy *= 2400 / sp; }
         if (sp < 5){ b.vx *= 0.7; b.vy *= 0.7; }
@@ -698,8 +718,8 @@ body[data-stage="2"] #stage1{display:none}
     if (!dragged) return;
     e.preventDefault();
     var p = pos(e), b = dragged.b;
-    var tx = clamp(p.x + dragged.ox, b.r, W - b.r);
-    var ty = clamp(p.y + dragged.oy, b.r, H - b.r);
+    var tx = clamp(p.x + dragged.ox, b.hx || b.r, Math.max(b.hx || b.r, W - (b.hx || b.r)));
+    var ty = clamp(p.y + dragged.oy, b.hy || b.r, Math.max(b.hy || b.r, H - (b.hy || b.r)));
     var now = Date.now(), dt = Math.max(8, now - dragged.last) / 1000;
     dragged.vx = (tx - b.x) / dt; dragged.vy = (ty - b.y) / dt;
     dragged.moved += Math.hypot(p.x - dragged.lx, p.y - dragged.ly);
