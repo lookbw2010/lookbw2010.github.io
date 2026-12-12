@@ -75,7 +75,8 @@ body[data-stage="2"] #stage1{display:none}
 /* 진행 바 */
 .bar{position:relative; flex:0 0 auto; display:flex; align-items:center; gap:8px; background:var(--paper); border:2px solid var(--line); border-radius:15px; padding:8px 11px 9px; overflow:hidden}
 .bar .paw{flex:0 0 auto; width:22px; height:22px; display:block}
-.bar .bar-t{font-size:clamp(13.5px,3.9vw,15.5px); font-weight:900; letter-spacing:-.55px; line-height:1.2; color:#4B3323}
+.bar .bar-t{font-size:clamp(13px,3.6vw,15px); font-weight:800; letter-spacing:-.5px; line-height:1.22; color:#4B3323}
+.bar .bar-t b{font-weight:900}
 .bar .bar-t b{color:var(--orange)}
 .bar .cnt{margin-left:auto; flex:0 0 auto; font-size:clamp(14px,4vw,16px); font-weight:900; color:var(--orange); letter-spacing:-.3px; background:#FFF3E2; border-radius:999px; padding:2px 9px; font-variant-numeric:tabular-nums}
 .bar .cnt.hot{background:#FFE3C6; color:#C04F0B}
@@ -83,15 +84,16 @@ body[data-stage="2"] #stage1{display:none}
 
 /* ── 우드 트레이 (입체 테두리) ── */
 .tray{
-  position:relative; flex:1 1 auto; min-height:0; border-radius:30px; padding:11px;
+  position:relative; flex:1 1 auto; min-height:0; border-radius:30px; padding:13px;
   background-image:linear-gradient(168deg, rgba(255,246,228,.32), rgba(255,238,205,.06) 38%, rgba(96,56,16,.30)), var(--wood);
   background-size:cover, cover; background-position:center, center;
   box-shadow:
-    0 18px 30px -6px rgba(104,64,20,.42),
-    0 5px 10px rgba(120,78,30,.16),
-    inset 0 3px 0 rgba(255,247,226,.62),
-    inset 0 -6px 9px rgba(97,55,14,.34),
-    inset 0 0 0 1.5px rgba(255,236,203,.30);
+    0 22px 34px -8px rgba(96,58,16,.50),
+    0 6px 12px rgba(120,78,30,.20),
+    inset 0 3px 0 rgba(255,249,232,.78),
+    inset 0 -7px 10px rgba(88,48,10,.42),
+    inset 0 0 0 2px rgba(255,238,206,.42),
+    0 0 0 1px rgba(120,76,28,.22);
 }
 .tray::after{
   content:""; position:absolute; inset:5px; border-radius:26px; pointer-events:none;
@@ -102,9 +104,9 @@ body[data-stage="2"] #stage1{display:none}
   background-image:linear-gradient(180deg, rgba(255,242,214,.20), rgba(120,74,26,.14)), var(--wood);
   background-size:cover, cover; background-position:center, center 40%;
   box-shadow:
-    inset 0 12px 18px -6px rgba(90,50,10,.46),
-    inset 0 -8px 14px -6px rgba(255,246,222,.42),
-    0 0 0 1px rgba(112,68,24,.22);
+    inset 0 14px 20px -6px rgba(84,46,8,.52),
+    inset 0 -9px 15px -6px rgba(255,247,224,.46),
+    0 0 0 1.5px rgba(104,62,20,.30);
 }
 .tray-in::before{
   content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
@@ -126,8 +128,8 @@ body[data-stage="2"] #stage1{display:none}
   background:radial-gradient(circle, rgba(255,205,120,.55), rgba(255,205,120,0) 66%); transition:opacity .35s}
 .tk.awake .glow{opacity:1; animation:glowPulse 1.9s ease-in-out infinite}
 @keyframes glowPulse{0%,100%{transform:translate(-50%,-50%) scale(1); opacity:.85}50%{transform:translate(-50%,-50%) scale(1.1); opacity:.55}}
-.tk .zzz{position:absolute; right:2%; top:0; font-size:12px; line-height:1; padding:2px 5px 3px; border-radius:999px;
-  background:rgba(255,253,247,.94); box-shadow:0 2px 5px rgba(90,50,10,.2); transition:opacity .3s, transform .3s; pointer-events:none}
+.tk .zzz{position:absolute; right:-1%; top:1%; font-size:10.5px; line-height:1; padding:2px 4px 3px; border-radius:999px;
+  background:rgba(255,253,247,.86); box-shadow:0 1px 4px rgba(90,50,10,.22); transition:opacity .3s, transform .3s; pointer-events:none; letter-spacing:-.5px}
 .tk.awake .zzz{opacity:0; transform:translateY(-8px) scale(.6)}
 .tk .nm{position:absolute; left:50%; bottom:-3px; transform:translateX(-50%) translateY(4px); z-index:3; opacity:0;
   padding:1px 7px 2px; border-radius:999px; background:#FFF3D8; color:#A85F16; border:1px solid rgba(240,205,150,.9);
@@ -285,7 +287,7 @@ body[data-stage="2"] #stage1{display:none}
 
     <section class="bar" aria-live="polite">
       <svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.6" ry="4.6" fill="#E4792B"/><ellipse cx="5.4" cy="11.2" rx="2.5" ry="3" fill="#E4792B" transform="rotate(-16 5.4 11.2)"/><ellipse cx="9.6" cy="7.4" rx="2.4" ry="2.9" fill="#E4792B"/><ellipse cx="14.4" cy="7.4" rx="2.4" ry="2.9" fill="#E4792B"/><ellipse cx="18.6" cy="11.2" rx="2.5" ry="3" fill="#E4792B" transform="rotate(16 18.6 11.2)"/></svg>
-      <span class="bar-t">냥이들을 <b>톡톡 굴려서</b> 7마리를 깨워보세요!</span>
+      <span class="bar-t">냥이들을 <b>톡톡 굴려서</b><br><b>7마리를 깨워보세요!</b></span>
       <span class="cnt" id="cnt"><b id="cntN">0</b> / 7</span>
       <span class="fill" id="fill"></span>
     </section>
@@ -492,53 +494,89 @@ body[data-stage="2"] #stage1{display:none}
     while (trayIn.querySelector('.tk')) trayIn.removeChild(trayIn.querySelector('.tk'));
 
     var narrow = W < 320;
-    var catSh = clamp(W * 0.300, 72, 132);
-    var catR  = catSh * 0.400;
-    var slots = [[.19,.17],[.50,.14],[.80,.21],[.32,.45],[.68,.45],[.20,.74],[.56,.75]];
-    /* 트레이가 넓고 낮으면 세로 간격을 압축 */
+    var catSh = clamp(W * 0.312, 74, 138);
+    var catR  = catSh * 0.395;
+    var useProps = narrow ? [PROPS[0], PROPS[1], PROPS[3], PROPS[4], PROPS[6], PROPS[7], PROPS[8]] : PROPS;
     var i, b, el;
 
+    /* ① 모든 몸체의 크기·질량 먼저 계산 */
+    var specs = [];
     for (i = 0; i < CATS.length; i++){
-      var s = slots[i];
-      b = { cat:CATS[i], r:catR, sw:Math.min(catSh, W*0.9), sh:catSh,
-            x:s[0]*W, y:s[1]*H, vx:0, vy:0, rot:0, av:0, upright:true,
-            m: catR*catR/1000, awake: !!awake[CATS[i].k], isCat:true };
-      el = makeCatEl(CATS[i]);
-      b.el = el;
-      el.style.width = b.sw + 'px'; el.style.height = b.sh + 'px';
-      if (b.awake) el.classList.add('awake');
-      bodies.push(b);
+      specs.push({ cat:CATS[i], isCat:true, r:catR, sw:Math.min(catSh, W*0.92), sh:catSh,
+                   upright:true, m: catR*catR/1000 });
     }
-
-    /* 소품: 빈 자리에 겹치지 않게 */
-    var useProps = narrow ? [PROPS[0], PROPS[1], PROPS[3], PROPS[4], PROPS[7], PROPS[8]] : PROPS;
     for (i = 0; i < useProps.length; i++){
       var p = useProps[i];
-      var sh = clamp(W * p.h, 26, 120), sw = sh * p.ar, pr = sh * p.cr;
-      var visR = Math.max(sw, sh) * 0.5 * 0.86;
-      var ok = null;
-      for (var t = 0; t < 500; t++){
-        var x = visR + 2 + Math.random() * (W - visR*2 - 4);
-        var y = visR + 2 + Math.random() * (H - visR*2 - 4);
-        var good = true;
-        for (var j = 0; j < bodies.length; j++){
-          var o = bodies[j];
-          var ov = Math.max(o.sw, o.sh) * 0.5 * 0.84;
-          if (Math.hypot(o.x - x, o.y - y) < ov + visR + 2){ good = false; break; }
+      var sh = clamp(W * p.h, 24, 126), sw = sh * p.ar, pr = sh * p.cr;
+      specs.push({ prop:p, isCat:false, r:pr, sw:sw, sh:sh, upright: !!p.upright, m: pr*pr/1000 });
+    }
+
+    /* ② 지터드 그리드로 고르게 배치 (시안처럼 트레이를 꽉 채운다) */
+    var n = specs.length;
+    var cols = Math.max(3, Math.round(Math.sqrt(n * (W / Math.max(1, H)))));
+    var rows = Math.ceil(n / cols);
+    var cw = W / cols, ch = H / rows;
+    var cells = [];
+    for (var rr2 = 0; rr2 < rows; rr2++) for (var cc = 0; cc < cols; cc++) cells.push([cc, rr2]);
+    /* 섞기 (시드 고정) */
+    var seed = 20261213;
+    function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (i = cells.length - 1; i > 0; i--){ var jj = Math.floor(rnd() * (i + 1)); var t = cells[i]; cells[i] = cells[jj]; cells[jj] = t; }
+    /* 큰 것(고양이) 먼저 중앙 쪽 셀로 */
+    specs.sort(function(a, c){ return c.sh * c.sw - a.sh * a.sw; });
+    for (i = 0; i < n; i++){
+      var cell = cells[i % cells.length];
+      var cx0 = (cell[0] + 0.5) * cw, cy0 = (cell[1] + 0.5) * ch;
+      var jx = (rnd() - 0.5) * cw * 0.34, jy = (rnd() - 0.5) * ch * 0.34;
+      specs[i].x = clamp(cx0 + jx, specs[i].sh * 0.42, W - specs[i].sh * 0.42);
+      specs[i].y = clamp(cy0 + jy, specs[i].sh * 0.42, H - specs[i].sh * 0.42);
+      specs[i].vx = 0; specs[i].vy = 0;
+      specs[i].rot = specs[i].upright ? (rnd() - 0.5) * 0.24 : (rnd() - 0.5) * 2.6;
+      specs[i].av = specs[i].upright ? 0 : (rnd() - 0.5) * 1.1;
+    }
+
+    /* ③ 겹침 완화 (시각 반지름 기준 40회) */
+    for (var it = 0; it < 60; it++){
+      var moved = false;
+      for (i = 0; i < n; i++){
+        for (var j2 = i + 1; j2 < n; j2++){
+          var A = specs[i], C = specs[j2];
+          var ra = Math.max(A.sw, A.sh) * 0.44, rc2 = Math.max(C.sw, C.sh) * 0.44;
+          var dx2 = C.x - A.x, dy2 = C.y - A.y, dd = Math.hypot(dx2, dy2);
+          var want = ra + rc2;
+          if (dd > 0.01 && dd < want){
+            var push = (want - dd) * 0.5;
+            var ux = dx2 / dd, uy = dy2 / dd;
+            A.x -= ux * push; A.y -= uy * push;
+            C.x += ux * push; C.y += uy * push;
+            moved = true;
+          }
         }
-        if (good){ ok = [x,y]; break; }
+        var b2 = specs[i];
+        var half = Math.max(b2.sw, b2.sh) * 0.42;
+        b2.x = clamp(b2.x, half, Math.max(half, W - half));
+        b2.y = clamp(b2.y, half, Math.max(half, H - half));
       }
-      if (!ok){
-        var gx = 0.12 + Math.random() * 0.76, gy = 0.12 + Math.random() * 0.76;
-        ok = [gx * W, gy * H];
+      if (!moved) break;
+    }
+
+    /* ④ DOM 생성 */
+    for (i = 0; i < n; i++){
+      var sp = specs[i];
+      b = { cat:sp.cat, prop:sp.prop, r:sp.r, sw:sp.sw, sh:sp.sh, x:sp.x, y:sp.y, vx:0, vy:0,
+            rot:sp.rot, av:sp.av, upright:sp.upright, m:sp.m, isCat:sp.isCat, awake:false };
+      if (sp.isCat){
+        b.awake = !!awake[sp.cat.k];
+        el = makeCatEl(sp.cat);
+        if (b.awake) el.classList.add('awake');
+      } else {
+        el = makePropEl(sp.prop);
       }
-      b = { prop:p, r:pr, sw:sw, sh:sh, x:ok[0], y:ok[1], vx:0, vy:0, rot:(Math.random()-.5)*0.5, av:(Math.random()-.5)*1.2,
-            upright: !!p.upright, m: pr*pr/1000, isCat:false, awake:false };
-      el = makePropEl(p);
       b.el = el;
-      el.style.width = sw + 'px'; el.style.height = sh + 'px';
+      el.style.width = sp.sw + 'px'; el.style.height = sp.sh + 'px';
       bodies.push(b);
     }
+    /* 고양이를 앞쪽(나중 z)으로: 배열 순서 유지, 렌더에서 y로 정렬 */
 
     if (prev){
       for (i = 0; i < bodies.length && i < prev.length; i++){
