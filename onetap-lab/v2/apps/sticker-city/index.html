@@ -15,7 +15,7 @@
     --gold:#E8C88C; --gold-2:#F4E2B6; --gold-deep:#C69A54;
     --safe-t:env(safe-area-inset-top, 0px);
     --safe-b:env(safe-area-inset-bottom, 0px);
-    --bar-h:64px;
+    --bar-h:54px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;margin:0;padding:0}
@@ -34,38 +34,38 @@
 
   /* ── 상단 바 ── */
   .bar{
-    flex:0 0 auto;display:flex;align-items:center;gap:8px;
-    padding:calc(var(--safe-t) + 8px) 12px 8px;
+    flex:0 0 auto;display:flex;align-items:center;gap:6px;
+    padding:calc(var(--safe-t) + 4px) 8px 4px;
     background:linear-gradient(180deg,#101B31,#131F39);
     border-bottom:1px solid rgba(232,200,140,.10);
     min-height:var(--bar-h);
   }
   .back{
     flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
-    height:42px;padding:0 12px 0 10px;border-radius:999px;
-    font-size:15px;font-weight:700;letter-spacing:-.02em;color:#F0E8D8;text-decoration:none;
+    height:38px;padding:0 11px 0 9px;border-radius:999px;
+    font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:#F0E8D8;text-decoration:none;
     background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);
   }
   .back:active{background:rgba(255,255,255,.14)}
   .back .ar{font-size:17px;line-height:1;margin-top:-1px}
   .title{
-    flex:1 1 auto;min-width:0;height:42px;display:flex;align-items:center;justify-content:center;gap:5px;
+    flex:1 1 auto;min-width:0;height:38px;display:flex;align-items:center;justify-content:center;gap:5px;
     border-radius:12px;
   }
   .title:active{background:rgba(255,255,255,.05)}
   .title .tx{
-    font-size:19px;font-weight:800;letter-spacing:-.02em;color:#FFF8EA;
+    font-size:18px;font-weight:800;letter-spacing:-.02em;color:#FFF8EA;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .title .cv{font-size:10px;color:#B9AE93;margin-top:3px;line-height:1}
   .badge{
-    flex:0 0 auto;min-width:78px;height:36px;padding:0 12px;border-radius:999px;
+    flex:0 0 auto;min-width:70px;height:32px;padding:0 10px;border-radius:999px;
     display:inline-flex;align-items:center;justify-content:center;gap:3px;
     background:var(--cream);color:var(--ink);font-size:15px;font-weight:800;letter-spacing:-.01em;
     box-shadow:0 2px 10px rgba(0,0,0,.28);
     transition:background .3s,color .3s,box-shadow .3s;
   }
-  .badge .now{font-size:17px}
+  .badge .now{font-size:16px}
   .badge .all{opacity:.72;font-weight:700}
   .badge.done{
     background:linear-gradient(180deg,#F7E6BE,#E8C88C);
@@ -75,7 +75,7 @@
   /* ── 무대 ── */
   .stage{
     flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
-    padding:10px 12px;position:relative;
+    padding:5px 12px;position:relative;
   }
   .boardWrap{
     position:relative;border-radius:15px;overflow:hidden;background:var(--cream);
@@ -110,22 +110,31 @@
 
   /* ── 트레이 ── */
   .tray{
-    flex:0 0 auto;margin:0 10px calc(var(--safe-b) + 10px);
+    flex:0 0 auto;margin:0 12px calc(var(--safe-b) + 8px);
     background:linear-gradient(180deg,#FBF7EF,#F5EFE1);
-    border-radius:20px;padding:6px 10px 10px;
+    border-radius:18px;padding:4px 10px 9px;
     box-shadow:0 -8px 26px rgba(0,0,0,.34), 0 1px 0 rgba(255,255,255,.55) inset;
   }
-  .trayTop{display:flex;align-items:center;justify-content:space-between;gap:8px;height:30px;padding:0 2px}
-  .trayInfo{font-size:13.5px;font-weight:800;color:#6E5C39;letter-spacing:-.01em}
+  .trayTop{display:flex;align-items:center;justify-content:space-between;gap:6px;height:28px;padding:0 2px}
+  .trayInfo{font-size:13.5px;font-weight:800;color:#6E5C39;letter-spacing:-.01em;white-space:nowrap}
   .trayInfo b{color:#3E3218;font-size:14.5px}
   .listBtn{
-    height:30px;padding:0 8px;border-radius:8px;font-size:13.5px;font-weight:800;color:#6E5C39;
-    display:inline-flex;align-items:center;gap:4px;
+    height:28px;padding:0 8px;border-radius:8px;font-size:13.5px;font-weight:800;color:#6E5C39;
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
   }
   .listBtn:active{background:rgba(160,130,80,.14)}
+  /* 완성한 도시를 다시 열었을 때 트레이 위에 뜨는 재도전 버튼 */
+  .againBtn{
+    display:none;height:28px;padding:0 11px;border-radius:999px;font-size:13.5px;font-weight:900;
+    color:#4A3410;background:linear-gradient(180deg,#F7E6BE,#E8C88C);white-space:nowrap;
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 7px rgba(140,105,40,.22);
+  }
+  .againBtn:active{transform:scale(.97)}
+  .tray.done .againBtn{display:inline-flex;align-items:center}
+  .tray.done .slot{opacity:.42}
   .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .slot{
-    position:relative;height:110px;border-radius:14px;
+    position:relative;height:96px;border-radius:14px;
     background:rgba(255,255,255,.55);
     border:1px dashed rgba(158,136,96,.30);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -135,7 +144,7 @@
   .slot.has{border-color:transparent;background:transparent;box-shadow:none}
   .slot.has:active{transform:scale(.97)}
   .slot.hide .psvg,.slot.hide .no{opacity:0}
-  .slot .psvg{width:100%;height:80px;display:block;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(80,60,20,.18))}
+  .slot .psvg{width:100%;height:70px;display:block;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(80,60,20,.18))}
   .slot .no{font-size:18px;font-weight:900;color:#1A2846;line-height:1.1;margin-top:1px;letter-spacing:-.02em}
   .slot.sel{box-shadow:0 0 0 2.5px #C69A54,0 6px 18px rgba(198,154,84,.35);background:rgba(255,247,229,.9)}
   .slot.ghosted{background:rgba(255,255,255,.32);border-color:rgba(158,136,96,.22)}
@@ -154,7 +163,7 @@
 
   /* ── 안내 토스트 ── */
   .toast{
-    position:fixed;left:50%;bottom:calc(var(--safe-b) + 122px);transform:translate(-50%,10px);
+    position:fixed;left:50%;bottom:calc(var(--safe-b) + 152px);transform:translate(-50%,10px);
     background:rgba(18,28,48,.95);color:#FFF3DA;border:1px solid rgba(232,200,140,.35);
     padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
     opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:120;
@@ -190,8 +199,18 @@
     background:rgba(22,35,63,.07);color:#24304C;
   }
   .btn.primary{background:linear-gradient(180deg,#2A3A60,#1A2643);color:#FFF6E2;box-shadow:0 8px 20px rgba(20,32,60,.32)}
+  .btn.again{background:linear-gradient(180deg,#F9E9C4,#E4C285);color:#473209;
+    box-shadow:0 6px 16px rgba(150,110,40,.26),0 1px 0 rgba(255,255,255,.75) inset}
+  .btn.quiet{height:46px;font-size:15.5px;background:rgba(22,35,63,.045);color:#4B5670;font-weight:800}
   .btn:active{transform:scale(.985)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-height:640px){
+    .card .ovArt{width:84px;height:112px;margin-bottom:8px}
+    .card{padding:18px 18px 14px}
+    .card .sub{margin-bottom:12px}
+    .btn{height:46px;font-size:16px}
+    .btn.quiet{height:42px}
+  }
 
   /* ── 도시 목록 시트 ── */
   .sheet{
@@ -238,24 +257,19 @@
   .cityCard .st{font-size:12px;font-weight:800;margin-top:5px;color:#8E846E;letter-spacing:-.01em}
   .cityCard .st.ok{color:#E8C88C}
   .cityCard .st.part{color:#BFC9DA}
-  body.compact .slot{height:78px}
+  /* 짧은 화면: 헤더·트레이를 더 줄여 보드가 가로를 다 쓰게 한다 */
+  body.compact .slot{height:76px}
   body.compact .slot .psvg{height:52px}
-  body.compact .tray{padding-bottom:8px}
-  body.compact .trayTop{height:26px}
-  body.compact .title .tx{font-size:17px}
-  body.compact .bar{min-height:56px;padding-top:calc(var(--safe-t) + 6px);padding-bottom:6px}
-
-  @media (max-height:700px){
-    .slot{height:80px}
-    .slot .psvg{height:54px}
-    .trayTop{height:26px}
-  }
-  @media (max-height:620px){
-    .slot{height:68px}
-    .slot .psvg{height:44px}
-    .slot .no{font-size:14px}
-    .trayInfo{font-size:12px}
-  }
+  body.compact .slot .no{font-size:16px}
+  body.compact .tray{padding-bottom:6px}
+  body.compact .trayTop{height:25px}
+  body.compact .title .tx{font-size:16.5px}
+  body.compact .back,.body.compact .title{height:34px}
+  body.compact .badge{height:29px;min-width:64px}
+  body.compact .bar{min-height:46px;padding-top:calc(var(--safe-t) + 3px);padding-bottom:3px}
+  body.compact .stage{padding:4px 12px}
+  body.compact .trayInfo{font-size:12.5px}
+  body.compact .toast{bottom:calc(var(--safe-b) + 126px)}
   @media (prefers-reduced-motion:reduce){
     .art.on{animation:none;opacity:1}
     .over,.card,.sheet{transition:none}
@@ -279,9 +293,10 @@
     </div>
   </main>
 
-  <section class="tray">
+  <section class="tray" id="tray">
     <div class="trayTop">
       <span class="trayInfo" id="trayInfo" aria-live="polite">남은 조각 <b>28</b></span>
+      <button class="againBtn" id="againBtn" type="button">다시 하기</button>
       <button class="listBtn" id="listBtn">도시 목록 <span aria-hidden="true">›</span></button>
     </div>
     <div class="slots" id="slots"></div>
@@ -297,11 +312,12 @@
     <h2 id="ovTitle">서울 · 남산의 밤</h2>
     <p class="sub" id="ovSub">28조각을 모두 맞췄어요.</p>
     <div class="btns">
-      <button class="btn primary" id="ovShare">공유하기</button>
+      <button class="btn again" id="ovAgain" type="button">다시 하기</button>
       <div class="row2">
+        <button class="btn primary" id="ovShare">공유하기</button>
         <button class="btn" id="ovNext">다음 도시</button>
-        <button class="btn" id="ovList">도시 목록</button>
       </div>
+      <button class="btn quiet" id="ovList">도시 목록</button>
     </div>
   </div>
 </div>
@@ -506,6 +522,7 @@
     S.tray.forEach(function (num, idx) { paintSlot(idx, num); });
     var rest = S.city._p.n - S.filled.size;
     trayInfo.innerHTML = rest > 0 ? ('남은 조각 <b>' + rest + '</b>') : ('<b>완성</b> 했어요');
+    $('#tray').classList.toggle('done', rest === 0);
   }
 
   /* ───────── 상태 ───────── */
@@ -528,6 +545,13 @@
     measureSlot(); computeK(); fillTray();
     layout();
     window.scrollTo(0, 0);
+    /* 이미 완성한 도시를 다시 열면 완성 카드를 띄워 바로 다시 하기로 갈 수 있게 */
+    if (doneCities[S.city.id] && S.filled.size === P.n) {
+      var opened = S.city;
+      setTimeout(function () {
+        if (S.city === opened && S.filled.size === opened._p.n) openCompleteCard(opened, true);
+      }, 620);
+    }
   }
   function updateBadge() {
     var n = S.city._p.n, f = S.filled.size;
@@ -536,15 +560,27 @@
     if (f === n) badge.classList.add('done');
   }
 
-  /* ───────── 레이아웃 ───────── */
+  /* ───────── 레이아웃 ─────────
+     보드는 가로를 먼저 채우고, 남거나 모자란 세로는 최대 10% 까지만 화면 비율에 맞춰 신축한다.
+     그 이상 벌어지면 2:3 비율을 유지하고 여백을 둔다. */
+  var ADAPT = 0.10;
   function layout() {
-    var aw = stage.clientWidth - 24;
-    var ah = stage.clientHeight - 20;
-    var bw = Math.min(aw, ah * W / H);
-    var bh = bw * H / W;
-    wrap.style.width = Math.max(120, bw) + 'px';
-    wrap.style.height = Math.max(180, bh) + 'px';
     document.body.classList.toggle('compact', window.innerHeight < 720);
+    var cs = window.getComputedStyle(stage);
+    var padX = parseFloat(cs.paddingLeft) || 0, padY = parseFloat(cs.paddingTop) || 0;
+    var aw = stage.clientWidth - padX * 2;
+    var ah = stage.clientHeight - padY * 2;
+    var bw = aw, bh = bw * H / W;
+    if (bh > ah) {                                   /* 세로가 모자란다 */
+      bh = ah;
+      if (aw > bh * W / H * (1 + ADAPT)) bw = bh * W / H;   /* 10% 넘게 누를 상황이면 비율 유지 */
+    } else {                                         /* 세로가 남는다 — 빈 공간이 크게 보이지 않게 조금 늘린다 */
+      bh = Math.min(ah, bh * (1 + ADAPT));
+    }
+    bw = Math.max(120, bw); bh = Math.max(180, bh);
+    wrap.style.width = bw.toFixed(1) + 'px';
+    wrap.style.height = bh.toFixed(1) + 'px';
+    board.setAttribute('preserveAspectRatio', Math.abs(bw / bh - W / H) > 0.002 ? 'none' : 'xMidYMid meet');
   }
 
   /* ───────── 좌표 ───────── */
@@ -791,24 +827,48 @@
     g.classList.add('run');
   }
 
-  /* ───────── 완성 ───────── */
+  /* ───────── 완성 · 다시 하기 ───────── */
   function finish(city) {
     doneCities[city.id] = true;
     saveDone();
     renderCityGrid();
+    openCompleteCard(city, false);
+    if (navigator.vibrate) navigator.vibrate([12, 60, 12, 60, 18]);
+  }
+  function openCompleteCard(city, reopen) {
     var ov = $('#over');
     $('#ovTitle').textContent = city.city + ' · ' + city.sub;
-    $('#ovSub').textContent = city._p.n + '조각을 모두 맞췄어요. 도시의 밤이 완성됐습니다.';
+    $('#ovSub').textContent = reopen
+      ? ('이미 완성한 도시예요. ' + city._p.n + '조각을 처음부터 다시 맞추려면 다시 하기를 눌러 주세요.')
+      : (city._p.n + '조각을 모두 맞췄어요. 도시의 밤이 완성됐습니다.');
     $('#ovArt').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice"><image href="' + city.img +
       '" x="0" y="0" width="' + W + '" height="' + H + '"/></svg>';
     ov.hidden = false;
     requestAnimationFrame(function () { ov.classList.add('on'); });
-    if (navigator.vibrate) navigator.vibrate([12, 60, 12, 60, 18]);
   }
   function closeOver() {
     var ov = $('#over');
     ov.classList.remove('on');
     setTimeout(function () { ov.hidden = true; }, 300);
+  }
+  /* 이 도시의 진행만 지운다 — 다른 도시의 완성 기록은 그대로 둔다 */
+  function restart(ci) {
+    var c = CITIES[ci == null ? S.ci : ci];
+    if (!c) return;
+    prep(c);
+    if (doneCities[c.id]) { delete doneCities[c.id]; saveDone(); }
+    S.progress[c.id] = new Set();
+    S.filled = S.progress[c.id];
+    S.tray = [null, null, null, null];
+    S.sel = null;
+    S.anim = false;
+    if (S.drag) { var g = S.drag; S.drag = null; try { g.slot.releasePointerCapture(g.id); } catch (e) {} removeGhost(g); }
+    closeOver();
+    closeSheet();
+    var idx = CITIES.indexOf(c);
+    loadCity(idx >= 0 ? idx : S.ci);
+    renderCityGrid();
+    toast('0조각부터 다시 시작합니다');
   }
 
   /* ───────── 공유 ───────── */
@@ -905,6 +965,8 @@
   $('#listBtn').addEventListener('click', openSheet);
   $('#sheetClose').addEventListener('click', closeSheet);
   $('#ovList').addEventListener('click', function () { closeOver(); openSheet(); });
+  $('#ovAgain').addEventListener('click', function () { restart(); });
+  $('#againBtn').addEventListener('click', function () { restart(); });
   $('#ovShare').addEventListener('click', share);
   $('#ovNext').addEventListener('click', function () {
     closeOver();
