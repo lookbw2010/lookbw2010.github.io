@@ -218,18 +218,14 @@ body[data-stage="2"] #stage1{display:none}
 .link-card .go.nv{border:2px solid #03C75A; color:#0A9A47}
 .fine{margin:4px 2px 0; font-size:12.5px; line-height:1.5; color:#8B7459; font-weight:700; letter-spacing:-.2px}
 .fine b{color:#6B4A2C}
-.actions{display:flex; flex-direction:column; gap:12px; margin-top:14px}
-.actions .btn + .btn{margin-top:0}
-.actions .replay{margin-top:20px}
-.btn{display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:58px; padding:0 16px; border:0; border-radius:16px; font:inherit; font-size:19px; font-weight:900; letter-spacing:-.5px; color:#fff; text-decoration:none; cursor:pointer; box-shadow:0 8px 18px rgba(120,80,30,.22); transition:transform .12s}
-.btn:active{transform:scale(.985)}
-.btn svg{width:22px; height:22px; flex:0 0 auto}
-.btn{min-height:52px}
-.btn.map{background:linear-gradient(180deg,#E9A94B,#C9812A); min-height:58px; font-size:19px; box-shadow:0 10px 22px rgba(160,105,35,.30)}
-.btn.share{min-height:52px; font-size:17px}
-.btn.share{background:linear-gradient(180deg,#5C4130,#412C1F)}
-.btn.replay{background:transparent; color:#7A5B3B; border:0; box-shadow:none; font-size:16px; min-height:48px; font-weight:900; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1.5px; text-decoration-color:#C9AC86}
-.btn.replay i{font-style:normal; font-size:18px}
+.actions{display:flex; flex-direction:column; margin-top:16px}
+.btn.map{height:52px; min-height:52px; border-radius:14px; font-size:18px; letter-spacing:-.4px;
+  background:linear-gradient(180deg,#7E583A,#5F402A); box-shadow:0 8px 18px rgba(90,58,32,.26)}
+.actions .btn.share{margin-top:14px; height:48px; min-height:48px; border-radius:14px; justify-content:center;
+  background:#FFFDF7; color:#4B3323; border:1px solid #DCC4A0; box-shadow:none; font-size:16px; font-weight:800}
+.actions .btn.share svg{width:19px; height:19px}
+.actions .btn.replay{margin-top:20px; height:44px; min-height:44px; justify-content:center; background:transparent;
+  border:0; box-shadow:none; color:#8A7259; font-size:15px; font-weight:800; text-decoration:none; letter-spacing:-.3px}
 .foot{margin-top:26px; text-align:center; font-size:12px; font-weight:800; color:#A1886C; letter-spacing:-.2px}
 
 .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px); z-index:120; background:rgba(58,38,22,.94); color:#fff; font-size:14px; font-weight:800; padding:11px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; white-space:nowrap; max-width:92vw}
@@ -503,15 +499,17 @@ body[data-stage="2"]{scroll-behavior:smooth}
         <div><dt>인스타</dt><dd><a href="https://www.instagram.com/cafe___sopung/" target="_blank" rel="noopener noreferrer">@cafe___sopung</a></dd></div>
       </dl>
 
+      <div class="actions">
       <a class="btn map" href="https://naver.me/x1VvscNe" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s7-6.1 7-11.3A7 7 0 0 0 5 10.7C5 15.9 12 22 12 22z" fill="#fff"/><circle cx="12" cy="10.4" r="2.6" fill="#C9812A"/></svg>
         <span>네이버 지도 길찾기</span>
       </a>
       <button class="btn share" id="shareBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.6" stroke="#fff" stroke-width="2"/><circle cx="18" cy="6" r="2.6" stroke="#fff" stroke-width="2"/><circle cx="18" cy="18" r="2.6" stroke="#fff" stroke-width="2"/><path d="M8.3 10.8 15.7 7.2M8.3 13.2l7.4 3.6" stroke="#fff" stroke-width="2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.6" stroke="#6B4A2C" stroke-width="1.8"/><circle cx="18" cy="6" r="2.6" stroke="#6B4A2C" stroke-width="1.8"/><circle cx="18" cy="18" r="2.6" stroke="#6B4A2C" stroke-width="1.8"/><path d="M8.3 10.8 15.7 7.2M8.3 13.2l7.4 3.6" stroke="#6B4A2C" stroke-width="1.8"/></svg>
         <span>친구에게 공유하기</span>
       </button>
-      <button class="btn replay" id="replayBtn" type="button"><i>←</i><span>냥이 놀이터 다시 놀기</span></button>
+      <button class="btn replay" id="replayBtn" type="button"><span>← 냥이 놀이터 다시 놀기</span></button>
+      </div>
     </section>
 
     <p class="foot">BANBAN × 광교 카페 소풍</p>
