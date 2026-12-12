@@ -118,7 +118,7 @@ body[data-stage="2"] #stage1{display:none}
 /* 토큰(피규어) */
 .tk{position:absolute; left:0; top:0; will-change:transform; transform:translate3d(0,0,0); z-index:2}
 .tk .sp{display:block; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; user-select:none;
-  filter:drop-shadow(0 6px 7px rgba(84,48,10,.34)) saturate(.62) brightness(.97);
+  filter:drop-shadow(0 6px 7px rgba(84,48,10,.34)) saturate(.55) brightness(.95);
   transition:filter .3s ease;}
 .tk.awake .sp{filter:drop-shadow(0 7px 9px rgba(84,48,10,.36)) saturate(1.05) brightness(1.02)}
 .tk .pop{display:block; width:100%; height:100%; transform-origin:50% 70%}
@@ -138,7 +138,7 @@ body[data-stage="2"] #stage1{display:none}
 .tk.awake .nm{opacity:1; transform:translateX(-50%) translateY(0)}
 
 /* 말풍선 */
-.bub{position:absolute; z-index:30; max-width:min(80%,280px); padding:8px 11px 9px; border-radius:13px;
+.bub{position:absolute; z-index:900; max-width:min(80%,280px); padding:8px 11px 9px; border-radius:13px;
   background:#FFFDF7; color:#4B3323; font-size:13.5px; line-height:1.3; font-weight:700; letter-spacing:-.3px;
   box-shadow:0 8px 18px rgba(90,50,10,.26), 0 0 0 1.5px #F0DFC2; transform:translate(-50%,-100%);
   opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s ease, visibility .2s}
@@ -149,7 +149,7 @@ body[data-stage="2"] #stage1{display:none}
 .bub::after{content:""; position:absolute; left:50%; bottom:0; width:12px; height:12px; margin-left:-6px; background:#FFFDF7; border-radius:0 0 3px 0; transform:translateY(5px) rotate(45deg)}
 
 /* 첫 손짓 */
-.tapcue{position:absolute; inset:0; z-index:20; pointer-events:none; transition:opacity .35s}
+.tapcue{position:absolute; inset:0; z-index:880; pointer-events:none; transition:opacity .35s}
 .tapcue.off{opacity:0}
 .tapcue .ring{position:absolute; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; border:3px solid rgba(255,255,255,.95);
   box-shadow:0 0 0 3px rgba(228,121,43,.5), 0 6px 14px rgba(120,70,20,.25); animation:cue 1.5s ease-out infinite}
