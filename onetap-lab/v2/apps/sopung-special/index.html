@@ -125,7 +125,7 @@ body[data-stage="2"] #stage1{display:none}
   background:radial-gradient(circle, rgba(255,205,120,.55), rgba(255,205,120,0) 66%); transition:opacity .35s}
 .tk.awake .glow{opacity:1; animation:glowPulse 1.9s ease-in-out infinite}
 @keyframes glowPulse{0%,100%{transform:translate(-50%,-50%) scale(1); opacity:.85}50%{transform:translate(-50%,-50%) scale(1.1); opacity:.55}}
-.tk .zzz{position:absolute; right:5%; top:-1.5%; font-size:10px; line-height:1; padding:2px 4px 3px; border-radius:999px;
+.tk .zzz{position:absolute; right:6%; top:3%; font-size:10px; line-height:1; padding:2px 4px 3px; border-radius:999px;
   background:rgba(255,253,247,.86); box-shadow:0 1px 4px rgba(90,50,10,.22); transition:opacity .3s, transform .3s; pointer-events:none; letter-spacing:-.5px}
 .tk.awake .zzz{opacity:0; transform:translateY(-8px) scale(.6)}
 .tk .nm{position:absolute; left:50%; bottom:-3px; transform:translateX(-50%) translateY(4px); z-index:3; opacity:0;
@@ -560,12 +560,15 @@ body[data-stage="2"] #stage1{display:none}
         for (i = 0; i < n; i++){
           for (var j2 = i + 1; j2 < n; j2++){
             var A = specs[i], C = specs[j2];
-            var ra = Math.max(A.sw, A.sh) * 0.43, rc = Math.max(C.sw, C.sh) * 0.43;
-            var dx = C.x - A.x, dy = C.y - A.y, dd = Math.hypot(dx, dy);
-            var want = ra + rc;
-            if (dd > 0.01 && dd < want){
-              var push = Math.min((want - dd) * 0.52, 9);
-              var ux = dx / dd, uy = dy / dd;
+            var ax = (A.sw + C.sw) * 0.49 + 2, ay = (A.sh + C.sh) * 0.49 + 2;
+            var dx = C.x - A.x, dy = C.y - A.y;
+            var nx = dx / ax, ny = dy / ay;
+            var nd = Math.hypot(nx, ny);
+            if (nd > 0.0001 && nd < 1){
+              var push = Math.min((1 - nd) * Math.min(ax, ay) * 0.5, 10);
+              var ux = (nx * ay), uy = (ny * ax);
+              var ul = Math.hypot(ux, uy) || 1;
+              ux /= ul; uy /= ul;
               A.x -= ux * push; A.y -= uy * push;
               C.x += ux * push; C.y += uy * push;
               moved = true;
