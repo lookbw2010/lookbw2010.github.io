@@ -895,7 +895,8 @@ body[data-stage="2"]{scroll-behavior:smooth}
   var lastDownAt = 0;
   function beginAt(cx, cy){
     if (document.body.dataset.stage !== '1') return false;
-    var p = { x: cx, y: cy }, b = hit(p);
+    var r0 = trayIn.getBoundingClientRect();
+    var p = { x: cx - r0.left, y: cy - r0.top }, b = hit(p);
     if (!b) return false;
     hideCue();
     dragged = { b:b, ox: b.x - p.x, oy: b.y - p.y, t0: Date.now(), moved: 0, lx: p.x, ly: p.y, vx:0, vy:0, last: Date.now() };
