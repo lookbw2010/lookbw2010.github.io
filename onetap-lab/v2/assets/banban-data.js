@@ -36,6 +36,16 @@
       published: true, pinned: false, order: 3
     },
     {
+      slug: 'sticker-city', title: '스티커 시티', sub: '20개 도시의 밤 퍼즐', cat: 'game',
+      desc: '서울·도쿄·파리·뉴욕까지 세계 20개 도시의 밤 풍경을 24~28조각 퍼즐로 완성하는 1인 플레이. 아래 조각을 같은 번호 칸으로 끌어다 놓으면 야경이 한 칸씩 채워집니다.',
+      tags: [['퍼즐', 't-butter'], ['야경 아트', 't-lilac'], ['5060 추천', 't-mint']],
+      cap: '조각을 끌어다 같은 번호 칸에',
+      url: 'apps/sticker-city/',
+      tint: '#F1EEF9', accent: '#4B3E86', cta1: '#6E5BB5', cta2: '#3B2F73',
+      art: IMG('sticker-city.jpg', '남산서울타워와 강변 야경 — 스티커 시티 퍼즐 비주얼', 760, 580),
+      published: true, pinned: false, order: 3.5
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],
