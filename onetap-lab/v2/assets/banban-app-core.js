@@ -95,6 +95,18 @@
     d.updatedAt = 0;           /* 기본값은 '수정 시각 없음' — Supabase 최신본을 덮어쓰지 않는다 */
     return d;
   }
+  /* 저장본에 없는 새 기본 플레이(예: 스티커 시티)를 뒤에 붙인다 — Supabase 최신본을 받은 뒤에도 한 번 더 */
+  function mergeDefaultPlays(store) {
+    if (!store || !Array.isArray(store.plays)) return false;
+    var have = {};
+    store.plays.forEach(function (p) { have[p.slug] = true; });
+    var added = false;
+    (window.BANBAN_DEFAULTS.plays || []).forEach(function (p) {
+      if (!have[p.slug]) { store.plays.push(clone(p)); added = true; }
+    });
+    if (added) saveStore(store, true);
+    return added;
+  }
   function loadStore() {
     var raw = null;
     try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
@@ -115,13 +127,7 @@
       if (JSON.stringify(norm) !== JSON.stringify(store.categories)) { store.categories = norm; saveStore(store, true); }
     }
     /* 새 기본 플레이가 추가된 경우 병합 (수정 시각은 건드리지 않는다) */
-    var have = {};
-    store.plays.forEach(function (p) { have[p.slug] = true; });
-    var added = false;
-    (window.BANBAN_DEFAULTS.plays || []).forEach(function (p) {
-      if (!have[p.slug]) { store.plays.push(clone(p)); added = true; }
-    });
-    if (added) saveStore(store, true);
+    mergeDefaultPlays(store);
     return migrate(store);
   }
   function saveStore(store, quiet) {
@@ -996,6 +1002,7 @@
     if ((remote.updatedAt || 0) <= (STORE.updatedAt || 0)) return;
     STORE = migrate(clone(remote));
     if (!Array.isArray(STORE.categories) || !STORE.categories.length) STORE.categories = normalizeCategories(defaultCategories());
+    mergeDefaultPlays(STORE);
     saveStore(STORE, true);
     render();
     renderPromo();
