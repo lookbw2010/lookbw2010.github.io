@@ -509,9 +509,15 @@ body[data-stage="2"] #stage1{display:none}
 
   /* ← 반반 : banban.co.kr 이면 회사 도메인, 시연판이면 /onetap-lab/v2/ */
   function homeUrl(){
-    if (isFile) return 'https://lookbw2010.github.io/onetap-lab/v2/';
-    if (/(^|\.)banban\.co\.kr$/.test(location.hostname)) return 'https://banban.co.kr/';
-    return location.origin + '/onetap-lab/v2/';
+    var origin = location.origin || 'null';
+    var u;
+    try { u = new URL(location.href); } catch (e) {}
+    /* blob: 으로 열린 경우(어드민 ZIP 업로드) origin은 그 blob을 만든 페이지의 것 */
+    if (u && u.protocol === 'blob:' && u.origin) origin = u.origin;
+    var host = String(origin).replace(/^https?:\/\//, '').split(':')[0];
+    if (/(^|\.)banban\.co\.kr$/.test(host)) return 'https://banban.co.kr/';
+    if (/^https?:\/\//.test(origin)) return origin + '/onetap-lab/v2/';
+    return 'https://lookbw2010.github.io/onetap-lab/v2/';
   }
   document.getElementById('backLink').href = homeUrl();
 
