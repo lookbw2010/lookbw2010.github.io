@@ -346,6 +346,9 @@ body[data-stage="2"] #stage1{display:none}
   .bar .bar-t{font-size:14px}
   .tip{display:none}
 }
+@media (max-height:620px){
+  .tapcue .txt{display:none}
+}
 @media (max-height:600px){
   .shop-photo>img{height:96px}
   .shop-note{display:none}
@@ -608,7 +611,8 @@ body[data-stage="2"] #stage1{display:none}
     bodies = [];
     while (trayIn.querySelector('.tk')) trayIn.removeChild(trayIn.querySelector('.tk'));
 
-    var catR = clamp(unit * 0.133, 20, 54);
+    var small = unit < 235;
+    var catR = clamp(unit * (small ? 0.124 : 0.133), 18, 54);
     var slots = [[.13,.20],[.38,.14],[.65,.19],[.87,.41],[.60,.53],[.28,.50],[.50,.83]];
     var i, b, el;
 
@@ -623,9 +627,12 @@ body[data-stage="2"] #stage1{display:none}
       bodies.push(b);
     }
 
-    /* 소품은 고양이 사이 빈 곳에 무작위로 배치(겹치지 않게) */
-    for (i = 0; i < PROPS.length; i++){
-      var pr = clamp(unit * PROPS[i].size, 11, 34);
+    /* 소품은 고양이 사이 빈 곳에 무작위로 배치(겹치지 않게). 좁은 트레이에서는 수를 줄인다. */
+    var useProps = small
+      ? [PROPS[0], PROPS[1], PROPS[3], PROPS[4], PROPS[5], PROPS[7], PROPS[8], PROPS[10]]
+      : PROPS;
+    for (i = 0; i < useProps.length; i++){
+      var pr = clamp(unit * useProps[i].size, 10, 34);
       var ok = null;
       for (var t = 0; t < 400; t++){
         var x = pr + 3 + Math.random() * (W - pr*2 - 6);
@@ -638,9 +645,9 @@ body[data-stage="2"] #stage1{display:none}
         if (good){ ok = [x,y]; break; }
       }
       if (!ok) ok = [pr + 4 + Math.random()*(W - pr*2 - 8), pr + 4 + Math.random()*(H - pr*2 - 8)];
-      b = { prop:PROPS[i], r:pr, x:ok[0], y:ok[1], vx:0, vy:0, rot:Math.random()*Math.PI*2, av:(Math.random()-.5)*2,
+      b = { prop:useProps[i], r:pr, x:ok[0], y:ok[1], vx:0, vy:0, rot:Math.random()*Math.PI*2, av:(Math.random()-.5)*2,
             m: Math.PI*pr*pr/9000, isCat:false, awake:false };
-      el = makeProp(PROPS[i], i);
+      el = makeProp(useProps[i], i);
       b.el = el; el.style.width = el.style.height = (pr*2) + 'px';
       el.dataset.i = 100 + i;
       bodies.push(b);
