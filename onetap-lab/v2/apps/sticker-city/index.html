@@ -118,11 +118,23 @@
   .trayTop{display:flex;align-items:center;justify-content:space-between;gap:6px;height:28px;padding:0 2px}
   .trayInfo{font-size:13.5px;font-weight:800;color:#6E5C39;letter-spacing:-.01em;white-space:nowrap}
   .trayInfo b{color:#3E3218;font-size:14.5px}
+  .trayBtns{flex:0 0 auto;display:flex;align-items:center;gap:4px;margin-left:auto}
   .listBtn{
     height:28px;padding:0 8px;border-radius:8px;font-size:13.5px;font-weight:800;color:#6E5C39;
     display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
   }
   .listBtn:active{background:rgba(160,130,80,.14)}
+  /* 작은 ? 도움말 토글 — 트레이 오른쪽 끝 */
+  .helpBtn{
+    position:relative;z-index:120;   /* 도움말이 떠 있어도 다시 눌러 닫을 수 있게 배경 위로 */
+    flex:0 0 auto;width:28px;height:28px;border-radius:999px;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:900;color:#6E5C39;
+    background:rgba(160,130,80,.13);border:1px solid rgba(160,130,80,.30);
+    transition:background .16s,color .16s,border-color .16s;
+  }
+  .helpBtn:active{background:rgba(160,130,80,.26)}
+  .helpBtn[aria-expanded="true"]{background:#C69A54;border-color:#C69A54;color:#FFF8EA}
   /* 완성한 도시를 다시 열었을 때 트레이 위에 뜨는 재도전 버튼 */
   .againBtn{
     display:none;height:28px;padding:0 11px;border-radius:999px;font-size:13.5px;font-weight:900;
@@ -170,6 +182,53 @@
     box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:nowrap;max-width:88vw;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 맨 처음 한 줄 조작 안내 (트레이 바로 위에 떠 있다가 첫 조각을 맞추면 사라진다) ── */
+  .hint{
+    position:fixed;left:50%;z-index:118;
+    bottom:calc(var(--safe-b) + 152px);
+    display:flex;align-items:center;gap:7px;max-width:calc(100vw - 24px);
+    padding:9px 15px;border-radius:999px;white-space:nowrap;
+    background:rgba(18,28,48,.94);border:1px solid rgba(232,200,140,.42);color:#FFF3DA;
+    font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 10px 26px rgba(0,0,0,.45);
+    opacity:0;pointer-events:none;transform:translate(-50%,8px);
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  .hint[hidden]{display:none}
+  .hint.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .hint .fi{flex:0 0 auto;font-size:13px;color:#E8C88C;line-height:1}
+  body.compact .hint{bottom:calc(var(--safe-b) + 126px);font-size:13px;padding:8px 13px}
+
+  /* ── ? 도움말 카드 (2줄 규칙) ── */
+  .help{
+    position:fixed;left:12px;right:12px;z-index:119;
+    bottom:calc(var(--safe-b) + 152px);
+    max-width:366px;margin:0 auto;
+    background:linear-gradient(180deg,#1A2745,#111B33);color:#F3EEE2;
+    border-radius:16px;padding:14px 16px 14px;
+    border:1px solid rgba(232,200,140,.36);
+    box-shadow:0 18px 42px rgba(0,0,0,.55);
+    opacity:0;transform:translateY(10px) scale(.985);
+    transition:opacity .2s ease,transform .24s cubic-bezier(.2,1.05,.4,1);
+  }
+  .help[hidden]{display:none}
+  .help.on{opacity:1;transform:none}
+  body.compact .help{bottom:calc(var(--safe-b) + 126px);padding:12px 14px}
+  .help h3{margin:0 0 9px;padding-right:24px;font-size:15.5px;font-weight:900;letter-spacing:-.02em;color:#FFF3DA}
+  .help ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .help li{display:flex;gap:8px;font-size:13.5px;line-height:1.55;font-weight:600;color:#E6DCC7;word-break:keep-all}
+  .help li b{color:#FFF6E2;font-weight:900}
+  .help .n{
+    flex:0 0 auto;width:18px;height:18px;margin-top:1px;border-radius:999px;
+    background:linear-gradient(180deg,#F7E6BE,#E8C88C);color:#4A3410;
+    font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .help .hx{
+    position:absolute;right:7px;top:7px;width:27px;height:27px;border-radius:999px;
+    font-size:13px;font-weight:900;color:#C9B98F;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .help .hx:active{background:rgba(255,255,255,.1)}
 
   /* ── 완성 오버레이 ── */
   .over{
@@ -297,10 +356,24 @@
     <div class="trayTop">
       <span class="trayInfo" id="trayInfo" aria-live="polite">남은 조각 <b>28</b></span>
       <button class="againBtn" id="againBtn" type="button">다시 하기</button>
-      <button class="listBtn" id="listBtn">도시 목록 <span aria-hidden="true">›</span></button>
+      <span class="trayBtns">
+        <button class="helpBtn" id="helpBtn" type="button" aria-label="조작 안내" aria-expanded="false" aria-controls="help">?</button>
+        <button class="listBtn" id="listBtn">도시 목록 <span aria-hidden="true">›</span></button>
+      </span>
     </div>
     <div class="slots" id="slots"></div>
   </section>
+</div>
+
+<div class="hint" id="hint" role="status" hidden><span class="fi" aria-hidden="true">✦</span><span>조각을 끌어 같은 번호에 맞춰 보세요</span></div>
+
+<div class="help" id="help" role="dialog" aria-labelledby="helpTitle" hidden>
+  <h3 id="helpTitle">이렇게 놀아요</h3>
+  <ol>
+    <li><span class="n">1</span><span>아래 트레이의 조각을 <b>같은 번호</b> 칸으로 끌어다 놓으면 채워져요.</span></li>
+    <li><span class="n">2</span><span>번호가 다른 칸에 놓으면 조각이 제자리로 돌아와요. 모두 맞추면 도시의 밤이 완성됩니다.</span></li>
+  </ol>
+  <button class="hx" id="helpClose" type="button" aria-label="조작 안내 닫기">✕</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -545,6 +618,8 @@
     measureSlot(); computeK(); fillTray();
     layout();
     window.scrollTo(0, 0);
+    /* 처음 여는 도시(0조각)면 트레이 위에 한 줄 조작 안내를 띄운다 */
+    if (S.filled.size === 0) showHint(); else hideHint();
     /* 이미 완성한 도시를 다시 열면 완성 카드를 띄워 바로 다시 하기로 갈 수 있게 */
     if (doneCities[S.city.id] && S.filled.size === P.n) {
       var opened = S.city;
@@ -643,6 +718,7 @@
     if (!g.moved) {
       if (Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 7) return;
       g.moved = true;
+      hideHint();          /* 조각을 집는 순간 안내를 비워 보드 번호가 가려지지 않게 한다 */
       makeGhost(g);
       g.slot.classList.add('ghosted');
     }
@@ -766,6 +842,7 @@
     }
     /* 조각 채우기 — 도시 그림 한 장 위로 애니메이션 조각 한 장만 잠깐 */
     S.filled.add(num);
+    hideHint();
     var no = board.querySelector('.no[data-i="' + c.i + '"]');
     var cell = board.querySelector('.cell[data-i="' + c.i + '"]');
     runPulse(c);
@@ -836,6 +913,8 @@
     if (navigator.vibrate) navigator.vibrate([12, 60, 12, 60, 18]);
   }
   function openCompleteCard(city, reopen) {
+    closeHelp();
+    hideHint();
     var ov = $('#over');
     $('#ovTitle').textContent = city.city + ' · ' + city.sub;
     $('#ovSub').textContent = reopen
@@ -892,6 +971,42 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { toastEl.classList.remove('on'); }, 2100);
   }
+
+  /* ───────── 조작 안내 · 도움말 ───────── */
+  var hintEl = $('#hint'), helpEl = $('#help'), helpBtn = $('#helpBtn');
+  var hintDismissed = false;
+  function showHint() {
+    if (!hintEl || hintDismissed) return;
+    clearTimeout(hintEl._t);
+    /* 토스트와 같은 자리에 뜨므로 토스트가 떠 있으면 조금 기다린다 */
+    hintEl._t = setTimeout(function () {
+      if (hintDismissed || helpOpen()) return;
+      hintEl.hidden = false;
+      requestAnimationFrame(function () { hintEl.classList.add('on'); });
+    }, toastEl.classList.contains('on') ? 1600 : 420);
+  }
+  function hideHint() {
+    hintDismissed = true;
+    if (!hintEl) return;
+    clearTimeout(hintEl._t);
+    hintEl.classList.remove('on');
+    setTimeout(function () { hintEl.hidden = true; }, 340);
+  }
+  function openHelp() {
+    hintDismissed = true;
+    if (hintEl) { clearTimeout(hintEl._t); hintEl.classList.remove('on'); hintEl.hidden = true; }
+    helpEl.hidden = false;
+    helpBtn.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(function () { helpEl.classList.add('on'); });
+  }
+  function closeHelp() {
+    if (helpEl.hidden) return;
+    helpEl.classList.remove('on');
+    helpBtn.setAttribute('aria-expanded', 'false');
+    setTimeout(function () { helpEl.hidden = true; }, 240);
+  }
+  function helpOpen() { return !helpEl.hidden && helpEl.classList.contains('on'); }
+  function toggleHelp() { if (helpOpen()) closeHelp(); else openHelp(); }
   function share() {
     var c = S.city;
     var url = shareUrl();
@@ -941,6 +1056,8 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]; }); }
   function openSheet() {
+    closeHelp();
+    hideHint();
     renderCityGrid();
     var sh = $('#sheet');
     sh.hidden = false;
@@ -986,7 +1103,16 @@
     setTimeout(function () { loadCity(ci); }, 160);
   });
   $('#over').addEventListener('click', function (e) { if (e.target.id === 'over') closeOver(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeOver(); closeSheet(); } });
+  helpBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleHelp(); });
+  $('#helpClose').addEventListener('click', function (e) { e.stopPropagation(); closeHelp(); });
+  hintEl.addEventListener('click', hideHint);
+  /* 도움말 바깥을 탭하면 닫는다 */
+  document.addEventListener('click', function (e) {
+    if (!helpOpen()) return;
+    if (helpEl.contains(e.target) || helpBtn.contains(e.target)) return;
+    closeHelp();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeOver(); closeSheet(); closeHelp(); } });
 
   var rt;
   function onResize() {
