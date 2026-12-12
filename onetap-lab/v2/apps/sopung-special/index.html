@@ -529,8 +529,8 @@ body[data-stage="2"] #stage1{display:none}
 
       for (i = 0; i < n; i++){
         var sp0 = specs[i];
-        sp0.hx = Math.max(sp0.sw * 0.5 * 1.05, 8);    /* 벽 여백: 회전 여유 포함 */
-        sp0.hy = Math.max(sp0.sh * 0.5 * 1.07, 8);
+        sp0.hx = Math.max(sp0.sw * 0.5 * 1.05 + 3, 9);  /* 벽 여백: 회전 여유 포함 */
+        sp0.hy = Math.max(sp0.sh * 0.5 * 1.07 + 4, 9);
         var cell = cells[i % cells.length];
         var cx0 = (cell[0] + 0.5) * cw, cy0 = (cell[1] + 0.5) * ch;
         var jx = (rnd() - 0.5) * cw * 0.30, jy = (rnd() - 0.5) * ch * 0.30;
