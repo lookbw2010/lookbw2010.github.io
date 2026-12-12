@@ -98,7 +98,7 @@ body[data-stage="2"] #stage1{display:none}
 .guide{
   flex:0 0 auto; display:flex; align-items:center; gap:7px; padding:7px 11px;
   background:linear-gradient(180deg,#FFF9EC,#FBEFD9); border:1.5px dashed #E3C79E; border-radius:13px;
-  font-size:13.5px; line-height:1.35; font-weight:700; color:#6C4B2D; letter-spacing:-.2px;
+  font-size:13.5px; line-height:1.3; font-weight:700; color:#6C4B2D; letter-spacing:-.2px;
 }
 .guide b{color:var(--orange)}
 .guide .g-ic{flex:0 0 auto; font-size:16px}
@@ -382,11 +382,11 @@ body[data-stage="2"] #stage1{display:none}
       </div>
     </section>
 
-    <p class="guide"><span class="g-ic">👆</span><span>냥이들을 <b>손가락으로 톡!</b> 치거나 끌어서 튕겨 보세요. <b>7마리</b>를 모두 깨우면 초대장이 열려요.</span></p>
+    <p class="guide"><span class="g-ic">👆</span><span>냥이를 <b>톡!</b> 치거나 끌어서 튕기면 깨어나요</span></p>
 
     <section class="bar" aria-live="polite">
       <span class="paw">🐾</span>
-      <span class="bar-t">냥이들을 <b>톡톡</b> 굴려서 7마리를 깨워보세요!</span>
+      <span class="bar-t"><b>톡톡</b> 굴려서 7마리를 깨워보세요!</span>
       <span class="cnt"><b id="cnt">0</b> / 7</span>
       <span class="fill" id="fill"></span>
     </section>
@@ -395,14 +395,14 @@ body[data-stage="2"] #stage1{display:none}
       <div class="tray-in" id="trayIn">
         <div class="tapcue" id="tapcue">
           <span class="ring"></span>
-          <span class="txt"><b>톡!</b> 치거나 끌어서 튕겨보세요</span>
+          <span class="txt"><b>톡!</b> 눌러보세요</span>
         </div>
         <div class="bub" id="bub" role="status"><b></b><span></span></div>
       </div>
     </section>
 
     <div class="foot-row">
-      <p class="tip">💡 <b>TIP!</b> 냥이를 톡 치거나 손가락으로 튕기면 데굴데굴 굴러 깨어나요</p>
+      <p class="tip">💡 냥이는 <b>톡!</b> 치면 데굴데굴 깨어나요</p>
       <button class="skip" id="skipBtn" type="button">초대장 바로 보기 →</button>
     </div>
   </main>
@@ -598,7 +598,7 @@ body[data-stage="2"] #stage1{display:none}
     bodies = [];
     while (trayIn.querySelector('.tk')) trayIn.removeChild(trayIn.querySelector('.tk'));
 
-    var catR = clamp(unit * 0.124, 19, 52);
+    var catR = clamp(unit * 0.133, 20, 54);
     var slots = [[.13,.20],[.38,.14],[.65,.19],[.87,.41],[.60,.53],[.28,.50],[.50,.83]];
     var i, b, el;
 
