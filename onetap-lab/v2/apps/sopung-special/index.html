@@ -536,7 +536,7 @@ body[data-stage="2"] #stage1{display:none}
 
       for (i = 0; i < n; i++){
         var sp0 = specs[i];
-        var rotPad = sp0.upright ? 1.06 : 1.22;
+        var rotPad = sp0.upright ? 1.06 : 1.30;
         sp0.hx = Math.max(sp0.sw * 0.5 * rotPad + 3, 9);   /* 벽 여백: 회전 여유 포함 */
         sp0.hy = Math.max(sp0.sh * 0.5 * rotPad + 3, 9);
         var cell = cells[i % cells.length];
@@ -545,7 +545,7 @@ body[data-stage="2"] #stage1{display:none}
         sp0.x = clamp(cx0 + jx, sp0.hx + 2, Math.max(sp0.hx + 2, W - sp0.hx - 2));
         sp0.y = clamp(cy0 + jy, sp0.hy + 2, Math.max(sp0.hy + 2, H - sp0.hy - 2));
         sp0.vx = 0; sp0.vy = 0;
-        sp0.rot = sp0.upright ? (rnd() - 0.5) * 0.22 : (rnd() - 0.5) * 1.5;
+        sp0.rot = sp0.upright ? (rnd() - 0.5) * 0.22 : (rnd() - 0.5) * 1.4;
         sp0.restRot = sp0.upright ? (rnd() - 0.5) * 0.16 : 0;
         sp0.av = sp0.upright ? 0 : (rnd() - 0.5) * 1.0;
       }
