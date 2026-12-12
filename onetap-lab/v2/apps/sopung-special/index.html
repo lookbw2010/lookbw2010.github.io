@@ -529,8 +529,8 @@ body[data-stage="2"] #stage1{display:none}
 
       for (i = 0; i < n; i++){
         var sp0 = specs[i];
-        sp0.hx = Math.max(sp0.sw * 0.5, 8);           /* 벽 여백: 스프라이트 반폭 */
-        sp0.hy = Math.max(sp0.sh * 0.5, 8);
+        sp0.hx = Math.max(sp0.sw * 0.5 * 1.05, 8);    /* 벽 여백: 회전 여유 포함 */
+        sp0.hy = Math.max(sp0.sh * 0.5 * 1.07, 8);
         var cell = cells[i % cells.length];
         var cx0 = (cell[0] + 0.5) * cw, cy0 = (cell[1] + 0.5) * ch;
         var jx = (rnd() - 0.5) * cw * 0.30, jy = (rnd() - 0.5) * ch * 0.30;
@@ -538,7 +538,7 @@ body[data-stage="2"] #stage1{display:none}
         sp0.y = clamp(cy0 + jy, sp0.hy + 2, Math.max(sp0.hy + 2, H - sp0.hy - 2));
         sp0.vx = 0; sp0.vy = 0;
         sp0.rot = sp0.upright ? (rnd() - 0.5) * 0.22 : (rnd() - 0.5) * 2.4;
-        sp0.restRot = sp0.upright ? (rnd() - 0.5) * 0.20 : 0;
+        sp0.restRot = sp0.upright ? (rnd() - 0.5) * 0.16 : 0;
         sp0.av = sp0.upright ? 0 : (rnd() - 0.5) * 1.0;
       }
 
@@ -666,7 +666,7 @@ body[data-stage="2"] #stage1{display:none}
       /* 소품이 벽에 부딪힐 때 컵·쿠키가 과하게 돌지 않도록 */
       for (i = 0; i < bodies.length; i++){
         b = bodies[i];
-        if (b.upright && Math.abs(b.rot - b.restRot) > 0.40) b.rot = b.restRot + (b.rot > b.restRot ? 0.40 : -0.40);
+        if (b.upright && Math.abs(b.rot - b.restRot) > 0.34) b.rot = b.restRot + (b.rot > b.restRot ? 0.34 : -0.34);
       }
     }
   }
