@@ -185,13 +185,10 @@ body[data-stage="2"] #stage1{display:none}
   background:#FFFDF7; border-radius:0 0 3px 0; transform:translateY(5px) rotate(45deg);
 }
 /* 첫 방문 손짓 */
-.tapcue{
-  position:absolute; z-index:11; left:50%; top:46%; transform:translate(-50%,-50%);
-  display:flex; flex-direction:column-reverse; align-items:center; gap:7px; pointer-events:none;
-  transition:opacity .35s; text-align:center;
-}
+.tapcue{position:absolute; inset:0; z-index:11; pointer-events:none; transition:opacity .35s}
 .tapcue.off{opacity:0}
 .tapcue .ring{
+  position:absolute; left:50%; top:46%; margin:-27px 0 0 -27px;
   width:54px; height:54px; border-radius:50%; border:3px solid rgba(255,255,255,.95);
   box-shadow:0 0 0 3px rgba(228,121,43,.55), 0 6px 14px rgba(120,70,20,.25);
   animation:cue 1.5s ease-out infinite; position:relative;
@@ -201,7 +198,8 @@ body[data-stage="2"] #stage1{display:none}
 }
 @keyframes cue{0%{transform:scale(.82); opacity:.95}60%{transform:scale(1.06); opacity:.55}100%{transform:scale(1.16); opacity:0}}
 .tapcue .txt{
-  font-size:13px; font-weight:900; color:#4B3323; background:rgba(255,253,247,.96); border-radius:999px;
+  position:absolute; left:50%; bottom:9px; transform:translateX(-50%);
+  font-size:12.5px; font-weight:900; color:#4B3323; background:rgba(255,253,247,.97); border-radius:999px;
   padding:4px 11px; box-shadow:0 4px 10px rgba(90,50,10,.22); white-space:nowrap; letter-spacing:-.3px;
 }
 .tapcue .txt b{color:var(--orange)}
@@ -211,7 +209,7 @@ body[data-stage="2"] #stage1{display:none}
 .tip{
   flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:6px; padding:6px 10px;
   background:var(--paper); border:1.5px solid var(--line); border-radius:999px;
-  font-size:12.5px; font-weight:700; color:#6D5136; letter-spacing:-.3px; line-height:1.25;
+  font-size:12.5px; font-weight:700; color:#6D5136; letter-spacing:-.3px; line-height:1.25; white-space:nowrap; overflow:hidden;
 }
 .tip b{color:#C99A3E}
 .skip{
@@ -402,7 +400,7 @@ body[data-stage="2"] #stage1{display:none}
     </section>
 
     <div class="foot-row">
-      <p class="tip">💡 냥이는 <b>톡!</b> 치면 데굴데굴 깨어나요</p>
+      <p class="tip">💡 <b>톡!</b> 치면 깨어나요</p>
       <button class="skip" id="skipBtn" type="button">초대장 바로 보기 →</button>
     </div>
   </main>
@@ -777,8 +775,10 @@ body[data-stage="2"] #stage1{display:none}
     if (!tapcue.parentNode) return;
     var c = bodies[4] || bodies[0];
     if (!c) return;
-    tapcue.style.left = clamp(c.x, 70, W - 70) + 'px';
-    tapcue.style.top = clamp(c.y - 6, 46, H - 30) + 'px';
+    var ring = tapcue.querySelector('.ring');
+    if (!ring) return;
+    ring.style.left = clamp(c.x, 40, W - 40) + 'px';
+    ring.style.top = clamp(c.y, 40, H - 52) + 'px';
   }
 
   /* 진행도 */
