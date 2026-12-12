@@ -561,7 +561,7 @@ body[data-stage="2"]{scroll-behavior:smooth}
   ];
   /* 시안 1 트레이 안 좌표(0~1) */
   var LAYOUT = {
-    cats: [[.19,.21],[.20,.22],[.78,.25],[.66,.62],[.50,.20],[.48,.49],[.27,.66]],
+    cats:  [[.20,.83],[.19,.22],[.78,.25],[.66,.62],[.50,.20],[.48,.50],[.27,.66]],
     props: [[.055,.50],[.33,.41],[.62,.38],[.21,.87],[.44,.73],[.12,.80],[.73,.84],[.86,.71],[.90,.46]]
   };
 
@@ -675,7 +675,6 @@ body[data-stage="2"]{scroll-behavior:smooth}
         var psh = clamp(W * p.h * k, 22, 130), psw = psh * p.ar, pr = psh * p.cr;
         specs.push({ prop:p, isCat:false, r:pr, sw:psw, sh:psh, upright: !!p.upright, m: pr*pr/1000 });
       }
-      specs.sort(function(a, c){ return c.sh * c.sw - a.sh * a.sw; });
 
       var n = specs.length;
       var catI = 0, propI = 0;
