@@ -369,7 +369,6 @@ body[data-stage="2"]{scroll-behavior:smooth}
 
     <section class="tray" aria-label="냥이 놀이터 우드 트레이">
       <div class="tray-in" id="trayIn">
-        <div class="tapcue" id="tapcue" aria-hidden="true"><span class="ring"></span></div>
         <div class="bub" id="bub" role="status"><b></b><span></span></div>
       </div>
     </section>
@@ -578,7 +577,7 @@ body[data-stage="2"]{scroll-behavior:smooth}
   var cntN = document.getElementById('cntN');
   var cntBox = document.getElementById('cnt');
   var fillEl = document.getElementById('fill');
-  var tapcue = document.getElementById('tapcue');
+  var tapcue = { classList: { add: function(){}, remove: function(){}, contains: function(){ return true; } }, querySelector: function(){ return null; } };
   var bodies = [], dragged = null, W = 0, H = 0;
   var awake = {}, wakeCount = 0, finished = false, started = false;
   var bubTimer = 0;
@@ -937,15 +936,8 @@ body[data-stage="2"]{scroll-behavior:smooth}
 
   /* 첫 손짓 */
   var cueTimer = setTimeout(hideCue, 9000);
-  function hideCue(){ clearTimeout(cueTimer); tapcue.classList.add('off'); }
-  function placeCue(){
-    if (!tapcue || tapcue.classList.contains('off')) return;
-    var c = bodies[4] || bodies[0];
-    if (!c) return;
-    var ring = tapcue.querySelector('.ring');
-    ring.style.left = clamp(c.x, 42, Math.max(44, W - 42)) + 'px';
-    ring.style.top = clamp(c.y, 44, Math.max(46, H - 46)) + 'px';
-  }
+  function hideCue(){ clearTimeout(cueTimer); }
+  function placeCue(){}
 
   /* 진행 */
   function finish(){
@@ -980,7 +972,6 @@ body[data-stage="2"]{scroll-behavior:smooth}
     document.body.dataset.stage = '1';
     window.scrollTo(0, 0);
     layout(false);
-    tapcue.classList.remove('off');
     cueTimer = setTimeout(hideCue, 7000);
     placeCue();
   }
