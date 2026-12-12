@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA · 광교 카페 소풍 스페셜</title>
+<style>
+  html,body{margin:0;background:#2a2f3a;font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+  .row{display:flex;gap:18px;padding:14px;align-items:flex-start}
+  .frame{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative}
+  .cap{position:absolute;left:0;right:0;top:-0px;color:#cfd6e4;font-size:12px;font-weight:700}
+  iframe{border:0;display:block;background:#FBF4E7}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="frame"><iframe id="f390" src="./" width="390" height="844" title="390px"></iframe></div>
+  <div class="frame"><iframe id="f320" src="./" width="320" height="568" title="320px"></iframe></div>
+</div>
+<script>
+  window.qa = {
+    frame: function(id){ return document.getElementById(id).contentWindow; },
+    doc: function(id){ return document.getElementById(id).contentDocument; },
+    skip: function(id){ var d = this.doc(id); d.getElementById('skipBtn').click(); },
+    wakeAll: function(id){ this.frame(id).__banban.wakeAll(); },
+    scroll: function(id, y){ this.frame(id).scrollTo(0, y); },
+    h: function(id){ var d=this.doc(id); return [d.body.scrollHeight, d.documentElement.scrollWidth, d.documentElement.clientWidth]; }
+  };
+</script>
+</body>
+</html>
