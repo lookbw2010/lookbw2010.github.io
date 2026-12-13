@@ -1728,7 +1728,6 @@
 
   window.__cn = {
     S: S,
-    dbg: function () { return { mb: map ? Math.round(map.getBearing()) : null, pb: map ? Math.round(map.getPitch()) : null, z: map ? +map.getZoom().toFixed(2) : null, f: S.following, b: Math.round(S.bearing || 0) }; },
     say: say,
     onCharChange: function (c) {
       $("chipImg").src = c.img;
