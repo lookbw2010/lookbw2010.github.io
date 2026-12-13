@@ -1096,7 +1096,7 @@ function onUp(e){
   ptr.down=false;
   var dur=Math.max(1,performance.now()-ptr.t0);
   var spd=ptr.moved/dur*1000;
-  var fast=(spd>450&&ptr.moved>140)||ptr.moved>240;
+  var fast=(spd>400&&ptr.moved>Math.min(160,W*0.34))||ptr.moved>Math.min(240,W*0.55);
   if(state.complete&&fast){ scatter(); }
 }
 canvas.addEventListener('pointerdown',onDown,{passive:true});
