@@ -399,7 +399,12 @@ void main(){
   float h, ring, shade; vec2 g;
   ripplesAt(w, h, ring, shade, g);
 
-  vec2 rawUV = (w + g * 30.0) / uTile;
+  /* 아주 느린 큰 물결 — 미러 이음선이 직선으로 보이지 않게 휘게 한다 */
+  vec2 warp = vec2(
+    noise(w * 0.0017 + vec2(0.0, uTime * 0.008)),
+    noise(w * 0.0017 + vec2(31.7, 11.3) - uTime * 0.007)
+  ) - 0.5;
+  vec2 rawUV = (w + g * 30.0 + warp * 110.0) / uTile;
   vec2 uv = mirrorUV(rawUV);
   vec2 ddx = dFdx(rawUV), ddy = dFdy(rawUV);
 
@@ -677,8 +682,10 @@ function frame(ts) {
   lastT = t; now = t;
   if (document.hidden) return;
   if (gl && started) {
-    if (dt > 0.030) slowFrames++; else if (slowFrames > 0) slowFrames--;
-    if (slowFrames > 40 && quality > 0.6) { quality = Math.max(0.6, quality - 0.2); slowFrames = 0; resize(); }
+    if (dt > 0.034) slowFrames++; else if (slowFrames > 0) slowFrames--;
+    if (slowFrames > 60 && quality > 0.75) {
+      quality = 0.75; slowFrames = 0; resize();
+    }
   }
   update(dt);
   if (gl && R) {
@@ -690,8 +697,7 @@ function frame(ts) {
       console.warn('gl', err);
       if (glErrors > 2) {
         try { var lost = gl.getExtension('WEBGL_lose_context'); if (lost) lost.loseContext(); } catch (e) {}
-        gl = null;
-        if (!ctx2d) ctx2d = canvas.getContext('2d');
+        fallbackTo2D();
       }
     }
   } else drawFB();
@@ -1091,18 +1097,39 @@ function start() {
   requestAnimationFrame(frame);
 }
 
-canvas.addEventListener('pointerdown', onDown, { passive: false });
-canvas.addEventListener('pointermove', onMove, { passive: false });
-canvas.addEventListener('pointerup', onUp, { passive: false });
-canvas.addEventListener('pointercancel', onUp, { passive: false });
-canvas.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
-canvas.addEventListener('gesturestart', function (e) { e.preventDefault(); });
-canvas.addEventListener('webglcontextlost', function (e) {
-  e.preventDefault();
-  gl = null;
-  if (!ctx2d) { try { ctx2d = canvas.getContext('2d'); } catch (err) {} }
-}, false);
+function bindPointer(el) {
+  el.addEventListener('pointerdown', onDown, { passive: false });
+  el.addEventListener('pointermove', onMove, { passive: false });
+  el.addEventListener('pointerup', onUp, { passive: false });
+  el.addEventListener('pointercancel', onUp, { passive: false });
+  el.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
+  el.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  el.addEventListener('webglcontextlost', function (e) {
+    /* 컨텍스트를 잃으면 캔버스를 새로 만들어 2D로 계속 그린다(검은 화면 방지) */
+    e.preventDefault();
+    fallbackTo2D();
+  }, false);
+}
+bindPointer(canvas);
 document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+/* WebGL을 쓸 수 없게 되었을 때: 캔버스를 교체하고 2D 렌더러로 넘어간다.
+   (WebGL 컨텍스트가 붙은 캔버스에서는 getContext('2d')가 null이라 교체가 필요) */
+function fallbackTo2D() {
+  if (ctx2d) return;
+  var old = canvas;
+  var nc = document.createElement('canvas');
+  nc.id = old.id || 'pond';
+  nc.className = old.className;
+  var lbl = old.getAttribute('aria-label');
+  if (lbl) nc.setAttribute('aria-label', lbl);
+  if (old.parentNode) old.parentNode.replaceChild(nc, old);
+  canvas = nc;
+  gl = null;
+  try { ctx2d = nc.getContext('2d'); } catch (err) { ctx2d = null; }
+  bindPointer(nc);
+  resize();
+}
 document.addEventListener('visibilitychange', function () { lastT = 0; });
 
 window.__pond = { get theme(){return themeKey;}, get grade(){return grade;}, get cam(){return cam;}, get gl(){return !!gl;}, setTheme:setTheme };
