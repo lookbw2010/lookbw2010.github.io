@@ -1045,13 +1045,15 @@ function drawGL() {
 
   drawShadowBatches();
   drawBatch(surfaceList, {
-    water: [1, 1, 1], mixW: 0, tint: [0.88, 1.10, 0.90],
-    alpha: 0.99, sat: grade.sat * 1.24, gain: lerp(1.10, 0.70, night),
+    water: [1, 1, 1], mixW: 0,
+    tint: [lerp(0.88, 0.58, night), lerp(1.10, 0.76, night), lerp(0.90, 1.02, night)],
+    alpha: 0.99, sat: grade.sat * lerp(1.24, 1.0, night), gain: lerp(1.10, 0.60, night),
     amp: 0.022, spd: 1.1, lod: 0.6, shadow: 0
   });
   drawBatch(leafList, {
-    water: [1, 1, 1], mixW: 0, tint: [1, 1, 1],
-    alpha: 0.97, sat: grade.sat * 1.05, gain: lerp(1.02, 0.7, night),
+    water: [1, 1, 1], mixW: 0,
+    tint: [lerp(1.0, 0.62, night), lerp(1.0, 0.78, night), lerp(1.0, 1.02, night)],
+    alpha: 0.97, sat: grade.sat * lerp(1.05, 0.9, night), gain: lerp(1.02, 0.62, night),
     amp: 0.05, spd: 1.6, lod: 0.6, shadow: 0
   });
 
