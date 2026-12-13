@@ -509,7 +509,7 @@ void main(){
   vec3 c = t.rgb;
   float l = dot(c, vec3(0.299, 0.587, 0.114));
   c = mix(vec3(l), c, uSat);
-  c = mix(c, c * uWater, 0.72) * uGainLvl;
+  c = mix(c, c * uWater, 0.80) * uGainLvl;
   outColor = vec4(c, t.a * uAlpha);
 }`;
 
@@ -835,8 +835,8 @@ function drawGL() {
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, R.koiIB);
 
   var night = grade.texMix;
-  var water = [lerp(0.93, 0.60, night), lerp(1.01, 0.78, night), lerp(0.98, 1.04, night)];
-  var alpha = lerp(0.95, 0.88, night);
+  var water = [lerp(0.93, 0.52, night), lerp(1.01, 0.68, night), lerp(0.98, 1.02, night)];
+  var alpha = lerp(0.95, 0.80, night);
 
   gl.uniform2f(R.koiU.uRes, canvas.width, canvas.height);
   gl.uniform2f(R.koiU.uCam, cam.x, cam.y);
@@ -845,8 +845,8 @@ function drawGL() {
   gl.uniform4fv(R.koiU.uRip, rippleUniform());
   gl.uniform3fv(R.koiU.uWater, water);
   gl.uniform1f(R.koiU.uAlpha, alpha);
-  gl.uniform1f(R.koiU.uSat, grade.sat);
-  gl.uniform1f(R.koiU.uGainLvl, lerp(1.0, 0.80, night));
+  gl.uniform1f(R.koiU.uSat, grade.sat * lerp(1.0, 0.86, night));
+  gl.uniform1f(R.koiU.uGainLvl, lerp(1.0, 0.64, night));
   gl.uniform1i(R.koiU.uSpr, 2);
 
   for (var s = 0; s < 3; s++) {
