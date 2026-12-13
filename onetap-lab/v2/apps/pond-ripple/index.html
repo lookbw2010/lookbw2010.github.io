@@ -266,7 +266,7 @@ function spawnKois(n) {
     kois.push({
       x: rnd(0, WORLD.w), y: rnd(0, WORLD.h),
       a: rnd(0, Math.PI * 2),
-      len: big ? rnd(250, 330) : rnd(140, 230),
+      len: big ? rnd(205, 265) : rnd(120, 190),
       sprite: SPR_KOI[i % 3],
       spr: SPR_KOI[i % 3],
       phase: rnd(0, 6.28),
@@ -284,12 +284,12 @@ var SURF_AREA = 0;
 function spawnSurface() {
   surf.length = 0;
   var area = WORLD.w * WORLD.h;
-  var nPad = Math.round(area / 78000);
-  var nFlower = Math.round(area / 330000);
+  var nPad = Math.round(area / 125000);
+  var nFlower = Math.round(area / 260000);
   var nLeaf = Math.round(area / 200000);
   var i;
   for (i = 0; i < nPad; i++) {
-    surf.push(makeSurf(SPR_PAD, rnd(110, 245), rnd(6, 13), 0.03));
+    surf.push(makeSurf(SPR_PAD, rnd(88, 190), rnd(6, 13), 0.03));
   }
   for (i = 0; i < nFlower; i++) {
     var white = Math.random() < 0.28;
@@ -1032,8 +1032,8 @@ function drawGL() {
   /* 1) 물속 잉어 — 물빛에 잠겨 보이게 */
   drawBatch(kois, {
     water: waterTint, mixW: lerp(0.72, 0.86, night), tint: [1, 1, 1],
-    alpha: lerp(0.95, 0.86, night), sat: grade.sat * lerp(0.92, 0.82, night),
-    gain: lerp(1.0, 0.66, night), amp: 0.16, spd: 3.0, lod: 0.4, shadow: 0
+    alpha: lerp(0.95, 0.86, night), sat: grade.sat * lerp(0.84, 0.78, night),
+    gain: lerp(0.94, 0.62, night), amp: 0.16, spd: 3.0, lod: 0.4, shadow: 0
   });
 
   /* 2) 수면 오브젝트 — 잎 그림자 → 본체 순서로 */
@@ -1266,7 +1266,7 @@ function boot() {
       R.texNight = makeTex(res[1]);
       R.spr = R.sprImg.map(makeTex);
     }
-    spawnKois(46); spawnSurface(); spawnFlies(44);
+    spawnKois(34); spawnSurface(); spawnFlies(44);
     start();
   }).catch(function (err) {
     console.warn('asset', err);
