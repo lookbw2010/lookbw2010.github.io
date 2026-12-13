@@ -430,7 +430,7 @@ void ripplesAt(vec2 p, out float h, out float ring, out float shade, out vec2 g)
     float r = length(d);
     float A = abs(rp.w);
     float lam = rp.w > 0.0 ? 44.0 : 26.0;
-    float spd = rp.w > 0.0 ? 190.0 : 120.0;
+    float spd = rp.w > 0.0 ? 168.0 : 112.0;
     float k = 6.2831853 / lam;
     float x = r - spd * t;
     if (abs(x) > 3.4 * lam) continue;
@@ -439,9 +439,11 @@ void ripplesAt(vec2 p, out float h, out float ring, out float shade, out vec2 g)
     float ph = k * x;
     float dec = exp(-t * 0.52) / (1.0 + r * 0.0012);
     float w = A * env * dec;
+    /* 톡 친 자리의 물빛 번짐 */
+    ring += A * exp(-(r * r) / (9500.0 + 42000.0 * t)) * exp(-t * 3.4) * 0.55;
     h += w * cos(ph);
     /* 얇은 고리 하이라이트 — 마루만 아주 뾰족하게 */
-    ring += w * pow(max(cos(ph), 0.0), 26.0);
+    ring += w * pow(max(cos(ph), 0.0), 12.0);
     shade += w * pow(max(-cos(ph), 0.0), 26.0);
     float dhdr = w * (-k * sin(ph) - (x/(sig*sig)) * cos(ph));
     g += dhdr * d / max(r, 0.0015);
@@ -465,7 +467,7 @@ void main(){
     noise(w * 0.0017 + vec2(0.0, uTime * 0.008)),
     noise(w * 0.0017 + vec2(31.7, 11.3) - uTime * 0.007)
   ) - 0.5;
-  vec2 rawUV = (w + g * 30.0 + warp * 110.0) / uTile;
+  vec2 rawUV = (w + g * 62.0 + warp * 110.0) / uTile;
   vec2 uv = mirrorUV(rawUV);
   vec2 ddx = dFdx(rawUV), ddy = dFdy(rawUV);
 
@@ -478,12 +480,13 @@ void main(){
   col = col * uGain * uTint + uLift;
 
   /* 고리 — 얇은 마루 하이라이트와 그 안쪽 그늘 */
-  col += ring * uRippleCol * 0.72;
-  col -= shade * 0.17;
+  col += ring * uRippleCol * 0.66;
+  col -= shade * 0.18;
   /* 아주 넓은 물마루의 은은한 밝기 */
-  col += max(h, 0.0) * uRippleCol * 0.055;
+  col += max(h, 0.0) * uRippleCol * 0.11;
+  col -= max(-h, 0.0) * 0.10;
 
-  vec3 n = normalize(vec3(-g.x * 26.0, 1.0, -g.y * 26.0));
+  vec3 n = normalize(vec3(-g.x * 34.0, 1.0, -g.y * 34.0));
   vec3 Lv = normalize(uLight);
   float spec = pow(max(dot(n, Lv), 0.0), 42.0);
   col += spec * uSpecCol * uSpec * 1.15;
