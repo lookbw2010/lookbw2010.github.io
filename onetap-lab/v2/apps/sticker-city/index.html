@@ -797,7 +797,7 @@
       '<defs><clipPath id="gclip"><polygon points="0 0 0 0"/></clipPath></defs>' +
       '<image x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none" clip-path="url(#gclip)"/>' +
       '</svg>';
-    document.body.appendChild(ghostEl);
+    document.documentElement.appendChild(ghostEl);
     ghostSvg = ghostEl.querySelector('svg');
     ghostPoly = ghostEl.querySelector('polygon');
     var im = ghostEl.querySelector('image');
