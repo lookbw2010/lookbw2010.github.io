@@ -2024,7 +2024,7 @@
   var state = { series: 'all' };
 
   /* 칩 숫자는 실제 카드 수로 다시 계산해 화면과 데이터가 어긋나지 않게 한다 */
-  var counts = { all: cards.length, live: 0, clapo: 0, pi: 0, cinema: 0, scene: 0, dotmap: 0, merge: 0, bday: 0, spiral: 0, hello: 0, meal: 0, infiniss: 0, total: 0, sign: 0, banban: 0, vm: 0, healing: 0, sticker: 0, sopung: 0, charnavi: 0, icebreaker: 0, leaftypo: 0, classic: 0, keycap: 0, mag: 0, family: 0, b2b: 0, new: 0, popart: 0 };
+  var counts = { all: cards.length, live: 0, clapo: 0, pi: 0, cinema: 0, scene: 0, dotmap: 0, merge: 0, bday: 0, spiral: 0, hello: 0, meal: 0, infiniss: 0, total: 0, sign: 0, banban: 0, vm: 0, healing: 0, sticker: 0, sopung: 0, charnavi: 0, icebreaker: 0, leaftypo: 0, classic: 0, keycap: 0, mag: 0, family: 0, b2b: 0, new: 0, popart: 0, neon: 0, typo: 0 };
   cards.forEach(function (c) {
     var s = c.getAttribute('data-series');
     if (counts[s] != null) counts[s] += 1;
