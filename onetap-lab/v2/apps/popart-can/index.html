@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF7">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<title>팝아트 캔 편지 — 고리 한 바퀴 돌려 따면 열리는 편지 | 반반 BANBAN</title>
+<meta name="description" content="통조림 뚜껑 고리를 손가락으로 한 바퀴 돌려 따면 금속이 뽑히는 소리와 함께 뚜껑이 열리고, 앤디 워홀 스타일 4분할 팝아트 위로 숨은 편지가 펼쳐집니다. 토마토 수프·복숭아·참치·행운 농축 캔 네 가지 중 하나를 골라 나만의 캔 편지를 링크로 보내 보세요.">
+<link rel="canonical" href="https://lookbw2010.github.io/onetap-lab/v2/apps/popart-can/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="반반 BANBAN">
+<meta property="og:title" content="팝아트 캔 편지 — 고리 한 바퀴 돌려 따면 열리는 편지 | 반반 BANBAN">
+<meta property="og:description" content="고리를 한 바퀴 돌려 따면 금속이 뽑히는 소리와 함께 뚜껑이 열리고, 4분할 팝아트 위로 숨은 편지가 펼쳐집니다. 네 가지 캔 중 하나를 골라 링크로 보내 보세요.">
+<meta property="og:url" content="https://lookbw2010.github.io/onetap-lab/v2/apps/popart-can/">
+<meta property="og:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/popart-can/thumb.jpg">
+<meta property="og:image:width" content="1260">
+<meta property="og:image:height" content="784">
+<meta property="og:image:alt" content="팝아트 캔 편지 — BANBAN SOUP 통조림과 뚜껑 고리">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/popart-can/thumb.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFFDF7'/%3E%3Crect x='18' y='20' width='28' height='30' rx='3' fill='%23E3242B'/%3E%3Cellipse cx='32' cy='20' rx='14' ry='5.5' fill='%23D8DCE0' stroke='%23201C18' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FFFDF7;
+  --cream-deep:#FBF3DE;
+  --ink:#17130F;
+  --ink-soft:#4A413A;
+  --red:#E3242B;
+  --red-deep:#B4161C;
+  --gold:#D9A227;
+  --shadow:0 0 0 2.5px var(--ink);
+  --font:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',system-ui,-apple-system,'Segoe UI','Liberation Sans',Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overscroll-behavior:none;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+input,textarea{font-family:inherit}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ───────── 앱 프레임 (모바일 = 화면 전체 / PC = 9:16 중앙 카드) ───────── */
+#app{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  overflow:hidden;
+  background:var(--cream);
+  isolation:isolate;
+}
+@media (min-width:820px){
+  body{background:#191411;padding:16px}
+  #app{
+    width:auto;
+    height:min(764px, calc(100dvh - 32px));
+    aspect-ratio:9/16;
+    max-width:430px;
+    border-radius:30px;
+    box-shadow:0 34px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08);
+  }
+}
+
+/* 하프톤 도트 배경 */
+.halftone{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle at center, rgba(206,160,68,.15) 1px, rgba(206,160,68,0) 1.7px);
+  background-size:8px 8px;
+  opacity:.72;
+}
+.halftone::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(70% 55% at 50% 42%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%);
+}
+
+/* ───────── 상단 바 ───────── */
+.topbar{
+  position:relative;z-index:6;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:6px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 4px;
+}
+.home{
+  justify-self:start;
+  display:inline-flex;align-items:center;gap:5px;
+  height:40px;padding:0 13px 0 10px;
+  border:2.5px solid var(--ink);
+  border-radius:999px;
+  background:#fff;
+  font-size:15px;font-weight:800;letter-spacing:-.2px;
+  transition:transform .12s ease;
+}
+.home:active{transform:scale(.95)}
+.home svg{width:17px;height:17px;flex:none}
+.title{
+  margin:0;
+  font-size:clamp(18px,6.3vw,26px);
+  font-weight:900;letter-spacing:-1.2px;
+  white-space:nowrap;
+}
+.tools{justify-self:end;display:flex;gap:7px}
+.orb{
+  width:40px;height:40px;border-radius:50%;
+  border:2.5px solid var(--ink);
+  background:#fff;
+  display:grid;place-items:center;
+  transition:transform .12s ease;
+}
+.orb:active{transform:scale(.92)}
+.orb svg{width:20px;height:20px}
+.orb .i-off{display:none}
+.orb[aria-pressed="false"] .i-on{display:none}
+.orb[aria-pressed="false"] .i-off{display:block}
+@media (max-width:359px){
+  .topbar{padding:calc(8px + env(safe-area-inset-top)) 10px 2px}
+  .home{width:38px;height:38px;padding:0;justify-content:center}
+  .home span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .orb{width:35px;height:35px}
+  .orb svg{width:18px;height:18px}
+  .tools{gap:5px}
+}
+
+/* ───────── 무대 ───────── */
+.stage{position:relative;z-index:1;min-height:0;overflow:hidden}
+
+/* 닫힌 상태 — 캔 한 개 */
+.sceneClosed{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2px 18px 0;
+  gap:2px;
+}
+.canWrap{
+  width:min(94%,358px);
+  max-height:100%;
+  aspect-ratio:300/430;
+  display:grid;place-items:center;
+  touch-action:none;
+  cursor:grab;
+}
+.canWrap:active{cursor:grabbing}
+.canWrap svg{width:100%;height:100%;display:block;overflow:visible}
+.canWrap.grabbing .lid{cursor:grabbing}
+
+.hint{
+  margin:4px 0 0;
+  padding:9px 18px;
+  border:2.5px dashed var(--red);
+  border-radius:12px;
+  background:rgba(255,255,255,.72);
+  font-size:clamp(13.5px,3.7vw,16px);
+  font-weight:800;
+  letter-spacing:-.4px;
+  text-align:center;
+  white-space:nowrap;
+}
+.hint b{color:var(--red);margin:0 1px}
+.hintPct[hidden]{display:none}
+.hintPct{
+  display:inline-block;margin-left:7px;padding:1px 7px;
+  border-radius:999px;background:var(--red);color:#fff;
+  font-size:.86em;font-variant-numeric:tabular-nums;
+}
+
+/* 열린 상태 — 4분할 팝아트 벽 + 편지 */
+.sceneOpen{
+  position:absolute;inset:0;
+  opacity:0;visibility:hidden;
+  transition:opacity .5s ease .16s, visibility 0s linear .66s;
+}
+#app[data-open="1"] .sceneOpen{opacity:1;visibility:visible;transition:opacity .5s ease .16s, visibility 0s linear 0s}
+.wall{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.q{position:relative;overflow:hidden}
+.q svg{position:absolute;left:50%;width:104%;height:auto;transform:translateX(-50%)}
+.q.top svg{top:-16%}
+.q.bottom svg{bottom:-16%}
+
+.letter{
+  position:absolute;left:50%;top:50%;
+  width:min(88%,372px);
+  max-height:84%;
+  transform:translate(-50%,-46%) scale(.9) rotate(-1.2deg);
+  opacity:0;
+  background:var(--cream);
+  border:3px solid var(--ink);
+  border-radius:8px;
+  box-shadow:7px 7px 0 var(--ink);
+  padding:24px 20px 20px;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  transition:opacity .42s cubic-bezier(.2,.8,.3,1), transform .42s cubic-bezier(.2,.8,.3,1);
+}
+#app[data-open="1"] .letter{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg);transition-delay:.32s}
+.letter::before{
+  content:"";position:absolute;inset:7px;border:2px solid var(--ink);border-radius:4px;pointer-events:none;opacity:.85;
+}
+.orn{
+  display:flex;align-items:center;gap:8px;color:var(--ink);
+  font-size:11px;letter-spacing:2px;flex:none;
+}
+.orn::before,.orn::after{
+  content:"";flex:1;height:0;
+  border-top:2px dotted rgba(23,19,15,.55);
+}
+.orn span{font-size:12px;line-height:1}
+.letterMsg{
+  margin:0;
+  font-size:clamp(19px,5.4vw,25px);
+  font-weight:800;
+  line-height:1.62;
+  letter-spacing:-.7px;
+  text-align:center;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+.letterMsg.long{font-size:clamp(15.5px,4.4vw,20px);line-height:1.58}
+.letterFrom{
+  margin:2px 0 0;
+  font-size:clamp(15px,4.2vw,19px);
+  font-weight:800;letter-spacing:-.3px;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.letterFrom:empty{display:none}
+
+/* ───────── 하단 버튼 ───────── */
+.actions{
+  position:relative;z-index:6;
+  display:flex;gap:10px;
+  padding:8px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.pill{
+  flex:1;
+  height:60px;
+  border-radius:999px;
+  font-size:clamp(18px,5.2vw,22px);
+  font-weight:900;letter-spacing:-.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:3px solid var(--ink);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.pill svg{width:19px;height:19px;flex:none}
+.ico-send{display:none}
+#app[data-open="1"] .ico-plus{display:none!important}
+#app[data-open="1"] .ico-send{display:block}
+.pill:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(23,19,15,.22)}
+.primary{background:var(--ink);color:#fff;box-shadow:0 6px 0 rgba(23,19,15,.22)}
+.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 rgba(23,19,15,.14)}
+#againBtn{display:none}
+#app[data-open="1"] #againBtn{display:inline-flex}
+#makeBtn{flex:1}
+@media (max-width:359px){
+  .actions{padding:6px 12px calc(12px + env(safe-area-inset-bottom));gap:8px}
+  .pill{height:54px;border-width:2.5px}
+}
+
+/* ───────── 편지 쓰기 시트 ───────── */
+.sheet{
+  position:absolute;inset:0;z-index:20;
+  display:none;
+  background:rgba(23,19,15,.52);
+  backdrop-filter:blur(2px);
+}
+.sheet.on{display:flex;align-items:flex-end}
+.sheetCard{
+  width:100%;max-height:95%;
+  background:var(--cream);
+  border-top:3px solid var(--ink);
+  border-radius:24px 24px 0 0;
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  transform:translateY(12px);
+  transition:transform .26s cubic-bezier(.2,.8,.3,1);
+}
+.sheet.on .sheetCard{transform:translateY(0)}
+.sheetHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheetHead h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.7px}
+.closeBtn{
+  width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;
+  display:grid;place-items:center;flex:none;
+}
+.closeBtn svg{width:16px;height:16px}
+.step{margin:14px 0 7px;font-size:14px;font-weight:900;letter-spacing:-.3px;color:var(--ink-soft)}
+.step em{font-style:normal;color:var(--red)}
+
+.canPick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.canOpt{
+  border:2.5px solid rgba(23,19,15,.22);
+  border-radius:12px;background:#fff;
+  padding:7px 3px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  transition:border-color .14s ease, transform .14s ease, box-shadow .14s ease;
+}
+.canOpt svg{width:100%;height:52px}
+.canOpt .nm{font-size:11.5px;font-weight:800;letter-spacing:-.4px;line-height:1.2;text-align:center}
+.canOpt[aria-checked="true"]{
+  border-color:var(--ink);
+  box-shadow:0 3px 0 var(--ink);
+  transform:translateY(-1px);
+}
+.canOpt[aria-checked="true"] .nm{color:var(--red)}
+.previewBox{
+  display:flex;align-items:center;gap:12px;
+  border:2.5px dashed rgba(23,19,15,.3);border-radius:14px;
+  padding:8px 12px;margin-bottom:4px;background:#fff;
+}
+.previewBox svg{width:54px;height:78px;flex:none}
+.previewBox .pvTxt{font-size:13px;font-weight:800;line-height:1.45;letter-spacing:-.4px}
+.previewBox .pvTxt small{display:block;font-weight:700;color:var(--ink-soft);font-size:11.5px;margin-top:2px}
+
+.field{position:relative}
+.field input,.field textarea{
+  width:100%;
+  border:2.5px solid var(--ink);
+  border-radius:12px;
+  background:#fff;
+  padding:13px 44px 13px 13px;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-.3px;
+  color:var(--ink);
+  outline:none;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.field textarea{min-height:104px;resize:none;line-height:1.55;padding-bottom:26px}
+.field input:focus,.field textarea:focus{border-color:var(--red)}
+.field input::placeholder,.field textarea::placeholder{color:#A79C90;font-weight:700}
+.clear{
+  position:absolute;right:8px;top:11px;
+  width:30px;height:30px;border-radius:50%;
+  background:#EDE6D6;color:var(--ink-soft);
+  display:none;place-items:center;
+}
+.clear.on{display:grid}
+.clear svg{width:12px;height:12px}
+.counter{
+  position:absolute;right:14px;bottom:9px;
+  font-size:11.5px;font-weight:800;color:#9C9184;font-variant-numeric:tabular-nums;
+}
+.counter.over{color:var(--red)}
+.err{margin:8px 0 0;font-size:13px;font-weight:800;color:var(--red);min-height:0}
+.sheetGo{
+  width:100%;height:56px;margin-top:14px;
+  border:3px solid var(--ink);border-radius:999px;
+  background:var(--ink);color:#fff;
+  font-size:19px;font-weight:900;letter-spacing:-.5px;
+  box-shadow:0 5px 0 rgba(23,19,15,.22);
+}
+.sheetGo:disabled{background:#CFC7B8;color:#fff;border-color:#CFC7B8;box-shadow:none}
+.sheetGo:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(23,19,15,.22)}
+
+.doneBox{display:none;flex-direction:column;gap:10px}
+.doneBox.on{display:flex}
+.doneTitle{margin:2px 0 0;font-size:20px;font-weight:900;letter-spacing:-.7px}
+.doneTitle span{color:var(--red)}
+.linkRow{display:flex;gap:7px}
+.linkRow input{
+  flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;background:#fff;
+  padding:11px 12px;font-size:13px;font-weight:700;color:var(--ink-soft);outline:none;
+}
+.miniBtn{
+  flex:none;border:2.5px solid var(--ink);border-radius:12px;background:#fff;
+  padding:0 14px;height:46px;font-size:14px;font-weight:900;letter-spacing:-.3px;
+}
+.miniBtn.solid{background:var(--ink);color:#fff}
+.rowBtns{display:flex;gap:8px}
+.rowBtns>*{flex:1}
+.ghostBtn{
+  width:100%;height:48px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;
+  font-size:15px;font-weight:900;letter-spacing:-.3px;
+}
+
+/* ───────── 토스트 ───────── */
+.toast{
+  position:absolute;left:50%;bottom:104px;z-index:40;
+  transform:translate(-50%,14px);
+  max-width:88%;
+  padding:11px 18px;
+  background:var(--ink);color:#fff;
+  border-radius:999px;
+  font-size:14px;font-weight:800;letter-spacing:-.3px;
+  text-align:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .2s ease, transform .2s ease;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ───────── 캔 애니메이션 ───────── */
+.lid{transform-box:fill-box;transform-origin:50% 50%}
+.mouth{opacity:0;transition:opacity .12s linear .1s}
+#app[data-open="1"] #canWrap .mouth{opacity:1}
+#app[data-open="1"] #canWrap .lid{animation:lidOff .68s cubic-bezier(.32,.72,.28,1) forwards}
+#app[data-open="1"] #canWrap .canBody{animation:bodyOut .46s ease .26s forwards}
+#app[data-open="1"] .sceneClosed{animation:sceneOut .44s ease .3s forwards}
+@keyframes lidOff{
+  0%{transform:translate(0,0) rotate(0deg)}
+  22%{transform:translate(7px,-14px) rotate(-5deg)}
+  100%{transform:translate(126px,-268px) rotate(24deg);opacity:0}
+}
+@keyframes bodyOut{to{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes sceneOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div id="app" lang="ko" data-open="0">
+  <div class="halftone" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="home" id="homeLink" href="https://banban.co.kr/" aria-label="반반 홈으로 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4.6"/><path d="M11 5.4 4.4 12l6.6 6.6"/></svg>
+      <span>반반</span>
+    </a>
+    <h1 class="title">팝아트 캔 편지</h1>
+    <div class="tools">
+      <button type="button" class="orb" id="soundBtn" aria-pressed="true" aria-label="소리 끄기">
+        <svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.4 9.6h3.1L12 5.7v12.6L7.5 14.4H4.4z"/><path d="M15.6 9.2a4.1 4.1 0 0 1 0 5.6"/><path d="M18.2 6.7a7.7 7.7 0 0 1 0 10.6"/></svg>
+        <svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.4 9.6h3.1L12 5.7v12.6L7.5 14.4H4.4z"/><path d="M15.8 9.5l4.6 5M20.4 9.5l-4.6 5"/></svg>
+      </button>
+      <button type="button" class="orb" id="shareBtn" aria-label="이 캔 편지 공유하기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V4.3"/><path d="M7.9 8.2 12 4.1l4.1 4.1"/><path d="M5.4 13.6v5.1a1.6 1.6 0 0 0 1.6 1.6h10a1.6 1.6 0 0 0 1.6-1.6v-5.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="sceneClosed" id="sceneClosed">
+      <div class="canWrap" id="canWrap" role="button" tabindex="0" aria-label="통조림 고리를 잡고 한 바퀴 돌려 뚜껑을 따세요. 길게 누르거나 엔터 키로도 열 수 있습니다.">
+        <!-- 캔 SVG 주입 -->
+      </div>
+      <p class="hint" id="hint"><span id="hintTxt">고리를 잡아 <b>한 바퀴</b> 돌려 따보세요</span><span class="hintPct" id="hintPct" hidden>0%</span></p>
+    </div>
+
+    <div class="sceneOpen" id="sceneOpen" aria-hidden="true">
+      <div class="wall" id="wall" aria-hidden="true"></div>
+      <article class="letter" id="letter" aria-label="캔 안의 편지">
+        <div class="orn"><span aria-hidden="true">★</span></div>
+        <p class="letterMsg" id="letterMsg"></p>
+        <div class="orn"><span aria-hidden="true">★</span></div>
+        <p class="letterFrom" id="letterFrom"></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="actions">
+    <button type="button" class="pill ghost" id="againBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.6 12a7.6 7.6 0 1 1-2.4-5.5"/><path d="M20.2 4.4v4.4h-4.4"/></svg>
+      다시 따기
+    </button>
+    <button type="button" class="pill primary" id="makeBtn">
+      <svg class="ico-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.4 21l-3.9-7.5L3 9.6Z"/></svg>
+      <span id="makeBtnTxt">나도 캔 만들기</span>
+    </button>
+  </footer>
+
+  <!-- 편지 쓰기 시트 -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheetCard" id="sheetCard">
+      <div class="sheetHead">
+        <h2 id="sheetTitle">나도 캔 만들기</h2>
+        <button type="button" class="closeBtn" id="sheetClose" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+        </button>
+      </div>
+
+      <div class="previewBox">
+        <span id="previewCan" aria-hidden="true"></span>
+        <div class="pvTxt" id="previewName">토마토 수프<small>진심 · 응원을 담는 캔</small></div>
+      </div>
+
+      <p class="step"><em>1</em> 어떤 캔에 담을까요?</p>
+      <div class="canPick" id="canPick" role="radiogroup" aria-label="통조림 종류 선택"></div>
+
+      <p class="step"><em>2</em> 보내는 사람</p>
+      <div class="field">
+        <input id="fromInput" type="text" maxlength="12" placeholder="이름 또는 별명 (선택)" autocomplete="off" enterkeyhint="next" aria-label="보내는 사람">
+        <button type="button" class="clear" data-clear="fromInput" aria-label="보내는 사람 지우기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+        </button>
+      </div>
+
+      <p class="step"><em>3</em> 편지 내용</p>
+      <div class="field">
+        <textarea id="msgInput" maxlength="120" placeholder="캔 뚜껑을 열면 이 편지가 펼쳐집니다" aria-label="편지 내용"></textarea>
+        <button type="button" class="clear" data-clear="msgInput" aria-label="편지 내용 지우기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+        </button>
+        <span class="counter" id="msgCount">0 / 120</span>
+      </div>
+      <p class="err" id="formErr" role="alert" aria-live="polite"></p>
+
+      <button type="button" class="sheetGo" id="makeLink">링크 만들기</button>
+
+      <div class="doneBox" id="doneBox">
+        <p class="doneTitle">캔이 완성됐어요 <span id="doneName">토마토 수프</span></p>
+        <div class="linkRow">
+          <input id="linkOut" type="text" readonly aria-label="완성된 캔 편지 링크">
+          <button type="button" class="miniBtn solid" id="copyLink">복사</button>
+        </div>
+        <div class="rowBtns">
+          <button type="button" class="miniBtn" id="shareLink">보내기</button>
+          <button type="button" class="miniBtn" id="previewLink">미리보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</div>
+
+<noscript><p style="padding:24px;font-weight:800">이 플레이는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ══════════════════════════════════════════════
+   1. 데이터 — 통조림 4종 (2027·상표 없음, 전부 BANBAN 오마주)
+   ══════════════════════════════════════════════ */
+var CANS = {
+  tomato:{
+    key:'tomato', name:'토마토 수프', tag:'진심 · 응원을 담는 캔',
+    band:'#E3242B', bandEdge:'#B4161C', lower:'#FFF8E7', word:'SOUP', sub:'CONDENSED',
+    wordColor:'#E3242B', accent:'#D9A227', emblem:'star', textInk:'#FFFFFF', textStroke:'#8E1013',
+    wordLen:150
+  },
+  peach:{
+    key:'peach', name:'복숭아 통조림', tag:'달달 · 고백 · 감사를 담는 캔',
+    band:'#FF5C8A', bandEdge:'#D93B6C', lower:'#FFF4E6', word:'PEACH', sub:'HALVES IN SYRUP',
+    wordColor:'#E8487A', accent:'#D9A227', emblem:'heart', textInk:'#FFFFFF', textStroke:'#C22C5C',
+    wordLen:182
+  },
+  tuna:{
+    key:'tuna', name:'참치 캔', tag:'유머 · 직장인 위로를 담는 캔',
+    band:'#1E63C8', bandEdge:'#14479A', lower:'#FFF6CF', word:'TUNA', sub:'IN SPRING WATER',
+    wordColor:'#1E63C8', accent:'#E8B21F', emblem:'fish', textInk:'#FFFFFF', textStroke:'#123B80',
+    wordLen:150
+  },
+  luck:{
+    key:'luck', name:'행운 농축 캔', tag:'합격 · 시험 · 축하 · 럭키 캔',
+    band:'#1D9A5B', bandEdge:'#12703F', lower:'#FFF7DC', word:'LUCK', sub:'100% LUCK',
+    wordColor:'#12874C', accent:'#D9A227', emblem:'clover', textInk:'#FFFFFF', textStroke:'#0C5B33',
+    wordLen:150
+  }
+};
+var CAN_ORDER = ['tomato','peach','tuna','luck'];
+
+/* 4분할 워홀 팔레트 — 같은 캔을 색만 바꿔 네 번 반복 */
+var WALL = [
+  {bg:'#FF2D95', band:'#FF2D95', lower:'#FFF6EF', word:'#E5257E', sub:'#FFE24A', accent:'#FFE24A', textInk:'#FFFFFF', textStroke:'#B3105C'},
+  {bg:'#FFE800', band:'#1E8FE0', lower:'#FFFCF0', word:'#E8481F', sub:'#FFE24A', accent:'#FFC800', textInk:'#FFFFFF', textStroke:'#125C93'},
+  {bg:'#29B6F6', band:'#1E8FE0', lower:'#FFF6EF', word:'#1E8FE0', sub:'#FFE24A', accent:'#FFD23F', textInk:'#FFFFFF', textStroke:'#0F6FA8'},
+  {bg:'#FF6A00', band:'#FF6A00', lower:'#FFF6EF', word:'#E8481F', sub:'#FFE24A', accent:'#FFC800', textInk:'#FFFFFF', textStroke:'#A83300'}
+];
+
+var EMBLEM = {
+  star:'<path d="M0-14 4.1-4.7 14-4.7 6 1.3 8.8 10.8 0 5.2-8.8 10.8-6 1.3-14-4.7-4.1-4.7Z" fill="#FFF8E7"/>',
+  heart:'<path d="M0 9C-10 1.6-12.4-2.4-12.4-6A6.4 6.4 0 0 1 0-8.6 6.4 6.4 0 0 1 12.4-6c0 3.6-2.4 7.6-12.4 15Z" fill="#FFF8E7"/>',
+  fish:'<path d="M-14 0c5.4-6.4 12.6-8.6 18-8.6 0 5.6-2.6 8.6-2.6 8.6s2.6 3 2.6 8.6C-1.4 8.6-8.6 6.4-14 0Z" fill="#FFF8E7"/>',
+  clover:'<g fill="#FFF8E7"><circle cx="0" cy="-6.4" r="5.4"/><circle cx="6.4" cy="0" r="5.4"/><circle cx="0" cy="6.4" r="5.4"/><circle cx="-6.4" cy="0" r="5.4"/></g>'
+};
+
+var DEFAULT_MSG = '오늘 하루도 정말 수고했어요.\n당신의 내일은 더 반짝일 거예요.';
+var DEFAULT_FROM = '반반';
+
+/* ══════════════════════════════════════════════
+   2. 캔 SVG 생성기 — 100% 2D 벡터
+   ══════════════════════════════════════════════ */
+var uidN = 0;
+function canMarkup(c, pal, opt){
+  opt = opt || {};
+  var uid = 'c' + (++uidN);
+  var P = pal || c;
+  var band = P.band || c.band;
+  var bandEdge = P.bandEdge || c.bandEdge;
+  var lower = P.lower || c.lower;
+  var wordColor = P.wordColor || c.wordColor;
+  var accent = P.accent || c.accent;
+  var textInk = P.textInk || c.textInk;
+  var textStroke = P.textStroke || c.textStroke;
+  var subColor = P.sub || c.accent;
+  var main = !!opt.main;
+
+  var body = 'M40 70 H260 V352 A110 40 0 0 1 40 352 Z';
+  var bandPath = 'M40 70 H260 V196 Q150 224 40 196 Z';
+
+  return '' +
+  '<svg viewBox="0 0 300 430" xmlns="http://www.w3.org/2000/svg" role="'+(main?'img':'presentation')+'" '+(main?'aria-label="'+c.name+' 통조림 — 뚜껑 고리를 잡고 한 바퀴 돌려 따세요"':'aria-hidden="true"')+'>' +
+    '<defs>' +
+      '<linearGradient id="sv'+uid+'" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#9EA3A9"/><stop offset=".18" stop-color="#E9ECEE"/>' +
+        '<stop offset=".46" stop-color="#FBFCFC"/><stop offset=".72" stop-color="#D5D9DD"/>' +
+        '<stop offset="1" stop-color="#8D9298"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="sh'+uid+'" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#000" stop-opacity=".26"/><stop offset=".14" stop-color="#000" stop-opacity="0"/>' +
+        '<stop offset=".5" stop-color="#fff" stop-opacity=".16"/>' +
+        '<stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>' +
+      '</linearGradient>' +
+      '<clipPath id="cl'+uid+'"><path d="'+body+'"/></clipPath>' +
+      '<pattern id="fl'+uid+'" width="24" height="16" patternUnits="userSpaceOnUse">' +
+        '<path d="M12 2c2 0 3.4 1.3 3.4 3s-1.4 3-3.4 3-3.4-1.3-3.4-3 1.4-3 3.4-3Z" fill="'+accent+'"/>' +
+        '<path d="M12 10.6 14 14h-4Z" fill="'+accent+'"/>' +
+        '<circle cx="12" cy="5" r="1.1" fill="'+lower+'"/>' +
+      '</pattern>' +
+    '</defs>' +
+    (main ? '<ellipse cx="150" cy="404" rx="116" ry="16" fill="#17130F" opacity=".17"/>' : '') +
+    '<g class="canBody">' +
+      '<path d="'+body+'" fill="'+lower+'"/>' +
+      '<g clip-path="url(#cl'+uid+')">' +
+        '<path d="'+bandPath+'" fill="'+band+'"/>' +
+        '<path d="'+bandPath+'" fill="'+bandEdge+'" opacity=".22"/>' +
+        /* 라벨 워드마크 */
+        '<text x="150" y="156" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Liberation Sans, Arial, sans-serif" font-weight="900" font-style="italic" font-size="52" textLength="196" lengthAdjust="spacingAndGlyphs" fill="'+textInk+'" stroke="'+textStroke+'" stroke-width="3.4" paint-order="stroke" letter-spacing="1">BANBAN</text>' +
+        '<text x="150" y="188" text-anchor="middle" font-family="Helvetica Neue, Liberation Sans, Arial, sans-serif" font-weight="900" font-size="17" letter-spacing="3.4" fill="'+subColor+'" textLength="152" lengthAdjust="spacingAndGlyphs">'+c.sub+'</text>' +
+        /* 금장 메달 */
+        '<circle cx="150" cy="242" r="27" fill="'+accent+'" stroke="#7A5A12" stroke-width="3"/>' +
+        '<circle cx="150" cy="242" r="22" fill="none" stroke="#7A5A12" stroke-width="1.4" opacity=".55"/>' +
+        '<g transform="translate(150 242)">'+EMBLEM[c.emblem]+'</g>' +
+        /* 아래 큰 글자 */
+        '<text x="150" y="328" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Liberation Sans, Arial, sans-serif" font-weight="900" font-size="66" letter-spacing="2" fill="'+wordColor+'" textLength="'+c.wordLen+'" lengthAdjust="spacingAndGlyphs">'+c.word+'</text>' +
+        /* 하단 장식 */
+        '<rect x="40" y="340" width="220" height="2.6" fill="'+band+'"/>' +
+        '<rect x="40" y="343" width="220" height="16" fill="url(#fl'+uid+')"/>' +
+        /* 원통 명암 */
+        '<rect x="40" y="70" width="220" height="290" fill="url(#sh'+uid+')"/>' +
+      '</g>' +
+      '<path d="'+body+'" fill="none" stroke="#17130F" stroke-width="4.4" stroke-linejoin="round"/>' +
+    '</g>' +
+    /* 열린 아가리 (뚜껑이 날아간 뒤 보임) */
+    '<g class="mouth">' +
+      '<ellipse cx="150" cy="70" rx="110" ry="40" fill="#2A231E"/>' +
+      '<ellipse cx="150" cy="70" rx="99" ry="33" fill="#3C322B"/>' +
+      '<ellipse cx="150" cy="70" rx="110" ry="40" fill="none" stroke="#C9CED3" stroke-width="7"/>' +
+      '<ellipse cx="150" cy="70" rx="110" ry="40" fill="none" stroke="#17130F" stroke-width="2.2"/>' +
+    '</g>' +
+    /* 뚜껑 */
+    '<g class="lid">' +
+      '<ellipse cx="150" cy="70" rx="110" ry="40" fill="url(#sv'+uid+')" stroke="#17130F" stroke-width="4.4"/>' +
+      '<ellipse cx="150" cy="70" rx="100" ry="33" fill="none" stroke="#8A9096" stroke-width="2.6" opacity=".85"/>' +
+      '<ellipse cx="150" cy="70" rx="96" ry="30" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".5"/>' +
+      '<g transform="translate(150 70) scale(1 .3636)">' +
+        /* 절취선 */
+        '<circle r="80" fill="none" stroke="#2E2A26" stroke-width="4.4" stroke-dasharray="7 10" opacity=".92"/>' +
+        /* 따낸 자리(진행) */
+        (main ? '<circle id="cutPath" r="80" fill="none" stroke="#17130F" stroke-width="9" stroke-linecap="round" ' +
+          'pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)" opacity=".9"/>' : '') +
+        /* 화살표 */
+        '<path d="M52-58 74-62 64-42Z" fill="#17130F"/>' +
+        /* 풀탭 */
+        '<g class="tab">' +
+          /* 그림자 */
+          '<path d="M-68-32 H18 a32 32 0 0 1 0 64 H-68 a32 32 0 0 1 0-64 Z" fill="#17130F" opacity=".2" transform="translate(4 7)"/>' +
+          /* 탭 몸통 + 고리 구멍 */
+          '<path fill-rule="evenodd" d="M-68-32 H18 a32 32 0 0 1 0 64 H-68 a32 32 0 0 1 0-64 Z ' +
+            'M-46-16 a16 16 0 1 0 0 32 a16 16 0 1 0 0-32 Z" ' +
+            'fill="url(#sv'+uid+')" stroke="#3B3733" stroke-width="3.6" vector-effect="non-scaling-stroke"/>' +
+          /* 리벳 */
+          '<circle cx="6" cy="0" r="16" fill="url(#sv'+uid+')" stroke="#3B3733" stroke-width="3.6" vector-effect="non-scaling-stroke"/>' +
+          '<circle cx="6" cy="0" r="7.5" fill="#9AA0A6"/>' +
+          '<circle cx="3.4" cy="-2.6" r="2.8" fill="#FFFFFF" opacity=".8"/>' +
+        '</g>' +
+      '</g>' +
+    '</g>' +
+  '</svg>';
+}
+
+/* ══════════════════════════════════════════════
+   3. 상태 · DOM
+   ══════════════════════════════════════════════ */
+var $ = function(id){ return document.getElementById(id); };
+var app = $('app');
+var canWrap = $('canWrap');
+var hintPct = $('hintPct');
+var hintTxt = $('hintTxt');
+var letter = $('letter');
+var letterMsg = $('letterMsg');
+var letterFrom = $('letterFrom');
+var sheet = $('sheet');
+var toastEl = $('toast');
+var liveEl = $('live');
+
+var state = {
+  can:'tomato',
+  msg:DEFAULT_MSG,
+  from:'',
+  opened:false,
+  busy:false,
+  sound:true
+};
+
+try{ if(localStorage.getItem('banban-popart-sound') === '0') state.sound = false; }catch(e){}
+
+/* ══════════════════════════════════════════════
+   4. 사운드 — Web Audio 합성 (음원 0건)
+   ══════════════════════════════════════════════ */
+var AC = null, NB = null, MG = null;
+function audio(){
+  if(!state.sound) return null;
+  try{
+    var C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    if(!AC){ AC = new C(); MG = AC.createGain(); MG.gain.value = .85; MG.connect(AC.destination); }
+    if(AC.state === 'suspended') AC.resume();
+    return AC;
+  }catch(e){ return null; }
+}
+function noise(ctx){
+  if(NB && NB.sampleRate === ctx.sampleRate) return NB;
+  var len = Math.floor(ctx.sampleRate * 1.2);
+  var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  var d = buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i] = Math.random()*2-1;
+  NB = buf; return buf;
+}
+function sfxClick(){
+  var ctx = audio(); if(!ctx) return;
+  var t = ctx.currentTime;
+  var src = ctx.createBufferSource(); src.buffer = noise(ctx);
+  var bp = ctx.createBiquadFilter(); bp.type='highpass'; bp.frequency.value=1800;
+  var g = ctx.createGain(); g.gain.setValueAtTime(.42,t); g.gain.exponentialRampToValueAtTime(.0008,t+.07);
+  src.connect(bp); bp.connect(g); g.connect(MG); src.start(t); src.stop(t+.09);
+  var o = ctx.createOscillator(), og = ctx.createGain();
+  o.type='triangle'; o.frequency.setValueAtTime(2300,t);
+  og.gain.setValueAtTime(.09,t); og.gain.exponentialRampToValueAtTime(.0008,t+.09);
+  o.connect(og); og.connect(MG); o.start(t); o.stop(t+.1);
+}
+function sfxTick(){
+  var ctx = audio(); if(!ctx) return;
+  var t = ctx.currentTime;
+  var src = ctx.createBufferSource(); src.buffer = noise(ctx);
+  var bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2600; bp.Q.value=1.4;
+  var g = ctx.createGain(); g.gain.setValueAtTime(.11,t); g.gain.exponentialRampToValueAtTime(.0006,t+.045);
+  src.connect(bp); bp.connect(g); g.connect(MG); src.start(t); src.stop(t+.06);
+}
+function sfxHiss(){
+  var ctx = audio(); if(!ctx) return;
+  var t = ctx.currentTime;
+  var src = ctx.createBufferSource(); src.buffer = noise(ctx); src.loop = true;
+  var bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=4200; bp.Q.value=.7;
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(.3,t+.035);
+  g.gain.exponentialRampToValueAtTime(.0008,t+.6);
+  src.connect(bp); bp.connect(g); g.connect(MG); src.start(t); src.stop(t+.62);
+}
+function sfxPeel(){
+  var ctx = audio(); if(!ctx) return;
+  var t = ctx.currentTime;
+  /* 쫙 — 밴드패스가 위로 솟는 노이즈 */
+  var src = ctx.createBufferSource(); src.buffer = noise(ctx); src.loop = true;
+  var bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=1.1;
+  bp.frequency.setValueAtTime(700,t);
+  bp.frequency.exponentialRampToValueAtTime(5600,t+.34);
+  bp.frequency.exponentialRampToValueAtTime(2400,t+.6);
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(.34,t+.09);
+  g.gain.exponentialRampToValueAtTime(.0008,t+.66);
+  src.connect(bp); bp.connect(g); g.connect(MG); src.start(t); src.stop(t+.7);
+  /* 금속 울림 */
+  [1180,1790,2630].forEach(function(f,i){
+    var o = ctx.createOscillator(), og = ctx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(f,t+.05);
+    og.gain.setValueAtTime(.0001,t+.05);
+    og.gain.exponentialRampToValueAtTime(.06/(i+1),t+.09);
+    og.gain.exponentialRampToValueAtTime(.0005,t+.5+i*.1);
+    o.connect(og); og.connect(MG); o.start(t+.05); o.stop(t+.7);
+  });
+}
+
+/* ══════════════════════════════════════════════
+   5. 렌더
+   ══════════════════════════════════════════════ */
+function renderCan(){
+  var c = CANS[state.can];
+  canWrap.innerHTML = canMarkup(c, null, {main:true});
+}
+function renderWall(){
+  var c = CANS[state.can];
+  var html = '';
+  for(var i=0;i<4;i++){
+    var p = WALL[i];
+    var pos = i < 2 ? 'top' : 'bottom';
+    html += '<div class="q '+pos+'" style="background:'+p.bg+'">' +
+              canMarkup(c, p, {}) +
+            '</div>';
+  }
+  $('wall').innerHTML = html;
+}
+function renderLetter(){
+  letterMsg.textContent = state.msg || DEFAULT_MSG;
+  letterMsg.classList.toggle('long', (state.msg || DEFAULT_MSG).length > 54);
+  letterFrom.textContent = state.from ? ('From. ' + state.from) : ('From. ' + DEFAULT_FROM);
+}
+
+/* ══════════════════════════════════════════════
+   6. 뚜껑 따기 — 드래그 한 바퀴
+   ══════════════════════════════════════════════ */
+var drag = {on:false, id:null, prev:0, total:0, hold:0, moved:0, fired:false};
+
+function lidCenter(){
+  var el = canWrap.querySelector('.lid');
+  if(!el) return {x:0,y:0};
+  var r = el.getBoundingClientRect();
+  return {x:r.left + r.width/2, y:r.top + r.height*0.5};
+}
+function angOf(ev){
+  var c = lidCenter();
+  return Math.atan2(ev.clientY - c.y, ev.clientX - c.x);
+}
+function norm(d){
+  while(d > Math.PI) d -= Math.PI*2;
+  while(d < -Math.PI) d += Math.PI*2;
+  return d;
+}
+function setProgress(p){
+  var cut = canWrap.querySelector('#cutPath');
+  if(cut) cut.setAttribute('stroke-dashoffset', String(100 - Math.min(1,p)*100));
+  if(p > 0.02){
+    hintPct.hidden = false;
+    hintPct.textContent = Math.round(Math.min(1,p)*100) + '%';
+  }
+}
+
+function onDown(ev){
+  if(state.opened || state.busy) return;
+  audio();
+  drag.on = true; drag.id = ev.pointerId; drag.moved = 0; drag.fired = false;
+  drag.prev = angOf(ev);
+  canWrap.classList.add('grabbing');
+  try{ canWrap.setPointerCapture(ev.pointerId); }catch(e){}
+  drag.hold = setTimeout(function(){
+    if(drag.on && drag.moved < 10 && !drag.fired){ drag.fired = true; openCan(true); }
+  }, 900);
+  if(ev.cancelable) ev.preventDefault();
+}
+function onMove(ev){
+  if(!drag.on || ev.pointerId !== drag.id) return;
+  drag.moved++;
+  var a = angOf(ev);
+  var d = norm(a - drag.prev);
+  drag.prev = a;
+  var before = drag.total;
+  drag.total += d;
+  if(Math.abs(drag.total) > Math.abs(before) + 0.001){
+    var p = Math.min(1, Math.abs(drag.total) / (Math.PI*1.94));
+    setProgress(p);
+    var step = Math.floor(Math.abs(drag.total) / (Math.PI/9));
+    if(step !== drag.lastStep){ drag.lastStep = step; sfxTick(); }
+    if(p >= 1 && !drag.fired){ drag.fired = true; openCan(); }
+    var tab = canWrap.querySelector('.tab');
+    if(tab) tab.setAttribute('transform','rotate(' + (drag.total * 180/Math.PI) + ')');
+  }
+  if(ev.cancelable) ev.preventDefault();
+}
+function onUp(ev){
+  if(ev && ev.pointerId !== undefined && ev.pointerId !== drag.id) return;
+  clearTimeout(drag.hold);
+  drag.on = false;
+  canWrap.classList.remove('grabbing');
+  try{ if(ev) canWrap.releasePointerCapture(ev.pointerId); }catch(e){}
+}
+
+function bindCan(){
+  canWrap.addEventListener('pointerdown', onDown);
+  canWrap.addEventListener('pointermove', onMove, {passive:false});
+  canWrap.addEventListener('pointerup', onUp);
+  canWrap.addEventListener('pointercancel', onUp);
+  canWrap.addEventListener('lostpointercapture', onUp);
+  canWrap.addEventListener('keydown', function(ev){
+    if(state.opened || state.busy) return;
+    if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); audio(); openCan(); }
+  });
+}
+
+/* ══════════════════════════════════════════════
+   7. 열기 / 다시 따기
+   ══════════════════════════════════════════════ */
+function openCan(silent){
+  if(state.opened || state.busy) return;
+  state.busy = true;
+  audio();
+  if(!silent){ sfxClick(); setTimeout(sfxHiss, 70); setTimeout(sfxPeel, 300); }
+  else { sfxHiss(); setTimeout(sfxPeel, 160); }
+  renderLetter();
+  app.dataset.open = '1';
+  $('sceneOpen').setAttribute('aria-hidden','false');
+  $('makeBtnTxt').textContent = '나도 보내기';
+  drag.total = 0;
+  setTimeout(function(){
+    state.opened = true; state.busy = false;
+    liveEl.textContent = '캔이 열렸습니다. 편지가 펼쳐졌어요.';
+    letter.scrollTop = 0;
+  }, 720);
+}
+function resetCan(){
+  state.busy = true;
+  app.dataset.open = '0';
+  $('sceneOpen').setAttribute('aria-hidden','true');
+  setTimeout(function(){
+    drag.total = 0; drag.lastStep = 0;
+    hintPct.hidden = true;
+    renderCan(); bindCan();
+    state.opened = false; state.busy = false;
+    $('makeBtnTxt').textContent = '나도 캔 만들기';
+    liveEl.textContent = '새 캔이 준비되었습니다.';
+  }, 320);
+}
+
+/* ══════════════════════════════════════════════
+   8. 공유 · 복사
+   ══════════════════════════════════════════════ */
+function copyText(text){
+  return new Promise(function(resolve){
+    var done = function(ok){ resolve(ok); };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly','');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(!!ok);
+      }catch(e){ done(false); }
+    }
+  });
+}
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ toastEl.classList.remove('on'); }, 2400);
+}
+/* PC(820px 이상 + 마우스)에서는 navigator.share를 절대 호출하지 않는다 */
+function isDesktopPointer(){
+  return window.matchMedia('(min-width:820px)').matches &&
+         window.matchMedia('(hover:hover) and (pointer:fine)').matches &&
+         !('ontouchstart' in window && navigator.maxTouchPoints > 1);
+}
+function shareUrl(){
+  return buildUrl();
+}
+function doShare(){
+  var url = shareUrl();
+  var data = {
+    title:'팝아트 캔 편지 | 반반 BANBAN',
+    text: state.opened ? '캔을 따서 편지가 나왔어요' : '통조림 고리를 한 바퀴 돌려 따 보세요',
+    url:url
+  };
+  if(!isDesktopPointer() && navigator.share){
+    navigator.share(data).catch(function(err){
+      if(err && err.name === 'AbortError') return;
+      copyText(url).then(function(ok){
+        toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요');
+      });
+    });
+    return;
+  }
+  copyText(url).then(function(ok){
+    toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요');
+  });
+}
+function buildUrl(){
+  var base = location.origin + location.pathname;
+  var p = new URLSearchParams();
+  p.set('c', state.can);
+  if(state.from) p.set('f', state.from);
+  p.set('m', state.msg || DEFAULT_MSG);
+  return base + '?' + p.toString();
+}
+
+/* ══════════════════════════════════════════════
+   9. 편지 쓰기 시트
+   ══════════════════════════════════════════════ */
+var lastFocus = null;
+function buildPick(){
+  var wrap = $('canPick');
+  wrap.innerHTML = '';
+  CAN_ORDER.forEach(function(key){
+    var c = CANS[key];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'canOpt';
+    b.setAttribute('role','radio');
+    b.setAttribute('aria-checked', key === state.can ? 'true' : 'false');
+    b.setAttribute('data-key', key);
+    b.innerHTML = canMarkup(c, null, {}) + '<span class="nm">' + c.name + '</span>';
+    b.addEventListener('click', function(){
+      state.can = key;
+      Array.prototype.forEach.call(wrap.children, function(ch){
+        ch.setAttribute('aria-checked', ch.getAttribute('data-key') === key ? 'true' : 'false');
+      });
+      updatePreview();
+    });
+    wrap.appendChild(b);
+  });
+  updatePreview();
+}
+function updatePreview(){
+  var c = CANS[state.can];
+  $('previewCan').innerHTML = canMarkup(c, null, {});
+  $('doneName').textContent = c.name;
+  var pv = $('previewName');
+  pv.textContent = c.name;
+  var small = document.createElement('small');
+  small.textContent = c.tag;
+  pv.appendChild(small);
+}
+function openSheet(){
+  lastFocus = document.activeElement;
+  sheet.hidden = false;
+  sheet.classList.add('on');
+  $('doneBox').classList.remove('on');
+  $('makeLink').style.display = '';
+  $('fromInput').value = state.from;
+  $('msgInput').value = (state.msg === DEFAULT_MSG ? '' : state.msg);
+  syncClear();
+  syncCount();
+  $('formErr').textContent = '';
+  updatePreview();
+  setTimeout(function(){ $('msgInput').focus({preventScroll:true}); }, 260);
+}
+function closeSheet(){
+  sheet.classList.remove('on');
+  setTimeout(function(){ sheet.hidden = true; }, 240);
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+function syncClear(){
+  Array.prototype.forEach.call(document.querySelectorAll('.clear'), function(btn){
+    var inp = $(btn.getAttribute('data-clear'));
+    btn.classList.toggle('on', !!inp.value.length);
+  });
+}
+function syncCount(){
+  var v = $('msgInput').value;
+  var el = $('msgCount');
+  el.textContent = v.length + ' / 120';
+  el.classList.toggle('over', v.length >= 120);
+}
+function makeLink(){
+  var msg = $('msgInput').value.trim();
+  var from = $('fromInput').value.trim();
+  var err = $('formErr');
+  if(!msg){ err.textContent = '편지 내용을 적어 주세요.'; $('msgInput').focus(); return; }
+  err.textContent = '';
+  state.msg = msg;
+  state.from = from;
+  renderLetter();
+  var url = buildUrl();
+  $('linkOut').value = url;
+  $('doneBox').classList.add('on');
+  $('makeLink').style.display = 'none';
+  $('doneBox').scrollIntoView({block:'nearest'});
+  liveEl.textContent = '링크가 만들어졌습니다.';
+}
+
+/* ══════════════════════════════════════════════
+   10. 초기화
+   ══════════════════════════════════════════════ */
+function readParams(){
+  var q = new URLSearchParams(location.search);
+  var c = q.get('c');
+  if(c && CANS[c]) state.can = c;
+  var f = (q.get('f') || '').slice(0,12);
+  var m = (q.get('m') || '').slice(0,120);
+  state.from = f;
+  state.msg = m || DEFAULT_MSG;
+  return !!(c || f || m);
+}
+
+function init(){
+  var hasLetter = readParams();
+  renderCan();
+  bindCan();
+  renderWall();
+  renderLetter();
+  buildPick();
+
+  $('soundBtn').setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+  $('soundBtn').setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
+  $('soundBtn').addEventListener('click', function(){
+    state.sound = !state.sound;
+    this.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+    this.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
+    try{ localStorage.setItem('banban-popart-sound', state.sound ? '1' : '0'); }catch(e){}
+    if(state.sound){ audio(); sfxTick(); }
+  });
+
+  $('shareBtn').addEventListener('click', doShare);
+  $('againBtn').addEventListener('click', resetCan);
+  $('makeBtn').addEventListener('click', openSheet);
+  $('sheetClose').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function(ev){ if(ev.target === sheet) closeSheet(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.clear'), function(btn){
+    btn.addEventListener('click', function(){
+      var inp = $(btn.getAttribute('data-clear'));
+      inp.value = '';
+      inp.focus({preventScroll:true});
+      syncClear(); syncCount();
+    });
+  });
+  ['fromInput','msgInput'].forEach(function(id){
+    $(id).addEventListener('input', function(){ syncClear(); syncCount(); });
+  });
+
+  $('makeLink').addEventListener('click', makeLink);
+  $('copyLink').addEventListener('click', function(){
+    copyText($('linkOut').value).then(function(ok){
+      toast(ok ? '링크를 복사했어요' : '링크를 길게 눌러 복사해 주세요');
+    });
+  });
+  $('shareLink').addEventListener('click', function(){
+    var url = $('linkOut').value;
+    if(!isDesktopPointer() && navigator.share){
+      navigator.share({title:'팝아트 캔 편지', text:'캔을 따서 편지가 나왔어요', url:url}).catch(function(err){
+        if(err && err.name === 'AbortError') return;
+        copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '링크를 길게 눌러 복사해 주세요'); });
+      });
+      return;
+    }
+    copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '링크를 길게 눌러 복사해 주세요'); });
+  });
+  $('previewLink').addEventListener('click', function(){
+    closeSheet();
+    setTimeout(function(){ if(!state.opened) openCan(true); }, 260);
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && sheet.classList.contains('on')) closeSheet();
+  });
+
+  if(hasLetter){
+    hintTxt.innerHTML = '누군가의 캔이 도착했어요 — <b>한 바퀴</b> 돌려 따보세요';
+    liveEl.textContent = '캔 편지가 도착했습니다. 고리를 한 바퀴 돌려 따세요.';
+  }
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+/* QA·디버그용 훅 (외부 노출 최소) */
+window.__popart = {
+  state: state,
+  isDesktopPointer: isDesktopPointer,
+  open: function(){ openCan(); }
+};
+})();
+</script>
+</body>
+</html>
