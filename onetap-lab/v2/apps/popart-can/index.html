@@ -1104,6 +1104,7 @@ function openCan(silent){
   else { sfxHiss(); setTimeout(sfxPeel, 160); }
   renderLetter();
   app.dataset.open = '1';
+  bbTab.hidden = true;
   $('sceneOpen').setAttribute('aria-hidden','false');
   $('makeBtnTxt').textContent = '나도 보내기';
   drag.total = 0;
@@ -1123,6 +1124,7 @@ function resetCan(){
     renderCan(); bindCan();
     state.opened = false; state.busy = false;
     $('makeBtnTxt').textContent = '나도 캔 만들기';
+    bbTab.hidden = false;
     liveEl.textContent = '새 캔이 준비되었습니다.';
   }, 320);
 }
