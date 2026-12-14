@@ -234,11 +234,25 @@ html[data-theme="winter"] .veil{background:
   #themeBtn .tname{font-size:17px}
   .dock .pill span{font-size:17px}
 }
-@media (min-width:760px){
-  .top{padding-left:18px;padding-right:18px;gap:10px}
-  .dock{padding-left:18px;padding-right:18px;max-width:720px;margin:0 auto}
-  .dock .pill{height:66px}
-  .card{width:420px}
+/* ── PC(마우스) 화면: 모바일 9:16 카드로 중앙에 ─────────────────────────
+   허브가 PC에서 460×820 팝업으로 여는 것과 같은 '휴대폰 카드' 인상을 준다.
+   투박한 전체 폭 대신 폰 비율 프레임 + 배경 사진을 블러로 깐 어두운 바탕. */
+#desk{display:none}
+@media (min-width:820px) and (pointer:fine){
+  :root{--fw:min(430px,calc((100vh - 44px) * 9 / 16));--fh:calc(var(--fw) * 16 / 9)}
+  html{background:#04070d}
+  #desk{display:block;position:fixed;inset:-90px;z-index:0;
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    filter:blur(50px) brightness(1.5) saturate(1.6);transform:scale(1.06);opacity:.95}
+  #desk::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(48% 42% at 50% 50%,rgba(6,9,15,.5),rgba(3,5,10,.92) 76%),
+               linear-gradient(180deg,rgba(4,7,13,.55),rgba(3,5,10,.8))}
+  body{inset:auto;left:50%;top:50%;width:var(--fw);height:var(--fh);
+    transform:translate(-50%,-50%);border-radius:30px;overflow:hidden;
+    box-shadow:0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.12),
+               0 34px 90px -18px rgba(0,0,0,.82)}
+  .sheet{max-height:calc(var(--fh) * .92)}
+  .hint{width:max-content}
 }
 @media (prefers-reduced-motion:reduce){
   .bg,.card,.sheet,.menu,.toast{transition-duration:.01s}
@@ -414,6 +428,32 @@ var themeBtn=$('#themeBtn'), themeMenu=$('#themeMenu'), themeName=$('#themeName'
 var toastEl=$('#toast');
 var W=0,H=0,DPR=1;
 var tGlobal=0;
+
+/* ══════════ PC / 모바일 판정 ══════════
+   · isDeskFrame: 페이지 안에 모바일 카드 프레임을 그리는 PC 환경(820px↑ + 마우스)
+   · canShareSheet: OS 공유 시트를 써도 되는 터치 기기(폰·태블릿) */
+var deskEl=null;
+function isDeskFrame(){
+  try{ return !!(window.matchMedia && window.matchMedia('(min-width:820px) and (pointer:fine)').matches); }
+  catch(e){ return false; }
+}
+function canShareSheet(){
+  var ua=String(navigator.userAgent||'');
+  if(/Android|iPhone|iPod|iPad|Windows Phone|IEMobile|Opera Mini/i.test(ua)) return true;
+  if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true;  /* iPadOS 13+ */
+  return false;
+}
+function ensureDesk(){
+  if(!isDeskFrame()){ if(deskEl){ deskEl.style.display='none'; } return; }
+  if(!deskEl){
+    deskEl=document.createElement('div'); deskEl.id='desk'; deskEl.setAttribute('aria-hidden','true');
+    document.documentElement.insertBefore(deskEl, document.body);
+  }
+  deskEl.style.display='block';
+  var on=document.querySelector('.bg.on');
+  var img=on?getComputedStyle(on).backgroundImage:'none';
+  if(img&&img!=='none') deskEl.style.backgroundImage=img;
+}
 
 /* ══════════ sprites ══════════ */
 var sprCache={};
@@ -853,12 +893,16 @@ function draw(){
 
 /* ══════════ resize ══════════ */
 function resize(){
-  W=window.innerWidth; H=window.innerHeight;
+  ensureDesk();
+  var st=$('#stage');
+  W=Math.round(st?st.clientWidth:window.innerWidth)||window.innerWidth;
+  H=Math.round(st?st.clientHeight:window.innerHeight)||window.innerHeight;
   DPR=Math.min(window.devicePixelRatio||1,2);
   canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
   canvas.style.width=W+'px'; canvas.style.height=H+'px';
   ctx.setTransform(DPR,0,0,DPR,0,0);
   document.documentElement.style.setProperty('--dock-h', dockEl.offsetHeight+'px');
+  if(hintEl){ hintEl.textContent = isDeskFrame() ? '마우스로 쓸거나 클릭해 보세요' : '화면을 탭하거나 손끝으로 쓸어 보세요'; }
   buildTargets();
 }
 
@@ -1133,7 +1177,8 @@ function shareUrl(){
 function share(){
   var url=shareUrl();
   var text=state.word+' — 바람에 흩날리는 잎으로 만든 글자';
-  if(navigator.share){
+  /* PC(마우스)에서는 OS 공유/앱 설치 시트를 띄우지 않고 바로 링크를 복사한다 */
+  if(canShareSheet()&&navigator.share){
     try{
       var pr=navigator.share({title:'자연물 타이포 — 바람으로 글씨 모으기',text:text,url:url});
       if(pr&&pr.catch){ pr.catch(function(err){ if(err&&err.name==='AbortError') return; copyLink(url); }); }
@@ -1163,7 +1208,7 @@ function openMenu(){
   themeMenu.hidden=false;
   var r=themeBtn.getBoundingClientRect();
   var w=themeMenu.offsetWidth;
-  var left=clamp(r.left+r.width/2-w/2,8,window.innerWidth-w-8);
+  var left=clamp(r.left+r.width/2-w/2,8,(W||window.innerWidth)-w-8);
   themeMenu.style.left=left+'px';
   themeMenu.style.top=(r.bottom+6)+'px';
   requestAnimationFrame(function(){ themeMenu.classList.add('on'); });

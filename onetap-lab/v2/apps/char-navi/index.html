@@ -1705,10 +1705,18 @@
   });
   $("arriveClose").addEventListener("click", function () { arriveOverlay.hidden = true; });
 
+  /* PC(마우스)에서는 OS 공유·앱 설치 시트를 띄우지 않고 링크를 바로 복사한다
+     (반반 공통 규약 banban-app.js의 MOBILE 판정과 동일 기준) */
+  function canShareSheet(){
+    var ua=String(navigator.userAgent||'');
+    if(/Android|iPhone|iPod|iPad|Windows Phone|IEMobile|Opera Mini/i.test(ua)) return true;
+    if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
+    return false;
+  }
   $("shareBtn").addEventListener("click", function () {
     var url = location.origin && location.origin !== "null" ? location.origin + location.pathname : "https://banban.co.kr/";
     var text = "캐릭터 내비게이션 — " + cur().name + "와 " + (S.dest ? S.dest.name : "목적지") + " 도착!";
-    if (navigator.share) {
+    if (canShareSheet() && navigator.share) {
       navigator.share({ title: "캐릭터 내비게이션 · 반반", text: text, url: url }).catch(function () {});
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () { toast("링크를 복사했어요", 1800); }, function () { toast("주소창의 링크를 복사해 주세요", 2400); });

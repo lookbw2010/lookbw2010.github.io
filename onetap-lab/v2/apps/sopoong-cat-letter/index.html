@@ -834,11 +834,19 @@ a{color:inherit}
     return ok;
   }
 
+  /* PC(마우스)에서는 OS 공유·앱 설치 시트를 띄우지 않고 링크를 바로 복사한다
+     (반반 공통 규약 banban-app.js의 MOBILE 판정과 동일 기준) */
+  function canShareSheet(){
+    var ua=String(navigator.userAgent||'');
+    if(/Android|iPhone|iPod|iPad|Windows Phone|IEMobile|Opera Mini/i.test(ua)) return true;
+    if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
+    return false;
+  }
   function shareCard(d) {
     var url = cardLink(d);
     var title = '소풍 냥이의 안부 편지 — 광교카페 소풍';
     var text = (d.from || '친구') + '님이 보낸 안부가 도착했어요.';
-    if (navigator.share) {
+    if (canShareSheet() && navigator.share) {
       navigator.share({ title: title, text: text, url: url }).then(function () {
         toast('안부 카드를 보냈어요');
       }, function (err) {

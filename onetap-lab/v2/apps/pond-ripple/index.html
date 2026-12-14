@@ -1291,12 +1291,20 @@ function copyLink(url) {
     toast(ok ? '링크를 복사했어요' : '주소창의 링크를 복사해 주세요');
   }
 }
+  /* PC(마우스)에서는 OS 공유·앱 설치 시트를 띄우지 않고 링크를 바로 복사한다
+     (반반 공통 규약 banban-app.js의 MOBILE 판정과 동일 기준) */
+  function canShareSheet(){
+    var ua=String(navigator.userAgent||'');
+    if(/Android|iPhone|iPod|iPad|Windows Phone|IEMobile|Opera Mini/i.test(ua)) return true;
+    if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
+    return false;
+  }
 shareBtn.addEventListener('click', function (e) {
   e.preventDefault();
   hideHint();
   var url = cleanUrl();
   var payload = { title: '연못 물결 톡톡', text: '잔잔한 연못에 물결을 띄워 보세요', url: url };
-  if (navigator.share) {
+  if (canShareSheet() && navigator.share) {
     try {
       navigator.share(payload).catch(function () { copyLink(url); });
       return;

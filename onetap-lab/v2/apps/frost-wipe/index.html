@@ -1250,13 +1250,21 @@ html.bb-foot-open .bb-sheet-home{display:inline-flex}
     resetWindow(false);
   });
 
+  /* PC(마우스)에서는 OS 공유·앱 설치 시트를 띄우지 않고 링크를 바로 복사한다
+     (반반 공통 규약 banban-app.js의 MOBILE 판정과 동일 기준) */
+  function canShareSheet(){
+    var ua=String(navigator.userAgent||'');
+    if(/Android|iPhone|iPod|iPad|Windows Phone|IEMobile|Opera Mini/i.test(ua)) return true;
+    if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
+    return false;
+  }
   $('#shareBtn').addEventListener('click', function () { share(); });
 
   function share() {
     var url = APP_URL;
     var text = '나 이거 하며 쉬는 중, 너도 해봐';
     var title = '창문 성에 닦기 — 반반';
-    if (navigator.share) {
+    if (canShareSheet() && navigator.share) {
       navigator.share({ title: title, text: text, url: url }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         copy(url);

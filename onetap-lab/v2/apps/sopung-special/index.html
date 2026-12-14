@@ -1053,10 +1053,18 @@ body[data-stage="2"]{scroll-behavior:smooth}
     });
   }
   function shareUrl(){ return isFile ? DEMO : location.href.split('#')[0]; }
+  /* PC(마우스)에서는 OS 공유·앱 설치 시트를 띄우지 않고 링크를 바로 복사한다
+     (반반 공통 규약 banban-app.js의 MOBILE 판정과 동일 기준) */
+  function canShareSheet(){
+    var ua=String(navigator.userAgent||'');
+    if(/Android|iPhone|iPod|iPad|Windows Phone|IEMobile|Opera Mini/i.test(ua)) return true;
+    if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
+    return false;
+  }
   document.getElementById('shareBtn').addEventListener('click', function(){
     var url = shareUrl();
     var data = { title:'BANBAN × 광교 카페 소풍', text:'TV 동물농장에도 나온 광교 핫플, 카페 소풍에 놀러 오실래요? 냥이 7마리가 기다려요 🐾', url:url };
-    if (navigator.share){ navigator.share(data).catch(function(){}); return; }
+    if (canShareSheet() && navigator.share){ navigator.share(data).catch(function(){}); return; }
     copyText(url).then(function(){ toast('초대장 링크를 복사했어요'); }, function(){ toast('주소창의 링크를 복사해 주세요'); });
   });
 
