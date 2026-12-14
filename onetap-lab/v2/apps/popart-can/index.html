@@ -1260,6 +1260,7 @@ function openSheet(){
   lastFocus = document.activeElement;
   sheet.hidden = false;
   sheet.classList.add('on');
+  bbTab.hidden = true;
   $('doneBox').classList.remove('on');
   $('sheetCard').classList.remove('done');
   $('makeLink').style.display = '';
@@ -1278,6 +1279,7 @@ function openSheet(){
 function closeSheet(){
   sheet.classList.remove('on');
   setTimeout(function(){ sheet.hidden = true; }, 240);
+  if(!bbModal.classList.contains('on')) bbTab.hidden = false;
   if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
 }
 function syncClear(){
