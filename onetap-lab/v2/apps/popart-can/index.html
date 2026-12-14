@@ -276,23 +276,37 @@ input,textarea{font-family:inherit}
 .sheet{
   position:absolute;inset:0;z-index:20;
   display:none;
+  padding-top:calc(12px + env(safe-area-inset-top));
   background:rgba(23,19,15,.52);
   backdrop-filter:blur(2px);
 }
 .sheet.on{display:flex;align-items:flex-end}
+/* 카드 = 고정 헤더(닫기 버튼) + 스크롤 본문. 헤더가 늘 위에 남아 상단이 잘리거나 닫기가 사라지지 않는다 */
 .sheetCard{
-  width:100%;max-height:95%;
+  display:flex;flex-direction:column;
+  width:100%;max-height:100%;min-height:0;
   background:var(--cream);
   border-top:3px solid var(--ink);
-  border-radius:24px 24px 0 0;
-  padding:16px 16px calc(18px + env(safe-area-inset-bottom));
-  overflow:auto;-webkit-overflow-scrolling:touch;
+  border-radius:26px 26px 0 0;
+  overflow:hidden;
   transform:translateY(12px);
   transition:transform .26s cubic-bezier(.2,.8,.3,1);
 }
 .sheet.on .sheetCard{transform:translateY(0)}
-.sheetHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheetHead{
+  flex:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:18px 18px 12px;
+  background:var(--cream);
+}
 .sheetHead h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.7px}
+.sheetBody{
+  flex:1 1 auto;min-height:0;
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:4px 18px calc(20px + env(safe-area-inset-bottom));
+  scroll-padding:14px 0;
+}
 .closeBtn{
   width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;
   display:grid;place-items:center;flex:none;
@@ -320,7 +334,7 @@ input,textarea{font-family:inherit}
 .previewBox{
   display:flex;align-items:center;gap:12px;
   border:2.5px dashed rgba(23,19,15,.3);border-radius:14px;
-  padding:8px 12px;margin-bottom:4px;background:#fff;
+  padding:8px 12px;margin:2px 0 4px;background:#fff;
 }
 .previewBox svg{width:54px;height:78px;flex:none}
 .previewBox .pvTxt{font-size:13px;font-weight:800;line-height:1.45;letter-spacing:-.4px}
@@ -368,25 +382,167 @@ input,textarea{font-family:inherit}
 .sheetGo:disabled{background:#CFC7B8;color:#fff;border-color:#CFC7B8;box-shadow:none}
 .sheetGo:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(23,19,15,.22)}
 
-.doneBox{display:none;flex-direction:column;gap:10px}
+.doneBox{display:none;flex-direction:column;gap:9px}
 .doneBox.on{display:flex}
+/* 링크를 만들면 작성 단계는 접고 완성 화면만 보여 준다 */
+.sheetCard.done .step,
+.sheetCard.done .canPick,
+.sheetCard.done .field,
+.sheetCard.done .err{display:none}
 .doneTitle{margin:2px 0 0;font-size:20px;font-weight:900;letter-spacing:-.7px}
 .doneTitle span{color:var(--red)}
-.linkRow{display:flex;gap:7px}
-.linkRow input{
-  flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;background:#fff;
-  padding:11px 12px;font-size:13px;font-weight:700;color:var(--ink-soft);outline:none;
-}
+.doneSub{margin:0;font-size:13.5px;font-weight:700;line-height:1.5;letter-spacing:-.3px;color:var(--ink-soft)}
 .miniBtn{
-  flex:none;border:2.5px solid var(--ink);border-radius:12px;background:#fff;
-  padding:0 14px;height:46px;font-size:14px;font-weight:900;letter-spacing:-.3px;
+  border:3px solid var(--ink);border-radius:14px;background:#fff;
+  height:56px;padding:0 12px;
+  font-size:18px;font-weight:900;letter-spacing:-.4px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:transform .12s ease, box-shadow .12s ease;
 }
-.miniBtn.solid{background:var(--ink);color:#fff}
-.rowBtns{display:flex;gap:8px}
-.rowBtns>*{flex:1}
+.miniBtn svg{width:19px;height:19px;flex:none}
+.miniBtn.solid{background:var(--ink);color:#fff;box-shadow:0 5px 0 rgba(23,19,15,.22)}
+.miniBtn:active{transform:translateY(2px)}
+.rowBtns{display:flex;gap:9px}
+.rowBtns>*{flex:1 1 0;min-width:0}
 .ghostBtn{
   width:100%;height:48px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;
   font-size:15px;font-weight:900;letter-spacing:-.3px;
+}
+@media (max-width:359px){
+  .sheetHead{padding:15px 13px 10px}
+  .sheetBody{padding:4px 13px calc(16px + env(safe-area-inset-bottom))}
+  .doneTitle{font-size:18.5px}
+  .miniBtn{height:52px;font-size:17px}
+}
+
+/* ───────── 플레이 방법 탭 (? 버튼) ───────── */
+.bb-tab{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  z-index:14;
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:46px;padding:9px 7px;
+  border:2.5px solid var(--ink);border-right:0;border-radius:12px 0 0 12px;
+  background:#fff;color:var(--ink);
+  font-size:11px;font-weight:900;line-height:1;letter-spacing:.02em;
+  box-shadow:-2px 3px 0 rgba(23,19,15,.16);
+  transition:transform .12s ease;
+}
+.bb-tab .lbl{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.14em}
+.bb-tab i{
+  font-style:normal;display:grid;place-items:center;
+  width:21px;height:21px;border-radius:50%;
+  background:var(--red);color:#fff;border:2px solid var(--ink);
+  font-size:12.5px;font-weight:900;line-height:1;
+}
+.bb-tab:active{transform:translateY(-50%) scale(.95)}
+.bb-tab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bb-tab[hidden]{display:none!important}
+@media (max-width:359px){
+  .bb-tab{min-height:42px;padding:7px 5px;font-size:10px}
+  .bb-tab i{width:19px;height:19px;font-size:11.5px}
+}
+
+/* ───────── 플레이 안내 시트 ───────── */
+.bb-modal{
+  position:absolute;inset:0;z-index:30;
+  display:none;
+  padding-top:calc(12px + env(safe-area-inset-top));
+  background:rgba(23,19,15,.55);
+  backdrop-filter:blur(2px);
+}
+.bb-modal.on{display:flex;align-items:flex-end}
+.bb-card{
+  display:flex;flex-direction:column;
+  width:100%;max-height:92%;min-height:0;
+  background:var(--cream);
+  background-image:radial-gradient(circle at center, rgba(206,160,68,.13) 1px, rgba(206,160,68,0) 1.7px);
+  background-size:8px 8px;
+  border-top:3px solid var(--ink);
+  border-radius:26px 26px 0 0;
+  overflow:hidden;
+  transform:translateY(14px);
+  transition:transform .26s cubic-bezier(.2,.8,.3,1);
+}
+.bb-modal.on .bb-card{transform:translateY(0)}
+.bb-head{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 18px 10px;
+  background:var(--cream);
+}
+.bb-head .bb-kicker{margin:0;font-size:11px;font-weight:900;letter-spacing:.22em;color:var(--red)}
+.bb-close{
+  width:40px;height:40px;border-radius:50%;
+  border:2.5px solid var(--ink);background:var(--ink);color:#fff;
+  display:grid;place-items:center;flex:none;
+  font-size:16px;font-weight:900;line-height:1;
+  box-shadow:0 3px 0 rgba(23,19,15,.2);
+}
+.bb-close:active{transform:translateY(2px)}
+.bb-body{
+  flex:1 1 auto;min-height:0;
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:0 18px calc(20px + env(safe-area-inset-bottom));
+}
+.bb-body h2{margin:0 0 5px;font-size:24px;line-height:1.3;font-weight:900;letter-spacing:-.9px;color:var(--ink)}
+.bb-body .bb-sub{margin:0 0 18px;font-size:14px;font-weight:700;letter-spacing:-.2px;color:var(--ink-soft)}
+.bb-body h3{margin:22px 0 9px;font-size:18px;font-weight:900;letter-spacing:-.6px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.bb-body h3 .bb-num{
+  display:inline-grid;place-items:center;width:24px;height:24px;flex:none;
+  border-radius:8px;background:var(--ink);color:#fff;font-size:12.5px;
+}
+.bb-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.bb-list li{
+  position:relative;padding:11px 13px 11px 34px;
+  border:2px solid rgba(23,19,15,.16);border-radius:12px;background:#fff;
+  font-size:16.5px;font-weight:700;line-height:1.65;letter-spacing:-.4px;color:var(--ink-soft);
+  word-break:keep-all;
+}
+.bb-list li::before{
+  content:"✓";position:absolute;left:11px;top:11px;
+  font-size:12px;font-weight:900;color:#fff;background:var(--red);
+  width:17px;height:17px;border-radius:50%;display:grid;place-items:center;line-height:1;
+}
+.bb-list b{color:var(--ink)}
+.bb-faq{margin:0;display:flex;flex-direction:column;gap:8px}
+.bb-faq details{
+  border:2px solid rgba(23,19,15,.16);border-radius:12px;background:#fff;overflow:hidden;
+}
+.bb-faq summary{
+  list-style:none;cursor:pointer;position:relative;
+  padding:13px 40px 13px 13px;
+  font-size:16px;font-weight:900;line-height:1.5;letter-spacing:-.4px;color:var(--ink);
+}
+.bb-faq summary::-webkit-details-marker{display:none}
+.bb-faq summary::after{
+  content:"+";position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  font-size:20px;font-weight:900;color:var(--ink-soft);line-height:1;
+}
+.bb-faq details[open] summary::after{content:"–"}
+.bb-faq .bb-a{padding:0 13px 13px;font-size:16px;font-weight:600;line-height:1.7;letter-spacing:-.3px;color:var(--ink-soft);word-break:keep-all}
+.bb-faq .bb-a b{color:var(--ink)}
+.bb-home{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;min-height:56px;margin:22px 0 14px;
+  border:3px solid var(--ink);border-radius:999px;
+  background:var(--ink);color:#fff;
+  font-size:17px;font-weight:900;letter-spacing:-.4px;
+  box-shadow:0 5px 0 rgba(23,19,15,.22);
+}
+.bb-home:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(23,19,15,.22)}
+.bb-copy{
+  margin:0;padding-top:14px;border-top:2px dotted rgba(23,19,15,.22);
+  font-size:12px;font-weight:700;line-height:1.7;color:#9C9184;letter-spacing:-.1px;
+}
+.bb-copy b{color:#6E655B}
+@media (max-width:359px){
+  .bb-head{padding:14px 13px 8px}
+  .bb-body{padding:0 13px calc(16px + env(safe-area-inset-bottom))}
+  .bb-body h2{font-size:21px}
+  .bb-list li{font-size:15.5px;padding:10px 11px 10px 31px}
+  .bb-faq summary{font-size:15px}
+  .bb-faq .bb-a{font-size:15px}
+  .bb-home{min-height:52px;font-size:16px}
 }
 
 /* ───────── 토스트 ───────── */
@@ -476,6 +632,38 @@ input,textarea{font-family:inherit}
     </button>
   </footer>
 
+  <!-- 플레이 방법 탭 + 안내 시트 -->
+  <button type="button" class="bb-tab" id="bbTab" aria-controls="bbModal" aria-expanded="false" aria-label="플레이 방법 열기"><i aria-hidden="true">?</i><span class="lbl">플레이 방법</span></button>
+
+  <div class="bb-modal" id="bbModal" hidden>
+    <div class="bb-card" role="dialog" aria-modal="true" aria-labelledby="bbFootTitle">
+      <div class="bb-head">
+        <p class="bb-kicker">BANBAN · 반반</p>
+        <button type="button" class="bb-close" id="bbClose" aria-label="플레이 방법 닫기">✕</button>
+      </div>
+      <div class="bb-body" id="bbBody">
+        <h2 id="bbFootTitle">팝아트 캔 편지</h2>
+        <p class="bb-sub">고리 한 바퀴 돌려 따면 열리는 편지</p>
+
+        <h3><span class="bb-num">1</span>플레이 방법</h3>
+        <ul class="bb-list">
+          <li>캔 윗면의 고리를 잡아 점선을 따라 <b>한 바퀴(350°)</b> 돌려 따면 뚜껑이 열리며 4분할 팝아트와 편지가 나타납니다.</li>
+          <li>누구나 <b>나도 캔 만들기</b> 버튼을 눌러 4종 통조림(토마토·복숭아·참치·행운) 중 하나를 골라 나만의 캔 편지를 만들어 보낼 수 있습니다.</li>
+          <li>소리는 상단 스피커 아이콘으로 켜고 끌 수 있습니다.</li>
+        </ul>
+
+        <h3><span class="bb-num">2</span>자주 묻는 질문</h3>
+        <div class="bb-faq">
+          <details><summary>캔이 잘 안 따질 때는 어떻게 하나요?</summary><div class="bb-a">고리 부분을 천천히 잡고 원을 그리듯 한 바퀴 돌려 보세요. 또는 길게 꾹 누르고 있어도 뚜껑이 열립니다.</div></details>
+          <details><summary>내가 쓴 편지나 개인정보가 저장되나요?</summary><div class="bb-a">아니요, 반반은 서버에 편지 내용이나 개인정보를 전혀 저장하지 않는 <b>제로 데이터(Zero-Data)</b> 서비스입니다. 편지 내용은 링크 주소에 담겨 전달되며, 링크를 아는 사람이면 누구나 열어 볼 수 있습니다.</div></details>
+        </div>
+
+        <a class="bb-home" href="https://banban.co.kr/"><span aria-hidden="true">←</span> 반반 홈으로 가기</a>
+        <p class="bb-copy">© 2026 <b>BANBAN</b> · 팝아트 캔 편지 — 설치 없이 링크로 여는 인터랙티브 플레이.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- 편지 쓰기 시트 -->
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
     <div class="sheetCard" id="sheetCard">
@@ -486,6 +674,7 @@ input,textarea{font-family:inherit}
         </button>
       </div>
 
+      <div class="sheetBody" id="sheetBody">
       <div class="previewBox">
         <span id="previewCan" aria-hidden="true"></span>
         <div class="pvTxt" id="previewName">토마토 수프<small>진심 · 응원을 담는 캔</small></div>
@@ -516,14 +705,18 @@ input,textarea{font-family:inherit}
 
       <div class="doneBox" id="doneBox">
         <p class="doneTitle">캔이 완성됐어요 <span id="doneName">토마토 수프</span></p>
-        <div class="linkRow">
-          <input id="linkOut" type="text" readonly aria-label="완성된 캔 편지 링크">
-          <button type="button" class="miniBtn solid" id="copyLink">복사</button>
-        </div>
+        <p class="doneSub">바로 보내거나, 먼저 열어서 확인해 보세요.</p>
         <div class="rowBtns">
-          <button type="button" class="miniBtn" id="shareLink">보내기</button>
-          <button type="button" class="miniBtn" id="previewLink">미리보기</button>
+          <button type="button" class="miniBtn" id="previewLink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 12S6 5.4 12 5.4 21.6 12 21.6 12 18 18.6 12 18.6 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>
+            미리보기
+          </button>
+          <button type="button" class="miniBtn solid" id="shareLink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.4 21l-3.9-7.5L3 9.6Z"/></svg>
+            캔 보내기
+          </button>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -703,6 +896,8 @@ var letterFrom = $('letterFrom');
 var sheet = $('sheet');
 var toastEl = $('toast');
 var liveEl = $('live');
+var bbTab = $('bbTab');
+var bbModal = $('bbModal');
 
 var state = {
   can:'tomato',
@@ -1038,11 +1233,35 @@ function updatePreview(){
   small.textContent = c.tag;
   pv.appendChild(small);
 }
+/* ══════════════════════════════════════════════
+   9-b. 플레이 방법 — 탭 · 안내 시트
+   ══════════════════════════════════════════════ */
+function openHelp(){
+  if(sheet.classList.contains('on')) closeSheet();
+  bbModal.hidden = false;
+  bbModal.classList.add('on');
+  bbTab.hidden = true;
+  bbTab.setAttribute('aria-expanded','true');
+  var body = $('bbBody');
+  if(body) body.scrollTop = 0;
+  liveEl.textContent = '플레이 방법과 자주 묻는 질문을 열었습니다.';
+  setTimeout(function(){ $('bbClose').focus({preventScroll:true}); }, 180);
+}
+function closeHelp(){
+  bbModal.classList.remove('on');
+  setTimeout(function(){ bbModal.hidden = true; }, 240);
+  bbTab.hidden = false;
+  bbTab.setAttribute('aria-expanded','false');
+  bbTab.focus({preventScroll:true});
+  liveEl.textContent = '';
+}
+
 function openSheet(){
   lastFocus = document.activeElement;
   sheet.hidden = false;
   sheet.classList.add('on');
   $('doneBox').classList.remove('on');
+  $('sheetCard').classList.remove('done');
   $('makeLink').style.display = '';
   $('fromInput').value = state.from;
   $('msgInput').value = (state.msg === DEFAULT_MSG ? '' : state.msg);
@@ -1050,7 +1269,11 @@ function openSheet(){
   syncCount();
   $('formErr').textContent = '';
   updatePreview();
-  setTimeout(function(){ $('msgInput').focus({preventScroll:true}); }, 260);
+  /* 상단(미리보기 캔)부터 보고 시작하게 — 자동 포커스로 키보드가 올라와 위쪽이 밀리지 않도록 초점은 주지 않는다 */
+  var body = $('sheetBody');
+  if(body) body.scrollTop = 0;
+  requestAnimationFrame(function(){ if(body) body.scrollTop = 0; });
+  setTimeout(function(){ if(body) body.scrollTop = 0; }, 300);
 }
 function closeSheet(){
   sheet.classList.remove('on');
@@ -1073,17 +1296,17 @@ function makeLink(){
   var msg = $('msgInput').value.trim();
   var from = $('fromInput').value.trim();
   var err = $('formErr');
-  if(!msg){ err.textContent = '편지 내용을 적어 주세요.'; $('msgInput').focus(); return; }
+  if(!msg){ err.textContent = '편지 내용을 적어 주세요.'; $('msgInput').focus({preventScroll:true}); return; }
   err.textContent = '';
   state.msg = msg;
   state.from = from;
   renderLetter();
-  var url = buildUrl();
-  $('linkOut').value = url;
   $('doneBox').classList.add('on');
+  $('sheetCard').classList.add('done');
   $('makeLink').style.display = 'none';
-  $('doneBox').scrollIntoView({block:'nearest'});
-  liveEl.textContent = '링크가 만들어졌습니다.';
+  var body = $('sheetBody');
+  if(body) body.scrollTo({top:body.scrollHeight, behavior:'smooth'});
+  liveEl.textContent = '링크가 만들어졌습니다. 미리보기나 캔 보내기 버튼을 눌러 보세요.';
 }
 
 /* ══════════════════════════════════════════════
@@ -1137,21 +1360,17 @@ function init(){
   });
 
   $('makeLink').addEventListener('click', makeLink);
-  $('copyLink').addEventListener('click', function(){
-    copyText($('linkOut').value).then(function(ok){
-      toast(ok ? '링크를 복사했어요' : '링크를 길게 눌러 복사해 주세요');
-    });
-  });
+  /* 캔 보내기 — 모바일 터치는 기기 공유 시트, PC는 navigator.share 없이 즉시 링크 복사 + 토스트 */
   $('shareLink').addEventListener('click', function(){
-    var url = $('linkOut').value;
+    var url = buildUrl();
     if(!isDesktopPointer() && navigator.share){
-      navigator.share({title:'팝아트 캔 편지', text:'캔을 따서 편지가 나왔어요', url:url}).catch(function(err){
+      navigator.share({title:'팝아트 캔 편지 | 반반 BANBAN', text:'캔을 따서 편지가 나왔어요', url:url}).catch(function(err){
         if(err && err.name === 'AbortError') return;
-        copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '링크를 길게 눌러 복사해 주세요'); });
+        copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요'); });
       });
       return;
     }
-    copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '링크를 길게 눌러 복사해 주세요'); });
+    copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요'); });
   });
   $('previewLink').addEventListener('click', function(){
     renderLetter();
@@ -1160,8 +1379,15 @@ function init(){
   });
 
   document.addEventListener('keydown', function(ev){
-    if(ev.key === 'Escape' && sheet.classList.contains('on')) closeSheet();
+    if(ev.key !== 'Escape') return;
+    if(bbModal.classList.contains('on')) closeHelp();
+    else if(sheet.classList.contains('on')) closeSheet();
   });
+
+  /* 플레이 방법 탭 · 안내 시트 */
+  bbTab.addEventListener('click', openHelp);
+  $('bbClose').addEventListener('click', closeHelp);
+  bbModal.addEventListener('click', function(ev){ if(ev.target === bbModal) closeHelp(); });
 
   if(hasLetter){
     hintTxt.innerHTML = '누군가의 캔이 도착했어요 — <b>한 바퀴</b> 돌려 따보세요';
@@ -1176,7 +1402,8 @@ else init();
 window.__popart = {
   state: state,
   isDesktopPointer: isDesktopPointer,
-  open: function(){ openCan(); }
+  open: function(){ openCan(); },
+  help: function(){ openHelp(); }
 };
 })();
 </script>
