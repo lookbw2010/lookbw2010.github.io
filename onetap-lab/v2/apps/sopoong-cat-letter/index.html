@@ -163,6 +163,14 @@ a{color:inherit}
 }
 .help::after{content:'';position:absolute;inset:-6px}
 .help:active{transform:scale(.94)}
+/* 상단 상시 공유 버튼 — 편지 쓰기 전에도 링크를 보낼 수 있게 */
+.top-share{
+  width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1.5px solid #E7D1A8;background:#F6E7C9;
+  color:#6B4A28;cursor:pointer;display:inline-grid;place-items:center;position:relative;
+}
+.top-share::after{content:'';position:absolute;inset:-6px}
+.top-share:active{transform:scale(.94)}
+.top-share svg{width:18px;height:18px}
 
 /* ── 보내는 화면 ── */
 #makeView{padding-bottom:4px}
@@ -444,6 +452,7 @@ a{color:inherit}
     <div class="topnav">
       <span class="shop-badge"><svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 4c0 8-6 13-13 13M20 4c-1 6-5 9-11 10" stroke="#76854F" stroke-width="1.8" stroke-linecap="round"/><path d="M7 17c-.6 1.6-1.6 2.6-3 3" stroke="#76854F" stroke-width="1.8" stroke-linecap="round"/></svg>광교카페 소풍</span>
       <button class="help" id="helpBtn" type="button" aria-haspopup="dialog" aria-controls="helpSheet">?</button>
+      <button class="top-share" id="shareTopBtn" type="button" aria-label="이 플레이 공유하기" title="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M6 12H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1"/></svg></button>
     </div>
   </div>
 
@@ -842,6 +851,21 @@ a{color:inherit}
     if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
     return false;
   }
+  /* 플레이 링크 공유(편지 카드 없이도) */
+  function sharePlay() {
+    var url = location.href.split('#')[0];
+    var title = '소풍 냥이의 안부 편지 — 광교카페 소풍';
+    var text = '광교카페 소풍 냥이에게 안부 편지를 남겨 보세요.';
+    if (canShareSheet() && navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(function () {}, function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(url);
+      });
+      return;
+    }
+    copyText(url);
+  }
+
   function shareCard(d) {
     var url = cardLink(d);
     var title = '소풍 냥이의 안부 편지 — 광교카페 소풍';
@@ -922,6 +946,7 @@ a{color:inherit}
   });
 
   $('#shareBtn').addEventListener('click', function () { shareCard(currentCard()); });
+  $('#shareTopBtn').addEventListener('click', sharePlay);
   $('#copyBtn').addEventListener('click', function () { copyText(cardLink(currentCard())); });
   $('#previewBtn').addEventListener('click', function () {
     var d = currentCard();

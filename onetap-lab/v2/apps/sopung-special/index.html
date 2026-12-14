@@ -48,6 +48,11 @@ body[data-stage="2"] .hd{position:sticky; top:0}
 .hd-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 11px 5px 6px; border:1.6px solid #CBB18A; border-radius:999px; background:#FFFCF4; font-size:12.5px; font-weight:800; color:#5A4130; white-space:nowrap; letter-spacing:-.2px}
 .hd-badge b{border:1.4px solid #4A3324; border-radius:999px; padding:1px 8px 2px; font-size:11.5px; letter-spacing:.2px}
 .hd-badge .x{font-weight:700; color:#9A8168}
+.hd-right{display:inline-flex; align-items:center; gap:8px; margin-left:auto}
+.hd-share{width:44px; height:44px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  background:#FFFCF4; border:1.6px solid #CBB18A; color:#6B4A2C}
+.hd-share:active{background:#FFF0DE}
+.hd-share svg{width:21px; height:21px}
 
 /* ── 1단계 ── */
 #stage1{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:8px; width:100%; max-width:540px; margin:0 auto; padding:8px 12px 10px;
@@ -321,6 +326,14 @@ body[data-stage="2"]{scroll-behavior:smooth}
 .way-list dd{margin:0; flex:1 1 auto; font-size:14.5px; font-weight:700; color:#4B3323; line-height:1.45; letter-spacing:-.3px}
 .way-list dd a{color:#B4681C; font-weight:900; text-decoration:none}
 @media (max-width:362px){
+  /* 좁은 화면: 헤더 뒤로·배지·공유가 한 줄에 들어오도록 */
+  .hd-in{padding:8px 10px; gap:6px}
+  .hd-back{font-size:16px}
+  .hd-back i{font-size:19px}
+  .hd-badge{font-size:11.5px; padding:4px 8px 4px 5px; gap:4px}
+  .hd-badge b{font-size:10.5px; padding:1px 6px 2px}
+  .hd-share{width:40px; height:40px}
+  .hd-share svg{width:19px; height:19px}
   .subbar a{font-size:13.5px; padding:0 12px}
   .menu-list li{font-size:15px}
   .menu-list li b{font-size:15px}
@@ -340,7 +353,10 @@ body[data-stage="2"]{scroll-behavior:smooth}
   <header class="hd">
     <div class="hd-in">
       <a class="hd-back" id="backLink" href="https://lookbw2010.github.io/onetap-lab/v2/"><i>←</i><span>반반</span></a>
-      <span class="hd-badge"><b>BANBAN</b><span class="x">×</span><span>광교 카페 소풍</span></span>
+      <span class="hd-right">
+        <span class="hd-badge"><b>BANBAN</b><span class="x">×</span><span>광교 카페 소풍</span></span>
+        <button class="hd-share" id="shareTopBtn" type="button" aria-label="이 플레이 공유하기" title="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M6 12H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1"/></svg></button>
+      </span>
     </div>
     <nav class="subbar" id="subbar" aria-label="카페 소풍 바로가기">
       <a href="#s-invite" data-sec="s-invite" class="on">초대</a>
@@ -1061,12 +1077,14 @@ body[data-stage="2"]{scroll-behavior:smooth}
     if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
     return false;
   }
-  document.getElementById('shareBtn').addEventListener('click', function(){
+  function inPlayShare(){
     var url = shareUrl();
     var data = { title:'BANBAN × 광교 카페 소풍', text:'TV 동물농장에도 나온 광교 핫플, 카페 소풍에 놀러 오실래요? 냥이 7마리가 기다려요 🐾', url:url };
     if (canShareSheet() && navigator.share){ navigator.share(data).catch(function(){}); return; }
     copyText(url).then(function(){ toast('초대장 링크를 복사했어요'); }, function(){ toast('주소창의 링크를 복사해 주세요'); });
-  });
+  }
+  document.getElementById('shareBtn').addEventListener('click', inPlayShare);
+  document.getElementById('shareTopBtn').addEventListener('click', inPlayShare);
 
   /* QA·어드민 확인용 */
   window.__banban = {

@@ -62,6 +62,19 @@
   .scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin:0 -4px;padding-left:4px;padding-right:4px}
 
   .topbar{display:flex;align-items:center;gap:8px;min-height:40px}
+  .shareTop{
+    margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:999px;color:var(--mint-deep);
+    background:rgba(255,255,255,.72);border:1px solid rgba(47,194,140,.28);
+    box-shadow:0 2px 8px rgba(31,163,119,.08);
+  }
+  .shareTop:active{background:#fff}
+  .shareTop svg{width:20px;height:20px}
+  /* 좁은 화면: 우상단 장식 핀이 공유 버튼과 겹치지 않게 살짝 내린다 */
+  @media (max-width:400px){
+    .deco.pin{top:calc(var(--safe-t) + 60px);right:5%;width:26px}
+    .deco.cloud{top:calc(var(--safe-t) + 62px);right:14%;width:62px}
+  }
   .back{
     display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 13px 0 9px;
     border-radius:999px;border:1px solid rgba(47,194,140,.28);background:rgba(255,255,255,.72);
@@ -406,6 +419,7 @@
   <div class="start-inner">
     <div class="topbar">
       <a class="back" id="backLink" href="../../"><span class="ar" aria-hidden="true">←</span> 반반</a>
+      <button class="shareTop" id="shareTopBtn" type="button" aria-label="이 플레이 공유하기" title="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M6 12H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1"/></svg></button>
     </div>
 
     <h1 class="title">캐릭터 내비게이션</h1>
@@ -475,6 +489,7 @@
     <button class="sbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="음성 안내 끄기">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z" fill="currentColor"/><path class="wv" d="M15.4 9a4 4 0 0 1 0 6M17.9 6.4a7.6 7.6 0 0 1 0 11.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
+    <button class="sbtn" id="shareDriveBtn" type="button" aria-label="이 플레이 공유하기" title="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M6 12H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1"/></svg></button>
     <button class="sbtn follow" id="recenterBtn" type="button" aria-label="내 위치로 돌아가기">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.2" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
@@ -1713,17 +1728,30 @@
     if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
     return false;
   }
-  $("shareBtn").addEventListener("click", function () {
+  function doShare(arrived) {
     var url = location.origin && location.origin !== "null" ? location.origin + location.pathname : "https://banban.co.kr/";
-    var text = "캐릭터 내비게이션 — " + cur().name + "와 " + (S.dest ? S.dest.name : "목적지") + " 도착!";
+    var text = arrived
+      ? "캐릭터 내비게이션 — " + cur().name + "와 " + (S.dest ? S.dest.name : "목적지") + " 도착!"
+      : "캐릭터 내비게이션 — " + cur().name + "와 함께 " + (S.dest ? S.dest.name : "어디든") + " 가는 길";
     if (canShareSheet() && navigator.share) {
       navigator.share({ title: "캐릭터 내비게이션 · 반반", text: text, url: url }).catch(function () {});
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { toast("링크를 복사했어요", 1800); }, function () { toast("주소창의 링크를 복사해 주세요", 2400); });
+      navigator.clipboard.writeText(url).then(function () { toast("링크를 복사했어요", 1800); }, function () { legacyCopy(); });
     } else {
-      toast("주소창의 링크를 복사해 주세요", 2400);
+      legacyCopy();
     }
-  });
+    function legacyCopy() {
+      var ok = false, ta = document.createElement("textarea");
+      ta.value = url; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? "링크를 복사했어요" : "주소창의 링크를 복사해 주세요", ok ? 1800 : 2400);
+    }
+  }
+  $("shareBtn").addEventListener("click", function () { doShare(true); });
+  $("shareTopBtn").addEventListener("click", function () { doShare(false); });
+  $("shareDriveBtn").addEventListener("click", function () { doShare(false); });
 
   /* 캐릭터 시트 */
   var chSheet = $("chSheet");

@@ -67,6 +67,38 @@
   }
   .badge .now{font-size:16px}
   .badge .all{opacity:.72;font-weight:700}
+  /* 상단 바 상시 공유 버튼 — 플레이 중 언제든 링크를 보낼 수 있게 */
+  .shareTop{
+    flex:0 0 auto;width:38px;height:38px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;
+    color:#F0E8D8;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);
+    transition:background .16s;
+  }
+  .shareTop:active{background:rgba(255,255,255,.17)}
+  .shareTop svg{width:19px;height:19px}
+  /* ── PC(마우스) 화면: 모바일 9:16 카드로 중앙에 ───────────────────────
+     허브가 PC에서 460×820 팝업으로 여는 것과 같은 '휴대폰 카드' 인상. */
+  #desk{display:none}
+  @media (min-width:820px) and (pointer:fine){
+    :root{--fw:min(430px,calc((100vh - 44px) * 9 / 16));--fh:calc(var(--fw) * 16 / 9)}
+    html{background:#05090f}
+    #desk{display:block;position:fixed;inset:-80px;z-index:0;
+      background:radial-gradient(70% 55% at 50% 18%,#1b2b4d 0%,#0b1220 62%,#060a14 100%);
+      filter:blur(26px) saturate(1.1);transform:scale(1.04);opacity:.9}
+    #desk::after{content:"";position:absolute;inset:0;
+      background:radial-gradient(48% 42% at 50% 50%,rgba(6,9,16,.45),rgba(3,6,12,.92) 78%)}
+    body{inset:auto;left:50%;top:50%;width:var(--fw);height:var(--fh);
+      transform:translate(-50%,-50%);border-radius:30px;overflow:hidden;
+      box-shadow:0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.10),
+                 0 34px 90px -18px rgba(0,0,0,.85)}
+    #app{height:100%}
+  }
+  /* 320px급 좁은 화면: 뒤로 라벨을 접어 도시 이름 자리를 지킨다 */
+  @media (max-width:360px){
+    .back .bl{display:none}
+    .back{padding:0 11px}
+    .bar{gap:5px}
+  }
   .badge.done{
     background:linear-gradient(180deg,#F7E6BE,#E8C88C);
     color:#4A3410;box-shadow:0 0 0 1px rgba(232,200,140,.55),0 4px 16px rgba(232,200,140,.30);
@@ -325,6 +357,8 @@
   body.compact .title .tx{font-size:16.5px}
   body.compact .back,.body.compact .title{height:34px}
   body.compact .badge{height:29px;min-width:64px}
+  body.compact .shareTop{width:34px;height:34px}
+  body.compact .shareTop svg{width:17px;height:17px}
   body.compact .bar{min-height:46px;padding-top:calc(var(--safe-t) + 3px);padding-bottom:3px}
   body.compact .stage{padding:4px 12px}
   body.compact .trayInfo{font-size:12.5px}
@@ -338,12 +372,18 @@
 <body>
 <div id="app">
   <header class="bar">
-    <a class="back" id="backBtn" href="https://banban.co.kr/"><span class="ar">←</span> 반반</a>
+    <a class="back" id="backBtn" href="https://banban.co.kr/" aria-label="반반으로 돌아가기"><span class="ar">←</span><span class="bl">반반</span></a>
     <button class="title" id="cityBtn" aria-haspopup="dialog">
       <span class="tx" id="cityTx">서울 · 남산의 밤</span>
       <span class="cv">▾</span>
     </button>
     <div class="badge" id="badge"><span class="now" id="badgeNow">0</span><span class="all">/ <span id="badgeAll">28</span></span></div>
+    <button class="shareTop" id="shareBtn" type="button" aria-label="이 플레이 공유하기" title="공유하기">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v11"/><path d="M8.5 6.5L12 3l3.5 3.5"/>
+        <path d="M6 12H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1"/>
+      </svg>
+    </button>
   </header>
 
   <main class="stage" id="stage">
@@ -639,8 +679,18 @@
      보드는 가로를 먼저 채우고, 남거나 모자란 세로는 최대 10% 까지만 화면 비율에 맞춰 신축한다.
      그 이상 벌어지면 2:3 비율을 유지하고 여백을 둔다. */
   var ADAPT = 0.10;
+  function ensureDesk(){
+    var on=false;
+    try{ on=!!(window.matchMedia && window.matchMedia('(min-width:820px) and (pointer:fine)').matches); }catch(e){}
+    var d=document.getElementById('desk');
+    if(on&&!d){ d=document.createElement('div'); d.id='desk'; d.setAttribute('aria-hidden','true');
+      document.documentElement.insertBefore(d, document.body); }
+    else if(d) d.style.display = on?'block':'none';
+  }
   function layout() {
-    document.body.classList.toggle('compact', window.innerHeight < 720);
+    ensureDesk();
+    var vhNow = Math.round(document.body.clientHeight) || window.innerHeight;
+    document.body.classList.toggle('compact', vhNow < 720);
     var cs = window.getComputedStyle(stage);
     var padX = parseFloat(cs.paddingLeft) || 0, padY = parseFloat(cs.paddingTop) || 0;
     var aw = stage.clientWidth - padX * 2;
@@ -966,6 +1016,9 @@
     return 'https://banban.co.kr/';
   }
   function toast(msg) {
+    /* 토스트와 조작 안내가 같은 자리라, 안내가 떠 있으면 내려 준다 */
+    var h = document.getElementById('hint');
+    if (h && h.classList.contains('on')) { clearTimeout(h._t); h.classList.remove('on'); h.hidden = true; }
     toastEl.textContent = msg;
     toastEl.classList.add('on');
     clearTimeout(toast._t);
@@ -1015,10 +1068,11 @@
     if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
     return false;
   }
-  function share() {
+  function share(done) {
     var c = S.city;
     var url = shareUrl();
-    var text = '반반 · 스티커 시티 — ' + c.city + ' · ' + c.sub + '\n' + c._p.n + '조각을 모두 맞춰 도시의 밤을 완성했어요.';
+    var text = '반반 · 스티커 시티 — ' + c.city + ' · ' + c.sub + '\n' +
+      (done === true ? c._p.n + '조각을 모두 맞춰 도시의 밤을 완성했어요.' : '조각을 맞춰 도시의 밤을 완성해 보세요.');
     if (canShareSheet() && navigator.share) {
       navigator.share({ title: '스티커 시티 · 반반', text: text, url: url }).catch(function () {
         copy(url);
@@ -1092,7 +1146,8 @@
   $('#ovList').addEventListener('click', function () { closeOver(); openSheet(); });
   $('#ovAgain').addEventListener('click', function () { restart(); });
   $('#againBtn').addEventListener('click', function () { restart(); });
-  $('#ovShare').addEventListener('click', share);
+  $('#ovShare').addEventListener('click', function () { share(true); });
+  $('#shareBtn').addEventListener('click', function () { share(false); });
   $('#ovNext').addEventListener('click', function () {
     closeOver();
     var n = CITIES.length;
