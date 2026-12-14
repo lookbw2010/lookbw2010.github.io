@@ -357,6 +357,7 @@
   <div class="sp-topbar">
     <div class="sp-brand"><b>반반</b><span>BANBAN</span></div>
     <div class="sp-tools">
+      <button type="button" id="spTopShare" class="sp-tool" aria-label="이 플레이 공유하기" title="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M12 3.4v10.6"/><path d="M8.6 6.8 12 3.4l3.4 3.4"/><path d="M6.2 12.2H5.1A1.9 1.9 0 0 0 3.2 14v5.1A1.9 1.9 0 0 0 5.1 21h13.8a1.9 1.9 0 0 0 1.9-1.9V14a1.9 1.9 0 0 0-1.9-1.8h-1.1"/></svg><span>공유</span></button>
       <button type="button" id="spRestartBtn" class="sp-tool" hidden>다시 하기</button>
       <button type="button" id="spSoundBtn" class="sp-tool" aria-pressed="true" aria-label="소리 켜짐. 누르면 소리를 끕니다.">
         <span id="spSoundIco" aria-hidden="true">🔔</span><span id="spSoundLbl">소리</span>
@@ -1148,5 +1149,12 @@
 </section>
 <script src="../../assets/banban-contact.js?v=20261204f"></script>
 <script src="../../assets/banban-app.js?v=20261208a"></script>
+<script>/* 상단 상시 공유 — 반반 공통 규칙(PC=링크 복사, 모바일=공유 시트) */
+(function(){var b=document.getElementById("spTopShare");if(!b)return;
+b.addEventListener("click",function(){var url=location.href.split("#")[0];
+if(window.BANBAN&&BANBAN.share){BANBAN.share({title:"오늘의 같은 그림 찾기 | 반반",text:"같은 그림 두 장을 차례로 눌러 짝을 맞혀 보세요.",url:url});return;}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url);
+});})();</script>
+
 </body>
 </html>

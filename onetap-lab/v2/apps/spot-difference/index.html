@@ -40,6 +40,12 @@
   }
   header{flex:0 0 auto}
   .toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  @media (max-width:390px){
+    #topShareBtn span{display:none}
+    #topShareBtn{padding:0 11px}
+    .toprow .brand{font-size:12px;gap:5px}
+    .toprow{gap:6px}
+  }
   /* ── 도구 모음(허브)으로 돌아가기 ── */
   .hub-back{
     display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
@@ -55,8 +61,8 @@
   .brand{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
   .brand .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
   h1{font-size:22px;line-height:1.2;margin:3px 0 5px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
-  .hud{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .stages{display:flex;align-items:center;gap:5px}
+  .hud{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+  .stages{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 auto}
   .stages i{
     width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
     font-style:normal;font-size:13.5px;font-weight:800;background:#FCE9DC;color:#A15C36;
@@ -64,7 +70,9 @@
   }
   .stages i.on{background:#C2410C;color:#fff}
   .stages i.done{background:#FED7AA;color:#9A3412}
-  .stage-name{font-size:13.5px;color:var(--muted);font-weight:700;margin-left:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stage-name{font-size:13.5px;color:var(--muted);font-weight:700;margin-left:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .stages i{flex:0 0 auto}
+  @media (max-width:340px){ .stages i{width:23px;height:23px;font-size:12.5px} .stage-name{font-size:12px} .timer{font-size:15px;padding:3px 9px} }
   .timer{
     font-variant-numeric:tabular-nums;font-weight:800;color:var(--navy);font-size:17px;
     background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;
@@ -159,6 +167,8 @@
     <div class="toprow">
       <a class="hub-back" href="../../index.html">← 반반 홈으로</a>
       <div class="brand"><span class="dot"></span>BANBAN 두뇌 건강</div>
+      <button type="button" id="topShareBtn" aria-label="이 플레이 공유하기" title="공유하기"
+        style="display:inline-flex;align-items:center;justify-content:center;gap:5px;height:40px;padding:0 13px;border-radius:999px;background:#FCE9DC;border:1px solid rgba(0,0,0,.12);color:#A15C36;font-family:inherit;font-size:14px;font-weight:800;line-height:1;flex:0 0 auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M12 3.4v10.6"/><path d="M8.6 6.8 12 3.4l3.4 3.4"/><path d="M6.2 12.2H5.1A1.9 1.9 0 0 0 3.2 14v5.1A1.9 1.9 0 0 0 5.1 21h13.8a1.9 1.9 0 0 0 1.9-1.9V14a1.9 1.9 0 0 0-1.9-1.8h-1.1"/></svg><span>공유</span></button>
     </div>
     <h1>오늘의 틀린 그림 찾기</h1>
     <div class="hud">
@@ -1346,5 +1356,12 @@
 </section>
 <script src="../../assets/banban-contact.js?v=20261204f"></script>
 <script src="../../assets/banban-app.js?v=20261208a"></script>
+<script>/* 상단 상시 공유 — 반반 공통 규칙(PC=링크 복사, 모바일=공유 시트) */
+(function(){var b=document.getElementById("topShareBtn");if(!b)return;
+b.addEventListener("click",function(){var url=location.href.split("#")[0];
+if(window.BANBAN&&BANBAN.share){BANBAN.share({title:"오늘의 틀린 그림 찾기 | 반반",text:"5분이면 끝나는 두뇌 건강 게임, 틀린 그림을 찾아보세요.",url:url});return;}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url);
+});})();</script>
+
 </body>
 </html>

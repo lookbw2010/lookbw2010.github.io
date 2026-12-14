@@ -43,6 +43,7 @@
       <button type="button" id="menuBtn" class="icon-btn" aria-label="메뉴 열기">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
+      <button type="button" id="spiralShareBtn" class="icon-btn" style="margin-left:auto" aria-label="이 플레이 공유하기" title="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M12 3.4v10.6"/><path d="M8.6 6.8 12 3.4l3.4 3.4"/><path d="M6.2 12.2H5.1A1.9 1.9 0 0 0 3.2 14v5.1A1.9 1.9 0 0 0 5.1 21h13.8a1.9 1.9 0 0 0 1.9-1.9V14a1.9 1.9 0 0 0-1.9-1.8h-1.1"/></svg></button>
       <button type="button" id="boxBadge" class="box-badge" aria-label="보관함 열기">
         <span aria-hidden="true">📦</span> 보관함 <b id="boxCount">0</b>
       </button>
@@ -238,5 +239,12 @@
 </section>
 <script src="../../assets/banban-contact.js?v=20261204f"></script>
 <script src="../../assets/banban-app.js?v=20261208a"></script>
+<script>/* 상단 상시 공유 — 반반 공통 규칙(PC=링크 복사, 모바일=공유 시트) */
+(function(){var b=document.getElementById("spiralShareBtn");if(!b)return;
+b.addEventListener("click",function(){var url=location.href.split("#")[0];
+if(window.BANBAN&&BANBAN.share){BANBAN.share({title:"고민 블랙홀 | 반반",text:"오늘 마음에 걸리는 일을 적고 날려 보세요.",url:url});return;}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url);
+});})();</script>
+
 </body>
 </html>
