@@ -1479,10 +1479,13 @@ html.bb-foot-open .bb-sheet-home{display:inline-flex}
 <script src="../../assets/banban-app.js?v=20261211a"></script>
 <script>
 (function () {
-  var A = window.BANBAN || window.BanbanApp || null;
-  if (A && !window.BanbanApp) window.BanbanApp = A;
+  /* 호출 시점에 window.BANBAN(=BanbanApp) 을 찾는다 —
+     banban-app.js 가 늦게 로드되거나(폴백·미리보기) 없어도 플레이 동작에는 영향이 없다. */
+  function A() { return window.BanbanApp || window.BANBAN || null; }
+  function pick() { var a = A(); if (a && !window.BanbanApp) window.BanbanApp = a; return a; }
+  pick();
   window.bbCount = function (reason) {
-    try { if (A && typeof A.count === 'function') A.count(reason); } catch (e) {}
+    try { var a = A(); if (a && typeof a.count === 'function') a.count(reason); } catch (e) {}
   };
   /* 상시 감상형 플레이용: 세션에서 한 번만 '완성'으로 센다 */
   window.bbDone = function (reason) {
