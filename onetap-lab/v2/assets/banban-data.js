@@ -46,6 +46,16 @@
       published: true, pinned: false, order: 3.5
     },
     {
+      slug: 'sticker-city-korea-1', title: '스티커 시티 · 코리아 1', sub: '한국 10개 도시의 밤 퍼즐', cat: 'game',
+      desc: '서울 경복궁부터 전주 한옥마을, 경주 첨성대와 제주 성산일출봉까지. 한국 10개 도시의 야경을 26~28조각 스티커로 맞추는 영문 UI 퍼즐입니다. 조각을 같은 번호 칸으로 끌어다 놓으면 도시의 밤이 한 칸씩 채워집니다.',
+      tags: [['퍼즐', 't-butter'], ['한국여행', 't-lilac'], ['야경 아트', 't-mint']],
+      cap: '조각으로 완성하는 한국 야경',
+      url: 'apps/sticker-city-korea-1/',
+      tint: '#EEF1F9', accent: '#2C3E6E', cta1: '#5B74B8', cta2: '#26365F',
+      art: IMG('sticker-city-korea-1.jpg', '서울 경복궁·전주 한옥마을·제주 성산일출봉 야경 — 스티커 시티 코리아 비주얼', 760, 580),
+      published: true, pinned: false, order: 3.7
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],

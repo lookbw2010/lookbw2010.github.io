@@ -1,0 +1,14 @@
+{
+  "slug": "sticker-city-korea-1",
+  "title": "스티커 시티 · 코리아 1",
+  "sub": "조각을 맞춰 한국의 밤을 완성해요",
+  "description": "서울 경복궁부터 전주 한옥마을, 경주와 제주까지 한국 10개 도시의 야경을 스티커 조각으로 맞추는 영문 글로벌 퍼즐이에요.",
+  "category": "game",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": ["퍼즐", "한국여행", "야경"],
+  "cap": "조각으로 완성하는 한국 야경",
+  "createdAt": "2026-12-16",
+  "updatedAt": "2026-12-16"
+}
