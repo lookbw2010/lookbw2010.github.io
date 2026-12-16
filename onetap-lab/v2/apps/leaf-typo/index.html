@@ -918,7 +918,7 @@ function applySeason(key,silent){
     p.size = kind==='dot'?rand(3,6):(kind==='leaf'||kind==='maple')?rand(11,22):kind==='bulb'?rand(3,7):kind==='spark'?rand(5,11):kind==='snow'?rand(8,15):kind==='petal'?rand(10,20):rand(9,16);
   }
   buildTargets();
-  syncUrl();
+  if(!silent) syncUrl();
   if(!silent) Sound.air(0.35,500,0.12);
 }
 
