@@ -216,8 +216,13 @@ html.bb-preview-on.bb-sheet-mode body{padding-top:34px}
 .bb-home:hover{background:rgba(140,140,150,.18);border-color:rgba(140,140,150,.5)}
 .bb-home:active{transform:scale(.97)}
 .bb-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-/* 푸터 시트 좌상단 '반반 홈' — 시트를 열었을 때만 보입니다 */
-.bb-sheet-home{position:fixed;left:14px;top:14px;z-index:95}
+/* 푸터 시트 좌상단 '반반 홈' — 시트를 열었을 때만 보입니다 (시트 배경 #FAF8F4 위에서 어두운 플레이의 흰 글자색을 상속받지 않도록 고정) */
+.bb-home.bb-sheet-home{
+  position:fixed;left:14px;top:14px;z-index:95;
+  color:#17161B;background:#fff;border-color:#D8D2C5;
+  box-shadow:0 4px 12px rgba(23,22,27,.08);
+}
+.bb-home.bb-sheet-home:hover{background:#F1EDE4;border-color:#BFB7A6}
 html:not(.bb-foot-open) .bb-sheet-home{display:none!important}
 /* 상단 바 왼쪽 그룹(반반 링크 + 플레이 이름) */
 .bb-top-left{display:flex;align-items:center;gap:8px;min-width:0}
