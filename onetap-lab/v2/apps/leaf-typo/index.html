@@ -780,7 +780,7 @@ function scatter(){
 function onComplete(){
   if(state.complete) return;
   state.complete=true;
-  if(state.interacted && window.bbCount)window.bbCount('done');
+
   Sound.chime();
   if(state.msg) showCard();
 }
