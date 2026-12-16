@@ -1622,9 +1622,7 @@
       window.BANBAN.share({ url: url });
       return;
     }
-    if (navigator.share) {
-      navigator.share({ url: url }).catch(function () { copyUrl(url); });
-    } else copyUrl(url);
+    copyUrl(url);
   }
   function copyUrl(url) {
     var done = function () { if (window.BANBAN && window.BANBAN.toast) window.BANBAN.toast('링크가 복사되었습니다!'); };

@@ -1160,7 +1160,7 @@ function toast(msg){
   clearTimeout(toast._t);
   toast._t = setTimeout(function(){ toastEl.classList.remove('on'); }, 2400);
 }
-/* PC(820px 이상 + 마우스)에서는 navigator.share를 절대 호출하지 않는다 */
+/* PC(820px 이상 + 마우스) 판정 (QA·디버그 훅에서 사용) */
 function isDesktopPointer(){
   return window.matchMedia('(min-width:820px)').matches &&
          window.matchMedia('(hover:hover) and (pointer:fine)').matches &&
@@ -1172,16 +1172,6 @@ function shareUrl(){
 function doShare(){
   var url = shareUrl();
   if(window.bbCount)window.bbCount('share');
-  var data = { url: url };
-  if(!isDesktopPointer() && navigator.share){
-    navigator.share(data).catch(function(err){
-      if(err && err.name === 'AbortError') return;
-      copyText(url).then(function(ok){
-        toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요');
-      });
-    });
-    return;
-  }
   copyText(url).then(function(ok){
     toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요');
   });
@@ -1362,17 +1352,10 @@ function init(){
   });
 
   $('makeLink').addEventListener('click', makeLink);
-  /* 캔 보내기 — 모바일 터치는 기기 공유 시트, PC는 navigator.share 없이 즉시 링크 복사 + 토스트 */
+  /* 캔 보내기 — 모바일·PC 모두 즉시 링크 복사 + 토스트 */
   $('shareLink').addEventListener('click', function(){
     var url = buildUrl();
     if(window.bbCount)window.bbCount('share');
-    if(!isDesktopPointer() && navigator.share){
-      navigator.share({url:url}).catch(function(err){
-        if(err && err.name === 'AbortError') return;
-        copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요'); });
-      });
-      return;
-    }
     copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요'); });
   });
   $('previewLink').addEventListener('click', function(){
@@ -1414,7 +1397,7 @@ window.__popart = {
 <!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
      · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
      · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
-<script src="../../assets/banban-app.js?v=20261216a"></script>
+<script src="../../assets/banban-app.js?v=20261216b"></script>
 <script>
 (function () {
   /* 호출 시점에 window.BANBAN(=BanbanApp) 을 찾는다 —

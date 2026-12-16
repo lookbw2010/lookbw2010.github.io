@@ -1,5 +1,5 @@
 /* 반반(BANBAN) — 플레이 공통 스크립트
-   ① 광고 슬롯 제어 ② 유입 기록 ③ 공유(모바일=공유 시트 / PC=원클릭 링크 복사)
+   ① 광고 슬롯 제어 ② 유입 기록 ③ 공유(모든 기기 원클릭 링크 복사 + 토스트)
    ④ PC 독립 팝업창 안에서 푸터 링크 분기(부모 메인 창으로 / 일반 새 탭으로)
    ⑤ 비공개 미리보기(?preview=1) 안내 바
    의존성 없음. 각 플레이는 이 파일 하나만 불러오면 공통 동작이 붙습니다. */
@@ -58,7 +58,7 @@
     tTimer = setTimeout(function () { tEl.classList.remove('on'); }, 3200);
   }
 
-  /* ── 3) 공유: 모바일은 OS 공유 시트, PC는 원클릭 클립보드 복사 ── */
+  /* ── 3) 공유: 모바일·PC 구분 없이 원클릭 클립보드 복사 + 토스트 ── */
   function copy(text) {
     var done = function () {
       toast('링크가 복사되었습니다! 친구나 단톡방에 공유해보세요.');
@@ -83,16 +83,7 @@
   function share(opts) {
     var o = opts || {};
     var url = o.url || location.href;
-    /* 아이폰 카톡은 title·text가 함께 오면 긴 주소를 말풍선에 그대로 노출한다.
-       PC의 링크 복사처럼 썸네일 카드만 뜨도록 url만 넘긴다. */
-    if (MOBILE && navigator.share) {
-      return navigator.share({ url: url })
-        .then(function () { })
-        .catch(function (err) {
-          if (err && err.name === 'AbortError') return;
-          copy(url);
-        });
-    }
+    /* 모바일·PC 구분 없이 OS 공유 시트 없이 즉시 링크를 복사하고 토스트로 안내한다. */
     return copy(url);
   }
 

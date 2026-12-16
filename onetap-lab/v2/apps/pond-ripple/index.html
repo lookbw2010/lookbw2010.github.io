@@ -1292,26 +1292,11 @@ function copyLink(url) {
     toast(ok ? '링크를 복사했어요' : '주소창의 링크를 복사해 주세요');
   }
 }
-  /* PC(마우스)에서는 OS 공유·앱 설치 시트를 띄우지 않고 링크를 바로 복사한다
-     (반반 공통 규약 banban-app.js의 MOBILE 판정과 동일 기준) */
-  function canShareSheet(){
-    var ua=String(navigator.userAgent||'');
-    if(/Android|iPhone|iPod|iPad|Windows Phone|IEMobile|Opera Mini/i.test(ua)) return true;
-    if(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1) return true; /* iPadOS 13+ */
-    return false;
-  }
 shareBtn.addEventListener('click', function (e) {
   e.preventDefault();
   if(window.bbCount)window.bbCount('share');
   hideHint();
   var url = cleanUrl();
-  var payload = { url: url };
-  if (canShareSheet() && navigator.share) {
-    try {
-      navigator.share(payload).catch(function () { copyLink(url); });
-      return;
-    } catch (err) {}
-  }
   copyLink(url);
 });
 
@@ -1422,7 +1407,7 @@ boot();
 <!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
      · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
      · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
-<script src="../../assets/banban-app.js?v=20261216a"></script>
+<script src="../../assets/banban-app.js?v=20261216b"></script>
 <script>
 (function () {
   /* 호출 시점에 window.BANBAN(=BanbanApp) 을 찾는다 —
