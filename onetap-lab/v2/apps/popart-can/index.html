@@ -1171,6 +1171,7 @@ function shareUrl(){
 }
 function doShare(){
   var url = shareUrl();
+  if(window.bbCount)window.bbCount('share');
   var data = {
     title:'팝아트 캔 편지 | 반반 BANBAN',
     text: state.opened ? '캔을 따서 편지가 나왔어요' : '통조림 고리를 한 바퀴 돌려 따 보세요',
@@ -1306,6 +1307,7 @@ function makeLink(){
   state.from = from;
   renderLetter();
   $('doneBox').classList.add('on');
+if(window.bbCount)window.bbCount('done');
   $('sheetCard').classList.add('done');
   $('makeLink').style.display = 'none';
   var body = $('sheetBody');
@@ -1367,6 +1369,7 @@ function init(){
   /* 캔 보내기 — 모바일 터치는 기기 공유 시트, PC는 navigator.share 없이 즉시 링크 복사 + 토스트 */
   $('shareLink').addEventListener('click', function(){
     var url = buildUrl();
+    if(window.bbCount)window.bbCount('share');
     if(!isDesktopPointer() && navigator.share){
       navigator.share({title:'팝아트 캔 편지 | 반반 BANBAN', text:'캔을 따서 편지가 나왔어요', url:url}).catch(function(err){
         if(err && err.name === 'AbortError') return;
@@ -1409,6 +1412,26 @@ window.__popart = {
   open: function(){ openCan(); },
   help: function(){ openHelp(); }
 };
+})();
+</script>
+
+<!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
+     · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
+     · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
+<script src="../../assets/banban-app.js?v=20261211a"></script>
+<script>
+(function () {
+  var A = window.BANBAN || window.BanbanApp || null;
+  if (A && !window.BanbanApp) window.BanbanApp = A;
+  window.bbCount = function (reason) {
+    try { if (A && typeof A.count === 'function') A.count(reason); } catch (e) {}
+  };
+  /* 상시 감상형 플레이용: 세션에서 한 번만 '완성'으로 센다 */
+  window.bbDone = function (reason) {
+    if (window.__bbDoneFired) return;
+    window.__bbDoneFired = 1;
+    window.bbCount(reason);
+  };
 })();
 </script>
 </body>

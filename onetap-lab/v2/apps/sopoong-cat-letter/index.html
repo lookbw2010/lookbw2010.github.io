@@ -854,6 +854,7 @@ a{color:inherit}
   /* 플레이 링크 공유(편지 카드 없이도) */
   function sharePlay() {
     var url = location.href.split('#')[0];
+    if(window.bbCount)window.bbCount('share');
     var title = '소풍 냥이의 안부 편지 — 광교카페 소풍';
     var text = '광교카페 소풍 냥이에게 안부 편지를 남겨 보세요.';
     if (canShareSheet() && navigator.share) {
@@ -868,6 +869,7 @@ a{color:inherit}
 
   function shareCard(d) {
     var url = cardLink(d);
+    if(window.bbCount)window.bbCount('share');
     var title = '소풍 냥이의 안부 편지 — 광교카페 소풍';
     var text = (d.from || '친구') + '님이 보낸 안부가 도착했어요.';
     if (canShareSheet() && navigator.share) {
@@ -901,6 +903,7 @@ a{color:inherit}
   }
   function openDone(d) {
     el.miniMsg.textContent = d.msg;
+    if(window.bbCount)window.bbCount('done');
     el.miniFrom.textContent = d.from;
     el.miniCat.src = catImg(d.cat);
     openLayer(el.done);
@@ -990,6 +993,26 @@ a{color:inherit}
   el.msg.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('#sendBtn').click(); }
   });
+})();
+</script>
+
+<!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
+     · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
+     · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
+<script src="../../assets/banban-app.js?v=20261211a"></script>
+<script>
+(function () {
+  var A = window.BANBAN || window.BanbanApp || null;
+  if (A && !window.BanbanApp) window.BanbanApp = A;
+  window.bbCount = function (reason) {
+    try { if (A && typeof A.count === 'function') A.count(reason); } catch (e) {}
+  };
+  /* 상시 감상형 플레이용: 세션에서 한 번만 '완성'으로 센다 */
+  window.bbDone = function (reason) {
+    if (window.__bbDoneFired) return;
+    window.__bbDoneFired = 1;
+    window.bbCount(reason);
+  };
 })();
 </script>
 </body>

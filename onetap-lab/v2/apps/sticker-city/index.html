@@ -957,6 +957,7 @@
   /* ───────── 완성 · 다시 하기 ───────── */
   function finish(city) {
     doneCities[city.id] = true;
+    if(window.bbCount)window.bbCount('done');
     saveDone();
     renderCityGrid();
     openCompleteCard(city, false);
@@ -1070,6 +1071,7 @@
   }
   function share(done) {
     var c = S.city;
+    if(window.bbCount)window.bbCount('share');
     var url = shareUrl();
     var text = '반반 · 스티커 시티 — ' + c.city + ' · ' + c.sub + '\n' +
       (done === true ? c._p.n + '조각을 모두 맞춰 도시의 밤을 완성했어요.' : '조각을 맞춰 도시의 밤을 완성해 보세요.');
@@ -1196,6 +1198,26 @@
     measureSlot(); computeK(); drawTray();
   }, 60);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measureSlot(); computeK(); drawTray(); });
+})();
+</script>
+
+<!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
+     · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
+     · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
+<script src="../../assets/banban-app.js?v=20261211a"></script>
+<script>
+(function () {
+  var A = window.BANBAN || window.BanbanApp || null;
+  if (A && !window.BanbanApp) window.BanbanApp = A;
+  window.bbCount = function (reason) {
+    try { if (A && typeof A.count === 'function') A.count(reason); } catch (e) {}
+  };
+  /* 상시 감상형 플레이용: 세션에서 한 번만 '완성'으로 센다 */
+  window.bbDone = function (reason) {
+    if (window.__bbDoneFired) return;
+    window.__bbDoneFired = 1;
+    window.bbCount(reason);
+  };
 })();
 </script>
 </body>

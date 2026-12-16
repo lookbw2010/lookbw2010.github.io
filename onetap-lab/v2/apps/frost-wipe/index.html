@@ -848,6 +848,7 @@ html.bb-foot-open .bb-sheet-home{display:inline-flex}
       var ratio = clear / total;
       if (ratio > 0.84 && !doneFired) {
         doneFired = true;
+        if(window.bbCount)window.bbCount('done');
         Snd.chime();
         showDone();
       }
@@ -1262,6 +1263,7 @@ html.bb-foot-open .bb-sheet-home{display:inline-flex}
 
   function share() {
     var url = APP_URL;
+    if(window.bbCount)window.bbCount('share');
     var text = '나 이거 하며 쉬는 중, 너도 해봐';
     var title = '창문 성에 닦기 — 반반';
     if (canShareSheet() && navigator.share) {
@@ -1469,6 +1471,26 @@ html.bb-foot-open .bb-sheet-home{display:inline-flex}
   else document.addEventListener('DOMContentLoaded', boot);
 })();
 
+</script>
+
+<!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
+     · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
+     · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
+<script src="../../assets/banban-app.js?v=20261211a"></script>
+<script>
+(function () {
+  var A = window.BANBAN || window.BanbanApp || null;
+  if (A && !window.BanbanApp) window.BanbanApp = A;
+  window.bbCount = function (reason) {
+    try { if (A && typeof A.count === 'function') A.count(reason); } catch (e) {}
+  };
+  /* 상시 감상형 플레이용: 세션에서 한 번만 '완성'으로 센다 */
+  window.bbDone = function (reason) {
+    if (window.__bbDoneFired) return;
+    window.__bbDoneFired = 1;
+    window.bbCount(reason);
+  };
+})();
 </script>
 </body>
 </html>

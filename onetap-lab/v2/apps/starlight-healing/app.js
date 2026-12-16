@@ -985,6 +985,7 @@
   var zoneTimer = null;
   function celebrateZone(z) {
     var cx = W * (z + 0.5), cy = H * 0.42;
+    if(window.bbCount)window.bbCount('done');
     var count = 0, sx = 0, sy = 0;
     for (var i = 0; i < STARS.length; i++) {
       if (STARS[i].z !== z || LIT[i] <= 0.2) continue;

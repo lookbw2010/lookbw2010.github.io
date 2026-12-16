@@ -724,6 +724,7 @@ function clampCam() {
 function onDown(e) {
   e.preventDefault();
   audio();
+  if(window.bbDone)window.bbDone('done');
   pointer.active = true; pointer.x = e.clientX; pointer.y = e.clientY; pointer.moved = 0;
   var w = screenToWorld(e.clientX, e.clientY);
   lastEmit.x = w.x; lastEmit.y = w.y;
@@ -1301,6 +1302,7 @@ function copyLink(url) {
   }
 shareBtn.addEventListener('click', function (e) {
   e.preventDefault();
+  if(window.bbCount)window.bbCount('share');
   hideHint();
   var url = cleanUrl();
   var payload = { title: '연못 물결 톡톡', text: '잔잔한 연못에 물결을 띄워 보세요', url: url };
@@ -1414,6 +1416,26 @@ document.addEventListener('visibilitychange', function () { lastT = 0; });
 
 window.__pond = { get theme(){return themeKey;}, get grade(){return grade;}, get cam(){return cam;}, get gl(){return !!gl;}, setTheme:setTheme, get surf(){return surf;}, get kois(){return kois;}, get R(){return R;} };
 boot();
+})();
+</script>
+
+<!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
+     · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
+     · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
+<script src="../../assets/banban-app.js?v=20261211a"></script>
+<script>
+(function () {
+  var A = window.BANBAN || window.BanbanApp || null;
+  if (A && !window.BanbanApp) window.BanbanApp = A;
+  window.bbCount = function (reason) {
+    try { if (A && typeof A.count === 'function') A.count(reason); } catch (e) {}
+  };
+  /* 상시 감상형 플레이용: 세션에서 한 번만 '완성'으로 센다 */
+  window.bbDone = function (reason) {
+    if (window.__bbDoneFired) return;
+    window.__bbDoneFired = 1;
+    window.bbCount(reason);
+  };
 })();
 </script>
 </body>
