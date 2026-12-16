@@ -339,8 +339,14 @@
      · 네트워크가 없으면 이 기기에 쌓아 두었다가 다음 방문에 합쳐 올린다. */
   var CNT_ROW = 'counts:v2';
   var CNT_PEND = 'banban_v2_count_pending';
-  var CNT_BASE = 'https://dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv';
-  var CNT_KEY = 'sb_publishable_6nmvPsRR9khDj9tp26RXzg_tP-x5_ma';
+  /* DB 자동 분기: 상용(banban.co.kr·www.banban.co.kr)은 상용 홈 DB, 그 외(lookbw2010.github.io·localhost 등)는 테스트 DB */
+  var CNT_IS_PROD = /(^|\.)banban\.co\.kr$/i.test(location.hostname);
+  var CNT_BASE = CNT_IS_PROD
+    ? 'https://mokzjdwfbsikxbgxmwlu.supabase.co/rest/v1/banban_kv'
+    : 'https://dptvyzqpkgaepxnfmfwn.supabase.co/rest/v1/banban_kv';
+  var CNT_KEY = CNT_IS_PROD
+    ? 'sb_publishable_G1GvfiYV1gru8g-wccRrPw_1pSgW2D2'
+    : 'sb_publishable_6nmvPsRR9khDj9tp26RXzg_tP-x5_ma';
   var cntFlushing = false, cntTimer = 0;
 
   function cntPendRead() {
