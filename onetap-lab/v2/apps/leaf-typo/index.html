@@ -929,13 +929,52 @@ function applySeason(key,silent){
 }
 
 /* ══════════ url ══════════ */
+/* 짧은 공유 코드(?c=): 계절 1자리 코드 + 글자 + '\n' + 편지 → UTF-8 → Base64Url(패딩 제거, 동기)
+   · 예: winter/고마워/항상 감사합니다. → ?c=M-qzoOuniOybjArtla3sg4Eg6rCQ7IKs7ZWp64uI64ukLg (% 없음)
+   · 기존 ?t=&w=&m= 주소도 readUrl()에서 그대로 읽는다(하위 호환) */
+var SEASON_CODE={spring:'0',summer:'1',autumn:'2',winter:'3'};
+var CODE_SEASON={'0':'spring','1':'summer','2':'autumn','3':'winter'};
+function utf8Encode(str){
+  if(window.TextEncoder){ return new TextEncoder().encode(str); }
+  var s=unescape(encodeURIComponent(str)), a=new Uint8Array(s.length);
+  for(var i=0;i<s.length;i++) a[i]=s.charCodeAt(i);
+  return a;
+}
+function utf8Decode(bytes){
+  if(window.TextDecoder){ try{ return new TextDecoder('utf-8').decode(bytes); }catch(e){} }
+  var s=''; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]);
+  try{ return decodeURIComponent(escape(s)); }catch(e){ return s; }
+}
+function b64uEncode(str){
+  var bytes=utf8Encode(str), bin='';
+  for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64uDecode(s){
+  s=String(s||'').replace(/-/g,'+').replace(/_/g,'/').replace(/[^A-Za-z0-9+/]/g,'');
+  if(!s) return '';
+  while(s.length%4) s+='=';
+  var bin=atob(s), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return utf8Decode(bytes);
+}
+function shareCode(){
+  var sc=SEASON_CODE[state.season]||'3';
+  return b64uEncode(sc+state.word+'\n'+(state.msg||''));
+}
+function parseShareCode(code){
+  var raw;
+  try{ raw=b64uDecode(code); }catch(e){ return null; }
+  if(!raw) return null;
+  var season=CODE_SEASON[raw.charAt(0)];
+  if(!season) return null;
+  var rest=raw.slice(1), i=rest.indexOf('\n');
+  if(i<0) return {season:season, word:rest, msg:''};
+  return {season:season, word:rest.slice(0,i), msg:rest.slice(i+1)};
+}
 function syncUrl(){
   try{
-    var q=new URLSearchParams();
-    q.set('t',state.season);
-    q.set('w',state.word);
-    if(state.msg) q.set('m',state.msg);
-    history.replaceState(null,'',location.pathname+'?'+q.toString());
+    history.replaceState(null,'',location.pathname+'?c='+shareCode());
   }catch(e){}
 }
 function cleanWord(v){
@@ -951,6 +990,16 @@ function cleanMsg(v){
 function readUrl(){
   var q;
   try{ q=new URLSearchParams(location.search); }catch(e){ return; }
+  var c=q.get('c');
+  if(c){
+    var d=parseShareCode(c);
+    if(d){
+      if(SEASONS[d.season]) state.season=d.season;
+      var dw=cleanWord(d.word); if(dw) state.word=dw;
+      var dm=cleanMsg(d.msg); if(dm) state.msg=dm;
+      return;
+    }
+  }
   var t=q.get('t'); if(t&&SEASONS[t]) state.season=t;
   var w=q.get('w'); if(w) { var cw=cleanWord(w); if(cw) state.word=cw; }
   var m=q.get('m'); if(m) state.msg=cleanMsg(m);
@@ -1159,10 +1208,7 @@ $('#shareBtn').addEventListener('click',share);
 
 function shareUrl(){
   var base=location.href.split('?')[0].split('#')[0];
-  var q=new URLSearchParams();
-  q.set('t',state.season); q.set('w',state.word);
-  if(state.msg) q.set('m',state.msg);
-  return base+'?'+q.toString();
+  return base+'?c='+shareCode();
 }
 function share(){
   var url=shareUrl();
@@ -1171,7 +1217,7 @@ function share(){
   /* PC(마우스)에서는 OS 공유/앱 설치 시트를 띄우지 않고 바로 링크를 복사한다 */
   if(canShareSheet()&&navigator.share){
     try{
-      var pr=navigator.share({url:url});
+      var pr=navigator.share({title:'자연물 타이포 — 바람으로 글씨 모으기',text:text,url:url});
       if(pr&&pr.catch){ pr.catch(function(err){ if(err&&err.name==='AbortError') return; copyLink(url); }); }
       return;
     }catch(e){}
