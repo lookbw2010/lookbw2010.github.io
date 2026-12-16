@@ -966,10 +966,7 @@ function parseShareCode(code){
   if(i<0) return {season:season, word:rest, msg:''};
   return {season:season, word:rest.slice(0,i), msg:rest.slice(i+1)};
 }
-function syncUrl(){
-  try{
-    history.replaceState(null,'',location.pathname+'?c='+shareCode());
-  }catch(e){}
+function syncUrl(){ /* keep clean URL until share */ }catch(e){}
 }
 function cleanWord(v){
   if(typeof v!=='string') return '';
