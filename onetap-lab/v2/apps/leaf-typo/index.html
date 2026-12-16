@@ -966,8 +966,7 @@ function parseShareCode(code){
   if(i<0) return {season:season, word:rest, msg:''};
   return {season:season, word:rest.slice(0,i), msg:rest.slice(i+1)};
 }
-function syncUrl(){ /* keep clean URL until share */ }catch(e){}
-}
+function syncUrl(){ /* keep clean URL until share */ }
 function cleanWord(v){
   if(typeof v!=='string') return '';
   v=v.replace(/[\u0000-\u001f\u007f]/g,'').trim();
