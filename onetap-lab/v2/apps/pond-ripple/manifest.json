@@ -1,9 +1,1 @@
-{
-  "slug": "pond-ripple",
-  "title": "연못 물결 톡톡",
-  "sub": "손끝으로 유영하는 파노라마 연못",
-  "description": "시안 그대로의 에메랄드 연못과 달빛 연못 위를 손끝으로 유영합니다. 수면을 톡 치면 실제 물결이 일고 빛이 굴절되어 화면 끝까지 넓게 퍼지고, 잉어 떼가 물결을 느끼면 다가옵니다. 새벽 안개·맑은 낮·노을·달빛 밤 네 가지 수면 테마. 점수도 타이머도 없는 무념무상 힐링 플레이.",
-  "category": "life",
-  "entry": "index.html",
-  "version": "1.0.0"
-}
+{"slug": "pond-ripple", "title": "연못 물결 톡톡", "sub": "잉어와 수련이 노니는 파노라마 연못", "description": "맑은 낮과 달빛 밤 연못을 손끝으로 톡톡 두드리며 물결과 물방울 소리, 헤엄치는 잉어를 감상하는 힐링 플레이.", "category": "letter", "entry": "index.html", "thumbnail": "thumb.jpg", "version": "2.0.2", "tags": ["힐링", "연못 물결", "무념무상"], "cap": "물결 따라 편지가 번져가요", "createdAt": "2026-12-13", "updatedAt": "2026-12-16"}

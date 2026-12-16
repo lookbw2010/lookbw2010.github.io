@@ -858,7 +858,7 @@ a{color:inherit}
     var title = '소풍 냥이의 안부 편지 — 광교카페 소풍';
     var text = '광교카페 소풍 냥이에게 안부 편지를 남겨 보세요.';
     if (canShareSheet() && navigator.share) {
-      navigator.share({ title: title, text: text, url: url }).then(function () {}, function (err) {
+      navigator.share({ url: url }).then(function () {}, function (err) {
         if (err && err.name === 'AbortError') return;
         copyText(url);
       });
@@ -873,7 +873,7 @@ a{color:inherit}
     var title = '소풍 냥이의 안부 편지 — 광교카페 소풍';
     var text = (d.from || '친구') + '님이 보낸 안부가 도착했어요.';
     if (canShareSheet() && navigator.share) {
-      navigator.share({ title: title, text: text, url: url }).then(function () {
+      navigator.share({ url: url }).then(function () {
         toast('안부 카드를 보냈어요');
       }, function (err) {
         if (err && err.name === 'AbortError') return;
@@ -999,7 +999,7 @@ a{color:inherit}
 <!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
      · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
      · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
-<script src="../../assets/banban-app.js?v=20261211a"></script>
+<script src="../../assets/banban-app.js?v=20261216a"></script>
 <script>
 (function () {
   /* 호출 시점에 window.BANBAN(=BanbanApp) 을 찾는다 —

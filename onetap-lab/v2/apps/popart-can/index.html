@@ -1172,11 +1172,7 @@ function shareUrl(){
 function doShare(){
   var url = shareUrl();
   if(window.bbCount)window.bbCount('share');
-  var data = {
-    title:'팝아트 캔 편지 | 반반 BANBAN',
-    text: state.opened ? '캔을 따서 편지가 나왔어요' : '통조림 고리를 한 바퀴 돌려 따 보세요',
-    url:url
-  };
+  var data = { url: url };
   if(!isDesktopPointer() && navigator.share){
     navigator.share(data).catch(function(err){
       if(err && err.name === 'AbortError') return;
@@ -1371,7 +1367,7 @@ function init(){
     var url = buildUrl();
     if(window.bbCount)window.bbCount('share');
     if(!isDesktopPointer() && navigator.share){
-      navigator.share({title:'팝아트 캔 편지 | 반반 BANBAN', text:'캔을 따서 편지가 나왔어요', url:url}).catch(function(err){
+      navigator.share({url:url}).catch(function(err){
         if(err && err.name === 'AbortError') return;
         copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요'); });
       });
@@ -1418,7 +1414,7 @@ window.__popart = {
 <!-- 반반 공통 카운터: 이 플레이의 '반했어요' 집계(완성 1회 · 공유 1회)
      · assets/banban-app.js 가 window.BANBAN(별칭 BanbanApp) 과 count(reason) 을 만든다
      · 이 파일이 없거나(어드민 미리보기 blob:·오프라인) 실패해도 플레이 동작은 그대로다 -->
-<script src="../../assets/banban-app.js?v=20261211a"></script>
+<script src="../../assets/banban-app.js?v=20261216a"></script>
 <script>
 (function () {
   /* 호출 시점에 window.BANBAN(=BanbanApp) 을 찾는다 —

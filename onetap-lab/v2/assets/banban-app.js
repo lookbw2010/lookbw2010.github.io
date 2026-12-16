@@ -83,9 +83,10 @@
   function share(opts) {
     var o = opts || {};
     var url = o.url || location.href;
-    var title = o.title || document.title;
+    /* 아이폰 카톡은 title·text가 함께 오면 긴 주소를 말풍선에 그대로 노출한다.
+       PC의 링크 복사처럼 썸네일 카드만 뜨도록 url만 넘긴다. */
     if (MOBILE && navigator.share) {
-      return navigator.share({ title: title, text: o.text || '', url: url })
+      return navigator.share({ url: url })
         .then(function () { })
         .catch(function (err) {
           if (err && err.name === 'AbortError') return;

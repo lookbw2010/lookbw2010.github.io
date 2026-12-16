@@ -1619,11 +1619,11 @@
     var title = '밤하늘 별 잇기 — 반반';
     var text = '나 이거 하면서 쉬는 중, 너도 해봐';
     if (window.BANBAN && window.BANBAN.share) {
-      window.BANBAN.share({ title: title, text: text, url: url });
+      window.BANBAN.share({ url: url });
       return;
     }
     if (navigator.share) {
-      navigator.share({ title: title, text: text, url: url }).catch(function () { copyUrl(url); });
+      navigator.share({ url: url }).catch(function () { copyUrl(url); });
     } else copyUrl(url);
   }
   function copyUrl(url) {
