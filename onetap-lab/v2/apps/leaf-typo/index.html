@@ -414,7 +414,8 @@ var state={
   msg:'',
   mode:'float',
   muted:false,
-  complete:false
+  complete:false,
+  interacted:false
 };
 
 /* ══════════ dom ══════════ */
@@ -779,7 +780,7 @@ function scatter(){
 function onComplete(){
   if(state.complete) return;
   state.complete=true;
-  if(window.bbCount)window.bbCount('done');
+  if(state.interacted && window.bbCount)window.bbCount('done');
   Sound.chime();
   if(state.msg) showCard();
 }
@@ -1140,6 +1141,7 @@ function onDown(e){
   Sound.unlock();
   ptr.down=true; ptr.x=e.clientX; ptr.y=e.clientY; ptr.px=e.clientX; ptr.py=e.clientY;
   ptr.moved=0; ptr.t0=performance.now(); ptr.lastT=ptr.t0; ptr.speed=0;
+  state.interacted=true;
   if(state.mode!=='gather') gather(false);
   hideHint();
 }
@@ -1181,8 +1183,8 @@ window.addEventListener('pointerup',onUp,{passive:true});
 window.addEventListener('pointercancel',onUp,{passive:true});
 
 /* top bar */
-$('#gatherBtn').addEventListener('click',function(){ gather(false); });
-$('#scatterBtn').addEventListener('click',function(){ scatter(); });
+$('#gatherBtn').addEventListener('click',function(){ state.interacted=true; gather(false); });
+$('#scatterBtn').addEventListener('click',function(){ state.interacted=true; scatter(); });
 $('#wordBtn').addEventListener('click',function(){ open('wordSheet'); });
 $('#letterBtn').addEventListener('click',function(){ open('letterSheet'); });
 
@@ -1247,6 +1249,7 @@ themeBtn.addEventListener('click',function(e){
 themeMenu.addEventListener('click',function(e){
   var b=e.target.closest('button[data-season]');
   if(!b) return;
+  state.interacted=true;
   applySeason(b.dataset.season,false);
   closeMenu();
   gather(false);
@@ -1273,6 +1276,7 @@ function applyWord(){
     $('#wordErr').textContent='글자를 한 자 이상 입력해 주세요.';
     return;
   }
+  state.interacted=true;
   state.word=w;
   $('#wordErr').textContent='';
   closeSheet();
@@ -1294,6 +1298,7 @@ function applyMsg(){
   state.msg=m;
   $('#msgErr').textContent='';
   closeSheet(); syncUrl();
+  state.interacted=true;
   toast('편지를 남겼어요');
   if(state.mode==='gather'&&state.complete) showCard();
   else { if(state.mode!=='gather') gather(false); }
