@@ -78,17 +78,24 @@ html[data-desk="d4"]{
 html,body{
   margin:0;padding:0;height:100%;width:100%;
   overflow:hidden;overscroll-behavior:none;overscroll-behavior-y:none;
-  background:#c9a678;color:#2e2213;
+  background:#1e1812;color:#2e2213;
   font-family:var(--font);font-size:18px;line-height:1.4;
   -webkit-text-size-adjust:100%;text-size-adjust:100%;
   -webkit-font-smoothing:antialiased;
 }
-body{position:fixed;inset:0;touch-action:manipulation}
+body{position:fixed;inset:0;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 85% at 50% 26%,#2c2319 0%,#1e1812 58%,#15100b 100%)}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-#stage{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#c9a678}
+/* PC에서도 모바일 화면(최대 440px)으로 가운데 고정 */
+#stage{position:relative;width:100%;max-width:440px;height:100vh;height:100dvh;max-height:920px;
+  overflow:hidden;isolation:isolate;background:#c9a678;touch-action:manipulation}
+@media (min-width:441px){
+  #stage{border-radius:28px;box-shadow:0 26px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,226,180,.10)}
+}
 .bg{position:absolute;inset:0;background-position:center center;background-size:cover;background-repeat:no-repeat;
   opacity:0;transition:opacity .65s ease;will-change:opacity}
 .bg.on{opacity:1}
@@ -129,9 +136,9 @@ html[data-desk="d4"] .veil{background:
 .pill .qmark{display:inline-flex;align-items:center;justify-content:center;
   width:22px;height:22px;border-radius:50%;background:var(--accent);color:#3a2408;
   font-size:15px;font-weight:900;line-height:1;flex:0 0 auto}
-#howBtn{padding:0 10px 0 8px;gap:5px;justify-self:start}
+#howBtn{padding:0 10px 0 8px;gap:5px;justify-self:end}
 #howBtn .lbl{font-size:17px}
-.back{padding:0 11px 0 8px;gap:3px;justify-self:end}
+.back{padding:0 11px 0 8px;gap:3px;justify-self:start}
 .back svg{width:18px;height:18px}
 #bgBtn{padding:0 8px 0 10px;gap:5px;min-width:0;overflow:hidden;justify-self:center;max-width:100%}
 #bgBtn .tico{display:inline-flex;width:20px;height:20px;flex:0 0 auto}
@@ -159,7 +166,7 @@ html[data-desk="d4"] .veil{background:
 /* hint */
 .hint{position:absolute;left:50%;transform:translateX(-50%);z-index:18;
   top:calc(var(--safe-t) + 68px);
-  width:max-content;max-width:calc(100vw - 28px);padding:9px 16px;border-radius:16px;
+  width:max-content;max-width:calc(100% - 28px);padding:9px 16px;border-radius:16px;
   background:var(--hint-bg);border:1px solid rgba(255,255,255,.12);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   font-size:16px;font-weight:700;color:var(--hint-ink);text-align:center;line-height:1.4;
@@ -191,11 +198,11 @@ html[data-desk="d2"] .cta{box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 26px rgba(25
 .dock .pill[data-busy="true"]{border-color:rgba(242,169,59,.7)}
 
 /* ── scrim & sheets ── */
-.scrim{position:fixed;inset:0;z-index:40;background:rgba(24,14,4,.52);
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(24,14,4,.52);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   opacity:0;pointer-events:none;transition:opacity .26s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;z-index:41;width:min(100%,560px);
+.sheet{position:absolute;left:50%;bottom:0;z-index:41;width:min(100%,560px);
   padding:12px 16px calc(var(--safe-b) + 16px);
   border-radius:26px 26px 0 0;
   background:linear-gradient(180deg,#fffdf8,#fff7ea);
@@ -203,7 +210,7 @@ html[data-desk="d2"] .cta{box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 26px rgba(25
   border-top:1px solid rgba(92,62,30,.18);
   box-shadow:0 -18px 44px rgba(40,24,8,.32);
   transform:translate(-50%,103%);transition:transform .34s cubic-bezier(.22,.9,.24,1);
-  max-height:90vh;overflow:auto;overscroll-behavior:contain;
+  max-height:90%;overflow:auto;overscroll-behavior:contain;
   visibility:hidden}
 .sheet.on{transform:translate(-50%,0);visibility:visible}
 .sheet::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:rgba(92,62,30,.22);margin:2px auto 10px}
@@ -262,8 +269,8 @@ html[data-desk="d2"] .cta{box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 26px rgba(25
 .pv-note{margin:0 0 12px;text-align:center;font-size:16px;font-weight:600;color:var(--sheet-mute);line-height:1.5}
 
 /* toast */
-.toast{position:fixed;left:50%;top:calc(var(--safe-t) + 70px);transform:translate(-50%,-10px);z-index:60;
-  width:max-content;max-width:calc(100vw - 28px);padding:11px 18px;border-radius:999px;text-align:center;
+.toast{position:absolute;left:50%;top:calc(var(--safe-t) + 70px);transform:translate(-50%,-10px);z-index:60;
+  width:max-content;max-width:calc(100% - 28px);padding:11px 18px;border-radius:999px;text-align:center;
   background:rgba(30,20,8,.88);color:#fff6e3;font-size:16px;font-weight:800;line-height:1.4;
   box-shadow:0 10px 26px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;word-break:keep-all}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -281,8 +288,8 @@ html[data-desk="d2"] .cta{box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 26px rgba(25
 }
 @media (max-width:359px){
   .top{grid-template-columns:1fr auto;row-gap:6px}
-  #howBtn{grid-row:1;grid-column:1;justify-self:start}
-  #backBtn{grid-row:1;grid-column:2;justify-self:end}
+  #backBtn{grid-row:1;grid-column:1;justify-self:start}
+  #howBtn{grid-row:1;grid-column:2;justify-self:end}
   #bgBtn{grid-row:2;grid-column:1 / span 2;justify-self:center;max-width:100%}
   #bgBtn .tname{font-size:18px}
   #howBtn .lbl{font-size:17px}
@@ -295,7 +302,9 @@ html[data-desk="d2"] .cta{box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 26px rgba(25
 html.thumb .top,html.thumb .dock,html.thumb .cta,html.thumb .hint,html.thumb .toast,
 html.thumb .menu,html.thumb .sheet,html.thumb .scrim,html.thumb .bb-preview-bar,
 html.thumb .bb-tab,html.thumb .bb-foot{display:none!important}
-html.thumb body{padding-top:0!important}
+html.thumb,html.thumb body{background:#c9a678}
+html.thumb body{display:block;padding-top:0!important}
+html.thumb #stage{max-width:none;max-height:none;width:100%;height:100%;border-radius:0;box-shadow:none}
 </style>
 </head>
 <body>
@@ -332,20 +341,19 @@ html.thumb body{padding-top:0!important}
   <div class="bg" id="bg4"></div>
   <div class="veil"></div>
   <svg id="scene" xmlns="http://www.w3.org/2000/svg" aria-label="어질러진 책상 소품이 모여 안부 문장이 되는 화면"></svg>
-</div>
 
 <header class="top">
-  <button class="pill" id="howBtn" type="button" aria-haspopup="dialog" aria-controls="howSheet">
-    <span class="qmark" aria-hidden="true">?</span><span class="lbl">플레이 방법</span>
-  </button>
+  <a class="pill back" id="backBtn" href="../../index.html" aria-label="반반 홈으로 돌아가기">
+    <svg aria-hidden="true"><use href="#i-back"/></svg><span>반반</span>
+  </a>
   <button class="pill" id="bgBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="bgMenu" aria-label="책상 배경 선택">
     <span class="tico" id="bgIcon"><svg aria-hidden="true"><use href="#i-sun"/></svg></span>
     <span class="tname" id="bgName">오후 햇살</span>
     <svg class="caret" aria-hidden="true"><use href="#i-caret"/></svg>
   </button>
-  <a class="pill back" id="backBtn" href="../../index.html" aria-label="반반 홈으로 돌아가기">
-    <svg aria-hidden="true"><use href="#i-back"/></svg><span>반반</span>
-  </a>
+  <button class="pill" id="howBtn" type="button" aria-haspopup="dialog" aria-controls="howSheet">
+    <span class="qmark" aria-hidden="true">?</span><span class="lbl">플레이 방법</span>
+  </button>
 </header>
 
 <div class="menu" id="bgMenu" role="listbox" aria-label="책상 배경 4종" hidden>
@@ -431,6 +439,7 @@ html.thumb body{padding-top:0!important}
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div><!-- /#stage -->
 
 <script>
 (function(){
@@ -814,15 +823,21 @@ var TYPE_LABEL={pen:'볼펜',pencil:'연필',ruler:'자',cable:'충전 케이블
 /* ══════════ DOM ══════════ */
 var scene=$('#scene'), topEl=$('.top'), dockEl=$('.dock'), ctaBtn=$('#ctaBtn'), ctaLabel=$('#ctaLabel'), ctaIcon=$('#ctaIcon');
 var hintEl=$('#hint'), toastEl=$('#toast'), bgBtn=$('#bgBtn'), bgMenu=$('#bgMenu'), bgName=$('#bgName'), bgIcon=$('#bgIcon');
-var scrim=$('#scrim');
+var scrim=$('#scrim'), stageEl=$('#stage');
 var W=0,H=0;
+/* 모든 좌표·스크롤 기준은 화면 전체가 아니라 모바일 프레임(#stage) 안쪽 */
+function localRect(el){
+  var r=el.getBoundingClientRect(), s=stageEl.getBoundingClientRect();
+  return {top:r.top-s.top, bottom:r.bottom-s.top, left:r.left-s.left, right:r.right-s.left, width:r.width, height:r.height};
+}
+function stageSize(){ return {w:stageEl.clientWidth, h:stageEl.clientHeight}; }
 var objects=[]; // {el,type,x,y,r,s, tx,ty,tr,ts, sx,sy,sr,ss}
 var anim=null;
 
 /* ══════════ 레이아웃 ══════════ */
 function areaRect(){
   if(THUMB) return {x:20,y:20,w:W-40,h:H-40};
-  var tr=topEl.getBoundingClientRect(), dr=dockEl.getBoundingClientRect();
+  var tr=localRect(topEl), dr=localRect(dockEl);
   var x=14, w=W-28;
   var y=tr.bottom + 50;              // hint 자리
   var bottom=dr.top - 8 - 64 - 12;   // CTA 높이 64 + 여백 12
@@ -887,7 +902,7 @@ function pickVariant(bucket, counts, lenPx, cell){
 }
 function buildObjects(){
   if(!scene) return;
-  W=window.innerWidth; H=window.innerHeight;
+  var sz=stageSize(); W=sz.w; H=sz.h;
   scene.setAttribute('viewBox','0 0 '+W+' '+H);
   scene.setAttribute('width',W); scene.setAttribute('height',H);
   scene.innerHTML='';
@@ -972,7 +987,7 @@ function addObj(list, idx, type, tx, ty, tr, ts){
 }
 function scatterObjects(rnd){
   if(!rnd) rnd=rngFrom(hashStr(state.text+'#'+state.desk+'#m'));
-  var tr=topEl.getBoundingClientRect(), dr=dockEl.getBoundingClientRect();
+  var tr=localRect(topEl), dr=localRect(dockEl);
   var minX=30, maxX=W-30;
   var minY=tr.bottom+94, maxY=dr.top-98;
   if(maxY<minY+40){ minY=Math.max(8,tr.bottom+10); maxY=dr.top-20; }
@@ -1128,9 +1143,9 @@ function applyDesk(i, silent){
 }
 function openMenu(){
   bgMenu.hidden=false;
-  var r=bgBtn.getBoundingClientRect();
+  var r=localRect(bgBtn), sw=stageEl.clientWidth;
   var w=bgMenu.offsetWidth;
-  var left=clamp(r.left+r.width/2-w/2,8,W-w-8);
+  var left=clamp(r.left+r.width/2-w/2,8,sw-w-8);
   bgMenu.style.left=left+'px';
   bgMenu.style.top=(r.bottom+6)+'px';
   requestAnimationFrame(function(){ bgMenu.classList.add('on'); });
@@ -1302,7 +1317,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 function placeOverlays(){
-  var tb=topEl.getBoundingClientRect();
+  var tb=localRect(topEl);
   var t=Math.round(tb.bottom + 8)+'px';
   hintEl.style.top=t; toastEl.style.top=t;
 }
@@ -1349,21 +1364,19 @@ window.__dtTargets=function(){
 
 /* ══════════ 부팅 ══════════ */
 function boot(){
-  W=window.innerWidth; H=window.innerHeight;
+  var sz=stageSize(); W=sz.w; H=sz.h;
   var hasM=readUrl();
   applyDesk(state.desk,true);
   placeOverlays();
   buildObjects();
-  if(hasM){
-    setInstant('target');
-    state.mode='arranged';
-    updateUi();
-  } else {
-    setInstant('scatter');
-    state.mode='messy';
-    updateUi();
-    showHint('소품이 어질러져 있어요. 아래 ‘책상 정리하기’를 눌러 보세요');
-  }
+  if(THUMB){ setInstant('target'); state.mode='arranged'; updateUi(); return; }
+  /* 공유 링크(?m=...&bg=...)로 열어도 항상 어질러진(messy) 상태로 시작 —
+     받는 사람이 ‘책상 정리하기’를 직접 눌러야 보낸 문장이 정렬되며 나타난다. */
+  setInstant('scatter');
+  state.mode='messy';
+  updateUi();
+  if(hasM) showHint('정리하면 보낸 사람의 안부가 나타나요. ‘책상 정리하기’를 눌러 보세요');
+  else showHint('소품이 어질러져 있어요. 아래 ‘책상 정리하기’를 눌러 보세요');
   requestAnimationFrame(frame);
 }
 boot();
