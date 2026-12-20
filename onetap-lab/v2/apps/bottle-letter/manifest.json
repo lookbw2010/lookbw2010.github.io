@@ -1,0 +1,14 @@
+{
+  "slug": "bottle-letter",
+  "title": "병 속에 든 편지",
+  "sub": "파도를 타고 온 투명 유리병 편지",
+  "description": "투명 유리병 4종과 바다 3종을 골라 편지를 말아 띄워 보내면, 받는 사람이 파도를 타고 온 병을 건져 코르크를 뽑아 펼쳐 읽어요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": ["편지", "유리병", "바다"],
+  "cap": "파도 타고 온 병 속 편지",
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}
