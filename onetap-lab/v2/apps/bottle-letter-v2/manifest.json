@@ -1,0 +1,18 @@
+{
+  "slug": "bottle-letter-v2",
+  "title": "병 속에 든 편지 v2",
+  "sub": "실사 바다 위 투명 유리병 편지",
+  "description": "실사 바다 3종 위에 투명 유리병 4종을 띄워 편지를 넣어 보내면, 받는 사람이 파도에서 병을 건져 코르크를 뽑아 펼쳐 읽어요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "2.0.0",
+  "tags": [
+    "편지",
+    "유리병",
+    "바다"
+  ],
+  "cap": "실사 바다 위 유리병 편지",
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}
