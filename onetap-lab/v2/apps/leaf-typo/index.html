@@ -425,6 +425,9 @@ var themeBtn=$('#themeBtn'), themeMenu=$('#themeMenu'), themeName=$('#themeName'
 var toastEl=$('#toast');
 var W=0,H=0,DPR=1;
 var tGlobal=0;
+/* 진단 모드(?diag=1) — 켜진 경우에만 진단 박스·getImageData·에러 핸들러를 만든다 */
+var DIAG=/[?&]diag=1(?:&|$)/.test(location.search);
+var diagDrawCount=0, diagPts=0;
 
 /* ══════════ PC / 모바일 판정 ══════════
    · isDeskFrame: 페이지 안에 모바일 카드 프레임을 그리는 PC 환경(820px↑ + 마우스) */
@@ -733,6 +736,7 @@ function buildTargets(){
   if(!pts.length){
     for(var q=0;q<parts.length;q++){ var a=q/parts.length*TAU; pts.push([W/2+Math.cos(a)*L.areaW*0.3,H*0.42+Math.sin(a)*H*0.16]); }
   }
+  if(DIAG) diagPts=pts.length;
   /* shuffle */
   for(var i=pts.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var tmp=pts[i]; pts[i]=pts[j]; pts[j]=tmp; }
   for(var k=0;k<parts.length;k++){
@@ -875,6 +879,7 @@ function update(dt,t){
 }
 var glowA=0;
 function draw(){
+  if(DIAG) diagDrawCount++;
   ctx.clearRect(0,0,W,H);
   if(state.mode==='gather'){
     ctx.save();
@@ -1433,6 +1438,98 @@ window.addEventListener('resize',function(){
   if(state.mode==='gather'||state.complete){ gather(true); }
 });
 window.addEventListener('orientationchange',function(){ setTimeout(function(){ resize(); gather(true); },260); });
+
+/* ══════════ 진단 모드(?diag=1) ══════════
+   아이폰 실기기에서 #scene 캔버스가 실제로 그려졌는지 vs 다른 레이어에 가려졌는지 확인용.
+   ?diag=1 이 없으면 이 블록은 아무 것도 만들지 않는다. */
+var diagBox=null, diagLastErr='', diagWasComplete=false;
+if(DIAG){
+  var diagPrevOnError=window.onerror;
+  window.onerror=function(msg,src,line,col,err){
+    try{
+      diagLastErr=String(msg)+(line?(' @'+line+':'+(col||0)):'')+(src?(' '+String(src).split('/').pop().slice(0,60)):'');
+      if(err&&err.stack&&diagLastErr.length<120) diagLastErr+=' | '+String(err.stack).split('\n')[0].slice(0,100);
+    }catch(e){}
+    if(diagPrevOnError){ try{ return diagPrevOnError.apply(window,arguments); }catch(e){} }
+    return false;
+  };
+  window.addEventListener('unhandledrejection',function(ev){
+    try{
+      var rsn=ev&&ev.reason;
+      diagLastErr='promise: '+String((rsn&&(rsn.message||rsn))||'unknown');
+    }catch(e){}
+  });
+  window.__leafTypoDiag=function(){ return {active:true,lastErr:diagLastErr,drawCalls:diagDrawCount,pts:diagPts}; };
+  var diagUpdate=function(){
+    if(!diagBox) return;
+    try{
+      var r=canvas.getBoundingClientRect();
+      var el=document.elementFromPoint(W/2,H/2);
+      var elInfo='null';
+      if(el){
+        elInfo=el.tagName.toLowerCase();
+        if(el.id) elInfo+='#'+el.id;
+        if(el.className&&typeof el.className==='string') elInfo+='.'+el.className.trim().split(/\s+/).join('.');
+      }
+      var cs=getComputedStyle(canvas);
+      var bgEl=document.querySelector('.bg.on');
+      var bs=bgEl?getComputedStyle(bgEl):null;
+      var bgInfo=bs ? ('z='+bs.zIndex+' transform='+bs.transform+' opacity='+bs.opacity) : 'none';
+      var drawn='drawnPx=wait';
+      if(canvas.width>0&&canvas.height>0){
+        try{
+          var gx=Math.floor(canvas.width*0.15), gy=Math.floor(canvas.height*0.25);
+          var gw=Math.max(1,Math.floor(canvas.width*0.7)), gh=Math.max(1,Math.floor(canvas.height*0.4));
+          var d=ctx.getImageData(gx,gy,gw,gh).data, n=0;
+          for(var i=3;i<d.length;i+=4){ if(d[i]>10) n++; }
+          drawn='drawnPx='+n+'/'+(gw*gh);
+        }catch(e){ drawn='drawnPx=ERR:'+(e&&e.message||e); }
+      }
+      var spr='sprPx=-';
+      try{
+        var sp=parts[0]&&parts[0].spr;
+        if(sp&&sp.getContext){
+          var sd=sp.getContext('2d').getImageData(0,0,sp.width,sp.height).data, sn=0;
+          for(var j=3;j<sd.length;j+=4){ if(sd[j]>10) sn++; }
+          spr='sprPx='+sn+'/'+(sp.width*sp.height);
+        } else { spr='sprPx=no-spr'; }
+      }catch(e2){ spr='sprPx=ERR:'+(e2&&e2.message||e2); }
+      var errTxt=diagLastErr ? String(diagLastErr).slice(0,180) : '-';
+      diagBox.textContent=
+        'W='+W+', H='+H+', DPR='+DPR+', winDPR='+(window.devicePixelRatio||1)+', cw='+canvas.width+', ch='+canvas.height+', rect='+Math.round(r.width)+'x'+Math.round(r.height)+'\n'+
+        'center='+elInfo+'\n'+
+        '#scene z='+cs.zIndex+' transform='+cs.transform+' opacity='+cs.opacity+'\n'+
+        '.bg.on '+bgInfo+'\n'+
+        'mode='+state.mode+', complete='+state.complete+', parts='+parts.length+', pts='+diagPts+', drawCalls='+diagDrawCount+', softFilter='+ctxFilterOK+'\n'+
+        drawn+' | '+spr+'\n'+
+        'lastErr='+errTxt;
+    }catch(e){
+      try{ diagLastErr=String(e&&e.message||e); diagBox.textContent='diag ERR: '+diagLastErr; }catch(_){}
+    }
+  };
+  var diagInit=function(){
+    try{
+      diagBox=document.createElement('pre');
+      diagBox.id='diagBox';
+      diagBox.setAttribute('aria-hidden','true');
+      diagBox.style.cssText='position:fixed;left:50%;top:'+(topBarH()+8)+'px;transform:translateX(-50%);'+
+        'z-index:9999;max-width:calc(100vw - 16px);max-height:62vh;overflow:hidden;margin:0;'+
+        'padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.68);color:#a8ff9e;'+
+        'font:12px/1.38 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0;'+ 
+        'white-space:pre-wrap;word-break:break-all;pointer-events:none;text-align:left;'+
+        '-webkit-user-select:none;user-select:none;box-shadow:0 2px 10px rgba(0,0,0,.35)';
+      document.body.appendChild(diagBox);
+      setTimeout(diagUpdate,30);
+      setInterval(diagUpdate,1000);
+      (function diagTick(){
+        if(state.complete!==diagWasComplete){ diagWasComplete=state.complete; diagUpdate(); }
+        requestAnimationFrame(diagTick);
+      })();
+    }catch(e){ diagLastErr='init: '+String(e&&e.message||e); }
+  };
+  diagInit();
+}
+
 boot();
 })();
 </script>
