@@ -425,10 +425,17 @@ var themeBtn=$('#themeBtn'), themeMenu=$('#themeMenu'), themeName=$('#themeName'
 var toastEl=$('#toast');
 var W=0,H=0,DPR=1;
 var tGlobal=0;
-/* iOS WKWebView(Metal 2D): 캔버스 텍스처가 GPU 캐시에만 남아 화면에 합성되지 않는 현상을 풀기 위한
-   1×1 픽셀 readback 플러시. 프레임마다 부르면 느려지므로 초기(300ms·1200ms)와 gather/scatter 전환 시에만 1회씩 호출한다. */
+/* iOS WKWebView(Metal 2D) 컴포지터 리페인트 앵커 — ?diag=1 에서만 캔버스가 보이던 메커니즘을
+   일반 모드에서도 투명 2×2px DOM(#iosFlush)과 중앙 2×2 readback 으로 재현한다.
+   프레임마다 부르면 느려지므로 초기·전환·완성·복귀 시점에만 호출한다.
+   (a) 캔버스 중앙 2×2 픽셀 readback → GPU 백킹 스토어 플러시
+   (b) #iosFlush.textContent 갱신 → WKWebView 리페인트 트리거
+   opacity:0·visibility:hidden·display:none 은 WebKit 이 리페인트를 스킵하므로 opacity:0.01 유지. */
+var flushTick=0, iosFlushEl=null;
 function flushCanvas(){
-  try{ ctx.getImageData(0,0,1,1); }catch(e){}
+  try{ ctx.getImageData(Math.max(0,(canvas.width>>1)-1), Math.max(0,(canvas.height>>1)-1), 2, 2); }catch(e){}
+  if(!iosFlushEl) iosFlushEl=document.getElementById('iosFlush');
+  if(iosFlushEl) iosFlushEl.textContent=String(++flushTick);
 }
 
 /* ══════════ PC / 모바일 판정 ══════════
@@ -790,6 +797,8 @@ function gather(immediate){
   }
   Sound.air(0.18,900,0.16);
   setTimeout(flushCanvas,100);
+  setTimeout(flushCanvas,1000);
+  setTimeout(flushCanvas,2500);
 }
 var scatterAt=0;
 function scatter(){
@@ -815,6 +824,8 @@ function scatter(){
   setTimeout(function(){Sound.rustle(0.55,1500,0.22);},60);
   hideHint();
   setTimeout(flushCanvas,100);
+  setTimeout(flushCanvas,1000);
+  setTimeout(flushCanvas,2500);
 }
 function onComplete(){
   if(state.complete) return;
@@ -822,6 +833,9 @@ function onComplete(){
 
   Sound.chime();
   if(state.msg) showCard();
+  /* 완성 직후(글자 확정·편지 카드) iOS 컴포지터 앵커 — 즉시 + 100ms 뒤 */
+  flushCanvas();
+  setTimeout(flushCanvas,100);
 }
 
 /* ══════════ render ══════════ */
@@ -965,6 +979,9 @@ function applySeason(key,silent){
   buildTargets();
   if(!silent) syncUrl();
   if(!silent) Sound.air(0.35,500,0.12);
+  setTimeout(flushCanvas,100);
+  setTimeout(flushCanvas,1000);
+  setTimeout(flushCanvas,2500);
 }
 
 /* ══════════ url ══════════ */
@@ -1434,15 +1451,21 @@ function boot(){
   }
   window.addEventListener('load',function(){ setTimeout(reflowCheck,60); });
   setTimeout(reflowCheck,400);
-  /* iOS WKWebView 2D 캔버스 최초 합성 보장 — 첫 프레임·applySeason 직후 1×1 readback 1~2회 */
+  /* iOS WKWebView 2D 캔버스 합성 보장 — 첫 프레임부터 글자 모임(1.5s~)·완성(2~4s~) 구간을 덮도록 7회 */
   setTimeout(flushCanvas,300);
-  setTimeout(flushCanvas,1200);
+  setTimeout(flushCanvas,800);
+  setTimeout(flushCanvas,1500);
+  setTimeout(flushCanvas,2200);
+  setTimeout(flushCanvas,3000);
+  setTimeout(flushCanvas,4000);
+  setTimeout(flushCanvas,5500);
 }
 window.addEventListener('resize',function(){
   resize();
   if(state.mode==='gather'||state.complete){ gather(true); }
 });
 window.addEventListener('orientationchange',function(){ setTimeout(function(){ resize(); gather(true); },260); });
+document.addEventListener('visibilitychange',function(){ if(!document.hidden){ setTimeout(flushCanvas,100); } });
 boot();
 })();
 </script>
@@ -1469,5 +1492,6 @@ boot();
   };
 })();
 </script>
+<div id="iosFlush" aria-hidden="true" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:9999;font-size:1px;line-height:1px;overflow:hidden;color:transparent">0</div>
 </body>
 </html>
