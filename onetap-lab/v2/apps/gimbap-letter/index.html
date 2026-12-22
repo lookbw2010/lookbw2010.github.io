@@ -205,11 +205,14 @@ img{-webkit-user-drag:none}
 #rollImg{position:absolute;left:0;top:0;max-width:none;pointer-events:none;user-select:none;display:block}
 
 .dot{
-  position:absolute;top:-13px;bottom:-13px;width:0;margin-left:-2px;
-  border-left:4px dashed rgba(255,249,234,.97);
-  filter:drop-shadow(0 0 1px rgba(60,38,12,.95)) drop-shadow(0 1px 1.5px rgba(60,38,12,.5));
+  position:absolute;top:-13px;bottom:-13px;width:4px;margin-left:-2px;
   transition:opacity .28s ease;pointer-events:none;z-index:3;
 }
+/* 크림빛 점선 + 바깥 어두운 테두기(필터 없이 어두운 김밥·밝은 도마 위 모두 선명) */
+.dot::before{content:"";position:absolute;inset:0;border-radius:2px;
+  background:repeating-linear-gradient(180deg,#fff8e8 0 8px,rgba(255,248,232,0) 8px 13px)}
+.dot::after{content:"";position:absolute;left:-1.5px;right:-1.5px;top:-1.5px;bottom:-1.5px;z-index:-1;border-radius:3px;
+  background:repeating-linear-gradient(180deg,rgba(56,34,10,.60) 0 10px,rgba(56,34,10,0) 10px 13px)}
 .dot.off{opacity:0}
 .dot.next{animation:dotPulse 1.2s ease-in-out infinite}
 @keyframes dotPulse{0%,100%{opacity:.96}50%{opacity:.45}}
