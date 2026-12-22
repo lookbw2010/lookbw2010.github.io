@@ -58,7 +58,7 @@ img{-webkit-user-drag:none}
 
 /* ── PC 440px 중앙 고정 모바일 프레임 ── */
 #stage{
-  position:relative;width:100%;max-width:440px;height:100vh;height:100dvh;max-height:920px;
+  position:relative;width:100%;max-width:min(440px,100vw);height:100vh;height:100dvh;max-height:920px;
   overflow:hidden;background:#efe9dc;touch-action:manipulation;
 }
 @media (min-width:441px){
@@ -232,7 +232,7 @@ img{-webkit-user-drag:none}
 .piece img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
 .piece.on{opacity:1;transform:translate(-50%,-50%) translate(0,var(--drop)) rotate(var(--rot,4deg)) scale(1)}
 
-/* 나무 꼬치 크래프트 깃발 */
+/* 나무 꼬치 깃발 */
 .flag{
   position:absolute;display:flex;flex-direction:column;align-items:flex-start;width:max-content;
   transform-origin:2px 100%;
@@ -461,7 +461,7 @@ img{-webkit-user-drag:none}
       </div>
       <img id="knifeImg" src="assets/knife.webp" alt="" draggable="false">
     </div>
-    <p class="boardNote" id="boardNote">썰 때마다 크래프트 깃발이 <b>퐁!</b> 꽂혀요</p>
+    <p class="boardNote" id="boardNote">썰 때마다 깃발이 <b>퐁!</b> 꽂혀요</p>
   </section>
 
   <!-- ══════════ 3. 완성 화면 ══════════ -->
@@ -729,22 +729,45 @@ function showScreen(name){
 }
 
 /* ══════════ 도마 · 썰기 ══════════ */
+/* iOS 카카오톡 인앱처럼 #stage가 실제 보이는 화면보다 넓게 잡히는(예: 375 화면에 440) 경우에도
+   항상 보이는 화면(visualViewport · innerWidth) 안에서만 배치하도록 가장 작은 폭·높이를 씁니다 */
+function viewportSize(){
+  var vv = window.visualViewport;
+  var iw = window.innerWidth || 440, ih = window.innerHeight || 920;
+  var vw = iw, vh = ih;
+  /* 핀치 확대 중(scale > 1)에는 visualViewport가 줄어드므로 레이아웃 기준은 innerWidth·innerHeight를 씁니다 */
+  if(vv && vv.width && vv.height && (!vv.scale || vv.scale <= 1.05)){ vw = vv.width; vh = vv.height; }
+  var sw = stage.clientWidth || vw, sh = stage.clientHeight || vh;
+  var W = Math.min(sw, vw, iw, 440);
+  var H = Math.min(sh, vh, ih, 920);
+  if(!W || W < 200) W = Math.min(iw || 390, 440);
+  if(!H || H < 300) H = Math.min(ih || 844, 920);
+  return { w: W, h: H };
+}
+
 function layoutBoard(){
   var g = S.geom, N = S.pieces.length;
   if(!N) return;
-  var W = stage.clientWidth, H = stage.clientHeight;
-  var pad = Math.max(14, W * 0.045);
-  var R = Math.min(W - pad * 2, 386);
+  var vs = viewportSize();
+  var W = vs.w, H = vs.h;
+  /* 좌우 안전 여백을 넉넉히(최소 18px) 확보하고 통 김밥은 가시 폭 안에서만 */
+  var pad = Math.max(18, Math.round(W * 0.055));
+  var R = Math.min(W - pad * 2, 360);
+  var rollLeft = Math.round((W - R) / 2);
+  if(rollLeft < 12){ rollLeft = 12; R = Math.min(R, W - 24); }
+  if(rollLeft + R > W - 12) R = Math.max(120, W - 12 - rollLeft);
   var imgW = R / (RX1 - RX0);
   var imgH = imgW / ROLL_AR;
   var thick = imgH * (RY1 - RY0);
   var segW = R / N;
-  var rollLeft = (W - R) / 2;
   var rollTop = Math.max(168, Math.min(H * 0.33, 300));
   var sliceD = Math.max(40, Math.min(thick * 0.92, segW * 1.02));
   var drop = thick * 0.5 + sliceD * 0.5 + 14;
   var kH = Math.max(150, Math.min(230, thick * 2.35));
-  var restX = W - Math.max(40, kH * 0.20);
+  /* 칼은 -10° 기울어져 쉬므로 회전 뒤 바운딩 박스까지 계산해 어떤 폭에서도 전체가 화면 안에 들어오게 */
+  var kNee = Math.ceil((kH * KNIFE_AR / 2) * 0.99 + (kH / 2) * 0.18 + 6);
+  var restX = Math.min(W - Math.max(38, kH * 0.22), W - 36, W - kNee);
+  restX = Math.max(restX, kNee);
   var restY = Math.min(H - 70 - kH * 0.44, rollTop + thick + drop + sliceD * 0.5 + kH * 0.42);
   restY = Math.max(restY, rollTop + thick + kH * 0.44 + 12);
 
@@ -792,6 +815,15 @@ function layoutBoard(){
   });
 
   setKnife(restX, restY, g.restRot, '0ms');
+}
+
+/* 크기가 실제로 바뀌었을 때만 다시 배치 — 썰기 동작 중에는 건드리지 않는다 */
+function relayoutBoard(){
+  if(S.screen !== 'board' || !S.geom) return;
+  var vs = viewportSize();
+  if(Math.abs(vs.w - S.geom.W) < 1 && Math.abs(vs.h - S.geom.H) < 1) return;
+  if(S.busy) return;
+  layoutBoard(); setDotsState();
 }
 
 function applyRollClip(){
@@ -861,6 +893,9 @@ function buildBoard(){
   setDotsState();
   updateStep();
   boardHint.innerHTML = '<b>쓱</b> 긋거나 <b>톡!</b> 눌러서<br>총 ' + cutTotal() + '번 썰면 완성돼요';
+  /* iOS 카톡 인앱은 웹뷰 폭이 늦게 확정될 때가 있어 한 프레임 뒤·잠시 뒤에도 다시 맞춥니다 */
+  requestAnimationFrame(function(){ relayoutBoard(); });
+  [80, 320, 900].forEach(function(ms){ setTimeout(relayoutBoard, ms); });
 }
 
 function setKnife(cx, cy, deg, ms){
@@ -1031,6 +1066,10 @@ function fitFlag(f, maxW, baseFF){
 function buildResult(instant){
   var N = S.pieces.length;
   plateSlices.innerHTML = '';
+  /* 긴 접시도 보이는 화면 폭(가시 폭) 안에만 놓이도록 폭을 가시 폭으로 고정 */
+  var vs = viewportSize();
+  plateWrap.style.width = Math.min(vs.w, 440) + 'px';
+  plateWrap.style.maxWidth = '100%';
   var PW = plateWrap.clientWidth, PH = plateWrap.clientHeight;
   if(!PW || !PH) return;
   var innerW = (PL.x1 - PL.x0) * PW;
@@ -1206,8 +1245,21 @@ function onResize(){
     else if(S.screen === 'result'){ buildResult(true); }
   }, 120);
 }
+function onResizeNow(){
+  clearTimeout(rTimer);
+  if(S.screen === 'board'){ layoutBoard(); setDotsState(); }
+  else if(S.screen === 'result'){ buildResult(true); }
+}
 window.addEventListener('resize', onResize);
 window.addEventListener('orientationchange', function(){ setTimeout(onResize, 180); });
+window.addEventListener('load', onResize);
+window.addEventListener('pageshow', onResizeNow);
+if(window.visualViewport && window.visualViewport.addEventListener){
+  window.visualViewport.addEventListener('resize', onResize);
+}
+if(window.ResizeObserver){
+  try{ new ResizeObserver(function(){ onResize(); }).observe(stage); }catch(e){}
+}
 
 /* ══════════ 주소 파라미터 ══════════ */
 function readParams(){
@@ -1259,6 +1311,7 @@ window.__gbState = function(){
     clientW: document.documentElement.clientWidth,
     stageW: stage.clientWidth, stageH: stage.clientHeight,
     geom: S.geom ? {
+      W: Math.round(S.geom.W), H: Math.round(S.geom.H),
       rollLeft: Math.round(S.geom.rollLeft), rollTop: Math.round(S.geom.rollTop),
       R: Math.round(S.geom.R), thick: Math.round(S.geom.thick), segW: Math.round(S.geom.segW),
       sliceD: Math.round(S.geom.sliceD), restX: Math.round(S.geom.restX), restY: Math.round(S.geom.restY)
