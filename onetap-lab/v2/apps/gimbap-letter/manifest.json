@@ -1,0 +1,14 @@
+{
+  "slug": "gimbap-letter",
+  "title": "썰어 봐야 아는 한 줄",
+  "sub": "한 조각씩 썰어 꽂히는 김밥 편지",
+  "description": "김밥을 한 조각씩 썰 때마다 숨겨 둔 한 마디가 깃발로 톡톡 꽂혀요. 다 썰면 예쁜 접시와 젓가락에 담겨 편지가 완성돼요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": ["김밥", "편지", "썰기"],
+  "cap": "썰어 보면 마음이 나와요",
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}
