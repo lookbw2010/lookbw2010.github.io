@@ -98,7 +98,7 @@ img{-webkit-user-drag:none}
 
 /* ══════════ 1. 작성 화면 ══════════ */
 #compose{
-  padding:calc(var(--safe-t) + 66px) 16px calc(var(--safe-b) + 14px);
+  padding:calc(var(--safe-t) + 62px) 16px calc(var(--safe-b) + 10px);
   overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   display:flex;flex-direction:column;
   background:#efe9dc url("assets/bg-cream.webp") center top / cover no-repeat;
@@ -108,16 +108,20 @@ img{-webkit-user-drag:none}
   background:linear-gradient(180deg,rgba(250,246,238,.30) 0%,rgba(250,246,238,.06) 36%,rgba(250,246,238,.42) 100%);
 }
 #compose>*{position:relative;z-index:1}
-.cmp-head{text-align:center;margin-bottom:4px;flex:0 0 auto}
+.cmp-head{text-align:center;margin-bottom:2px;flex:0 0 auto}
 .cmp-title{margin:0;font-size:27px;font-weight:900;letter-spacing:-.03em;color:#33230f;line-height:1.24}
 .cmp-sub{margin:4px 0 0;font-size:17px;font-weight:600;color:#7a6247;letter-spacing:-.01em}
-.hero{display:flex;align-items:center;justify-content:center;gap:12px;height:86px;margin:6px 0 2px;flex:0 0 auto}
+/* 남는 세로 공간은 히어로 삽화 영역이 최대 220px까지 흡수해, 입력 필드와 버튼 사이 빈 공간을 줄입니다 */
+.hero{display:flex;align-items:center;justify-content:center;gap:12px;flex:1 1 auto;min-height:86px;max-height:220px;margin:2px 0 0}
 .hero-roll{height:78px;width:auto;display:block;max-width:72%}
 .hero-knife{height:82px;width:auto;display:block;transform:rotate(-10deg)}
 
-.blk{display:flex;flex-direction:column;gap:6px;margin-top:8px;flex:0 0 auto}
+.blk{display:flex;flex-direction:column;gap:5px;margin-top:6px;flex:0 0 auto}
+.blk-sub{margin-top:5px}
 .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 2px;font-size:16px;font-weight:800;color:#3c2a13;letter-spacing:-.01em}
-.lbl .lim{font-size:14px;font-weight:700;color:#8a7358;white-space:nowrap}
+.lbl .lim{font-size:14px;font-weight:700;color:#8a7358;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lbl .lim.count{font-size:15px;font-weight:800;color:#8a7358}
+.lbl .opt{color:#9b856a;font-weight:600}
 .field{position:relative}
 .field input{
   display:block;width:100%;height:54px;padding:0 52px 0 16px;
@@ -137,9 +141,9 @@ img{-webkit-user-drag:none}
 .clr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .clr[data-empty="true"]{opacity:.30}
 
-.metaRow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-height:32px;padding:0 2px}
-.counter{flex:0 0 auto;font-size:15px;font-weight:700;color:#8a7358;padding-top:5px;font-variant-numeric:tabular-nums}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px;min-width:0}
+.metaRow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-height:28px;padding:0 2px}
+.counter{flex:0 0 auto;font-size:15px;font-weight:700;color:#8a7358;padding-top:3px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:1px;min-width:0}
 .chip{
   display:inline-flex;align-items:center;max-width:100%;
   padding:4px 10px 4px 9px;border-radius:4px 9px 9px 4px;
@@ -149,15 +153,16 @@ img{-webkit-user-drag:none}
   box-shadow:0 2px 5px rgba(70,45,15,.22);word-break:break-all;
 }
 .chipHint{font-size:15px;color:#9b856a;padding-top:3px}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:0}
 .preset{
+  display:inline-flex;align-items:center;justify-content:center;
   height:40px;padding:0 13px;border-radius:999px;
   background:rgba(255,251,242,.88);border:1px solid rgba(92,62,30,.20);
   color:#5a452c;font-size:15px;font-weight:700;white-space:nowrap;
 }
 .preset:active{background:#f6e6c9}
 
-.actions{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:14px;flex:0 0 auto}
+.actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px;flex:0 0 auto}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   width:100%;height:56px;padding:0 16px;border-radius:16px;
@@ -361,13 +366,17 @@ img{-webkit-user-drag:none}
   .btn{height:54px}
   .btn.sm{height:52px}
 }
+@media (max-width:340px){
+  .preset{flex:1 1 100%}
+}
 @media (max-width:360px){
   .pill{padding:0 11px;font-size:16px}
   .cmp-title{font-size:24px}
   .cmp-sub{font-size:16px}
-  .hero{height:74px}
+  .hero{min-height:74px;max-height:120px}
   .hero-roll{height:64px}
   .hero-knife{height:68px}
+  .preset{height:38px;padding:0 11px;font-size:14px}
   .btn{font-size:18px}
   .btn.sm{font-size:16.5px;padding:0 8px;gap:5px}
   .lbl{font-size:15px}
@@ -392,7 +401,7 @@ img{-webkit-user-drag:none}
     <a class="pill back" id="backBtn" href="../../index.html" aria-label="반반 홈으로 돌아가기">
       <svg aria-hidden="true"><use href="#i-back"/></svg><span>반반</span>
     </a>
-    <div class="topmid"><span class="stepPill" id="stepPill" hidden>0 / 5</span></div>
+    <div class="topmid"><span class="stepPill" id="stepPill" hidden>0 / 4</span></div>
     <button class="pill" id="howBtn" type="button" aria-haspopup="dialog" aria-controls="howSheet">
       <span class="qmark" aria-hidden="true">?</span><span class="lbl">플레이 방법</span>
     </button>
@@ -421,20 +430,15 @@ img{-webkit-user-drag:none}
       </div>
       <div class="presets" id="presets" role="group" aria-label="추천 문구">
         <button class="preset" type="button" data-text="오늘도 고생했어 화이팅 ♥">오늘도 고생했어 화이팅 ♥</button>
-        <button class="preset" type="button" data-text="오늘도 수고했어 정말 고마워 ♥">오늘도 수고했어 정말 고마워 ♥</button>
         <button class="preset" type="button" data-text="김밥 먹고 힘내">김밥 먹고 힘내</button>
-        <button class="preset" type="button" data-text="시험 잘 봐 화이팅">시험 잘 봐 화이팅</button>
       </div>
     </div>
 
-    <div class="blk">
-      <label class="lbl" for="subInput"><span>접시 아래 덧붙이는 한 줄 <span style="color:#9b856a;font-weight:600">(선택)</span></span><span class="lim">최대 50자</span></label>
+    <div class="blk blk-sub">
+      <label class="lbl" for="subInput"><span>접시 아래 덧붙이는 한 줄 <span class="opt">(선택)</span></span><span class="lim count" id="subCount">0 / 50</span></label>
       <div class="field">
         <input id="subInput" type="text" maxlength="50" placeholder="예: 오늘 점심은 내가 쏜다, 천천히 먹어" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="접시 아래 덧붙이는 한 줄 (선택, 최대 50자)">
         <button class="clr" id="subClear" type="button" aria-label="덧붙이는 한 줄 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-      </div>
-      <div class="metaRow" style="justify-content:flex-end">
-        <span class="counter" id="subCount">0 / 50</span>
       </div>
     </div>
 
@@ -448,7 +452,7 @@ img{-webkit-user-drag:none}
 
   <!-- ══════════ 2. 도마 위 썰기 화면 ══════════ -->
   <section class="screen" id="board" hidden aria-label="도마 위에서 김밥 썰기">
-    <p class="hint" id="boardHint"><b>쓱</b> 긋거나 <b>톡!</b> 누르면<br>한 조각씩 썰려요</p>
+    <p class="hint" id="boardHint"><b>쓱</b> 긋거나 <b>톡!</b> 누르면<br>총 4번 썰면 완성돼요</p>
     <div id="boardArea" role="button" tabindex="0" aria-label="도마 위 통 김밥을 한 조각씩 썰어 보세요">
       <div id="rollBox">
         <div id="rollClip"><img id="rollImg" src="assets/roll.webp" alt="" draggable="false"></div>
@@ -457,7 +461,7 @@ img{-webkit-user-drag:none}
       </div>
       <img id="knifeImg" src="assets/knife.webp" alt="" draggable="false">
     </div>
-    <p class="boardNote" id="boardNote">한 조각 썰면 크래프트 깃발이 <b>퐁!</b> 꽂혀요</p>
+    <p class="boardNote" id="boardNote">썰 때마다 크래프트 깃발이 <b>퐁!</b> 꽂혀요</p>
   </section>
 
   <!-- ══════════ 3. 완성 화면 ══════════ -->
@@ -494,12 +498,12 @@ img{-webkit-user-drag:none}
     <ol class="steps">
       <li><b>깃발 문구</b>를 적으면 최대 20자까지 띄어쓰기 기준으로 3~5조각 깃발로 나뉘어요. 붙여 쓰면 글자 수에 맞춰 균등하게 나뉘어요.</li>
       <li><b>접시 아래 덧붙이는 한 줄</b>은 선택이에요. 최대 50자까지 접시 아래에 함께 담겨요.</li>
-      <li><b>미리 썰어 보기</b>를 누르면 도마 위 통 김밥을 한 조각씩 썰어 볼 수 있어요. <b>링크 복사</b>로 받는 사람에게 바로 보내요.</li>
-      <li>받는 사람은 도마 위 <b>통 김밥</b>에서 시작해요. <b>점선을 쓱 긋거나 김밥을 톡</b> 누를 때마다 안전한 둥근 나이프가 톡 지나가며 한 조각씩 썰리고, 깃발이 <b>퐁!</b> 꽂혀요.</li>
+      <li><b>미리 썰어 보기</b>를 누르면 도마 위 통 김밥을 한 조각씩 썰어 볼 수 있어요. <b>조각 수보다 한 번 적게</b> — 5조각이면 4번, 4조각이면 3번, 3조각이면 2번 — 썰면 완성돼요. <b>링크 복사</b>로 받는 사람에게 바로 보내요.</li>
+      <li>받는 사람은 도마 위 <b>통 김밥</b>에서 시작해요. <b>점선을 쓱 긋거나 김밥을 톡</b> 누를 때마다 안전한 둥근 나이프가 톡 지나가며 한 조각씩 썰리고, 깃발이 <b>퐁!</b> 꽂혀요. 마지막 한 칼에서는 남은 두 조각이 함께 벌어지며 두 깃발이 나란히 <b>퐁!</b> 꽂혀요.</li>
       <li>다 썰면 긴 무광 세라믹 접시에 김밥 조각이 <b>왼쪽부터 차례대로</b> 담기고, 깃발도 왼쪽에서 오른쪽으로 차례로 꽂혀 편지가 완성돼요. <b>다시 썰어 보기</b>·<b>나도 썰어 보내기</b>도 해 보세요.</li>
     </ol>
     <details class="faq"><summary>어떤 문장이 깃발로 나뉘나요?</summary><div class="a">띄어쓰기로 나눈 단어가 3~5개면 그 단어들이 그대로 깃발이 돼요(예: 오늘도 · 고생했어 · 화이팅 · ♥). 단어가 1~2개면 글자 수에 맞춰 3~5조각으로 균등하게 나누고, 6개 이상이면 5개 깃발로 합쳐요.</div></details>
-    <details class="faq"><summary>한꺼번에 썰리나요?</summary><div class="a">아니요. 점선을 쓱 긋거나 김밥을 톡 누를 때마다 한 조각씩 썰려요. 조각이 밀려나며 하트 계란말이 단면이 드러나고, 그 조각에 깃발이 하나씩 퐁! 꽂혀요.</div></details>
+    <details class="faq"><summary>한꺼번에 썰리나요?</summary><div class="a">아니요. 점선을 쓱 긋거나 김밥을 톡 누를 때마다 칼이 한 번씩 지나가요. 5조각이면 4번, 4조각이면 3번, 3조각이면 2번 — 조각 수보다 한 번 적게 썰면 돼요. 조각이 밀려나며 하트 계란말이 단면이 드러나고, 그 조각에 깃발이 하나씩 퐁! 꽂혀요. 마지막 한 칼에서는 남은 두 조각이 함께 벌어지며 두 깃발이 한꺼번에 퐁! 꽂혀요.</div></details>
     <details class="faq"><summary>나이프가 무섭지 않은가요?</summary><div class="a">끝이 둥글고 무딘, 나무 손잡이 버터나이프예요. 날카로운 끝이 없어 안심하고 썰어도 돼요. 작은 ‘토독’ 소리는 기기 설정에 따라 들리지 않을 수 있어요.</div></details>
     <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">지금 문구와 덧붙이는 한 줄이 담긴 주소가 클립보드에 복사돼요. 링크를 받은 사람은 <b>썰기 전 통 김밥</b> 상태로 열려, 직접 한 조각씩 썰어야 보낸 사람의 편지를 보게 돼요.</div></details>
     <details class="faq"><summary>내가 쓴 문장이 저장되나요?</summary><div class="a">아니요. 서버에 아무것도 저장하지 않아요. 문구는 링크 주소에만 담겨 전달되고, 브라우저를 닫으면 사라져요.</div></details>
@@ -792,7 +796,8 @@ function layoutBoard(){
 
 function applyRollClip(){
   var g = S.geom; if(!g) return;
-  var cl = S.cut * g.segW;
+  /* 마지막 칼질 뒤에는 통 김밥이 전부 사라집니다 */
+  var cl = (S.cut >= cutTotal()) ? g.R : S.cut * g.segW;
   rollClip.style.left = cl + 'px';
   rollImg.style.left = (-(cl + g.padLeft)) + 'px';
 }
@@ -805,7 +810,7 @@ function setDotsState(){
 }
 
 function updateStep(){
-  stepPill.textContent = S.cut + ' / ' + S.pieces.length;
+  stepPill.textContent = S.cut + ' / ' + cutTotal();
 }
 
 function makeFlag(word, extraCls){
@@ -828,7 +833,8 @@ function buildBoard(){
   piecesEl.innerHTML = '';
   S.cut = 0; S.busy = false;
   var N = S.pieces.length;
-  for(var i = 1; i <= N; i++){
+  /* 점선 칼집은 통 김밥 안쪽 경계에만 정확히 (N − 1)개 */
+  for(var i = 1; i <= N - 1; i++){
     var d = document.createElement('div');
     d.className = 'dot'; d._i = i;
     dotsEl.appendChild(d);
@@ -854,7 +860,7 @@ function buildBoard(){
   layoutBoard();
   setDotsState();
   updateStep();
-  boardHint.innerHTML = '<b>쓱</b> 긋거나 <b>톡!</b> 누르면<br>한 조각씩 썰려요';
+  boardHint.innerHTML = '<b>쓱</b> 긋거나 <b>톡!</b> 누르면<br>총 ' + cutTotal() + '번 썰면 완성돼요';
 }
 
 function setKnife(cx, cy, deg, ms){
@@ -864,14 +870,21 @@ function setKnife(cx, cy, deg, ms){
   knifeImg.style.transform = 'translate(' + (cx - kw / 2) + 'px,' + (cy - kH / 2) + 'px) rotate(' + deg + 'deg)';
 }
 
+/* N조각 = (N − 1)번 칼질 — 마지막 한 칼은 남은 두 조각을 함께 엽니다 (1조각 예외만 1번) */
+function cutTotal(){ return S.pieces.length ? Math.max(1, S.pieces.length - 1) : 0; }
+
 var finishTimer = 0;
 function doCut(){
   if(S.screen !== 'board' || S.busy) return;
-  var N = S.pieces.length, g = S.geom;
-  if(!g || S.cut >= N) return;
+  var N = S.pieces.length, g = S.geom, total = cutTotal();
+  if(!g || S.cut >= total) return;
   var j = S.cut, kH = g.kH;
+  var last = (j === total - 1);
   S.busy = true;
-  var xCut = (j === N - 1) ? (g.rollLeft + g.R - 2) : (g.rollLeft + (j + 1) * g.segW);
+  /* 마지막 칼질은 마지막 안쪽 경계(N−1번째)를 지나가며 허공을 자르지 않습니다 */
+  var xCut = last
+    ? (N >= 2 ? g.rollLeft + (N - 1) * g.segW : g.rollLeft + g.R - 2)
+    : g.rollLeft + (j + 1) * g.segW;
   /* 칼날 끝(위)을 세우고 손잡이가 아래로 오는 방향 그대로 위→아래로 쓱 썰어요 */
   var yA = Math.max(g.rollTop - kH * 0.22, 130 + kH * KNIFE_TIP);
   var yB = yA + g.thick + 28;
@@ -883,7 +896,8 @@ function doCut(){
     setKnife(xCut, yB, g.cutRot + 2, '150ms');
     setTimeout(function(){
       if(S.screen !== 'board') return;
-      cutPiece(j); tok();
+      if(last) cutLast(); else cutPiece(j);
+      tok();
       setTimeout(function(){
         if(S.screen !== 'board') return;
         setKnife(g.restX, g.restY, g.restRot, '240ms');
@@ -893,17 +907,26 @@ function doCut(){
 
   setTimeout(function(){
     S.busy = false;
-    if(S.screen === 'board' && S.cut >= N){
+    if(S.screen === 'board' && S.cut >= cutTotal()){
       clearTimeout(finishTimer);
       finishTimer = setTimeout(function(){
-        if(S.screen === 'board' && S.cut >= N) showResult();
+        if(S.screen === 'board' && S.cut >= cutTotal()) showResult();
       }, 900);
     }
   }, 640);
 }
 
-function cutPiece(j){
+function popPong(i, offsetF){
   var g = S.geom;
+  var pg = document.createElement('span');
+  pg.className = 'pong'; pg.textContent = '퐁!';
+  pg.style.left = ((i + 0.5) * g.segW + g.sliceD * (offsetF == null ? 0.48 : offsetF)) + 'px';
+  pg.style.top = (g.thick / 2 + g.drop - g.sliceD * 0.5 - 4) + 'px';
+  piecesEl.appendChild(pg);
+  setTimeout(function(){ if(pg.parentNode) pg.parentNode.removeChild(pg); }, 900);
+}
+
+function cutPiece(j){
   S.cut = j + 1;
   applyRollClip();
   setDotsState();
@@ -915,17 +938,31 @@ function cutPiece(j){
     var f = p._flag;
     if(f) setTimeout(function(){ f.classList.add('on'); }, 130);
   }
-  /* 퐁! */
-  var pg = document.createElement('span');
-  pg.className = 'pong'; pg.textContent = '퐁!';
-  pg.style.left = ((j + 0.5) * g.segW + g.sliceD * 0.48) + 'px';
-  pg.style.top = (g.thick / 2 + g.drop - g.sliceD * 0.5 - 4) + 'px';
-  piecesEl.appendChild(pg);
-  setTimeout(function(){ if(pg.parentNode) pg.parentNode.removeChild(pg); }, 900);
+  popPong(j);
 
-  var N = S.pieces.length;
-  if(S.cut < N) boardHint.innerHTML = '<b>' + S.cut + '조각 완성!</b> 한 조각 더!';
+  var remain = cutTotal() - S.cut;
+  if(remain > 0) boardHint.innerHTML = '<b>' + S.cut + '조각 완성!</b> ' + remain + '번 더 썰면 돼요';
   else boardHint.innerHTML = '<b>다 썰었어요!</b> 잠시 후 접시에 담겨요';
+}
+
+/* 마지막 (N−1)번째 칼질 — 남은 두 조각(N−1번째·N번째)이 동시에 벌어지고 두 깃발이 함께 퐁! */
+function cutLast(){
+  var N = S.pieces.length;
+  S.cut = cutTotal();
+  applyRollClip();
+  setDotsState();
+  updateStep();
+
+  var from = Math.max(0, N - 2);
+  for(var i = from; i < N; i++){
+    var p = $('#piece' + i);
+    if(p){
+      p.classList.add('on');
+      (function(fl){ if(fl) setTimeout(function(){ fl.classList.add('on'); }, 130); })(p._flag);
+    }
+    popPong(i, (i === N - 1 && N >= 2) ? 0.10 : 0.48);
+  }
+  boardHint.innerHTML = '<b>다 썰었어요!</b> 잠시 후 접시에 담겨요';
 }
 
 /* ── 작은 나무 도마 ‘토독’ 소리 (무음·미지원 안전) ── */
@@ -1215,7 +1252,7 @@ function boot(){
 window.__gbState = function(){
   return {
     screen: S.screen, flags: S.flags, sub: S.sub, pieces: S.pieces.slice(),
-    cut: S.cut, busy: S.busy, fromShare: S.fromShare,
+    cut: S.cut, total: cutTotal(), busy: S.busy, fromShare: S.fromShare,
     step: stepPill.hidden ? '' : stepPill.textContent,
     hint: boardHint.textContent,
     scrollW: document.documentElement.scrollWidth,
