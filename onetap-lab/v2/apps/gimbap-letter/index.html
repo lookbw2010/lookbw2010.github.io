@@ -452,7 +452,7 @@ img{-webkit-user-drag:none}
 
   <!-- ══════════ 2. 도마 위 썰기 화면 ══════════ -->
   <section class="screen" id="board" hidden aria-label="도마 위에서 김밥 썰기">
-    <p class="hint" id="boardHint"><b>쓱</b> 긋거나 <b>톡!</b> 누르면<br>총 4번 썰면 완성돼요</p>
+    <p class="hint" id="boardHint"><b>쓱</b> 긋거나 <b>톡!</b> 눌러서<br>총 4번 썰면 완성돼요</p>
     <div id="boardArea" role="button" tabindex="0" aria-label="도마 위 통 김밥을 한 조각씩 썰어 보세요">
       <div id="rollBox">
         <div id="rollClip"><img id="rollImg" src="assets/roll.webp" alt="" draggable="false"></div>
@@ -860,7 +860,7 @@ function buildBoard(){
   layoutBoard();
   setDotsState();
   updateStep();
-  boardHint.innerHTML = '<b>쓱</b> 긋거나 <b>톡!</b> 누르면<br>총 ' + cutTotal() + '번 썰면 완성돼요';
+  boardHint.innerHTML = '<b>쓱</b> 긋거나 <b>톡!</b> 눌러서<br>총 ' + cutTotal() + '번 썰면 완성돼요';
 }
 
 function setKnife(cx, cy, deg, ms){
