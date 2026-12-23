@@ -233,7 +233,7 @@ img{-webkit-user-drag:none}
 /* ══════════ 2. 플레이 화면 ══════════ */
 #play{background:#05070b;overflow:hidden;user-select:none;-webkit-user-select:none}
 .scene{position:absolute;inset:0;overflow:hidden}
-.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;transform-origin:50% 100%;will-change:transform}
 /* 문 열림·닫힘 디졸브 (열림 0.65~1.75s 1.10s · 닫힘 0.40~1.35s 0.95s, ease-in-out cubic-bezier(.45,0,.55,1) — 50% 지점이 전환 중간 ~550ms) */
 #imgOpen{opacity:0}
 #play.is-opening.lit #imgOpen{opacity:1;transition:opacity 1.10s cubic-bezier(.45,0,.55,1)}
@@ -528,6 +528,10 @@ img{-webkit-user-drag:none}
   .cmp-sub{display:none}
   .blk{margin-top:6px}
   .cmp-head{margin-bottom:4px}
+  /* 인앱처럼 낮은 화면: 스마트키를 조금 슬림하게(84px·버튼 64px·아래 여백 8px) 해 바닥에 빛 원이 들어갈 자리를 만든다 */
+  .keyDock{padding-bottom:calc(var(--safe-b) + 8px)}
+  .fob{height:84px}
+  .fobBtn{height:64px}
 }
 @media (max-height:620px){
   .cmpScroll{padding-top:calc(var(--safe-t) + 58px);padding-bottom:0}
@@ -754,17 +758,23 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r || document).query
 
 /* ══════════ 설정 ══════════ */
 var MAX_B = 36;
-/* 배경별 바닥 라이트 원 위치(사진 720×1280 대비 비율) · 원근 기울기(deg)
-   hs = 차 문 손잡이 톡 핫스팟 위치 · fx/fy = 웰컴 라이트 플래시 글로우 중심 · h1/h2 = 비상등 두 점 */
+/* 배경별 바닥 라이트 원 위치 — 모두 사진(720×1280) 비율 좌표
+   cx/cy = 차 문 하단·차체에 닿지 않는 순수 바닥 좌표(빛 원 중심이 이 지점에 고정) · w = 원 너비(사진 폭 대비) · rx = 원근 기울기(deg)
+   car = 차체·열린 문의 최하단 경계선(사진 비율 좌표) — 빛 원 상단이 이 선을 넘지 않게 배치·검증
+   hs = 차 문 손잡이 톡 핫스팟 · fx/fy = 웰컴 라이트 플래시 글로우 중심 · h1/h2 = 비상등 두 점 */
 var BGS = {
-  river:{ name:'한강 야경', cx:0.5073, cy:0.7917, w:0.4643, h:0.1771, rx:47.3,
-    hs:{ x:0.808, y:0.447 }, fx:0.72, fy:0.42, h1:{ x:0.235, y:0.385 }, h2:{ x:0.545, y:0.352 } },
-  rain: { name:'비 오는 거리', cx:0.3350, cy:0.8000, w:0.4200, h:0.1559, rx:48.7,
-    hs:{ x:0.760, y:0.540 }, fx:0.74, fy:0.50, h1:{ x:0.445, y:0.505 }, h2:{ x:0.588, y:0.455 } },
-  cafe: { name:'카페 골목', cx:0.5238, cy:0.7173, w:0.4868, h:0.1749, rx:50.3,
-    hs:{ x:0.228, y:0.434 }, fx:0.35, fy:0.40, h1:{ x:0.812, y:0.362 }, h2:{ x:0.462, y:0.325 } },
-  camp: { name:'별밤 캠핑', cx:0.4907, cy:0.7626, w:0.4921, h:0.1972, rx:44.6,
-    hs:{ x:0.665, y:0.392 }, fx:0.68, fy:0.43, h1:{ x:0.316, y:0.396 }, h2:{ x:0.492, y:0.335 } }
+  river:{ name:'한강 야경', cx:0.5073, cy:0.754, w:0.4643, rx:47.3,
+    hs:{ x:0.808, y:0.447 }, fx:0.681, fy:0.420, h1:{ x:0.282, y:0.385 }, h2:{ x:0.537, y:0.352 },
+    car:[[0.20,0.673],[0.24,0.660],[0.28,0.645],[0.32,0.635],[0.36,0.615],[0.40,0.600],[0.44,0.605],[0.48,0.615],[0.50,0.617],[0.55,0.632],[0.60,0.652],[0.65,0.672],[0.70,0.692],[0.72,0.700],[0.75,0.712]] },
+  rain: { name:'비 오는 거리', cx:0.3350, cy:0.730, w:0.4200, rx:48.7,
+    hs:{ x:0.760, y:0.540 }, fx:0.697, fy:0.500, h1:{ x:0.455, y:0.505 }, h2:{ x:0.572, y:0.455 },
+    car:[[0.335,0.565],[0.35,0.590],[0.37,0.615],[0.38,0.633],[0.40,0.642],[0.42,0.638],[0.44,0.633],[0.46,0.630],[0.50,0.635],[0.55,0.630],[0.60,0.630]] },
+  cafe: { name:'카페 골목', cx:0.5238, cy:0.653, w:0.4868, rx:50.3,
+    hs:{ x:0.228, y:0.434 }, fx:0.377, fy:0.400, h1:{ x:0.756, y:0.362 }, h2:{ x:0.469, y:0.325 },
+    car:[[0.28,0.590],[0.30,0.585],[0.35,0.575],[0.38,0.567],[0.40,0.563],[0.42,0.558],[0.45,0.548],[0.49,0.545],[0.52,0.552],[0.55,0.490],[0.58,0.500],[0.60,0.510],[0.65,0.532],[0.70,0.552],[0.75,0.573],[0.78,0.588],[0.82,0.600],[0.86,0.605]] },
+  camp: { name:'별밤 캠핑', cx:0.4907, cy:0.717, w:0.4921, rx:44.6,
+    hs:{ x:0.665, y:0.392 }, fx:0.648, fy:0.430, h1:{ x:0.349, y:0.396 }, h2:{ x:0.493, y:0.335 },
+    car:[[0.30,0.555],[0.34,0.555],[0.36,0.578],[0.375,0.612],[0.39,0.617],[0.40,0.612],[0.42,0.606],[0.45,0.590],[0.50,0.550],[0.53,0.540],[0.55,0.535],[0.60,0.545],[0.65,0.552],[0.70,0.565],[0.75,0.585],[0.79,0.600]] }
 };
 var COLORS = [
   { id:'gold',  name:'웜골드',   hex:'#ffd9a4', rgb:'255,217,164' },
@@ -797,6 +807,10 @@ var TL = {
 };
 /* 빛 원(테두리+글로우) 하단 ↔ 하단 스마트키 상단 최소 간격(px) */
 var RING_GAP = 17;
+/* 배경 사진 비율(720×1280) · 위쪽에서 잘라낼 수 있는 최대 비율(차 지붕·하늘 여백) · 원 축소 하한 */
+var PHOTO_AI = 720 / 1280;
+var TOP_CROP_MAX = 0.13;
+var K_MIN = 0.80;
 
 /* ══════════ DOM ══════════ */
 var stage = $('#stage');
@@ -1079,7 +1093,6 @@ function openPlay(){
   P.screen = 'play';
   applyImages();
   applyColor();
-  applyFlashVars();
   layoutLight();
   requestAnimationFrame(function(){ if(P.screen === 'play') layoutLight(); });
   setTimeout(function(){ if(P.screen === 'play') layoutLight(); }, 120);
@@ -1118,15 +1131,6 @@ function applyColor(){
   light.style.setProperty('--lc', c.hex);
   light.style.setProperty('--lcr', c.rgb);
 }
-function applyFlashVars(){
-  var g = BGS[S.bg];
-  playEl.style.setProperty('--fx', (g.fx * 100).toFixed(1) + '%');
-  playEl.style.setProperty('--fy', (g.fy * 100).toFixed(1) + '%');
-  playEl.style.setProperty('--h1x', (g.h1.x * 100).toFixed(1) + '%');
-  playEl.style.setProperty('--h1y', (g.h1.y * 100).toFixed(1) + '%');
-  playEl.style.setProperty('--h2x', (g.h2.x * 100).toFixed(1) + '%');
-  playEl.style.setProperty('--h2y', (g.h2.y * 100).toFixed(1) + '%');
-}
 function viewportSize(){
   /* iOS 카톡 인앱처럼 #stage가 보이는 화면보다 넓게 잡혀도 항상 보이는 폭·높이 안에서 배치 */
   var vv = window.visualViewport;
@@ -1140,15 +1144,27 @@ function viewportSize(){
   if(!H || H < 300) H = Math.min(ih || 844, 920);
   return { w: W, h: H };
 }
-function coverMap(W, H){
-  /* 720×1280 사진을 object-fit:cover(가운데)로 채웠을 때 사진이 실제로 그려지는 위치 */
-  var ai = 720 / 1280;
-  if(W / H > ai){
-    var Dh = W / ai;
-    return { Dw: W, Dh: Dh, ox: 0, oy: (H - Dh) / 2 };
-  }
-  var Dw2 = H * ai;
-  return { Dw: Dw2, Dh: H, ox: (W - Dw2) / 2, oy: 0 };
+/* 현재 화면의 배경 사진 배치 상태 — s = 하단 고정 확대 배율 · Dh/Dw = 배율 1에서 cover로 그려지는 사진 높이/폭 */
+var VIEW = { s:1, k:1, W:390, H:844, Dh:844, Dw:844*720/1280 };
+function coverGeo(W, H){
+  var Dh = (W / H > PHOTO_AI) ? (W / PHOTO_AI) : H;
+  return { Dh: Dh, Dw: Dh * PHOTO_AI };
+}
+/* 사진 비율 좌표 → 무대(stage) 좌표. 배경 사진은 object-position:50% 100%(하단 기준) + 하단 중앙 기준 scale(s) */
+function photoX(xf){ var v = VIEW; return v.W / 2 + ((v.W - v.Dw) / 2 + xf * v.Dw - v.W / 2) * v.s; }
+function photoY(yf){ var v = VIEW; return v.H - (1 - yf) * v.Dh * v.s; }
+function applyPhotoScale(s){
+  var t = (!s || Math.abs(s - 1) < 0.0005) ? 'none' : 'scale(' + s.toFixed(4) + ')';
+  imgClosed.style.transform = t; imgOpen.style.transform = t;
+}
+function applyFlashVars(){
+  var g = BGS[S.bg], v = VIEW;
+  playEl.style.setProperty('--fx', (photoX(g.fx) / v.W * 100).toFixed(2) + '%');
+  playEl.style.setProperty('--fy', (photoY(g.fy) / v.H * 100).toFixed(2) + '%');
+  playEl.style.setProperty('--h1x', (photoX(g.h1.x) / v.W * 100).toFixed(2) + '%');
+  playEl.style.setProperty('--h1y', (photoY(g.h1.y) / v.H * 100).toFixed(2) + '%');
+  playEl.style.setProperty('--h2x', (photoX(g.h2.x) / v.W * 100).toFixed(2) + '%');
+  playEl.style.setProperty('--h2y', (photoY(g.h2.y) / v.H * 100).toFixed(2) + '%');
 }
 function renderLightContent(){
   var body = normBody(bodyInput.value) || DEFAULT.body;
@@ -1172,13 +1188,13 @@ function renderLightContent(){
   lIcon.style.width = ih + 'px';
 }
 function placeHotspot(){
-  var vs = viewportSize(), W = vs.w, H = vs.h;
-  var g = BGS[S.bg], m = coverMap(W, H), h = g.hs;
-  var x = m.ox + h.x * m.Dw, y = m.oy + h.y * m.Dh;
+  var v = VIEW, g = BGS[S.bg], h = g.hs;
+  /* 사진이 위로 올라간 만큼 핫스팟도 사진 속 문 손잡이를 그대로 따라간다 */
+  var x = photoX(h.x), y = photoY(h.y);
   var half = HS_SIZE / 2;
-  /* 화면 밖으로 나가지 않게 · 상단 반반 pill과 하단 스마트키/안내 문구를 침범하지 않게 */
-  x = Math.max(half + 8, Math.min(W - half - 8, x));
-  y = Math.max(half + 66, Math.min(H - half - 142, y));
+  /* 화면 밖으로 나가지 않게 · 상단 반반 pill과 하단 스마트키/안내 문구를 침범하지 않게(좌우 여백 2px) */
+  x = Math.max(half + 2, Math.min(v.W - half - 2, x));
+  y = Math.max(half + 66, Math.min(v.H - half - 142, y));
   hotspot.style.left = Math.round(x - half) + 'px';
   hotspot.style.top = Math.round(y - half) + 'px';
 }
@@ -1198,56 +1214,86 @@ function lightOuterRect(){
   var bt = Math.max(gr.bottom, lr.bottom), tp = Math.min(gr.top, lr.top);
   return { top: cyv + (tp - cyv) / ls, bottom: cyv + (bt - cyv) / ls };
 }
+/* 빛 원을 사진 속 바닥 좌표(photoX(cx), photoY(cy))에 그대로 붙여 둔다.
+   스마트키에 가리지 않게 하려면 빛 원을 사진과 따로 위로 밀지 않고,
+   배경 사진 자체를 하단 고정으로 끌어올려(object-position 50% 100% + 하단 기준 scale(s))
+   자동차·열린 문을 통째로 위로 올린 뒤, 부족하면 사진을 조금 더 키우고(위쪽 하늘·지붕만 잘림)
+   그래도 닿으면 빛 원만 바닥 좌표에서 떼지 않은 채 미세하게 줄인다. */
+function placeLight(s, k){
+  var v = VIEW, g = BGS[S.bg];
+  v.s = s; v.k = k;
+  applyPhotoScale(s);
+  var L = Math.max(96, Math.round(g.w * v.Dw * k));
+  var cxS = photoX(g.cx), cyS = photoY(g.cy);
+  lightW = L;
+  lightWrap.style.width = L + 'px';
+  lightWrap.style.height = L + 'px';
+  lightWrap.style.left = Math.round(cxS - L / 2) + 'px';
+  lightWrap.style.top = Math.round(cyS - L / 2) + 'px';
+  light.style.setProperty('--rx', g.rx.toFixed(1) + 'deg');
+  light.style.setProperty('--ring', Math.max(3, +(L * 0.024).toFixed(2)) + 'px');
+  renderLightContent();
+  applyFlashVars();
+  return { L: L, cx: cxS, cy: cyS };
+}
+/* 렌더된 빛 원(바깥 글로우 포함)의 무대(stage) 기준 상·하단과 중심 */
+function measureLight(p){
+  var stR = stage.getBoundingClientRect();
+  var o = lightOuterRect();
+  return { L: p.L, cx: p.cx, cy: p.cy, top: o.top - stR.top, bottom: o.bottom - stR.top };
+}
+/* 차체·열린 문 최하단 경계선과 빛 원(글로우) 상단 사이의 최소 여유(px). >0 이면 완전히 순수 바닥 위 */
+function carClearance(m){
+  var g = BGS[S.bg], car = g.car || [], i, j;
+  var A = m.L * 0.52;                 /* 글로우는 원 바깥 4%까지 → 반폭 0.52L */
+  var bt = m.cy - m.top;              /* 글로우 상단이 중심에서 떨어진 거리(원근 투영 반영) */
+  if(!(bt > 0) || !(A > 0)) return 99;
+  var worst = 99;
+  for(i = 0; i < car.length - 1; i++){
+    for(j = 0; j < 4; j++){
+      var t = j / 4;
+      var bx = car[i][0] + (car[i + 1][0] - car[i][0]) * t;
+      var by = car[i][1] + (car[i + 1][1] - car[i][1]) * t;
+      var xs = photoX(bx), ys = photoY(by);
+      var dx = (xs - m.cx) / A;
+      if(dx <= -1 || dx >= 1) continue;
+      var topEll = m.cy - bt * Math.sqrt(1 - dx * dx);
+      var clr = topEll - ys;
+      if(clr < worst) worst = clr;
+    }
+  }
+  return worst;
+}
 function layoutLight(){
   var vs = viewportSize(), W = vs.w, H = vs.h;
-  var g = BGS[S.bg], m = coverMap(W, H);
-  var baseW = Math.max(110, Math.round(g.w * m.Dw));
-  var baseH = g.h * m.Dh;
-  var cx = m.ox + g.cx * m.Dw, cy = m.oy + g.cy * m.Dh;
-
-  /* 인앱 브라우저처럼 높이가 낮은 화면(≤620px)에서는 원을 미세하게(최대 4%) 줄여
-     위로 올리는 폭과 차 문 가림을 함께 줄인다 */
-  var shrink = Math.min(0.04, Math.max(0, (620 - H) * 0.0008));
-  var lw = Math.max(100, Math.round(baseW * (1 - shrink)));
-  var hpx = baseH * (1 - shrink);
-  var top = Math.round(cy - hpx / 2);
-
-  function place(){
-    lightW = lw;
-    lightWrap.style.width = lw + 'px';
-    lightWrap.style.height = Math.round(hpx) + 'px';
-    lightWrap.style.left = Math.round(cx - lw / 2) + 'px';
-    lightWrap.style.top = top + 'px';
-    light.style.setProperty('--rx', g.rx.toFixed(1) + 'deg');
-    light.style.setProperty('--ring', Math.max(3, +(lw * 0.024).toFixed(2)) + 'px');
-    renderLightContent();
-  }
-  place();
-
-  /* ── 빛 원 전체(outer ring + glow, 원근 투영 포함)의 하단이 하단 스마트키 상단보다
-        최소 RING_GAP(17px) 위에 오도록 위로 보정. 글자(letter)가 아니라 원 바깥 기준 ── */
-  try{
-    var stR = stage.getBoundingClientRect();
-    var dockTopV = stR.top + keyDock.offsetTop;   /* transform 영향 없는 도크 상단 */
-    var target = dockTopV - RING_GAP;
-    var o = lightOuterRect();
-    var over = o.bottom - target;
-    if(over > 0){
-      /* 상단 헤더(pill)·차 문 상단을 덮지 않게 원 상단이 최소 이 선 아래에 머물도록 한도 */
-      var floorY = stR.top + Math.max(70, Math.round(H * 0.40));
-      var room = Math.max(0, o.top - floorY);
-      var shift = Math.min(Math.ceil(over), Math.floor(room));
-      if(shift > 0){ top -= shift; place(); o = lightOuterRect(); over = o.bottom - target; }
-      /* 그래도 닿으면(초단 높이) 원을 조금씩 줄여 맞춘다 */
-      var tries = 0;
-      while(over > 0 && tries < 8 && lw > 100){
-        tries++;
-        lw = Math.max(100, Math.round(lw * 0.96));
-        hpx = hpx * 0.96;
-        place(); o = lightOuterRect(); over = o.bottom - target;
-      }
+  var g = BGS[S.bg], geo = coverGeo(W, H);
+  VIEW = { s: 1, k: 1, W: W, H: H, Dh: geo.Dh, Dw: geo.Dw };
+  var target = keyDock.offsetTop - RING_GAP;         /* 무대 기준: 스마트키 상단 - 최소 간격 */
+  var sMax = Math.max(1, Math.min(1.6, H / (geo.Dh * (1 - TOP_CROP_MAX))));
+  var s = 1, k = 1;
+  var p = placeLight(s, k), m = measureLight(p);
+  if(m.bottom > target){
+    /* ① 배경 사진을 하단 고정으로 키워 차·문을 통째로 위로 올린다 (하늘·지붕 여백만 잘림) */
+    var perS = (1 - g.cy) * geo.Dh;
+    var sNeed = 1 + (m.bottom - target) / Math.max(1, perS);
+    s = Math.max(1, Math.min(sMax, sNeed));
+    p = placeLight(s, k); m = measureLight(p);
+    /* ② 그래도 닿으면 빛 원을 바닥 좌표에서 떼지 않은 채 미세 축소 */
+    var guard = 0;
+    while(m.bottom > target && guard < 8 && k > K_MIN){
+      guard++;
+      var f = (target - m.cy) / Math.max(1, m.bottom - m.cy);
+      k = Math.max(K_MIN, k * Math.min(0.98, Math.max(0.55, f)));
+      p = placeLight(s, k); m = measureLight(p);
     }
-  }catch(e){}
+  }
+  /* ③ 차체·열린 문 최하단 경계선을 넘지 않게(겹침 0) — 안전장치 */
+  var guard2 = 0;
+  while(guard2 < 12 && k > K_MIN && carClearance(m) < 2){
+    guard2++;
+    k = Math.max(K_MIN, k * 0.96);
+    p = placeLight(s, k); m = measureLight(p);
+  }
   placeHotspot();
 }
 
@@ -1448,11 +1494,17 @@ window.__wlState = function(){
     screen: P.screen, phase: P.phase, open: P.open, opened: P.phase === 'open', p: P.open ? 1 : 0,
     bg: S.bg, color: S.color, icon: S.icon, fromShare: S.fromShare, body: bodyInput.value,
     lightW: lightW,
+    photo: { s: VIEW.s, k: VIEW.k, W: VIEW.W, H: VIEW.H, Dh: VIEW.Dh, Dw: VIEW.Dw },
+    car: BGS[S.bg].car || [],
+    hs: BGS[S.bg].hs,
+    rx: BGS[S.bg].rx,
+    hotTarget: { x: +photoX(BGS[S.bg].hs.x).toFixed(1), y: +photoY(BGS[S.bg].hs.y).toFixed(1) },
     light: {
       w: lightWrap.offsetWidth, h: lightWrap.offsetHeight,
       l: lightWrap.offsetLeft, t: lightWrap.offsetTop,
       opacity: +lw.opacity, visibility: lw.visibility
     },
+    clearance: (function(){ try { return +carClearance({ L: lightW, cx: lightWrap.offsetLeft + lightW / 2, cy: lightWrap.offsetTop + lightWrap.offsetHeight / 2, top: lightOuterRect().top - stage.getBoundingClientRect().top, bottom: lightOuterRect().bottom - stage.getBoundingClientRect().top }).toFixed(1); } catch(e){ return null; } })(),
     openOpacity: +io.opacity, closedOpacity: +cs(imgClosed).opacity,
     letterOpacity: +lf.opacity, letterFilter: lf.filter,
     flashActive: playEl.classList.contains('flashing'), flashOpacity: +fl.opacity,
