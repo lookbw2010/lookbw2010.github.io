@@ -972,6 +972,7 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 3000);
 }
+function hideToast(){ clearTimeout(toastTimer); toastTimer = 0; toastEl.classList.remove('on'); }
 function openCopyModal(url){
   copyUrl.value = url;
   copyModal.hidden = false;
@@ -1027,6 +1028,7 @@ function clearTimers(){
 }
 function showCompose(){
   clearTimers();
+  hideToast();
   playEl.classList.remove('lit','flashing');
   playEl.hidden = true; playEl.classList.remove('on');
   composeEl.hidden = false; composeEl.classList.add('on');
@@ -1034,6 +1036,7 @@ function showCompose(){
 }
 function openPlay(){
   clearTimers();
+  hideToast();
   composeEl.hidden = true; composeEl.classList.remove('on');
   playEl.hidden = false; playEl.classList.add('on');
   playEl.classList.remove('lit','flashing');
