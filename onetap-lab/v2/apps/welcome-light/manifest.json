@@ -1,0 +1,14 @@
+{
+  "slug": "welcome-light",
+  "title": "웰컴 라이트 편지",
+  "sub": "내리기 전에 이거 봐",
+  "description": "차 문을 밀어 열면 바닥에 빛으로 편지가 켜져요. 밤 배경·빛 색·아이콘을 골라 내리기 전에 한마디를 건네요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": ["웰컴라이트", "편지", "자동차"],
+  "cap": "문을 열면 바닥에 편지가 켜져요",
+  "createdAt": "2026-12-23",
+  "updatedAt": "2026-12-23"
+}
