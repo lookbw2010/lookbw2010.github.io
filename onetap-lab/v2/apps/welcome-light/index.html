@@ -61,7 +61,7 @@ img{-webkit-user-drag:none}
 /* ── PC 440px 중앙 고정 모바일 프레임 ── */
 #stage{
   position:relative;width:100%;max-width:min(440px,100vw);height:100vh;height:100dvh;max-height:920px;
-  overflow:hidden;background:#0b0e15;touch-action:manipulation;
+  overflow:hidden;overflow:clip;background:#0b0e15;touch-action:manipulation;
 }
 @media (min-width:441px){
   #stage{border-radius:28px;box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,220,160,.10)}
@@ -231,8 +231,8 @@ img{-webkit-user-drag:none}
 .btn[disabled]{opacity:.42;pointer-events:none}
 
 /* ══════════ 2. 플레이 화면 ══════════ */
-#play{background:#05070b;overflow:hidden;user-select:none;-webkit-user-select:none}
-.scene{position:absolute;inset:0;overflow:hidden}
+#play{background:#05070b;overflow:hidden;overflow:clip;user-select:none;-webkit-user-select:none}
+.scene{position:absolute;inset:0;overflow:hidden;overflow:clip}
 .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;transform-origin:50% 100%;will-change:transform}
 /* 문 열림·닫힘 디졸브 (열림 0.65~1.75s 1.10s · 닫힘 0.40~1.35s 0.95s, ease-in-out cubic-bezier(.45,0,.55,1) — 50% 지점이 전환 중간 ~550ms) */
 #imgOpen{opacity:0}
@@ -286,15 +286,23 @@ img{-webkit-user-drag:none}
   border:var(--ring,4px) solid var(--lc,#ffd9a4);
   box-shadow:0 0 16px 2px rgba(var(--lcr,255,217,164),.85), inset 0 0 14px rgba(var(--lcr,255,217,164),.45);
 }
-.lcontent{position:absolute;inset:9%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.lshade{
+  position:absolute;left:0;top:50%;width:100%;aspect-ratio:1/1;border-radius:50%;
+  transform-origin:50% 50%;transform:translateY(-50%) rotateX(var(--rx,47deg));
+  pointer-events:none;
+  /* 글자 뒤 어두운 비네팅 — 밝은 돌바닥·아스팔트 위에서도 글자가 쨍하게 읽히도록(빛 원과 같은 원근 투영) */
+  background:radial-gradient(closest-side, rgba(0,0,0,.46) 0%, rgba(0,0,0,.36) 44%, rgba(0,0,0,.18) 66%, rgba(0,0,0,0) 84%);
+}
+.lcontent{position:absolute;inset:4%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
 .lletter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5%;opacity:1;filter:none}
 .ltext .ln{display:block;white-space:nowrap}
 .licon{display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fff;filter:drop-shadow(0 0 6px var(--lc,#ffd9a4)) drop-shadow(0 0 12px rgba(var(--lcr,255,217,164),.8))}
 .licon svg{height:100%;width:auto;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .ltext{
-  font-weight:800;letter-spacing:-.015em;line-height:1.28;
-  text-shadow:0 0 8px var(--lc,#ffd9a4),0 0 18px rgba(var(--lcr,255,217,164),.85);
+  font-weight:800;letter-spacing:-.03em;line-height:1.24;
+  text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 5px rgba(0,0,0,.72),0 0 10px var(--lc,#ffd9a4),0 0 20px rgba(var(--lcr,255,217,164),.9);
   white-space:normal;
+  transform-origin:50% 50%;
 }
 .lletter.noicon{gap:0}
 
@@ -633,9 +641,9 @@ img{-webkit-user-drag:none}
       </div>
 
       <div class="blk">
-        <div class="blk-h"><label class="lbl2" for="bodyInput">본문 편지 <span class="opt">2줄까지</span></label><span class="cnt" id="bodyCount">0/36</span></div>
+        <div class="blk-h"><label class="lbl2" for="bodyInput">본문 편지 <span class="opt">2줄까지</span></label><span class="cnt" id="bodyCount">0/24</span></div>
         <div class="field">
-          <textarea id="bodyInput" rows="2" maxlength="36" placeholder="오늘도 정말 고생했어" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="본문 편지 (최대 36자, 2줄)">오늘도 정말 고생했어
+          <textarea id="bodyInput" rows="2" maxlength="24" placeholder="오늘도 정말 고생했어" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="본문 편지 (최대 24자, 2줄)">오늘도 정말 고생했어
 내리기 전에 이거 봐</textarea>
           <button class="clr" id="bodyClear" type="button" aria-label="본문 편지 지우기" data-empty="false"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
@@ -663,6 +671,7 @@ img{-webkit-user-drag:none}
       <div class="shade"></div>
       <div class="ambient" id="ambient"></div>
       <div class="lightWrap" id="lightWrap">
+        <div class="lshade" id="lightShade" aria-hidden="true"></div>
         <div class="light" id="light">
           <div class="lglow" id="lightGlow"></div>
           <div class="lring"></div>
@@ -727,7 +736,7 @@ img{-webkit-user-drag:none}
     </div>
     <p class="sub">밤 풍경 속 무선 스마트키로 차 문을 열면, 바닥에 빛으로 편지가 켜지는 웰컴 라이트예요.</p>
     <ol class="steps">
-      <li><b>배경 · 라이트 색 · 아이콘</b>을 고르고, <b>본문 편지</b>(36자까지, 2줄)를 적어요.</li>
+      <li><b>배경 · 라이트 색 · 아이콘</b>을 고르고, <b>본문 편지</b>(24자까지, 2줄)를 적어요.</li>
       <li><b>문 열러 가기</b>를 누르면 닫힌 차 문 화면이 나와요. 아래 <b>무선 스마트키의 열기 버튼</b>을 누르거나 차 문 손잡이의 <b>톡</b> 동그라미를 누르면, 라이트가 두 번 반짝이고 문이 열리며 바닥에 편지가 선명하게 켜져요.</li>
       <li>문이 열린 뒤 <b>문 닫고 내리기</b>를 누르거나 차 문을 한 번 더 톡 누르면, 빛이 스르르 꺼지고 실내 무드등만 은은하게 남아요.</li>
       <li>여운이 남으면 <b>다시 열기 · 나도 만들기 · 링크 복사</b> 버튼이 나와요. <b>링크 복사</b>로 받는 사람에게 보내요.</li>
@@ -757,7 +766,17 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
 /* ══════════ 설정 ══════════ */
-var MAX_B = 36;
+var MAX_B = 24;          /* 작성 화면 본문 편지 최대 글자 수(줄바꿈 포함, 2줄) */
+var MAX_SHARE = 36;      /* 예전 공유 링크(?m=) 호환 상한 — 24자가 넘는 예전 본문도 잘라내지 않고 안전 축소 렌더 */
+/* 빛 원 안 글자 크기 — 24자(줄당 12자)를 꽉 채워도 또렷하게 */
+var LIGHT_LH = 1.24;     /* .ltext line-height */
+var FONT_FRAC = 0.16;    /* 최대 글자 크기 = 빛 원 지름 × 16% */
+var FONT_MIN = 14;       /* 2줄 최대 글자에서도 지키는 최소 글자 크기(px) — 작은 원에서는 자간·가로 압축으로 확보 */
+var FIT_PAD = 2.5;       /* 링 테두리 안쪽과 글자 줄 박스 사이 최소 여유(px, 좌우 합) */
+var EM_SAFE = 1.015;     /* 실측 글자 폭 안전 여유(폰트 힌팅·반올림 차이) */
+var SX_MIN = 0.82;       /* 최소 글자 크기를 지키기 위한 가로 압축 하한 */
+var ICON_2L = 0.12;      /* 2줄일 때 아이콘 크기(원 지름 대비) — 글자 자리를 넓힌다 */
+var ICON_1L = 0.24;
 /* 배경별 바닥 라이트 원 위치 — 모두 사진(720×1280) 비율 좌표
    cx/cy = 차 문 하단·차체에 닿지 않는 순수 바닥 좌표(빛 원 중심이 이 지점에 고정) · w = 원 너비(사진 폭 대비) · rx = 원근 기울기(deg)
    car = 차체·열린 문의 최하단 경계선(사진 비율 좌표) — 빛 원 상단이 이 선을 넘지 않게 배치·검증
@@ -850,7 +869,7 @@ function normBody(v){
     if(t) out.push(t);
   }
   var s = out.join('\n');
-  if(s.length > MAX_B) s = s.slice(0, MAX_B).trim();
+  if(s.length > MAX_SHARE) s = s.slice(0, MAX_SHARE).trim();
   return s;
 }
 function splitTwo(text){
@@ -874,15 +893,6 @@ function splitBody(text){
   if(lines.length >= 2) return [lines[0], lines.slice(1).join(' ')];
   return splitTwo(lines[0]);
 }
-function fitFont(lines, lw, maxFrac, widthFrac){
-  var maxLen = 1, i;
-  for(i = 0; i < lines.length; i++) maxLen = Math.max(maxLen, lines[i].length);
-  var f = (lw * widthFrac) / Math.max(1, maxLen) * 0.98;
-  var cap = lw * maxFrac;
-  return Math.max(9.5, Math.min(cap, f));
-}
-
-/* ══════════ 선택지 도우미 ══════════ */
 function colorObj(id){
   for(var i = 0; i < COLORS.length; i++) if(COLORS[i].id === id) return COLORS[i];
   return COLORS[0];
@@ -915,7 +925,8 @@ function b64urlDec(s){
 /* ══════════ 작성 화면 ══════════ */
 function updateCounts(){
   var bv = bodyInput.value || '';
-  if(bv.length > MAX_B){ bv = bv.slice(0, MAX_B); bodyInput.value = bv; }
+  /* 공유 링크로 연 예전 본문(25~36 코드유닛)은 자르지 않고 그대로 보여 준다 — 작성 중에만 24자로 제한 */
+  if(!S.fromShare && bv.length > MAX_B){ bv = bv.slice(0, MAX_B); bodyInput.value = bv; }
   bodyCount.textContent = bv.length + '/' + MAX_B;
   bodyClear.dataset.empty = bv.length ? 'false' : 'true';
 
@@ -1166,6 +1177,41 @@ function applyFlashVars(){
   playEl.style.setProperty('--h2x', (photoX(g.h2.x) / v.W * 100).toFixed(2) + '%');
   playEl.style.setProperty('--h2y', (photoY(g.h2.y) / v.H * 100).toFixed(2) + '%');
 }
+/* ── 빛 원 안 글자 맞춤 — 예전 '글자 수 비례(0.80·L/글자수)' 대신 실제 폰트 폭과 원 안쪽 기하로 계산 ── */
+/* 빛 원 안쪽 반지름(테두리 안쪽) */
+function lightInnerR(){ var L = lightW || 170; return Math.max(8, L / 2 - Math.max(3, +(L * 0.024).toFixed(2))); }
+/* 가장 긴 줄의 '1px 글자 크기당 가로 폭'(px) — 화면 밖 측정용 span 으로 현재 폰트·굵기·자간을 그대로 실측(원근 변형 영향 없음) */
+var measureEl = null;
+function measureEm(lines){
+  var c0 = getComputedStyle(lText), i, w = 0;
+  if(!measureEl){
+    measureEl = document.createElement('span');
+    measureEl.setAttribute('aria-hidden', 'true');
+    measureEl.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none';
+    document.body.appendChild(measureEl);
+  }
+  measureEl.style.fontFamily = c0.fontFamily;
+  measureEl.style.fontWeight = c0.fontWeight;
+  measureEl.style.fontSize = '50px';
+  measureEl.style.letterSpacing = (parseFloat(c0.letterSpacing) / (parseFloat(c0.fontSize) || 1)) + 'em';
+  for(i = 0; i < lines.length; i++){
+    measureEl.textContent = lines[i];
+    w = Math.max(w, measureEl.getBoundingClientRect().width);
+  }
+  return Math.max(1, w) / 50;
+}
+/* 아이콘+간격+n줄 블록이 원 중심에 놓일 때 가장 바깥 줄 모서리의 원호 폭(2√(r²−y²)) 안에
+   들어가는 최대 글자 크기. y = (iconH + gapPx + n·LH·f) / 2 */
+function solveFit(em, n, iconH, gapPx, rIn, maxF){
+  var f = maxF, i, y, chord;
+  for(i = 0; i < 8; i++){
+    y = (iconH + gapPx + n * LIGHT_LH * f) / 2;
+    chord = y < rIn ? 2 * Math.sqrt(rIn * rIn - y * y) - FIT_PAD : 0;
+    f = Math.min(maxF, chord / Math.max(0.01, em));
+    if(!(f > 0)) return 1;
+  }
+  return Math.max(1, f);
+}
 function renderLightContent(){
   var body = normBody(bodyInput.value) || DEFAULT.body;
   var bl = splitBody(body), i, d;
@@ -1181,11 +1227,34 @@ function renderLightContent(){
     lIcon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + ic.sym + '"/></svg>';
     lLetter.classList.remove('noicon');
   }
-  var lw = lightW || 170;
-  lText.style.fontSize = fitFont(bl, lw, 0.16, 0.80).toFixed(1) + 'px';
-  var ih = Math.round(lw * (bl.length > 1 ? 0.205 : 0.24));
-  lIcon.style.height = ih + 'px';
-  lIcon.style.width = ih + 'px';
+  var L = lightW || 170, n = Math.max(1, bl.length);
+  var rIn = lightInnerR();
+  var iconH = Math.round(L * (n > 1 ? ICON_2L : ICON_1L));
+  var gapPx = Math.round(L * (n > 1 ? 0.018 : 0.045));
+  lIcon.style.height = iconH + 'px';
+  lIcon.style.width = iconH + 'px';
+  lLetter.style.gap = gapPx + 'px';
+
+  var maxF = Math.round(L * FONT_FRAC * 10) / 10;
+  lText.style.letterSpacing = '';
+  lText.style.transform = 'none';
+  var em = measureEm(bl) * EM_SAFE;
+  var f = solveFit(em, n, iconH, gapPx, rIn, maxF);
+  var sx = 1;
+  if(n > 1 && f < FONT_MIN){
+    /* 작은 원 + 꽉 찬 2줄: 자간을 더 조이고, 그래도 모자라면 가로만 살짝 압축해 최소 14px을 지킨다 */
+    lText.style.letterSpacing = '-0.05em';
+    var em2 = measureEm(bl) * EM_SAFE;
+    var f2 = solveFit(em2, n, iconH, gapPx, rIn, maxF);
+    if(f2 < FONT_MIN){
+      var yMin = (iconH + gapPx + n * LIGHT_LH * FONT_MIN) / 2;
+      var chordMin = yMin < rIn ? 2 * Math.sqrt(rIn * rIn - yMin * yMin) - FIT_PAD : 0;
+      sx = Math.max(SX_MIN, Math.min(1, chordMin / Math.max(0.01, em2 * FONT_MIN)));
+      f = solveFit(em2 * sx, n, iconH, gapPx, rIn, maxF);
+      if(sx < 1) lText.style.transform = 'scaleX(' + sx.toFixed(3) + ')';
+    } else { f = f2; }
+  }
+  lText.style.fontSize = f.toFixed(1) + 'px';
 }
 function placeHotspot(){
   var v = VIEW, g = BGS[S.bg], h = g.hs;
@@ -1201,17 +1270,21 @@ function placeHotspot(){
 /* 빛 원 전체(outer ring + 바깥 글로우)의 실제 렌더 상·하단 — perspective + rotateX 투영 후의 모양 기준.
    닫힘 상태(--ls .97)에 측정해도 스케일 1 기준으로 환산해 둔다. */
 function lightOuterRect(){
+  /* 빛 원이 속한 기준 상자(.scene)의 테두리 기준으로 측정 —
+     #play 내부 스크롤(overflow 히든이어도 탭/포커스로 스크롤될 수 있음)이나 화면 진입 애니메이션(.screen.on translateY)에 휘둘리지 않는다 */
+  var ref = lightWrap.offsetParent || stage;
+  var sy = ref.getBoundingClientRect().top;
   var wr = lightWrap.getBoundingClientRect();
   var gr = lightGlow.getBoundingClientRect();
   var lr = light.getBoundingClientRect();
-  var cyv = (wr.top + wr.bottom) / 2;
+  var cyv = (wr.top + wr.bottom) / 2 - sy;
   var ls = 1;
   try{
     var tr = getComputedStyle(light).transform;
     if(tr && tr !== 'none' && window.DOMMatrixReadOnly) ls = new DOMMatrixReadOnly(tr).a || 1;
   }catch(e){}
   if(!(ls > 0.5 && ls < 1.5)) ls = 1;
-  var bt = Math.max(gr.bottom, lr.bottom), tp = Math.min(gr.top, lr.top);
+  var bt = Math.max(gr.bottom, lr.bottom) - sy, tp = Math.min(gr.top, lr.top) - sy;
   return { top: cyv + (tp - cyv) / ls, bottom: cyv + (bt - cyv) / ls };
 }
 /* 빛 원을 사진 속 바닥 좌표(photoX(cx), photoY(cy))에 그대로 붙여 둔다.
@@ -1231,6 +1304,7 @@ function placeLight(s, k){
   lightWrap.style.left = Math.round(cxS - L / 2) + 'px';
   lightWrap.style.top = Math.round(cyS - L / 2) + 'px';
   light.style.setProperty('--rx', g.rx.toFixed(1) + 'deg');
+  lightWrap.style.setProperty('--rx', g.rx.toFixed(1) + 'deg');
   light.style.setProperty('--ring', Math.max(3, +(L * 0.024).toFixed(2)) + 'px');
   renderLightContent();
   applyFlashVars();
@@ -1238,9 +1312,8 @@ function placeLight(s, k){
 }
 /* 렌더된 빛 원(바깥 글로우 포함)의 무대(stage) 기준 상·하단과 중심 */
 function measureLight(p){
-  var stR = stage.getBoundingClientRect();
-  var o = lightOuterRect();
-  return { L: p.L, cx: p.cx, cy: p.cy, top: o.top - stR.top, bottom: o.bottom - stR.top };
+  var o = lightOuterRect();   /* 무대 기준 좌표 */
+  return { L: p.L, cx: p.cx, cy: p.cy, top: o.top, bottom: o.bottom };
 }
 /* 차체·열린 문 최하단 경계선과 빛 원(글로우) 상단 사이의 최소 여유(px). >0 이면 완전히 순수 바닥 위 */
 function carClearance(m){
@@ -1494,6 +1567,12 @@ window.__wlState = function(){
     screen: P.screen, phase: P.phase, open: P.open, opened: P.phase === 'open', p: P.open ? 1 : 0,
     bg: S.bg, color: S.color, icon: S.icon, fromShare: S.fromShare, body: bodyInput.value,
     lightW: lightW,
+    lightText: {
+      fs: parseFloat(cs(lText).fontSize),
+      sx: (function(){ try{ var t = cs(lText).transform; if(t && t !== 'none' && window.DOMMatrixReadOnly) return +(new DOMMatrixReadOnly(t).a).toFixed(3); }catch(e){} return 1; })(),
+      ls: cs(lText).letterSpacing, lh: cs(lText).lineHeight,
+      iconH: lIcon.offsetHeight, gap: cs(lLetter).gap
+    },
     photo: { s: VIEW.s, k: VIEW.k, W: VIEW.W, H: VIEW.H, Dh: VIEW.Dh, Dw: VIEW.Dw },
     car: BGS[S.bg].car || [],
     hs: BGS[S.bg].hs,
@@ -1504,7 +1583,7 @@ window.__wlState = function(){
       l: lightWrap.offsetLeft, t: lightWrap.offsetTop,
       opacity: +lw.opacity, visibility: lw.visibility
     },
-    clearance: (function(){ try { return +carClearance({ L: lightW, cx: lightWrap.offsetLeft + lightW / 2, cy: lightWrap.offsetTop + lightWrap.offsetHeight / 2, top: lightOuterRect().top - stage.getBoundingClientRect().top, bottom: lightOuterRect().bottom - stage.getBoundingClientRect().top }).toFixed(1); } catch(e){ return null; } })(),
+    clearance: (function(){ try { return +carClearance({ L: lightW, cx: lightWrap.offsetLeft + lightW / 2, cy: lightWrap.offsetTop + lightWrap.offsetHeight / 2, top: lightOuterRect().top, bottom: lightOuterRect().bottom }).toFixed(1); } catch(e){ return null; } })(),
     openOpacity: +io.opacity, closedOpacity: +cs(imgClosed).opacity,
     letterOpacity: +lf.opacity, letterFilter: lf.filter,
     flashActive: playEl.classList.contains('flashing'), flashOpacity: +fl.opacity,
