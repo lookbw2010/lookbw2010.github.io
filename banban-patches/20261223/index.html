@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>반반 통계 패치 2종 — 바로 다운로드 (2026-12-23)</title>
+<style>
+  :root { --ink:#16181d; --sub:#4b5160; --line:#e3e6ec; --bg:#f6f7fb; --card:#fff; --brand:#ff5a5f; --brand-d:#e03e43; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif; line-height:1.6; -webkit-text-size-adjust:100%; }
+  main { max-width:680px; margin:0 auto; padding:28px 18px 48px; }
+  .badge { display:inline-block; font-size:16px; font-weight:700; color:var(--brand-d); background:#ffeaeb; border-radius:999px; padding:4px 14px; margin-bottom:10px; }
+  h1 { font-size:clamp(26px,6.5vw,32px); line-height:1.3; margin:0 0 8px; letter-spacing:-0.02em; }
+  .lead { color:var(--sub); font-size:18px; margin:0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 18px; margin:0 0 16px; }
+  h2 { font-size:21px; margin:0 0 12px; letter-spacing:-0.01em; }
+  .dl { display:flex; flex-direction:column; gap:12px; }
+  a.btn { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:62px; padding:12px 18px; border-radius:14px; text-decoration:none; font-size:19px; font-weight:700; border:1.5px solid var(--line); background:#fff; color:var(--ink); }
+  a.btn:hover, a.btn:focus-visible { border-color:var(--ink); }
+  a.btn .meta { font-size:16px; font-weight:500; color:var(--sub); white-space:nowrap; }
+  a.btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+  a.btn.primary .meta { color:#ffe7e8; }
+  a.btn.primary:hover, a.btn.primary:focus-visible { background:var(--brand-d); border-color:var(--brand-d); }
+  .sub { font-size:16px; color:var(--sub); margin:12px 0 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.92em; background:#f0f2f7; border-radius:6px; padding:2px 6px; word-break:break-all; }
+  .note { font-size:16px; color:var(--sub); margin:0; padding-left:1.1em; }
+  .note li + li { margin-top:6px; }
+  table { width:100%; border-collapse:collapse; font-size:16px; }
+  th,td { text-align:left; padding:8px 4px; border-top:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; white-space:nowrap; padding-right:12px; }
+  footer { font-size:15px; color:var(--sub); margin-top:22px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">2026-12-23 · 긴급 패치</span>
+  <h1>반반 통계 패치 2종<br>바로 다운로드</h1>
+  <p class="lead">누구나 로그인 없이 아래 버튼으로 한 번에 내려받을 수 있습니다.</p>
+
+  <section class="card">
+    <h2>한 번에 받기</h2>
+    <div class="dl">
+      <a class="btn primary" href="banban-stats-patch-20261223.zip" download="banban-stats-patch-20261223.zip">
+        <span>전체 ZIP (2개 파일)</span><span class="meta">55.6 KB</span>
+      </a>
+    </div>
+    <p class="sub">ZIP 안에 <code>banban-app.js</code> · <code>banban-admin.js</code>가 최상위 폴더 없이 들어 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>파일별로 받기</h2>
+    <div class="dl">
+      <a class="btn" href="banban-app.js" download="banban-app.js">
+        <span>banban-app.js</span><span class="meta">25.8 KB</span>
+      </a>
+      <a class="btn" href="banban-admin.js" download="banban-admin.js">
+        <span>banban-admin.js</span><span class="meta">162.5 KB</span>
+      </a>
+    </div>
+    <table>
+      <tr><th>서버 경로</th><td><code>banban.co.kr/assets/banban-app.js</code><br><code>banban.co.kr/assets/banban-admin.js</code></td></tr>
+      <tr><th>수정 내용</th><td><code>banban-app.js</code> — 플레이 열림(<code>app_view</code>)·내부 공유(<code>share</code>)를 <code>banban_stats</code>로 전송 추가<br><code>banban-admin.js</code> — 인기 순위 상위 10개 제한(<code>rows.slice(0, 10)</code>) 해제</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>캐시 버전 (30일 캐시 · 필수)</h2>
+    <ul class="note">
+      <li><code>ncladmadm</code> 관리자 HTML: <code>banban-admin.js?v=20261211a</code> → <code>banban-admin.js?v=20261223a</code></li>
+      <li><code>apps/*/index.html</code> 전체 플레이: <code>banban-app.js?v=20261217a</code> → <code>banban-app.js?v=20261223a</code></li>
+    </ul>
+  </section>
+
+  <footer>반반(BANBAN) · 자세한 원인과 확인 방법은 이슈 #3 댓글 참고</footer>
+</main>
+</body>
+</html>
