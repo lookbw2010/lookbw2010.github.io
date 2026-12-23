@@ -153,17 +153,14 @@ img{-webkit-user-drag:none}
 }
 .sw:active i{transform:scale(.94)}
 
-/* 아이콘 11종 — 가로 1줄 스크롤 */
+/* 아이콘 11종 — 한눈에 2줄 그리드 (1줄 6 + 2줄 5), 가로 스크롤 없음 */
 .iconRow{
-  display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 4px;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
-  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
-  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:2px 2px 2px;
+  overflow:visible;
 }
-.iconRow::-webkit-scrollbar{display:none}
 .ic{
-  flex:0 0 auto;width:48px;height:48px;border-radius:15px;
-  display:grid;place-items:center;scroll-snap-align:start;
+  width:100%;height:48px;border-radius:15px;
+  display:grid;place-items:center;
   background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);
   color:#e9e4da;transition:border-color .15s,color .15s,background .15s,transform .15s;
 }
@@ -237,11 +234,11 @@ img{-webkit-user-drag:none}
 #play{background:#05070b;overflow:hidden;user-select:none;-webkit-user-select:none}
 .scene{position:absolute;inset:0;overflow:hidden}
 .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
-/* 문 열림·닫힘 디졸브 (열림 0.65~1.40s · 닫힘 0.40~1.15s, 0.75s cubic-bezier(.22,1,.36,1)) */
+/* 문 열림·닫힘 디졸브 (열림 0.65~1.75s 1.10s · 닫힘 0.40~1.35s 0.95s, ease-in-out cubic-bezier(.45,0,.55,1) — 50% 지점이 전환 중간 ~550ms) */
 #imgOpen{opacity:0}
-#play.is-opening.lit #imgOpen{opacity:1;transition:opacity .75s cubic-bezier(.22,1,.36,1)}
+#play.is-opening.lit #imgOpen{opacity:1;transition:opacity 1.10s cubic-bezier(.45,0,.55,1)}
 #play.is-open #imgOpen{opacity:1;transition:none}
-#play.is-ending #imgOpen{opacity:1;transition:opacity .75s cubic-bezier(.22,1,.36,1)}
+#play.is-ending #imgOpen{opacity:1;transition:opacity .95s cubic-bezier(.45,0,.55,1)}
 #play.is-ending.doorclosing #imgOpen{opacity:0}
 #play.is-ended #imgOpen{opacity:0;transition:none}
 .shade{
@@ -264,22 +261,22 @@ img{-webkit-user-drag:none}
 .lightWrap{
   position:absolute;left:0;top:0;pointer-events:none;
   opacity:0;visibility:hidden;
-  /* 닫힘 0.00~0.55s: 바닥 라이트가 먼저 스르르 꺼짐 */
-  transition:opacity .55s ease-out, visibility 0s linear .55s;
+  /* 닫힘 0.00~0.65s: 바닥 라이트가 먼저 스르르 꺼짐 (ease-in-out) */
+  transition:opacity .65s cubic-bezier(.45,0,.55,1), visibility 0s linear .65s;
   perspective:640px;perspective-origin:50% 50%;
 }
-/* 열림 1.15~1.90s: 선명한 상태 그대로 opacity 0→1 로 스르르 점등 */
-#play.beam .lightWrap{opacity:1;visibility:visible;transition:opacity .75s ease-out, visibility 0s}
+/* 열림 1.35~2.25s: 선명한 상태 그대로 opacity 0→1 로 스르르 점등 (ease-in-out) */
+#play.beam .lightWrap{opacity:1;visibility:visible;transition:opacity .90s cubic-bezier(.45,0,.55,1), visibility 0s}
 .light{
   position:absolute;left:0;top:50%;width:100%;aspect-ratio:1/1;
   transform-origin:50% 50%;
-  --ls:.95;
+  --ls:.97;
   transform:translateY(-50%) rotateX(var(--rx,47deg)) scale(var(--ls));
-  transition:transform .75s ease-out;
+  transition:transform .65s cubic-bezier(.45,0,.55,1);
   mix-blend-mode:screen;border-radius:50%;
   color:var(--lc,#ffd9a4);
 }
-#play.beam .light{--ls:1}
+#play.beam .light{--ls:1;transition:transform .90s cubic-bezier(.45,0,.55,1)}
 .lglow{
   position:absolute;inset:-4%;border-radius:50%;
   background:radial-gradient(closest-side, rgba(var(--lcr,255,217,164),.30), rgba(var(--lcr,255,217,164),.10) 56%, transparent 74%);
@@ -511,7 +508,8 @@ img{-webkit-user-drag:none}
   .cmpScroll{padding-left:13px;padding-right:13px}
   .cmp-title{font-size:24px}
   .bgTile span{font-size:12px}
-  .ic{width:46px;height:46px;border-radius:13px}
+  .iconRow{gap:6px;padding:2px 0}
+  .ic{width:100%;height:46px;border-radius:13px}
   .field input,.field textarea{font-size:18px;padding-right:46px}
   .dock2{padding-left:13px;padding-right:13px}
   .btn{font-size:17px;padding:0 10px;height:54px}
@@ -531,10 +529,15 @@ img{-webkit-user-drag:none}
   .cmp-head{margin-bottom:4px}
 }
 @media (max-height:620px){
-  .cmp-head{margin-bottom:4px}
-  .blk{margin-top:6px}
-  .blk-h{margin-bottom:3px}
+  .cmpScroll{padding-top:calc(var(--safe-t) + 58px);padding-bottom:0}
+  .cmp-head{margin-bottom:2px}
+  .blk{margin-top:3px}
+  .blk-h{margin-bottom:1px}
+  .bgTile{aspect-ratio:1/0.70}
+  .iconRow{gap:4px;padding:1px 0}
+  .ic{height:44px}
   .field textarea{height:60px}
+  .presets{margin-top:2px}
 }
 @media (prefers-reduced-motion:reduce){
   .hotspot .hsRing,.hsCore,.fobLed{animation:none}
@@ -633,7 +636,7 @@ img{-webkit-user-drag:none}
         </div>
         <div class="presets" id="presets" role="group" aria-label="예시 문구">
           <button class="preset" type="button" data-text="오늘 고생했어">오늘 고생했어</button>
-          <button class="preset" type="button" data-text="치킨 허가증">치킨 허가증</button>
+          <button class="preset" type="button" data-text="기다리고 있었어&#10;어서 타, 출발하자">기다리고 있었어</button>
         </div>
       </div>
       <div class="cmpPad" aria-hidden="true"></div>
@@ -786,9 +789,9 @@ var ICONS = [
 ];
 var DEFAULT = { bg:'river', color:'gold', icon:0, body:'오늘도 정말 고생했어\n내리기 전에 이거 봐' };
 var HS_SIZE = 96;
-/* 전환 타임라인(ms) — 열림 총 1.90s · 닫힘 총 1.50s (놀라지 않게 부드럽고 여유롭게) */
+/* 전환 타임라인(ms) — 열림 총 2.25s · 닫힘 총 1.50s (ease-in-out, 급발진 없이 부드럽게) */
 var TL = {
-  openFlash: 700, openDoor: 650, openLight: 1150, openDone: 1900,
+  openFlash: 700, openDoor: 650, openLight: 1350, openDone: 2250,
   closeDoor: 400, closeAfter: 1000, closeDone: 1500
 };
 
@@ -1228,7 +1231,7 @@ function setPlayState(phase){
   try{ hotspot.tabIndex = (phase === 'closed') ? 0 : -1; }catch(e){}
 }
 
-/* 열림 1.90s: 0.00~0.70s 은은한 2회 깜빡임 → 0.65~1.40s 문 디졸브 → 1.15~1.90s 라이트 스르르 점등(선명 유지) */
+/* 열림 2.25s: 0.00~0.70s 은은한 2회 깜빡임 → 0.65~1.75s 문 디졸브(ease-in-out 1.10s) → 1.35~2.25s 라이트 스르르 점등(ease-in-out 0.90s · 선명 유지) */
 function openDoor(){
   if(P.screen !== 'play' || P.phase !== 'closed') return;
   clearTimers();
@@ -1236,17 +1239,17 @@ function openDoor(){
   setPlayState('opening');
   void flashEl.offsetWidth;
   playEl.classList.add('flashing');
-  /* 0.65s: 닫힌 문 → 열린 문 부드러운 디졸브 시작 */
+  /* 0.65s: 닫힌 문 → 열린 문 부드러운 디졸브 시작 (1.10s ease-in-out → 1.75s 완료) */
   openDoorTimer = setTimeout(function(){
     if(P.phase !== 'opening') return;
     playEl.classList.add('lit');
   }, TL.openDoor);
-  /* 1.15s: 바닥 웰컴 라이트 blur 0 선명한 상태 그대로 opacity 0→1 · scale 0.95→1 */
+  /* 1.35s: 바닥 웰컴 라이트 blur 0 선명한 상태 그대로 opacity 0→1 · scale 0.97→1 (0.90s ease-in-out → 2.25s 완료) */
   openLitTimer = setTimeout(function(){
     if(P.phase !== 'opening') return;
     playEl.classList.add('beam');
   }, TL.openLight);
-  /* 1.90s: 열림 완료 */
+  /* 2.25s: 열림 완료 (문 1.75s · 라이트 2.25s 전환 완료에 정확히 맞춤) */
   openDoneTimer = setTimeout(function(){
     if(P.phase !== 'opening') return;
     playEl.classList.remove('flashing');
@@ -1254,13 +1257,13 @@ function openDoor(){
   }, TL.openDone);
   flashTimer = setTimeout(function(){ playEl.classList.remove('flashing'); }, TL.openFlash);
 }
-/* 닫힘 1.50s: 0.00~0.55s 라이트 스르르 꺼짐 → 0.40~1.15s 문 닫힘 → 1.00~1.50s 앰비언트·여운 버튼 페이드인 */
+/* 닫힘 1.50s: 0.00~0.65s 라이트 스르르 꺼짐(ease-in-out) → 0.40~1.35s 문 닫힘(ease-in-out 0.95s) → 1.00~1.50s 앰비언트·여운 버튼 페이드인 */
 function closeDoor(){
   if(P.screen !== 'play' || P.phase !== 'open') return;
   clearTimers();
   setPlayState('ending');
   playEl.classList.remove('lit','beam','flashing');
-  /* 0.40s: 열린 문 → 닫힌 문 부드러운 닫힘 시작 */
+  /* 0.40s: 열린 문 → 닫힌 문 부드러운 닫힘 시작 (0.95s ease-in-out → 1.35s 완료) */
   closeDoorTimer = setTimeout(function(){
     if(P.phase !== 'ending') return;
     playEl.classList.add('doorclosing');
