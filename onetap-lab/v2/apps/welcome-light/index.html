@@ -242,6 +242,26 @@ img{-webkit-user-drag:none}
 #play{background:#05070b;overflow:hidden;overflow:clip;user-select:none;-webkit-user-select:none}
 .scene{position:absolute;inset:0;overflow:hidden;overflow:clip}
 .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+/* ── ① 감속 진입(1.2s ease-out) + 브레이크등 잔광 → 짧은 정적 → 미세 비상등 → 스마트키·핫스팟 등장 ── */
+.bgwrap{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+#play.is-intro .bgwrap{animation:wlEnter 1.2s cubic-bezier(0.22,1,0.36,1) both}
+@keyframes wlEnter{from{transform:scale(1.06) translateX(1.2%)}to{transform:none}}
+.brake{
+  position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:
+    radial-gradient(28% 13% at 28% 69%, rgba(255,72,44,.50) 0%, rgba(255,56,34,.20) 44%, transparent 78%),
+    radial-gradient(28% 13% at 72% 69%, rgba(255,72,44,.50) 0%, rgba(255,56,34,.20) 44%, transparent 78%),
+    radial-gradient(126% 26% at 50% 102%, rgba(255,54,32,.24) 0%, rgba(255,44,26,.07) 48%, transparent 80%);
+}
+#play.is-intro .brake{animation:wlBrake .55s ease-out .95s both}
+@keyframes wlBrake{0%{opacity:0}30%{opacity:.78}55%{opacity:.5}100%{opacity:0}}
+#play.is-intro .hazard{animation:wlhazIn .8s ease-out 1.75s both}
+@keyframes wlhazIn{0%{opacity:0}14%{opacity:.5}30%{opacity:.06}50%{opacity:.42}68%{opacity:.05}100%{opacity:0}}
+#play.is-intro .keyDock{opacity:0;transform:translateY(14px);pointer-events:none}
+#play.is-intro .hotspot,#play.is-intro .hint{opacity:0;pointer-events:none}
+/* ── ② 공기감 레이어 (배경별 윤슬·빗줄기·별빛·빛 숨결 · 원본 사진 위 낮은 불투명도 Canvas) ── */
+.air{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .7s ease;mix-blend-mode:screen}
+#play.air-on .air{opacity:.92}
 /* 문 열림·닫힘 디졸브 (열림 0.65~1.75s 1.10s · 닫힘 0.40~1.35s 0.95s, ease-in-out cubic-bezier(.45,0,.55,1) — 50% 지점이 전환 중간 ~550ms) */
 #imgOpen{opacity:0}
 #play.is-opening.lit #imgOpen{opacity:1;transition:opacity 1.10s cubic-bezier(.45,0,.55,1)}
@@ -342,7 +362,7 @@ img{-webkit-user-drag:none}
   margin:0;text-align:center;pointer-events:none;
   font-size:17px;font-weight:800;letter-spacing:-.01em;color:#fff;white-space:nowrap;
   text-shadow:0 2px 12px rgba(0,0,0,.82),0 0 2px rgba(0,0,0,.65);
-  transition:opacity .12s ease;
+  transition:opacity .3s ease;
 }
 #play.is-opening .hint,#play.is-open .hint,#play.is-ending .hint,#play.is-ended .hint{opacity:0}
 
@@ -555,6 +575,9 @@ img{-webkit-user-drag:none}
 @media (prefers-reduced-motion:reduce){
   .hotspot .hsRing,.hsCore,.fobLed{animation:none}
   .hotspot .hsRing{opacity:.5}
+  #play.is-intro .bgwrap,#play.is-intro .brake,#play.is-intro .hazard{animation:none}
+  #play.is-intro .keyDock{transform:none}
+  .air{transition:none}
 }
 
 </style>
@@ -666,10 +689,14 @@ img{-webkit-user-drag:none}
   <!-- ══════════ 2. 플레이 화면 (스마트키 · 차 문 톡) ══════════ -->
   <section class="screen" id="play" hidden aria-label="웰컴 라이트 편지 열기">
     <div class="scene" aria-hidden="true">
-      <img class="bgimg" id="imgClosed" src="./assets/river-closed.webp" alt="">
-      <img class="bgimg" id="imgOpen" src="./assets/river-open.webp" alt="">
+      <div class="bgwrap" id="bgWrap">
+        <img class="bgimg" id="imgClosed" src="./assets/river-closed.webp" alt="">
+        <img class="bgimg" id="imgOpen" src="./assets/river-open.webp" alt="">
+      </div>
       <div class="shade"></div>
+      <canvas class="air" id="airCanvas" aria-hidden="true"></canvas>
       <div class="ambient" id="ambient"></div>
+      <div class="brake" id="brake" aria-hidden="true"></div>
       <div class="lightWrap" id="lightWrap">
         <div class="lshade" id="lightShade" aria-hidden="true"></div>
         <div class="light" id="light">
@@ -822,7 +849,8 @@ var HS_SIZE = 96;
 /* 전환 타임라인(ms) — 열림 총 2.25s · 닫힘 총 1.50s (ease-in-out, 급발진 없이 부드럽게) */
 var TL = {
   openFlash: 700, openDoor: 650, openLight: 1350, openDone: 2250,
-  closeDoor: 400, closeAfter: 1000, closeDone: 1500
+  closeDoor: 400, closeAfter: 1000, closeDone: 1500,
+  introMove: 1200, introEnd: 2500
 };
 /* 빛 원(테두리+글로우) 하단 ↔ 하단 스마트키 상단 최소 간격(px) */
 var RING_GAP = 17;
@@ -841,6 +869,7 @@ var presetsEl = $('#presets');
 var previewBtn = $('#previewBtn'), composeShareBtn = $('#composeShareBtn');
 var howBtn = $('#howBtn'), howSheet = $('#howSheet'), scrim = $('#scrim');
 var imgClosed = $('#imgClosed'), imgOpen = $('#imgOpen');
+var bgWrap = $('#bgWrap'), brakeEl = $('#brake'), airCv = $('#airCanvas');
 var ambient = $('#ambient'), flashEl = $('#flash');
 var lightWrap = $('#lightWrap'), light = $('#light'), lightGlow = $('#lightGlow');
 var lLetter = $('#lLetter'), lIcon = $('#lIcon'), lText = $('#lText');
@@ -856,6 +885,9 @@ var S = { bg:'river', color:'gold', icon:0, fromShare:false };
 var P = { screen:'compose', phase:'closed', open:false };
 var lightW = 170;
 var sheetOpen = false;
+var introTimer = 0, introOn = false;
+var REDUCED = false;
+try{ REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
 var toastTimer = 0, rTimer = 0, openLitTimer = 0, openDoneTimer = 0, flashTimer = 0, endTimer = 0;
 var openDoorTimer = 0, closeDoorTimer = 0, closeAfterTimer = 0;
 var FX_CLASSES = ['lit','beam','flashing','doorclosing','after'];
@@ -1072,6 +1104,8 @@ copyClose.addEventListener('click', function(){ copyModal.hidden = true; });
 
 /* ══════════ 화면 전환 ══════════ */
 function clearTimers(){
+  clearTimeout(introTimer); introTimer = 0;
+  if(introOn){ introOn = false; playEl.classList.remove('is-intro'); }
   clearTimeout(openDoorTimer); openDoorTimer = 0;
   clearTimeout(openLitTimer); openLitTimer = 0;
   clearTimeout(openDoneTimer); openDoneTimer = 0;
@@ -1082,6 +1116,8 @@ function clearTimers(){
 }
 function showCompose(){
   clearTimers();
+  Air.stop();
+  playEl.classList.remove('air-on');
   hideToast();
   playEl.classList.add('noanim');
   playEl.classList.remove.apply(playEl.classList, FX_CLASSES);
@@ -1090,6 +1126,26 @@ function showCompose(){
   playEl.hidden = true; playEl.classList.remove('on');
   composeEl.hidden = false; composeEl.classList.add('on');
   P.screen = 'compose'; P.phase = 'closed'; P.open = false;
+}
+/* 감속 진입 인트로 — 0.00~1.20s 감속 정지 → 0.95~1.50s 브레이크등 잔광 → 1.50~1.75s 정적 → 1.75~2.55s 미세 비상등 2회 → 2.50s 스마트키·핫스팟 자연 등장 */
+function startIntro(){
+  clearTimeout(introTimer); introTimer = 0;
+  introOn = false;
+  playEl.classList.remove('is-intro');
+  Air.setBg(S.bg);
+  if(REDUCED) return;
+  if(airCv.getContext){
+    playEl.classList.add('air-on');
+    Air.start();
+  }
+  introOn = true;
+  playEl.classList.add('is-intro');
+  if(P.phase === 'closed') fobBtn.disabled = true;
+  introTimer = setTimeout(function(){
+    introTimer = 0; introOn = false;
+    playEl.classList.remove('is-intro');
+    if(P.screen === 'play' && P.phase === 'closed') fobBtn.disabled = false;
+  }, TL.introEnd);
 }
 function openPlay(){
   clearTimers();
@@ -1104,6 +1160,7 @@ function openPlay(){
   P.screen = 'play';
   applyImages();
   applyColor();
+  startIntro();
   layoutLight();
   requestAnimationFrame(function(){ if(P.screen === 'play') layoutLight(); });
   setTimeout(function(){ if(P.screen === 'play') layoutLight(); }, 120);
@@ -1368,6 +1425,7 @@ function layoutLight(){
     p = placeLight(s, k); m = measureLight(p);
   }
   placeHotspot();
+  Air.resize();
 }
 
 /* ══════════ 플레이 상태 (closed → opening → open → ending → ended) ══════════ */
@@ -1379,7 +1437,7 @@ function setPlayState(phase){
 
   var openLook = (phase === 'open');
   fob.classList.toggle('is-open', openLook);
-  fobBtn.disabled = !(phase === 'closed' || phase === 'open');
+  fobBtn.disabled = !(phase === 'closed' || phase === 'open') || (introOn && phase === 'closed');
   if(openLook){
     fobIcoUse.setAttribute('href', '#i-lock');
     fobMain.textContent = '문 닫고 내리기';
@@ -1401,6 +1459,7 @@ function setPlayState(phase){
 function openDoor(){
   if(P.screen !== 'play' || P.phase !== 'closed') return;
   clearTimers();
+  if(P.screen === 'play') fobBtn.disabled = false;
   playEl.classList.remove.apply(playEl.classList, FX_CLASSES);
   setPlayState('opening');
   void flashEl.offsetWidth;
@@ -1517,6 +1576,223 @@ function readParams(){
   return true;
 }
 
+/* ══════════ ② 공기감 레이어 — 배경별 윤슬·빗줄기·별빛·빛 숨결 (Canvas · 원본 사진 무수정) ══════════ */
+var Air = (function(){
+  var cv = airCv, ctx = null;
+  try{ ctx = cv && cv.getContext ? cv.getContext('2d') : null; }catch(e){ ctx = null; }
+  var W = 0, H = 0, dpr = 1, on = false, raf = 0, t0 = 0, bgId = '', parts = [], SPR = null;
+  function mk(r, g, b){
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var x = c.getContext('2d');
+    var gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',1)');
+    gr.addColorStop(.32, 'rgba(' + r + ',' + g + ',' + b + ',.46)');
+    gr.addColorStop(.68, 'rgba(' + r + ',' + g + ',' + b + ',.10)');
+    gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    return c;
+  }
+  function sprites(){
+    if(SPR) return SPR;
+    SPR = [ mk(255, 238, 208), mk(255, 188, 112), mk(206, 224, 255), mk(255, 172, 92) ];
+    return SPR;
+  }
+  function rng(seed){
+    return function(){
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  /* river — 한강 야경: 강물 은은한 윤슬 + 스카이라인·다리 보케 반짝임 */
+  function buildRiver(){
+    var R = rng(1107), i, ps = [];
+    for(i = 0; i < 30; i++){
+      ps.push({ k:'glint', x:0.02 + R() * 0.50, y:0.198 + R() * 0.066,
+        w:0.020 + R() * 0.038, h:0.0045 + R() * 0.0045,
+        f:0.45 + R() * 1.0, p:R() * 6.28, a:0.30 + R() * 0.36, c:R() < 0.55 ? 0 : 2 });
+    }
+    for(i = 0; i < 20; i++){
+      ps.push({ k:'dot', x:0.02 + R() * 0.96, y:0.10 + R() * 0.095,
+        r:0.0022 + R() * 0.0042, f:0.35 + R() * 0.85, p:R() * 6.28,
+        a:0.28 + R() * 0.42, c:R() < 0.45 ? 0 : (R() < 0.5 ? 1 : 2) });
+    }
+    return ps;
+  }
+  /* rain — 비 오는 거리: 얇은 대각선 빗줄기 + 젖은 노면 반사 반짝임 + 가로등·창가 빛 번짐 */
+  function buildRain(){
+    var R = rng(2203), i, ps = [];
+    for(i = 0; i < 52; i++){
+      ps.push({ k:'drop', x:R(), y:R(), l:0.034 + R() * 0.046, sp:0.55 + R() * 0.55,
+        a:0.10 + R() * 0.18, w:0.7 + R() * 0.6 });
+    }
+    for(i = 0; i < 18; i++){
+      ps.push({ k:'glint', x:0.02 + R() * 0.36, y:0.36 + R() * 0.48,
+        w:0.010 + R() * 0.026, h:0.004 + R() * 0.004,
+        f:0.35 + R() * 0.75, p:R() * 6.28, a:0.20 + R() * 0.30, c:R() < 0.7 ? 1 : 0 });
+    }
+    ps.push({ k:'halo', x:0.292, y:0.186, r:0.15, f:0.45, p:0.6, a:0.14, c:1 });
+    ps.push({ k:'halo', x:0.425, y:0.286, r:0.09, f:0.38, p:2.2, a:0.11, c:1 });
+    ps.push({ k:'halo', x:0.63,  y:0.335, r:0.15, f:0.32, p:3.4, a:0.10, c:1 });
+    return ps;
+  }
+  /* cafe — 카페 골목: 창가·가로등 빛 숨결 + 아주 가벼운 떠다니는 먼지·보케 */
+  function buildCafe(){
+    var R = rng(3301), i, ps = [];
+    ps.push({ k:'halo', x:0.375, y:0.135, r:0.13, f:0.34, p:0.4, a:0.12, c:1 });
+    ps.push({ k:'halo', x:0.495, y:0.155, r:0.17, f:0.29, p:2.1, a:0.15, c:1 });
+    ps.push({ k:'halo', x:0.625, y:0.158, r:0.15, f:0.37, p:4.0, a:0.13, c:1 });
+    ps.push({ k:'halo', x:0.795, y:0.085, r:0.13, f:0.31, p:1.2, a:0.15, c:0 });
+    for(i = 0; i < 24; i++){
+      ps.push({ k:'dust', x:0.14 + R() * 0.72, y:0.06 + R() * 0.52,
+        r:0.0022 + R() * 0.0040, sp:0.006 + R() * 0.012, f:0.3 + R() * 0.7,
+        p:R() * 6.28, a:0.14 + R() * 0.22, c:R() < 0.68 ? 1 : 0 });
+    }
+    return ps;
+  }
+  /* camp — 별밤 캠핑: 밤하늘 별 반짝임 + 스트링 전구·랜턴 은은한 숨결 */
+  function buildCamp(){
+    var R = rng(4409), i, ps = [], reg;
+    var skies = [[0.32, 0.03, 0.58, 0.235], [0.58, 0.02, 0.78, 0.10]];
+    for(i = 0; i < 54; i++){
+      reg = skies[i % 5 === 0 ? 1 : 0];
+      ps.push({ k:'star', x:reg[0] + R() * (reg[2] - reg[0]), y:reg[1] + R() * (reg[3] - reg[1]),
+        r:0.0016 + R() * 0.0028, f:0.45 + R() * 1.5, p:R() * 6.28,
+        a:0.32 + R() * 0.50, c:R() < 0.62 ? 2 : (R() < 0.55 ? 0 : 1), big:R() < 0.10 });
+    }
+    var bulbs = [
+      [0.022,0.345],[0.065,0.342],[0.105,0.344],[0.145,0.335],[0.175,0.330],[0.205,0.322],
+      [0.235,0.317],[0.265,0.316],[0.295,0.323],[0.325,0.312],[0.355,0.305],[0.385,0.297],
+      [0.415,0.292],[0.445,0.286],
+      [0.615,0.318],[0.650,0.313],[0.680,0.310]
+    ];
+    for(i = 0; i < bulbs.length; i++){
+      ps.push({ k:'bulb', x:bulbs[i][0], y:bulbs[i][1], r:0.0050 + R() * 0.0022,
+        f:0.30 + R() * 0.45, p:R() * 6.28, a:0.42 + R() * 0.30, c:3 });
+    }
+    ps.push({ k:'halo', x:0.245, y:0.368, r:0.07, f:2.2, p:0.3, a:0.20, c:1 });
+    return ps;
+  }
+  function draw(t){
+    if(!ctx || !W || !H) return;
+    var v = VIEW, pw = v.Dw * v.s, ph = v.Dh * v.s, i, p, X, Y, S, a, yy, xx, len, sp = sprites();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for(i = 0; i < parts.length; i++){
+      p = parts[i];
+      if(p.k === 'drop'){
+        yy = (p.y + t * p.sp) % 1;
+        xx = p.x - yy * 0.16; xx -= Math.floor(xx);
+        X = xx * W; Y = yy * H; len = p.l * H;
+        a = p.a * (Y > H * 0.72 ? 1 - Math.min(1, (Y - H * 0.72) / (H * 0.30)) * 0.6 : 1);
+        if(a < 0.01) continue;
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = 'rgb(206,222,244)';
+        ctx.lineWidth = p.w;
+        ctx.beginPath();
+        ctx.moveTo(X + len * 0.16, Y - len);
+        ctx.lineTo(X, Y);
+        ctx.stroke();
+        continue;
+      }
+      if(p.k === 'dust'){
+        yy = (p.y - t * p.sp) % 1; if(yy < 0) yy += 1;
+        xx = p.x + Math.sin(t * 0.35 + p.p) * 0.014;
+        X = photoX(xx); Y = photoY(yy);
+        a = p.a * Math.sin(Math.PI * yy) * (0.55 + 0.45 * Math.sin(t * p.f + p.p));
+        if(a < 0.008) continue;
+        S = p.r * pw * 7;
+        ctx.globalAlpha = a;
+        ctx.drawImage(sp[p.c], X - S / 2, Y - S / 2, S, S);
+        continue;
+      }
+      X = photoX(p.x); Y = photoY(p.y);
+      if(p.k === 'glint'){
+        a = p.a * (0.16 + 0.84 * Math.pow(0.5 + 0.5 * Math.sin(t * p.f + p.p), 2));
+        if(a < 0.01) continue;
+        S = p.w * pw;
+        ctx.globalAlpha = a;
+        ctx.drawImage(sp[p.c], X - S / 2, Y - (p.h * ph) / 2, S, p.h * ph);
+        continue;
+      }
+      if(p.k === 'dot' || p.k === 'star'){
+        a = p.a * (p.k === 'star'
+          ? (0.30 + 0.70 * Math.pow(0.5 + 0.5 * Math.sin(t * p.f + p.p), 2))
+          : (0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * p.f + p.p), 2)));
+        if(a < 0.01) continue;
+        S = p.r * pw * (p.k === 'star' ? 8 : 6);
+        ctx.globalAlpha = a;
+        ctx.drawImage(sp[p.c], X - S / 2, Y - S / 2, S, S);
+        if(p.big){
+          ctx.globalAlpha = a * 0.55;
+          ctx.drawImage(sp[p.c], X - S * 1.5, Y - S * 0.24, S * 3, S * 0.48);
+          ctx.drawImage(sp[p.c], X - S * 0.24, Y - S * 1.5, S * 0.48, S * 3);
+        }
+        continue;
+      }
+      if(p.k === 'bulb'){
+        a = p.a * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * p.f + p.p)));
+        S = p.r * pw * 7.5;
+        ctx.globalAlpha = a;
+        ctx.drawImage(sp[p.c], X - S / 2, Y - S / 2, S, S);
+        ctx.globalAlpha = a * 0.22;
+        S = p.r * pw * 15;
+        ctx.drawImage(sp[p.c], X - S / 2, Y - S / 2, S, S);
+        continue;
+      }
+      if(p.k === 'halo'){
+        a = p.a * (0.6 + 0.4 * Math.sin(t * p.f + p.p));
+        if(a < 0.008) continue;
+        S = p.r * pw * 2;
+        ctx.globalAlpha = a;
+        ctx.drawImage(sp[p.c], X - S / 2, Y - S / 2, S, S);
+        continue;
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function frame(now){
+    raf = 0;
+    if(!on) return;
+    if(!t0) t0 = now;
+    try{ draw((now - t0) / 1000); }catch(e){ stop(); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){
+    if(!ctx || on || REDUCED || !parts.length) return;
+    on = true; t0 = 0;
+    if(!raf) raf = requestAnimationFrame(frame);
+  }
+  function stop(){
+    on = false;
+    if(raf){ try{ cancelAnimationFrame(raf); }catch(e){} raf = 0; }
+  }
+  function setBg(id){
+    if(bgId === id && parts.length) return;
+    bgId = id;
+    if(id === 'river') parts = buildRiver();
+    else if(id === 'rain') parts = buildRain();
+    else if(id === 'cafe') parts = buildCafe();
+    else if(id === 'camp') parts = buildCamp();
+    else parts = [];
+  }
+  function resize(){
+    W = VIEW.W; H = VIEW.H;
+    if(!ctx || !W || !H) return;
+    dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    var cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    if(cv.width !== cw || cv.height !== ch){ cv.width = cw; cv.height = ch; }
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  }
+  return {
+    setBg: setBg, resize: resize, start: start, stop: stop,
+    isOn: function(){ return on; }, bg: function(){ return bgId; }, count: function(){ return parts.length; }
+  };
+})();
+
 /* ══════════ 리사이즈 · 늦은 재계산 ══════════ */
 function relayout(){
   if(P.screen === 'play'){ layoutLight(); }
@@ -1533,6 +1809,10 @@ window.addEventListener('resize', onResize);
 window.addEventListener('orientationchange', function(){ setTimeout(onResize, 180); });
 window.addEventListener('load', function(){ setTimeout(relayout, 80); setTimeout(relayout, 420); });
 window.addEventListener('pageshow', onResizeNow);
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden){ Air.stop(); }
+  else if(P.screen === 'play' && playEl.classList.contains('air-on')){ Air.start(); }
+});
 if(window.visualViewport && window.visualViewport.addEventListener){
   window.visualViewport.addEventListener('resize', onResize);
 }
@@ -1602,6 +1882,8 @@ window.__wlState = function(){
     ambientOpacity: +cs(ambient).opacity,
     stateClass: playEl.className,
     counts: (window.__wlCounts || []).slice(),
+    intro: introOn,
+    air: { on: Air.isOn(), bg: Air.bg(), count: Air.count(), op: (function(){ try{ return +getComputedStyle(airCv).opacity; }catch(e){ return 0; } })() },
     scrollW: document.documentElement.scrollWidth,
     clientW: document.documentElement.clientWidth,
     stageW: stage.clientWidth, stageH: stage.clientHeight
