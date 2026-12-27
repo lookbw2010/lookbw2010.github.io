@@ -28,7 +28,7 @@
   --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",system-ui,sans-serif;
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
-  --dock-h:140px;
+  --dock-h:84px;
   --ink:#241f19;
   --ink-soft:#6d655b;
   --line:rgba(36,31,25,.14);
@@ -49,7 +49,7 @@ html,body{
 }
 body{
   position:fixed;inset:0;
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:flex-start;justify-content:center;
   background:radial-gradient(120% 90% at 50% 18%,#f6f3ed 0%,#e6e1d6 68%,#d8d1c4 100%);
 }
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
@@ -65,6 +65,7 @@ img{-webkit-user-drag:none;user-select:none}
   touch-action:manipulation;
 }
 @media (min-width:441px){
+  body{align-items:center}
   #stage{border-radius:28px;box-shadow:0 26px 70px rgba(46,34,10,.30),0 0 0 1px rgba(0,0,0,.06)}
 }
 
@@ -75,17 +76,19 @@ img{-webkit-user-drag:none;user-select:none}
   padding:calc(var(--safe-t) + 10px) 12px 0;pointer-events:none;
 }
 .top>*{pointer-events:auto}
-.brand{
-  display:inline-flex;align-items:center;gap:7px;
-  height:48px;padding:0 15px 0 13px;border-radius:999px;
-  font-size:16px;font-weight:900;letter-spacing:.02em;color:var(--ink);
-  background:rgba(255,253,248,.84);border:1px solid rgba(36,31,25,.12);
+/* 좌상단 < 반반 홈 링크 — v2 공통 .bb-home 규격(48px 터치 타겟) */
+.top .bb-home{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+  height:48px;min-width:48px;padding:0 16px 0 12px;border-radius:999px;
+  font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1;color:var(--ink);
+  background:rgba(255,253,248,.86);border:1px solid rgba(36,31,25,.14);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   box-shadow:0 4px 14px rgba(36,31,25,.10);
+  transition:transform .12s ease;
 }
-.brand i{width:12px;height:12px;border-radius:50%;flex:0 0 auto;
-  background:radial-gradient(circle at 34% 32%,#fff0c8,#f0a53f 68%);
-  box-shadow:0 0 0 3px rgba(240,165,63,.24)}
+.top .bb-home::after{display:none}
+.top .bb-home .arw{width:20px;height:20px;display:block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-left:-3px}
+.top .bb-home:active{transform:scale(.97)}
 .pill{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   height:48px;min-width:48px;padding:0 15px;border-radius:999px;
@@ -113,8 +116,9 @@ img{-webkit-user-drag:none;user-select:none}
 }
 .cmpScroll{
   position:relative;flex:1 1 auto;min-height:0;
-  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  padding:calc(var(--safe-t) + 68px) 20px 10px;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  padding:calc(var(--safe-t) + 68px) 20px calc(var(--dock-h) + 28px);
   scrollbar-width:none;
 }
 .cmpScroll::-webkit-scrollbar{display:none}
@@ -200,18 +204,26 @@ img{-webkit-user-drag:none;user-select:none}
   position:absolute;left:0;top:0;width:100%;height:100%;
   transform-origin:50% 40%;will-change:transform;
   pointer-events:none;
+  /* 상단 가장자리를 블러 배경에 부드럽게 녹임 (헤더 뒤 이음선 방지) */
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0px, #000 24px);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0px, #000 24px);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
 }
 .world img.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
 /* 좁은 화면(좌우 여백이 생길 때): 그림 좌우 가장자리를 블러 배경에 부드럽게 페이드 */
 #scene.has-bars .world{
-  -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0px, #000 30px, #000 calc(100% - 30px), rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0px, #000 30px, #000 calc(100% - 30px), rgba(0,0,0,0) 100%);
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0px, #000 24px), linear-gradient(90deg, rgba(0,0,0,0) 0px, #000 30px, #000 calc(100% - 30px), rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0px, #000 24px), linear-gradient(90deg, rgba(0,0,0,0) 0px, #000 30px, #000 calc(100% - 30px), rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  -webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%;
 }
 #imgBefore{z-index:1}
 .midWrap{
   position:absolute;inset:0;z-index:2;opacity:0;isolation:isolate;
-  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 78%, rgba(0,0,0,0) 100%);
-  mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 78%, rgba(0,0,0,0) 100%);
+  /* closest-side: 원이 타일 경계에서 정확히 0으로 사라져 — 사각 타일 가장자리가 화면을 가로지르는 이음선(발끝 회색 띠)이 생기지 않는다 */
+  -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%, #000 0%, #000 88%, rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(circle closest-side at 50% 50%, #000 0%, #000 88%, rgba(0,0,0,0) 100%);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:0 0;mask-position:0 0;
   -webkit-mask-size:24px 24px;mask-size:24px 24px;
@@ -313,46 +325,46 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
 .again:active{transform:scale(.97)}
 .again svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
-/* ══════════ 하단 엄지 독 (반반 · 반했어요 · 공유하기 · 새로 만들기) ══════════ */
+/* ══════════ 하단 엄지 독 (1줄 · 버튼 2개) ══════════ */
 .dock{
   position:absolute;left:0;right:0;bottom:0;z-index:70;
-  display:flex;flex-direction:column;gap:8px;
-  padding:10px 10px calc(var(--safe-b) + 10px);
-  background:linear-gradient(180deg, rgba(252,250,245,.90) 0%, rgba(250,248,243,.985) 46%);
+  padding:10px 12px calc(var(--safe-b) + 10px);
+  background:linear-gradient(180deg, rgba(252,250,245,.92) 0%, rgba(250,248,243,.99) 46%);
   -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);
   border-top:1px solid rgba(36,31,25,.10);
-  box-shadow:0 -10px 30px rgba(36,31,25,.12);
+  box-shadow:0 -8px 24px rgba(36,31,25,.12);
 }
-.dock .row{display:flex;gap:8px}
+.dock .row{display:flex;align-items:stretch;gap:10px}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;
-  border-radius:16px;font-family:inherit;font-weight:800;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;flex:1 1 0;
+  height:54px;padding:0 10px;border-radius:16px;
+  font-family:inherit;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1;
   white-space:nowrap;cursor:pointer;border:1px solid transparent;
   transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
 }
 .btn:active{transform:scale(.97)}
 .btn svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.btn.primary{
-  height:58px;font-size:18px;color:var(--gold-ink);
+.btn.gold{
+  color:var(--gold-ink);
   background:linear-gradient(180deg,#ffd68f 0%,#f4ae52 55%,#e59136 100%);
   border-color:#f7d7a4;
   box-shadow:0 8px 20px rgba(224,138,44,.34), inset 0 1px 0 rgba(255,255,255,.72);
 }
-.btn.share{
-  height:58px;font-size:18px;color:var(--ink);background:#fffdf8;
+.btn.white{
+  color:var(--ink);background:#fffdf8;
   border-color:rgba(36,31,25,.16);box-shadow:0 4px 12px rgba(36,31,25,.08);
 }
-.btn.soft{
-  height:50px;font-size:17px;color:var(--ink);background:rgba(255,255,255,.74);
-  border-color:rgba(36,31,25,.13);
+#startBtn{flex:1.55 1 0}
+.dock.no-start #startBtn{display:none}
+#newBtn{display:none}
+.dock.no-start #newBtn{display:inline-flex}
+/* 플레이/열람 화면에서는 공유하기가 주 버튼(금색) */
+.dock.no-start #shareBtn{
+  color:var(--gold-ink);
+  background:linear-gradient(180deg,#ffd68f 0%,#f4ae52 55%,#e59136 100%);
+  border-color:#f7d7a4;
+  box-shadow:0 8px 20px rgba(224,138,44,.34), inset 0 1px 0 rgba(255,255,255,.72);
 }
-.btn.soft.liked{background:linear-gradient(180deg,#ffe1e7,#ffc7d3);border-color:#f1a5b6;color:#8d2540}
-.btn.soft.liked svg{fill:#e2536f;stroke:#c53a58}
-.row.main .btn.primary{flex:1.55 1 0}
-.row.main .btn.share{flex:1 1 0}
-.row.sub .btn{flex:1 1 0}
-.dock.no-start .btn.primary{display:none}
-.dock.no-start .btn.share{flex:1 1 0}
 
 /* ══════════ 시트 · 모달 · 토스트 ══════════ */
 .scrim{position:absolute;inset:0;z-index:80;background:rgba(22,17,8,.56);opacity:0;transition:opacity .22s ease}
@@ -402,11 +414,11 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
 
 /* 작은 화면 보정 */
 @media (max-width:400px){
-  .btn.soft{font-size:16px}
+  .btn{font-size:17.5px}
 }
 @media (max-width:340px){
-  .btn.soft{font-size:14px;gap:4px}
-  .btn.soft svg{width:16px;height:16px}
+  .btn{font-size:17px;gap:5px;padding:0 6px}
+  .btn svg{width:18px;height:18px}
 }
 @media (max-width:360px){
   .cmpScroll{padding-left:16px;padding-right:16px}
@@ -435,7 +447,6 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M6 12H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S4.6 15.7 4.6 10.2A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7.4 2.7c0 5.5-7.4 10-7.4 10z"/></symbol>
     <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   </defs>
@@ -446,7 +457,7 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
   <!-- ══════════ 1. 작성 화면 ══════════ -->
   <section class="screen on" id="compose" aria-label="오늘을 찢으면 — 편지 만들기">
     <header class="top">
-      <div class="brand" aria-label="반반 BANBAN"><i aria-hidden="true"></i>BANBAN</div>
+      <a class="bb-home" id="homeLink" href="../../index.html" aria-label="반반 홈으로 돌아가기"><svg class="arw" aria-hidden="true"><use href="#i-back"/></svg><span>반반</span></a>
       <button class="pill" id="howBtn" type="button" aria-haspopup="dialog" aria-controls="howSheet">
         <span class="qmark" aria-hidden="true">?</span><span>플레이 방법</span>
       </button>
@@ -519,7 +530,7 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
     </div>
 
     <header class="top">
-      <div class="brand" aria-label="반반 BANBAN"><i aria-hidden="true"></i>BANBAN</div>
+      <a class="bb-home" href="../../index.html" aria-label="반반 홈으로 돌아가기"><svg class="arw" aria-hidden="true"><use href="#i-back"/></svg><span>반반</span></a>
       <button class="pill" id="howBtn2" type="button" aria-haspopup="dialog" aria-controls="howSheet">
         <span class="qmark" aria-hidden="true">?</span><span>플레이 방법</span>
       </button>
@@ -539,16 +550,12 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
     </div>
   </section>
 
-  <!-- ══════════ 하단 엄지 독 ══════════ -->
+  <!-- ══════════ 하단 엄지 독 (1줄 · 버튼 2개) ══════════ -->
   <nav class="dock" id="dock" aria-label="플레이 버튼">
-    <div class="row main">
-      <button class="btn primary" id="startBtn" type="button">하늘 찢으러 가기</button>
-      <button class="btn share" id="shareBtn" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg><span>공유하기</span></button>
-    </div>
-    <div class="row sub">
-      <a class="btn soft" id="homeBtn" href="../../index.html" aria-label="반반 홈으로 돌아가기"><svg aria-hidden="true"><use href="#i-back"/></svg><span>반반</span></a>
-      <button class="btn soft" id="likeBtn" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg><span id="likeTx">반했어요</span></button>
-      <button class="btn soft" id="newBtn" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>새로 만들기</span></button>
+    <div class="row">
+      <button class="btn gold" id="startBtn" type="button">하늘 찢으러 가기</button>
+      <button class="btn white" id="shareBtn" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg><span>공유하기</span></button>
+      <button class="btn white" id="newBtn" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>새로 만들기</span></button>
     </div>
   </nav>
 
@@ -570,7 +577,6 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
     <details class="faq"><summary>받는 사람은 어떻게 열어요?</summary><div class="a">링크를 열면 아직 찢기 전 닫힌 하늘로 시작해요. 밧줄을 아래로 당겨야 찢어진 하늘과 편지가 열려요.</div></details>
     <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">고른 하늘·풍경과 편지 본문, 보내는 사람이 담긴 주소가 클립보드에 복사돼요. 받은 링크로 들어와 <b>공유하기</b>를 다시 눌러도 같은 주소가 복사돼요.</div></details>
     <details class="faq"><summary>내가 쓴 내용이 저장되나요?</summary><div class="a">아니요. 서버에 아무것도 저장하지 않아요. 편지는 링크 주소에만 담겨 전달돼요.</div></details>
-    <details class="faq"><summary>반했어요 버튼은 뭐예요?</summary><div class="a">마음에 들면 눌러 주세요. 이 플레이가 얼마나 반했는지 세는 버튼이에요. 한 번 누르면 오늘은 한 번만 세어요.</div></details>
   </section>
 
   <!-- 링크 직접 복사 안내 모달 -->
@@ -612,13 +618,14 @@ var letterEl = $('#letter'), lText = $('#lText'), lFrom = $('#lFrom'), againBtn 
 var bodyInput = $('#bodyInput'), bodyCount = $('#bodyCount'), bodyClear = $('#bodyClear');
 var fromInput = $('#fromInput'), fromCount = $('#fromCount'), fromClear = $('#fromClear');
 var beforeList = $('#beforeList'), afterList = $('#afterList'), beforeName = $('#beforeName'), afterName = $('#afterName');
-var dock = $('#dock'), startBtn = $('#startBtn'), shareBtn = $('#shareBtn'), likeBtn = $('#likeBtn'), newBtn = $('#newBtn');
+var dock = $('#dock'), startBtn = $('#startBtn'), shareBtn = $('#shareBtn'), newBtn = $('#newBtn');
+var cmpScroll = $('#cmpScroll');
 var toastEl = $('#toast'), scrim = $('#scrim'), howSheet = $('#howSheet');
 var copyModal = $('#copyModal'), copyUrl = $('#copyUrl'), copyClose = $('#copyClose');
 var howBtns = [$('#howBtn'), $('#howBtn2')];
 
 /* 상태: screen(compose|play) · phase(pull|burst|final) · p(0~1) */
-var S = {screen:'compose', phase:'pull', b:1, a:1, body:'', from:'', p:0, fromShare:false, liked:false};
+var S = {screen:'compose', phase:'pull', b:1, a:1, body:'', from:'', p:0, fromShare:false};
 
 /* ══════════ 글자 수(그래핌 단위 — 이모지가 잘리지 않게) ══════════ */
 var SEG = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('ko', {granularity:'grapheme'}) : null;
@@ -684,9 +691,33 @@ bodyClear.addEventListener('click', function(){ bodyInput.value = ''; S.body = '
 fromClear.addEventListener('click', function(){ fromInput.value = ''; S.from = ''; updateCounts(); try{ fromInput.focus(); }catch(e){} });
 [bodyInput, fromInput].forEach(function(el){
   el.addEventListener('focus', function(){
-    setTimeout(function(){ try{ el.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }, 260);
+    /* 키보드가 올라와 화면이 줄어드는 시간까지 넉넉히 기다려 그 칸이 독 위에 보이게 내려 준다 */
+    setTimeout(function(){ revealField(el, true); }, 90);
+    setTimeout(function(){ revealField(el, true); }, 340);
+    setTimeout(function(){ revealField(el, false); }, 620);
   });
 });
+/* 작성 화면: 포커스된 입력칸(라벨 포함)이 하단 독에 가리지 않도록 .cmpScroll을 스크롤 */
+function revealField(el, smooth){
+  if(S.screen !== 'compose' || !el || !cmpScroll) return;
+  var blk = (el.closest && el.closest('.blk')) || el;
+  var sr = cmpScroll.getBoundingClientRect(), br = blk.getBoundingClientRect();
+  var dockTop = dock.getBoundingClientRect().top;
+  var visTop = sr.top + 8;
+  var visBot = Math.min(sr.bottom, dockTop) - 12;
+  var visH = visBot - visTop, dy = 0;
+  if(br.height <= visH){
+    if(br.bottom > visBot) dy = br.bottom - visBot + 12;
+    else if(br.top < visTop) dy = br.top - visTop - 8;
+  } else {
+    dy = br.top - visTop - 8;
+  }
+  if(Math.abs(dy) < 1) return;
+  var max = Math.max(0, cmpScroll.scrollHeight - cmpScroll.clientHeight);
+  var top = Math.max(0, Math.min(max, cmpScroll.scrollTop + dy));
+  if(smooth){ try{ cmpScroll.scrollTo({top: top, behavior:'smooth'}); return; }catch(e){} }
+  cmpScroll.scrollTop = top;
+}
 beforeList.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('.pick'); if(!b) return;
   S.b = +b.getAttribute('data-b'); syncCompose();
@@ -788,14 +819,6 @@ startBtn.addEventListener('click', function(){
   S.from = fromInput.value.trim();
   openPlay(false);
 });
-likeBtn.addEventListener('click', function(){
-  if(S.liked){ toast('이미 반했어요!'); return; }
-  S.liked = true;
-  likeBtn.classList.add('liked');
-  likeBtn.setAttribute('aria-pressed', 'true');
-  count('like');
-  toast('반했어요! 마음이 닿았어요');
-});
 newBtn.addEventListener('click', function(){
   if(S.screen === 'play'){ showCompose(true); toast('새 편지를 써 볼게요'); }
   else {
@@ -810,9 +833,11 @@ function fitViewport(){
   var vv = window.visualViewport;
   var h = vv ? vv.height : (window.innerHeight || 800);
   if(h > 0) stage.style.height = Math.round(h) + 'px';
+  /* iOS 키보드로 화면이 밀렸을 때(visualViewport offsetTop) 앱 프레임을 다시 위에 고정 */
+  try{ if(vv && vv.offsetTop > 0) window.scrollTo(0, 0); }catch(e){}
 }
 function updateDockH(){
-  var h = dock.offsetHeight || 136;
+  var h = dock.offsetHeight || 76;
   stage.style.setProperty('--dock-h', h + 'px');
 }
 
@@ -829,6 +854,9 @@ function layoutScene(){
     if(hr.height > 0) topUI = Math.max(112, hr.bottom - sr.top + 6);
   }catch(e){}
   var s = Math.min(cw / IW, (ch - topUI - 6) / BAND_H);
+  /* 높이가 남는 화면(390×844 등): 그림이 장면 하단(독 위)까지 꽉 차게 살짝 키운다 — 발끝 아래로 생기는 블러 배경 틈·회색 띠 방지 */
+  var sCover = (ch - topUI) / (IH - BAND_TOP);
+  if(sCover > s) s = sCover;
   s = Math.max(s, 0.24);
   var ox = (cw - IW * s) / 2;
   var oy = topUI - BAND_TOP * s;
@@ -1150,11 +1178,16 @@ howSheet.addEventListener('click', function(e){ if(e.target.closest && e.target.
 
 /* ══════════ 리사이즈 ══════════ */
 var rTimer = 0;
+function afterResize(){
+  fitViewport(); updateDockH(); layoutScene();
+  if(S.screen === 'play') fitLetter();
+  if(S.screen === 'compose' && (document.activeElement === bodyInput || document.activeElement === fromInput)) revealField(document.activeElement, false);
+}
 function onResize(){
   clearTimeout(rTimer);
-  rTimer = setTimeout(function(){ fitViewport(); updateDockH(); layoutScene(); if(S.screen==='play') fitLetter(); }, 80);
+  rTimer = setTimeout(afterResize, 80);
 }
-function onResizeNow(){ fitViewport(); updateDockH(); layoutScene(); if(S.screen==='play') fitLetter(); }
+function onResizeNow(){ afterResize(); }
 window.addEventListener('resize', onResize);
 window.addEventListener('orientationchange', function(){ setTimeout(onResizeNow, 200); });
 window.addEventListener('load', function(){ setTimeout(onResizeNow, 60); setTimeout(onResizeNow, 400); });
@@ -1189,7 +1222,7 @@ else setTimeout(boot, 0);
 
 /* QA · 진단용 */
 window.__sky = {
-  state: function(){ return {screen:S.screen, phase:S.phase, b:S.b, a:S.a, body:S.body, from:S.from, p:S.p, fromShare:S.fromShare, liked:S.liked, counts:(window.__skyCounts || []).slice()}; },
+  state: function(){ return {screen:S.screen, phase:S.phase, b:S.b, a:S.a, body:S.body, from:S.from, p:S.p, fromShare:S.fromShare, counts:(window.__skyCounts || []).slice()}; },
   applyP: applyP, burst: burst, resetPull: resetPull, tweenP: tweenP, tapPull: tapPull,
   openPlay: openPlay, showCompose: showCompose, buildShareUrl: buildShareUrl, layoutScene: layoutScene,
   sc: function(){ return {s:SC.s, ox:SC.ox, oy:SC.oy, cw:SC.cw, ch:SC.ch, topUI:SC.topUI||0}; }
