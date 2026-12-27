@@ -1282,51 +1282,85 @@ function fxTick(dt, now){
   if(alive === 0 && fx.parts.length > 60) fx.parts.length = 0;
 }
 
-/* ══════════ 제스처 (터치 스와이프/탭/길게 누르기) + iOS 카톡 pull-to-refresh 차단 ══════════ */
-function preventTouch(e){ e.preventDefault(); }
-scene.addEventListener('touchstart', preventTouch, {passive:false});
-scene.addEventListener('touchmove', preventTouch, {passive:false});
-
-function ptDown(e){
-  if(S.screen !== 'play' || S.phase !== 'idle') return;
-  if(e.pointerType === 'mouse' && e.button !== 0) return;
-  PT = {id:e.pointerId, x0:e.clientX, y0:e.clientY, t0:performance.now(), hold:true, swiped:false};
-  try{ scene.setPointerCapture(e.pointerId); }catch(err){}
-  e.preventDefault();
+/* ══════════ 제스처 (터치 스와이프/탭/길게 누르기) + iOS 카톡 pull-to-refresh 차단 ══════════
+   터치는 네이티브 touch 이벤트({passive:false} preventDefault)가 전담하고,
+   마우스·펜만 Pointer Events 로 처리한다 (iOS 카톡 인앱 WKWebView 대응 — sky-tear 와 동일 방식). */
+function findTouch(list, id){
+  if(!list) return null;
+  for(var i = 0; i < list.length; i++) if(list[i].identifier === id) return list[i];
+  return null;
 }
-function ptMove(e){
-  if(!PT || e.pointerId !== PT.id) return;
-  var dx = e.clientX - PT.x0, dy = e.clientY - PT.y0;
+function gestStart(kind, id, x, y){
+  if(S.screen !== 'play' || S.phase !== 'idle' || PT) return;
+  PT = {kind:kind, id:id, x0:x, y0:y, t0:performance.now(), hold:true, swiped:false};
+}
+function gestMove(kind, id, x, y){
+  if(!PT || PT.kind !== kind || PT.id !== id) return;
+  var dx = x - PT.x0, dy = y - PT.y0;
   if(S.theme === 3){
     /* 민들레: 어느 방향이든 쓸면 홀씨가 날아간다 */
-    if(!PT.swiped && Math.sqrt(dx * dx + dy * dy) > 40){
-      PT.swiped = true; PT.hold = false;
-      triggerRise(S.p, 0.8);
-    }
+    if(!PT.swiped && Math.sqrt(dx * dx + dy * dy) > 40){ PT.swiped = true; PT.hold = false; triggerRise(S.p, 0.8); }
   } else {
     /* 풍등·열기구: 위로 쓸어 올리면 바로 뜬다 */
-    if(!PT.swiped && (PT.y0 - e.clientY) > 52){
-      PT.swiped = true; PT.hold = false;
-      triggerRise(S.p, 0.62);
-    }
+    if(!PT.swiped && (PT.y0 - y) > 52){ PT.swiped = true; PT.hold = false; triggerRise(S.p, 0.62); }
   }
 }
-function ptUp(e){
-  if(!PT) return;
-  if(e && e.pointerId !== undefined && e.pointerId !== PT.id) return;
+function gestEnd(kind, id){
+  if(!PT || PT.kind !== kind || PT.id !== id) return;
   var wasHold = PT.hold;
-  try{ scene.releasePointerCapture(PT.id); }catch(err){}
   PT = null;
   if(S.phase !== 'idle') return;
   if(wasHold){
     if(S.p > 0.03) triggerRise(S.p, 1 - S.p * 0.9);   /* 누르다 뗀 만큼 이어서 */
-    else triggerRise(0, 1);                             /* 탭 */
+    else triggerRise(0, 1);                            /* 탭 */
   }
 }
-scene.addEventListener('pointerdown', ptDown);
-scene.addEventListener('pointermove', ptMove);
-scene.addEventListener('pointerup', ptUp);
-scene.addEventListener('pointercancel', ptUp);
+/* 마우스·펜 */
+scene.addEventListener('pointerdown', function(e){
+  if(e.pointerType === 'touch') return;
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  if(S.screen !== 'play' || S.phase !== 'idle') return;
+  gestStart('pointer', e.pointerId, e.clientX, e.clientY);
+  try{ scene.setPointerCapture(e.pointerId); }catch(err){}
+  e.preventDefault();
+});
+scene.addEventListener('pointermove', function(e){
+  if(e.pointerType === 'touch') return;
+  gestMove('pointer', e.pointerId, e.clientX, e.clientY);
+});
+scene.addEventListener('pointerup', function(e){
+  if(e.pointerType === 'touch') return;
+  gestEnd('pointer', e.pointerId);
+});
+scene.addEventListener('pointercancel', function(e){
+  if(e.pointerType === 'touch') return;
+  gestEnd('pointer', e.pointerId);
+});
+/* 터치: iOS 카톡 인앱 새로고침(pull-to-refresh)·고무줄 바운스 원천 차단 */
+scene.addEventListener('touchstart', function(e){
+  if(S.screen !== 'play') return;
+  e.preventDefault();
+  if(S.phase !== 'idle' || PT) return;
+  var t = e.changedTouches && e.changedTouches[0];
+  if(!t) return;
+  gestStart('touch', t.identifier, t.clientX, t.clientY);
+}, {passive:false});
+scene.addEventListener('touchmove', function(e){
+  if(S.screen !== 'play') return;
+  e.preventDefault();
+  var t = PT && PT.kind === 'touch' ? findTouch(e.changedTouches, PT.id) || findTouch(e.touches, PT.id) : null;
+  if(t) gestMove('touch', PT.id, t.clientX, t.clientY);
+}, {passive:false});
+scene.addEventListener('touchend', function(e){
+  if(S.screen !== 'play') return;
+  e.preventDefault();
+  if(PT && PT.kind === 'touch' && findTouch(e.changedTouches, PT.id)) gestEnd('touch', PT.id);
+}, {passive:false});
+scene.addEventListener('touchcancel', function(e){
+  if(S.screen !== 'play') return;
+  e.preventDefault();
+  if(PT && PT.kind === 'touch') gestEnd('touch', PT.id);
+}, {passive:false});
 
 hintBtn.addEventListener('click', function(e){
   e.preventDefault();
