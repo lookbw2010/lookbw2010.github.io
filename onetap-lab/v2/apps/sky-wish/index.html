@@ -1185,16 +1185,16 @@ function fxClear(){
 }
 function startFx(){
   resizeFx();
-  if(S.theme === 1){ fx.mode = 'ember'; fx.emitT = 0; emitEmbers(24); }
+  if(S.theme === 1){ fx.mode = 'ember'; fx.emitT = 0; emitEmbers(12); }
   else if(S.theme === 3){ fx.mode = 'seed'; spawnSeeds(58); }
   else fx.mode = 'none';
 }
 function emitEmbers(n){
   var f = CV.lanFlame || {x: fx.w * 0.37, y: fx.h * 0.55};
   for(var i = 0; i < n; i++){
-    fx.parts.push({k:'ember', x: f.x + (Math.random() * 2 - 1) * fx.w * 0.10, y: f.y + (Math.random() * 2 - 1) * fx.h * 0.02,
-      vx:(Math.random() * 2 - 1) * 14, vy:-(26 + Math.random() * 48), life:1, decay:0.30 + Math.random() * 0.25,
-      r:1.4 + Math.random() * 2.4, ph:Math.random() * 6.28, sw:0.6 + Math.random() * 1.4});
+    fx.parts.push({k:'ember', x: f.x + (Math.random() * 2 - 1) * fx.w * 0.15, y: f.y + (Math.random() * 2 - 1) * fx.h * 0.035,
+      vx:(Math.random() * 2 - 1) * 22, vy:-(22 + Math.random() * 70), life:1, decay:0.42 + Math.random() * 0.30,
+      r:1.2 + Math.random() * 2.0, ph:Math.random() * 6.28, sw:0.6 + Math.random() * 1.6});
   }
 }
 function spawnSeeds(n){
@@ -1245,7 +1245,7 @@ function fxTick(dt, now){
   var ctx = fx.ctx, i, p, s = dt / 1000;
   ctx.setTransform(fx.dpr, 0, 0, fx.dpr, 0, 0);
   ctx.clearRect(0, 0, fx.w, fx.h);
-  if(fx.mode === 'ember' && (S.phase === 'rise')){ fx.emitT -= dt; if(fx.emitT <= 0){ emitEmbers(2); fx.emitT = 130; } }
+  if(fx.mode === 'ember' && (S.phase === 'rise')){ fx.emitT -= dt; if(fx.emitT <= 0){ emitEmbers(2); fx.emitT = 170; } }
   var alive = 0;
   for(i = 0; i < fx.parts.length; i++){
     p = fx.parts[i];
