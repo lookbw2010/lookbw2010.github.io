@@ -343,7 +343,7 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
   border-color:rgba(36,31,25,.16);box-shadow:0 4px 12px rgba(36,31,25,.08);
 }
 .btn.soft{
-  height:50px;font-size:16.5px;color:var(--ink);background:rgba(255,255,255,.74);
+  height:50px;font-size:17px;color:var(--ink);background:rgba(255,255,255,.74);
   border-color:rgba(36,31,25,.13);
 }
 .btn.soft.liked{background:linear-gradient(180deg,#ffe1e7,#ffc7d3);border-color:#f1a5b6;color:#8d2540}
@@ -401,11 +401,16 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* 작은 화면 보정 */
+@media (max-width:400px){
+  .btn.soft{font-size:16px}
+}
+@media (max-width:340px){
+  .btn.soft{font-size:14px;gap:4px}
+  .btn.soft svg{width:16px;height:16px}
+}
 @media (max-width:360px){
   .cmpScroll{padding-left:16px;padding-right:16px}
   .pick .nm{font-size:12.5px}
-  .btn.soft{font-size:15px;gap:5px}
-  .btn.soft svg{width:18px;height:18px}
   .dock{padding-left:8px;padding-right:8px}
   .dock .row{gap:6px}
   .hint{padding:0 14px;font-size:16px}
