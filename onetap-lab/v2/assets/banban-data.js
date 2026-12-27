@@ -66,6 +66,16 @@
       published: true, pinned: false, order: 3.8
     },
     {
+      slug: 'sky-wish', title: '하늘에 띄워 보내는 편지', sub: '풍등·열기구·민들레 홀씨', cat: 'letter',
+      desc: '풍등·열기구·민들레 홀씨에 편지를 담아 하늘로 띄워 보내요. 누르면 떠오르고 정점에서 편지가 클로즈업돼요.',
+      tags: [['풍등', 't-butter'], ['하늘', 't-sky'], ['편지', 't-peach']],
+      cap: '하늘로 띄워 보내요',
+      url: 'apps/sky-wish/',
+      tint: '#F6EFE1', accent: '#B4631F', cta1: '#FFC377', cta2: '#DD8327',
+      thumb: 'apps/sky-wish/thumb.jpg',
+      published: true, pinned: false, order: 3.85
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],

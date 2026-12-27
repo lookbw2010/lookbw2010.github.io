@@ -1,0 +1,18 @@
+{
+  "slug": "sky-wish",
+  "title": "하늘에 띄워 보내는 편지",
+  "sub": "풍등·열기구·민들레 홀씨",
+  "description": "풍등·열기구·민들레 홀씨에 마음을 담아 하늘로 띄워 보내는 인터랙티브 편지. 누르면 하늘을 오르고, 정점에서 편지가 클로즈업돼요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": [
+    "풍등",
+    "하늘",
+    "편지"
+  ],
+  "cap": "하늘로 띄워 보내요",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+}
