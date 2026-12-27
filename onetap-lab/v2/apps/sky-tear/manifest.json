@@ -1,0 +1,18 @@
+{
+  "slug": "sky-tear",
+  "title": "오늘을 찢으면",
+  "sub": "당기면 빛이 열려요",
+  "description": "하늘에 난 작은 틈의 밧줄을 아래로 당기면 종이가 찢어지며 빛과 계단이 열리고, 그 너머에 편지가 떠올라요. 하늘 4종·풍경 4종.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": [
+    "하늘",
+    "찢기",
+    "편지"
+  ],
+  "cap": "당기면 빛이 열려요",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+}

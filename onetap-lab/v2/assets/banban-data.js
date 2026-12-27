@@ -56,6 +56,16 @@
       published: true, pinned: false, order: 3.7
     },
     {
+      slug: 'sky-tear', title: '오늘을 찢으면', sub: '당기면 빛이 열려요', cat: 'letter',
+      desc: '하늘에 난 작은 틈의 밧줄을 아래로 당기면 종이가 찢어지며 빛과 계단이 열리고, 그 너머에 편지가 떠올라요. 하늘 4종·풍경 4종.',
+      tags: [['찢기', 't-butter'], ['하늘', 't-sky'], ['편지', 't-peach']],
+      cap: '당기면 빛이 열려요',
+      url: 'apps/sky-tear/',
+      tint: '#F4F1EA', accent: '#B9832F', cta1: '#F3C275', cta2: '#D8933A',
+      thumb: 'apps/sky-tear/thumb.jpg',
+      published: true, pinned: false, order: 3.8
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],
