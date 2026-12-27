@@ -52,6 +52,11 @@ body{
   display:flex;align-items:flex-start;justify-content:center;
   background:radial-gradient(120% 90% at 50% 18%,#f6f3ed 0%,#e6e1d6 68%,#d8d1c4 100%);
 }
+/* 플레이 중 뷰포트 고정 — iOS 카톡 인앱 새로고침(pull-to-refresh)·고무줄 바운스 차단 (작성 화면에서는 해제) */
+html.is-playing,body.is-playing{
+  position:fixed;inset:0;width:100%;height:100%;
+  overflow:hidden;overscroll-behavior:none;
+}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #c9862a;outline-offset:3px}
@@ -424,7 +429,7 @@ canvas.paper{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-
   .cmpScroll{padding-left:16px;padding-right:16px}
   .pick .nm{font-size:12.5px}
   .dock{padding-left:8px;padding-right:8px}
-  .dock .row{gap:6px}
+  .dock .row{gap:10px}
   .hint{padding:0 14px;font-size:16px}
   .lt{font-size:21px}
 }
@@ -941,6 +946,8 @@ function setPlayImages(){
 function openPlay(isShare){
   clearTimers(); cancelAnimationFrame(twRaf); paperStop();
   S.screen = 'play'; S.phase = 'pull'; S.fromShare = !!isShare; S.p = 0;
+  document.documentElement.classList.add('is-playing');
+  document.body.classList.add('is-playing');
   composeEl.hidden = true; composeEl.classList.remove('on');
   playEl.hidden = false; playEl.classList.add('on');
   playEl.classList.remove('is-burst', 'is-final');
@@ -967,6 +974,8 @@ function openPlay(isShare){
 
 function showCompose(clean){
   clearTimers(); cancelAnimationFrame(twRaf); paperStop();
+  document.documentElement.classList.remove('is-playing');
+  document.body.classList.remove('is-playing');
   S.screen = 'compose'; S.phase = 'pull'; S.p = 0;
   playEl.hidden = true; playEl.classList.remove('on', 'is-burst', 'is-final');
   composeEl.hidden = false; composeEl.classList.add('on');
@@ -1025,38 +1034,88 @@ function burst(){
 }
 
 /* ══════════ 밧줄 당기기 (드래그 · 탭 보조 버튼 · 키보드) ══════════ */
-var drag = null;
+var drag = null;   /* {kind:'pointer'|'touch', id, y, p0} */
 function dragPx(){ return Math.max(160, Math.min(260, scene.clientHeight * 0.40)); }
-scene.addEventListener('pointerdown', function(e){
-  if(S.screen !== 'play' || S.phase !== 'pull') return;
-  if(e.pointerType === 'mouse' && e.button !== 0) return;
-  drag = {id:e.pointerId, y:e.clientY, p0:S.p};
-  try{ scene.setPointerCapture(e.pointerId); }catch(err){}
+function dragBegin(kind, id, y){
+  drag = {kind:kind, id:id, y:y, p0:S.p};
   scene.classList.add('dragging');
-  e.preventDefault();
-});
-scene.addEventListener('pointermove', function(e){
-  if(!drag || e.pointerId !== drag.id) return;
-  var dy = e.clientY - drag.y;
+}
+function dragMove(kind, id, y){
+  if(!drag || drag.kind !== kind || drag.id !== id) return;
+  var dy = y - drag.y;
   var p = Math.max(0, Math.min(1, drag.p0 + dy / dragPx()));
   if(Math.abs(p - S.p) > 0.0005) applyP(p);
   if(p >= 1){
-    try{ scene.releasePointerCapture(e.pointerId); }catch(err){}
     drag = null; scene.classList.remove('dragging');
     burst();
   }
-});
-function dragEnd(e){
-  if(!drag) return;
-  if(e && e.pointerId !== undefined && e.pointerId !== drag.id) return;
-  try{ scene.releasePointerCapture(drag.id); }catch(err){}
+}
+function dragEnd(kind, id){
+  if(!drag || drag.kind !== kind || drag.id !== id) return;
   drag = null; scene.classList.remove('dragging');
   if(S.phase === 'pull' && S.p >= 0.86 && S.p < 1){
     tweenP(S.p, 1, 180, function(){ burst(); });
   }
 }
-scene.addEventListener('pointerup', dragEnd);
-scene.addEventListener('pointercancel', dragEnd);
+
+/* 마우스·펜: Pointer Events가 당김을 담당 (터치는 아래 touch 이벤트가 전담 → 중복 계산 없음) */
+scene.addEventListener('pointerdown', function(e){
+  if(S.screen !== 'play' || S.phase !== 'pull') return;
+  if(e.pointerType === 'touch') return;
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  dragBegin('pointer', e.pointerId, e.clientY);
+  try{ scene.setPointerCapture(e.pointerId); }catch(err){}
+  e.preventDefault();
+});
+scene.addEventListener('pointermove', function(e){
+  if(e.pointerType === 'touch') return;
+  dragMove('pointer', e.pointerId, e.clientY);
+});
+scene.addEventListener('pointerup', function(e){
+  if(e.pointerType === 'touch') return;
+  dragEnd('pointer', e.pointerId);
+});
+scene.addEventListener('pointercancel', function(e){
+  if(e.pointerType === 'touch') return;
+  dragEnd('pointer', e.pointerId);
+});
+
+/* 터치: {passive:false} 네이티브 touch 이벤트로 iOS 카톡 인앱의 새로고침(pull-to-refresh)·고무줄 바운스 원천 차단 */
+function findTouch(list, id){
+  if(!list) return null;
+  for(var i = 0; i < list.length; i++) if(list[i].identifier === id) return list[i];
+  return null;
+}
+scene.addEventListener('touchstart', function(e){
+  if(S.screen !== 'play') return;
+  e.preventDefault();
+  if(S.phase !== 'pull' || drag) return;
+  var t = e.changedTouches && e.changedTouches[0];
+  if(!t) return;
+  dragBegin('touch', t.identifier, t.clientY);
+}, {passive:false});
+scene.addEventListener('touchmove', function(e){
+  if(S.screen !== 'play') return;
+  e.preventDefault();
+  if(!drag || drag.kind !== 'touch') return;
+  var t = findTouch(e.changedTouches, drag.id) || findTouch(e.touches, drag.id);
+  if(t) dragMove('touch', drag.id, t.clientY);
+}, {passive:false});
+function touchDragEnd(e){
+  if(!drag || drag.kind !== 'touch') return;
+  if(!findTouch(e.changedTouches, drag.id)) return;
+  dragEnd('touch', drag.id);
+}
+scene.addEventListener('touchend', touchDragEnd);
+scene.addEventListener('touchcancel', touchDragEnd);
+
+/* 플레이 화면에서는 장면 밖(헤더·편지 카드·독)에서 시작한 손가락도 페이지 스크롤·당겨서 새로고침을 막는다.
+   ? 시트·복사 모달은 자체 스크롤이 필요해 제외. 작성 화면은 건드리지 않는다. */
+document.addEventListener('touchmove', function(e){
+  if(S.screen !== 'play') return;
+  if(!howSheet.hidden || !copyModal.hidden) return;
+  e.preventDefault();
+}, {passive:false});
 
 function tapPull(){
   if(S.screen !== 'play' || S.phase !== 'pull') return;
