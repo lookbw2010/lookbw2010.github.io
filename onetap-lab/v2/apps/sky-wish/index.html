@@ -959,17 +959,95 @@ function positionLetter(){
   el.style.height = box.h.toFixed(1) + 'px';
   CV.box = box;
 }
+/* 한지(풍등)·열기구 크림 띠 안쪽 경계 — 에셋 756×1344 기준 좌·우 fraction [y, L, R].
+   글자가 한지·크림 띠 양끝에 닿지 않도록 최소 LETTER_MARGIN(px) 이상 여유를 남긴다. */
+var SKY_EDGE = {
+  1: [[0.26,0.172,0.836],[0.28,0.157,0.848],[0.30,0.140,0.858],[0.32,0.130,0.872],[0.34,0.123,0.878],[0.36,0.116,0.882],[0.38,0.114,0.885],[0.40,0.111,0.885],[0.42,0.112,0.884],[0.44,0.112,0.882],[0.46,0.115,0.881],[0.48,0.118,0.877],[0.50,0.123,0.873],[0.52,0.128,0.868],[0.54,0.132,0.861],[0.56,0.139,0.854],[0.58,0.147,0.847],[0.60,0.156,0.839],[0.62,0.168,0.831],[0.64,0.179,0.823],[0.66,0.190,0.815]],
+  2: [[0.32,0.070,0.960],[0.34,0.060,0.965],[0.36,0.055,0.975],[0.40,0.045,0.990],[0.44,0.050,0.995],[0.48,0.070,0.975],[0.50,0.090,0.960],[0.54,0.130,0.920],[0.574,0.175,0.880],[0.60,0.220,0.840],[0.62,0.260,0.800]]
+};
+var LETTER_MARGIN = 10;   /* 글자 양끝 ↔ 한지·열기구 크림 띠 경계 최소 여유(px, 글자 잉크 기준 약 12px) */
+function edgeAt(tbl, fy){
+  var n = tbl.length, i;
+  if(fy <= tbl[0][0]) return {l: tbl[0][1], r: tbl[0][2]};
+  if(fy >= tbl[n-1][0]) return {l: tbl[n-1][1], r: tbl[n-1][2]};
+  for(i = 1; i < n; i++){
+    if(fy <= tbl[i][0]){
+      var a = tbl[i-1], b = tbl[i], k = (fy - a[0]) / (b[0] - a[0]);
+      return {l: a[1] + (b[1] - a[1]) * k, r: a[2] + (b[2] - a[2]) * k};
+    }
+  }
+  return {l: tbl[n-1][1], r: tbl[n-1][2]};
+}
+/* 한 줄씩 실제 글자(공백 제외)의 시각 줄 범위를 잰다 */
+function inkLines(el){
+  var out = [];
+  if(!el || el.hidden || !el.textContent) return out;
+  var rg = document.createRange();
+  for(var n = 0; n < el.childNodes.length; n++){
+    var node = el.childNodes[n]; if(node.nodeType !== 3) continue;
+    var str = node.nodeValue;
+    for(var i = 0; i < str.length; i++){
+      if(/\s/.test(str.charAt(i))) continue;
+      rg.setStart(node, i); rg.setEnd(node, i + 1);
+      var r = rg.getBoundingClientRect(); if(!r.width) continue;
+      var last = out[out.length - 1];
+      if(last && Math.abs(last.mid - (r.top + r.bottom) / 2) < Math.max(6, r.height * 0.45)){
+        if(r.left < last.l) last.l = r.left; if(r.right > last.r) last.r = r.right;
+        if(r.top < last.t) last.t = r.top; if(r.bottom > last.b) last.b = r.bottom;
+      } else {
+        out.push({t: r.top, b: r.bottom, mid: (r.top + r.bottom) / 2, l: r.left, r: r.right});
+      }
+    }
+  }
+  return out;
+}
+/* 글자 줄이 한지·열기구 크림 띠 안쪽 여유(LETTER_MARGIN)를 넘어선 최대 px (0 이하면 통과)
+   줄 좌표는 편지 상자(el) 기준으로 환산해 등장 전환(translateY)과 무관하게 잰다. */
+function letterOverflow(t, lines, el, fs){
+  var tbl = SKY_EDGE[t], box = CV.box;
+  if(!tbl || !box) return 0;
+  var lr = el.getBoundingClientRect(), sb = (fs || 0) * 0.05;   /* 범위 상자 양끝 여백(사이드 베어링) 보정 */
+  var m = (t === 1) ? {x: CV.lanC.ox, y: CV.lanC.oy, w: CV.lanC.dw, h: CV.lanC.dh} : {x: CV.ox, y: CV.oy, w: CV.dw, h: CV.dh};
+  var worst = -999, i, j;
+  for(i = 0; i < lines.length; i++){
+    var ln = lines[i], lh = ln.b - ln.t;   /* 줄 상자(행간 포함) 안쪽 글자 높이 기준으로 행 범위를 잡는다 */
+    var top = box.top + (ln.t - lr.top), bot = box.top + (ln.b - lr.top);
+    var left = box.left + (ln.l - lr.left) + sb, right = box.left + (ln.r - lr.left) - sb;
+    var fa = (top + lh * 0.22 - m.y) / m.h, fb = (bot - lh * 0.22 - m.y) / m.h;
+    var L = 0, R = 1, e;
+    e = edgeAt(tbl, fa); if(e.l > L) L = e.l; if(e.r < R) R = e.r;
+    e = edgeAt(tbl, fb); if(e.l > L) L = e.l; if(e.r < R) R = e.r;
+    for(j = 0; j < tbl.length; j++){
+      if(tbl[j][0] > fa && tbl[j][0] < fb){ if(tbl[j][1] > L) L = tbl[j][1]; if(tbl[j][2] < R) R = tbl[j][2]; }
+    }
+    var leftLim = m.x + L * m.w + LETTER_MARGIN;
+    var rightLim = m.x + R * m.w - LETTER_MARGIN;
+    if(left < leftLim) worst = Math.max(worst, leftLim - left);
+    if(right > rightLim) worst = Math.max(worst, right - rightLim);
+  }
+  return worst;
+}
 function fitLetter(){
-  var t = S.theme, lt = LT[t], lf = LF[t];
+  var t = S.theme, lt = LT[t], lf = LF[t], el = LET[t];
   if(!CV.box) return;
   var base = Math.max(19, Math.min(26, Math.round(CV.w * 0.062)));
-  var avail = CV.box.h - 2;
-  for(var i = 0; i < 16; i++){
-    lt.style.fontSize = base + 'px';
-    lf.style.fontSize = Math.max(15, Math.round(base * 0.74)) + 'px';
-    var need = lt.offsetHeight + (lf.hidden ? 0 : lf.offsetHeight + Math.round(base * 0.45));
-    if(need <= avail || base <= 15) break;
-    base -= 1;
+  var avail = CV.box.h - 2, pad = 0, iter, i, need, over;
+  el.style.paddingLeft = '0px'; el.style.paddingRight = '0px';
+  for(iter = 0; iter < 20; iter++){
+    /* 1) 세로 높이에 맞게 글자 크기 맞춤(15~26px) */
+    for(i = 0; i < 16; i++){
+      lt.style.fontSize = base + 'px';
+      lf.style.fontSize = Math.max(15, Math.round(base * 0.74)) + 'px';
+      need = lt.offsetHeight + (lf.hidden ? 0 : lf.offsetHeight + Math.round(base * 0.45));
+      if(need <= avail || base <= 15) break;
+      base -= 1;
+    }
+    if(t === 3) break;                      /* 민들레: 푸른 하늘 전체라 가로 경계 없음 */
+    /* 2) 글자 줄이 한지·열기구 크림 띠 양끝 여유(LETTER_MARGIN)를 넘으면 글자 폭을 그만큼 좁혀 다시 맞춤 */
+    over = letterOverflow(t, inkLines(lt).concat(inkLines(lf)), el, base);
+    if(over <= 0.5 || pad >= CV.box.w * 0.35) break;
+    pad += Math.ceil(over);
+    el.style.paddingLeft = pad + 'px'; el.style.paddingRight = pad + 'px';
   }
 }
 function setLetter(){
@@ -1122,7 +1200,7 @@ function triggerRise(fromP, mul){
 }
 function finishRise(){
   if(S.phase === 'final') return;
-  S.phase = 'final'; S.p = 1;
+  S.phase = 'final'; S.p = 1; FINAL_T = performance.now();
   applyP(1);
   fitLetter();
   playEl.setAttribute('data-phase', 'final');
@@ -1136,7 +1214,7 @@ function finishRise(){
 }
 function resetRise(){
   if(S.phase === 'idle') return;
-  TW.on = false; PT = null;
+  TW.on = false; PT = null; FINAL_T = 0;
   S.phase = 'idle'; S.p = 0;
   playEl.setAttribute('data-phase', 'idle');
   playEl.classList.remove('is-rise', 'is-final');
@@ -1215,6 +1293,20 @@ function spawnSeeds(n){
     fx.parts.push(sp);
   }
 }
+/* 최종(final) 편지 글자 위로 벡터 홀씨가 스치지 않게 — 글자 박스 안은 거의 투명(0.06),
+   박스 좌·우·하단 바깥에서만 또렷하게 흐른다(가장자리 26px 부드러운 감쇠) */
+var FINAL_T = 0;   /* 최종 전환 시각 — 홀씨 마스크 점진 감쇠용 */
+function seedMask(x, y){
+  var b = CV.box; if(!b) return 1;
+  var m = 26;
+  var dx = Math.max(b.left - x, x - (b.left + b.w), 0);
+  var dy = Math.max(b.top - y, y - (b.top + b.h), 0);
+  var d = Math.sqrt(dx * dx + dy * dy);
+  var k = d >= m ? 1 : 0.06 + 0.94 * (d / m);
+  /* 편지가 나타나는 0.7초 동안 서서히 옅어지게 */
+  var seen = FINAL_T ? Math.max(0, Math.min(1, (performance.now() - FINAL_T) / 700)) : 1;
+  return 1 - (1 - k) * seen;
+}
 function drawSeed(ctx, p, a){
   ctx.save();
   ctx.translate(p.x, p.y); ctx.rotate(p.rot);
@@ -1276,7 +1368,9 @@ function fxTick(dt, now){
       p.life -= p.decay * s;
       if(p.life <= 0 || p.y < -30 || p.x < -40 || p.x > fx.w + 40 || p.y > fx.h + 40){ p.life = 0; continue; }
       alive++;
-      drawSeed(ctx, p, Math.max(0, Math.min(1, p.life * 1.6)));
+      var sa = Math.max(0, Math.min(1, p.life * 1.6));
+      if(S.phase === 'final') sa *= seedMask(p.x, p.y);
+      drawSeed(ctx, p, sa);
     }
   }
   if(alive === 0 && fx.parts.length > 60) fx.parts.length = 0;
