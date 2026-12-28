@@ -175,21 +175,6 @@ img{-webkit-user-drag:none;user-select:none}
 .clr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .clr[data-empty="true"]{display:none}
 
-/* 계절마다 한 마디 */
-.seasons{margin-top:4px;display:flex;flex-direction:column;gap:9px}
-.srow{display:flex;align-items:center;gap:10px}
-.stag{
-  flex:0 0 auto;display:inline-grid;place-items:center;width:54px;height:54px;border-radius:14px;
-  font-family:var(--serif);font-size:17px;font-weight:800;letter-spacing:.02em;color:#fff;
-  box-shadow:0 3px 8px rgba(43,36,28,.14);
-}
-.stag.s0{background:#5b76b8}
-.stag.s1{background:#C8571E}
-.stag.s2{background:#C69A1F}
-.stag.s3{background:#D86A8E}
-.srow .field{flex:1 1 auto;min-width:0}
-.srow .field input{height:54px;font-size:17.5px;padding:0 50px 0 14px}
-.srow .field input::placeholder{font-family:var(--serif);font-weight:600;color:#a89c8a}
 .cmpPad{height:2px}
 
 /* ══════════ 2. 플레이 화면 ══════════ */
@@ -237,10 +222,22 @@ img{-webkit-user-drag:none;user-select:none}
 .fr.f-autumn{top:53.80%;height:21.25%}
 .artMask{
   position:absolute;inset:0;z-index:2;
-  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) var(--m0,72.6%), #000 var(--m1,75.83%), #000 100%);
-  mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) var(--m0,72.6%), #000 var(--m1,75.83%), #000 100%);
+  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) var(--m0,72.6%), #000 var(--m1,75.83%), #000 calc(100% - 3.2%), rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) var(--m0,72.6%), #000 var(--m1,75.83%), #000 calc(100% - 3.2%), rgba(0,0,0,0) 100%);
 }
-.artMask img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+/* 가장자리 페더: 원화 종이 경계가 화면 종이에 자연스럽게 번지도록 */
+.artEdge{
+  position:absolute;inset:0;
+  -webkit-mask-image:linear-gradient(to right, rgba(0,0,0,0) 0%, #000 3.8%, #000 96.2%, rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to right, rgba(0,0,0,0) 0%, #000 3.8%, #000 96.2%, rgba(0,0,0,0) 100%);
+}
+.artEdge img.treeArt{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+/* 왼쪽 가을 단풍잎(떨어지는 잎)은 겨울에는 숨기고 가을 구간에서 드러남 */
+.leafOverlay{
+  position:absolute;left:6.6138%;top:73.2943%;width:20.8995%;height:21.8324%;
+  display:block;object-fit:fill;pointer-events:none;user-select:none;
+  opacity:var(--leaves,0);will-change:opacity;
+}
 
 /* 꽃봉오리 드래그 핸들 */
 .bud{
@@ -449,16 +446,6 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
         </div>
       </div>
 
-      <div class="blk">
-        <div class="blk-h"><span class="lbl2" id="seasonLabel">계절마다 한 마디 <span class="opt">선택</span></span></div>
-        <p class="help">끌어올릴 때 계절마다 한 줄씩 떠올라요. 비워 두면 기본 문장이 나와요.</p>
-        <div class="seasons" role="group" aria-labelledby="seasonLabel">
-          <div class="srow"><span class="stag s0" aria-hidden="true">겨울</span><div class="field"><input id="l0" type="text" maxlength="120" data-max="18" placeholder="눈 아래서도 가지는 봄을 숨기고" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="겨울 한 마디 (선택, 최대 18자)"><button class="clr" type="button" data-target="l0" aria-label="겨울 한 마디 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
-          <div class="srow"><span class="stag s1" aria-hidden="true">가을</span><div class="field"><input id="l1" type="text" maxlength="120" data-max="18" placeholder="붉게 물든 하루가 가지에 쌓이고" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="가을 한 마디 (선택, 최대 18자)"><button class="clr" type="button" data-target="l1" aria-label="가을 한 마디 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
-          <div class="srow"><span class="stag s2" aria-hidden="true">여름</span><div class="field"><input id="l2" type="text" maxlength="120" data-max="18" placeholder="해바라기가 해를 닮아 피어나고" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="여름 한 마디 (선택, 최대 18자)"><button class="clr" type="button" data-target="l2" aria-label="여름 한 마디 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
-          <div class="srow"><span class="stag s3" aria-hidden="true">봄</span><div class="field"><input id="l3" type="text" maxlength="120" data-max="18" placeholder="마침내 온 가지에 꽃이 터져요" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="봄 한 마디 (선택, 최대 18자)"><button class="clr" type="button" data-target="l3" aria-label="봄 한 마디 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
-        </div>
-      </div>
       <div class="cmpPad" aria-hidden="true"></div>
     </div>
   </section>
@@ -475,7 +462,10 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
             <i class="fr f-spring"></i><i class="fr f-summer"></i><i class="fr f-autumn"></i>
           </div>
           <div class="artMask" id="artMask">
-            <img id="treeImg" src="./assets/tree-full.jpg" alt="겨울·가을·여름·봄 네 액자를 뚫고 한 그루 나무가 만개한 4계절 수채화 족자" width="756" height="1026" draggable="false" decoding="async">
+            <div class="artEdge">
+              <img id="treeImg" class="treeArt" src="./assets/tree-full.jpg?v=2" alt="겨울·가을·여름·봄 네 액자를 뚫고 한 그루 나무가 만개한 4계절 수채화 족자" width="756" height="1026" draggable="false" decoding="async">
+              <img id="leafOverlay" class="leafOverlay" src="./assets/left-leaves.png?v=2" alt="" aria-hidden="true" width="158" height="224" draggable="false" decoding="async">
+            </div>
           </div>
           <div class="bud" id="bud" aria-hidden="true">
             <span class="bglow"></span>
@@ -543,13 +533,13 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     </div>
     <p class="sub">맨 아래 겨울 가지에 맺힌 꽃봉오리를 위로 끌어올리면, 한 그루 나무가 가을·여름·봄을 뚫고 만개하는 4계절 수채화 족자예요.</p>
     <ol class="steps">
-      <li><b>한 마디</b>(40자까지)와 <b>보내는 사람</b>(10자까지, 선택), <b>계절마다 한 마디</b>(18자까지, 선택)를 적어요. 비워 둔 계절은 기본 문장이 떠올라요.</li>
+      <li><b>한 마디</b>(40자까지, 2줄까지)와 <b>보내는 사람</b>(10자까지, 선택)을 적어요.</li>
       <li><b>한 해 피우기</b>를 누르면 맨 아래 <b>겨울 한 칸</b>만 열린 채 시작해요. 위쪽 세 칸은 연필로 그린 빈 액자예요.</li>
       <li>꽃봉오리나 화면을 <b>위로 끌어올리면</b> 줄기가 가을 → 여름 → 봄 액자를 차례로 뚫고 자라며, 단풍잎·나비·벚꽃잎이 틀 밖으로 흩날려요. 화면 위쪽을 <b>톡 눌러도</b> 그 높이까지 자라요.</li>
       <li>봄꽃이 다 피면 <b>긴 겨울을 지나, 봄이 피었어요.</b> 문구와 한 마디가 놓여요. <b>저장하기</b>로 4계절 족자 그림을, <b>공유하기</b>로 링크를 복사해 보내요.</li>
     </ol>
     <details class="faq"><summary>받는 사람은 어떻게 열어요?</summary><div class="a">링크를 열면 항상 겨울 한 칸에서 시작해요. 받는 분이 직접 위로 끌어올려야 가을·여름·봄이 차례로 피어나요.</div></details>
-    <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">한 마디, 보내는 사람, 계절마다 한 마디가 담긴 주소가 클립보드에 복사돼요. 받은 링크에서 공유하기를 다시 눌러도 같은 주소가 복사돼요.</div></details>
+    <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">한 마디, 보내는 사람이 담긴 주소가 클립보드에 복사돼요. 받은 링크에서 공유하기를 다시 눌러도 같은 주소가 복사돼요.</div></details>
     <details class="faq"><summary>내가 쓴 내용이 저장되나요?</summary><div class="a">아니요. 서버에 아무것도 저장하지 않아요. 내용은 링크 주소에만 담겨 전달돼요.</div></details>
     <details class="faq"><summary>저장한 그림은 어디에 있나요?</summary><div class="a">4계절 족자 PNG가 기기의 다운로드 폴더(아이폰은 파일 앱)에 저장돼요. 저장이 안 되면 화면을 길게 눌러 사진으로 저장해 주세요.</div></details>
   </section>
@@ -579,7 +569,9 @@ var REV0 = 0.7583;                 /* 겨울 액자 위쪽 = 시작 공개선 (�
 var FEATHER = 3.2;                 /* 공개선 위 페이드 폭 (% of art height) */
 var PB = [0.2905, 0.5861, 0.9049]; /* 가을 / 여름 / 봄 액자 꼭대기에 닿는 진행도 */
 var PB2 = 0.9049;                  /* 봄 액자 꼭대기 → 위쪽 벚꽃 만개 구간 */
-var MAX_MSG = 40, MAX_FROM = 10, MAX_SEASON = 18;
+var MAX_MSG = 40, MAX_FROM = 10;
+var LEAF_P0 = 0.25, LEAF_P1 = 0.335; /* 가을 단풍잎 오버레이가 드러나는 진행도 구간 */
+var TOPF = 3.2, BOTF = 3.2;       /* 완성 시 위·아래 가장자리 페더 (% of art height) */
 
 var SEASONS = [
   { key:'winter', name:'겨울', def:'눈 아래서도 가지는 봄을 숨기고', color:'#5b76b8' },
@@ -591,7 +583,7 @@ var SEASONS = [
 var TRUNK_X = [[75.83,48.9],[53.80,45.6],[31.38,43.2],[7.21,41.6],[0,41.0]];
 
 /* ══════════ 상태 ══════════ */
-var S = { screen:'compose', phase:'idle', p:0, msg:'', from:'', lines:['','','',''], fromShare:false };
+var S = { screen:'compose', phase:'idle', p:0, msg:'', from:'', fromShare:false };
 var AB = { x:0, y:0, w:0, h:0, rev:REV0*100 };
 var curSeason = -1, curTop = false, dragging = false;
 var animRaf = 0;
@@ -604,7 +596,7 @@ var seasonsCap = $('#seasonsCap'), seasonNameEl = $('#seasonName'), seasonLineEl
 var doneCap = $('#doneCap'), doneMsgEl = $('#doneMsg'), doneFromEl = $('#doneFrom'), againBtn = $('#againBtn');
 var cmpScroll = $('#cmpScroll');
 var msgInput = $('#msgInput'), msgCount = $('#msgCount'), fromInput = $('#fromInput'), fromCount = $('#fromCount');
-var seasonInputs = [$('#l0'), $('#l1'), $('#l2'), $('#l3')];
+var leafOverlay = $('#leafOverlay');
 var dock = $('#dock'), startBtn = $('#startBtn'), saveBtn = $('#saveBtn'), shareBtn = $('#shareBtn');
 var toastEl = $('#toast'), scrim = $('#scrim'), howSheet = $('#howSheet');
 var copyModal = $('#copyModal'), copyUrl = $('#copyUrl'), copyClose = $('#copyClose');
@@ -637,7 +629,7 @@ function count(reason){
 
 /* ══════════ 작성 화면 ══════════ */
 function updateClears(){
-  [msgInput, fromInput].concat(seasonInputs).forEach(function(el){
+  [msgInput, fromInput].forEach(function(el){
     var b = el.parentNode.querySelector('.clr');
     if(b) b.setAttribute('data-empty', el.value.length ? 'false' : 'true');
   });
@@ -650,7 +642,6 @@ function updateCounts(){
 function syncCompose(){
   if(msgInput.value !== (S.msg || '')) msgInput.value = S.msg || '';
   if(fromInput.value !== (S.from || '')) fromInput.value = S.from || '';
-  seasonInputs.forEach(function(inp, i){ var v = (S.lines && S.lines[i]) || ''; if(inp.value !== v) inp.value = v; });
   updateCounts();
 }
 msgInput.addEventListener('input', function(){
@@ -670,14 +661,6 @@ fromInput.addEventListener('input', function(){
   S.from = fromInput.value;
   updateCounts();
 });
-seasonInputs.forEach(function(inp, idx){
-  inp.addEventListener('input', function(){
-    var cut = gcut(inp.value.replace(/[\r\n]+/g, ' '), MAX_SEASON);
-    if(cut !== inp.value) inp.value = cut;
-    S.lines[idx] = inp.value;
-    updateClears();
-  });
-});
 $$('.clr').forEach(function(b){
   b.addEventListener('click', function(){
     var id = b.id === 'msgClear' ? 'msgInput' : b.id === 'fromClear' ? 'fromInput' : b.getAttribute('data-target');
@@ -688,7 +671,7 @@ $$('.clr').forEach(function(b){
     try{ t.focus(); }catch(e){}
   });
 });
-[msgInput, fromInput].concat(seasonInputs).forEach(function(el){
+[msgInput, fromInput].forEach(function(el){
   el.addEventListener('focus', function(){
     setTimeout(function(){ revealField(el, true); }, 90);
     setTimeout(function(){ revealField(el, true); }, 340);
@@ -731,7 +714,7 @@ function b64urlDec(tok){
   return new TextDecoder().decode(bytes);
 }
 function encPayload(){
-  return b64urlEnc(JSON.stringify([S.msg || '', S.from || '', S.lines[0] || '', S.lines[1] || '', S.lines[2] || '', S.lines[3] || '']));
+  return b64urlEnc(JSON.stringify([S.msg || '', S.from || '']));
 }
 function cleanMsg(v){
   var s = String(v == null ? '' : v).replace(/\r/g, ''); var seen = 0;
@@ -742,10 +725,10 @@ function decPayload(tok){
   try{
     var arr = JSON.parse(b64urlDec(tok));
     if(!Array.isArray(arr) || !arr.length) return null;
+    /* 새 형식: [한 마디, 보내는 사람]. 이전 형식의 긴 배열(?m= 6요소)도 뒤쪽 계절 문장은 무시하고 그대로 읽는다. */
     return {
       msg: cleanMsg(arr[0]).trim(),
-      from: gcut(String(arr[1] == null ? '' : arr[1]).replace(/[\r\n]+/g, ' '), MAX_FROM).trim(),
-      lines: [2,3,4,5].map(function(i){ return gcut(String(arr[i] == null ? '' : arr[i]).replace(/[\r\n]+/g, ' '), MAX_SEASON).trim(); })
+      from: gcut(String(arr[1] == null ? '' : arr[1]).replace(/[\r\n]+/g, ' '), MAX_FROM).trim()
     };
   }catch(e){ return null; }
 }
@@ -755,7 +738,6 @@ function buildShareUrl(){
 function readCompose(){
   S.msg = cleanMsg(msgInput.value).replace(/\s+$/, '');
   S.from = gcut(fromInput.value.replace(/[\r\n]+/g, ' '), MAX_FROM).trim();
-  S.lines = seasonInputs.map(function(inp){ return gcut(inp.value.replace(/[\r\n]+/g, ' '), MAX_SEASON).trim(); });
 }
 
 /* ══════════ 복사 (clipboard → execCommand 폴백 → 직접 복사 모달) ══════════ */
@@ -878,7 +860,7 @@ function seasonOf(p){
 var capSwapT = 0;
 function setSeasonCaption(si, instant){
   var s = SEASONS[si];
-  var line = (S.lines && S.lines[si]) ? S.lines[si] : s.def;
+  var line = s.def;
   clearTimeout(capSwapT);
   function put(){
     seasonNameEl.textContent = s.name;
@@ -897,8 +879,15 @@ function setP(p, opt){
   AB.rev = rev;
   artBox.style.setProperty('--rev', rev.toFixed(3));
   var ft = (p > 0.004) ? FEATHER : 0;
-  artMask.style.setProperty('--m0', Math.max(0, rev - ft).toFixed(3) + '%');
-  artMask.style.setProperty('--m1', rev.toFixed(3) + '%');
+  var e0 = Math.max(0, rev - ft), e1 = rev, g0 = e0, g1 = e1;
+  if(g1 < TOPF){ g0 = 0; g1 = TOPF; }
+  artMask.style.setProperty('--m0', g0.toFixed(3) + '%');
+  artMask.style.setProperty('--m1', g1.toFixed(3) + '%');
+  /* 왼쪽 가을 단풍잎: 겨울(0~25%)에는 숨기고 가을 구간에서 부드럽게 드러남 */
+  var lv = (p - LEAF_P0) / (LEAF_P1 - LEAF_P0);
+  lv = lv < 0 ? 0 : lv > 1 ? 1 : lv;
+  lv = lv * lv * (3 - 2 * lv);
+  artBox.style.setProperty('--leaves', lv.toFixed(3));
   bud.style.top = rev.toFixed(3) + '%';
   bud.style.left = budX(rev).toFixed(2) + '%';
   playEl.classList.toggle('started', p > 0.03);
@@ -911,15 +900,15 @@ function setP(p, opt){
       curSeason = si;
       setSeasonCaption(si, !!opt && opt.instant);
       if(!silent && up){
-        if(si === 1){ burst('maple', 26); burst('snow', 6); }
-        else if(si === 2){ burst('leaf', 18); burst('butterfly', 7); }
-        else if(si === 3){ burst('petal', 30); }
+        if(si === 1){ burst('maple', 10); burst('snow', 3); }
+        else if(si === 2){ burst('leaf', 7); burst('butterfly', 2); }
+        else if(si === 3){ burst('petal', 9); }
       }
     }
     var isTop = p >= PB2;
     if(isTop !== curTop){
       curTop = isTop;
-      if(isTop && !silent){ petalRain(18); butterflySpread(5); }
+      if(isTop && !silent){ petalRain(7); butterflySpread(2); }
     }
   }
 }
@@ -955,7 +944,7 @@ function onComplete(){
   doneFromEl.hidden = !fr;
   saveBtn.classList.remove('off');
   againBtn.hidden = false;
-  petalRain(26); butterflySpread(6);
+  petalRain(7); butterflySpread(2);
   count('done');
   setTimeout(layoutScene, 40);
   setTimeout(layoutScene, 320);
@@ -996,7 +985,7 @@ function showCompose(clean){
   scene.classList.remove('done');
   composeEl.hidden = false; composeEl.classList.add('on');
   dock.classList.remove('in-play');
-  if(clean){ S.msg = ''; S.from = ''; S.lines = ['','','','']; S.fromShare = false; }
+  if(clean){ S.msg = ''; S.from = ''; S.fromShare = false; }
   syncCompose();
   updateDockH(); fitViewport();
   try{ history.replaceState(null, '', location.pathname); }catch(e){}
@@ -1032,14 +1021,14 @@ function spawn(kind, x, y, opt){
   var s = AB.w / 390;
   var p = { kind:kind, x:x, y:y, age:0, born:performance.now(), life: opt.life || (2200 + Math.random() * 2200) };
   var dir = (opt.dir != null) ? opt.dir : (Math.random() * 2 - 1);
-  if(kind === 'snow'){ p.vx = dir * 10 * s; p.vy = 10 + Math.random() * 16; p.r = (1.7 + Math.random() * 2.3) * s; p.rot = 0; p.vr = 0; p.fall = 0; }
-  else if(kind === 'maple'){ p.vx = dir * 34 * s; p.vy = -24 * Math.random() * s; p.r = (7 + Math.random() * 6) * s; p.rot = Math.random() * 6.28; p.vr = (Math.random() - .5) * 3.2; p.fall = 22 + Math.random() * 22; }
-  else if(kind === 'leaf'){ p.vx = dir * 32 * s; p.vy = -16 * Math.random() * s; p.r = (6 + Math.random() * 5) * s; p.rot = Math.random() * 6.28; p.vr = (Math.random() - .5) * 2.6; p.fall = 18 + Math.random() * 18; }
-  else if(kind === 'butterfly'){ p.vx = dir * 40 * s; p.vy = -(14 + Math.random() * 24) * s; p.r = (7 + Math.random() * 4) * s; p.rot = (Math.random() - .5) * .4; p.vr = 0; p.ph = Math.random() * 6.28; p.fall = -4; }
-  else { p.vx = dir * 28 * s; p.vy = 4 * Math.random() * s; p.r = (6 + Math.random() * 5) * s; p.rot = Math.random() * 6.28; p.vr = (Math.random() - .5) * 2.2; p.fall = 14 + Math.random() * 16; }
+  if(kind === 'snow'){ p.vx = dir * 8 * s; p.vy = 8 + Math.random() * 12; p.r = (0.9 + Math.random() * 1.3) * s; p.rot = 0; p.vr = 0; p.fall = 0; }
+  else if(kind === 'maple'){ p.vx = dir * 20 * s; p.vy = -12 * Math.random() * s; p.r = (2.8 + Math.random() * 2.4) * s; p.rot = Math.random() * 6.28; p.vr = (Math.random() - .5) * 2.4; p.fall = 14 + Math.random() * 14; }
+  else if(kind === 'leaf'){ p.vx = dir * 18 * s; p.vy = -8 * Math.random() * s; p.r = (2.2 + Math.random() * 2.0) * s; p.rot = Math.random() * 6.28; p.vr = (Math.random() - .5) * 2.0; p.fall = 11 + Math.random() * 12; }
+  else if(kind === 'butterfly'){ p.vx = dir * 22 * s; p.vy = -(7 + Math.random() * 12) * s; p.r = (2.8 + Math.random() * 1.5) * s; p.rot = (Math.random() - .5) * .4; p.vr = 0; p.ph = Math.random() * 6.28; p.fall = -3; }
+  else { p.vx = dir * 16 * s; p.vy = 3 * Math.random() * s; p.r = (2.0 + Math.random() * 2.0) * s; p.rot = Math.random() * 6.28; p.vr = (Math.random() - .5) * 1.8; p.fall = 9 + Math.random() * 11; }
   p.col = PAL[kind][(Math.random() * PAL[kind].length) | 0];
   FX.parts.push(p);
-  if(FX.parts.length > 120) FX.parts.splice(0, FX.parts.length - 120);
+  if(FX.parts.length > 46) FX.parts.splice(0, FX.parts.length - 46);
   startFx();
 }
 function burst(kind, n, cy){
@@ -1068,22 +1057,22 @@ function ambientTick(dt){
   if(!AB.w) return;
   if(S.phase === 'done'){
     FX.ambT += dt;
-    if(FX.ambT > 230){ FX.ambT = 0;
-      spawn('petal', AB.x + AB.w * (0.05 + Math.random() * 0.9), AB.y + AB.h * (0.02 + Math.random() * 0.22));
-      if(Math.random() < 0.2) spawn('butterfly', AB.x + AB.w * (0.1 + Math.random() * 0.8), AB.y + AB.h * (0.3 + Math.random() * 0.3));
+    if(FX.ambT > 620){ FX.ambT = 0;
+      spawn('petal', AB.x + AB.w * (0.05 + Math.random() * 0.9), AB.y + AB.h * (0.02 + Math.random() * 0.2));
+      if(Math.random() < 0.1) spawn('butterfly', AB.x + AB.w * (0.1 + Math.random() * 0.8), AB.y + AB.h * (0.3 + Math.random() * 0.3));
     }
   } else if(dragging){
     FX.ambT += dt;
-    if(FX.ambT > 68){ FX.ambT = 0;
+    if(FX.ambT > 155){ FX.ambT = 0;
       var y = lineY();
       if(curSeason <= 0) spawn('snow', AB.x + AB.w * Math.random(), y - 4);
       else if(curSeason === 1) spawn('maple', AB.x + AB.w * (0.02 + Math.random() * 0.96), y - 4);
-      else if(curSeason === 2) spawn(Math.random() < 0.72 ? 'leaf' : 'butterfly', AB.x + AB.w * Math.random(), y - 4);
+      else if(curSeason === 2) spawn(Math.random() < 0.78 ? 'leaf' : 'butterfly', AB.x + AB.w * Math.random(), y - 4);
       else spawn('petal', AB.x + AB.w * Math.random(), y - 4);
     }
   } else if(S.p < 0.03){
     FX.ambT += dt;
-    if(FX.ambT > 210){ FX.ambT = 0;
+    if(FX.ambT > 430){ FX.ambT = 0;
       spawn('snow', AB.x + AB.w * (0.05 + Math.random() * 0.9), AB.y + AB.h * (0.60 + Math.random() * 0.12));
     }
   }
@@ -1160,7 +1149,8 @@ function fxLoop(now){
       p.rot += p.vr * dts;
     }
     var a = Math.min(1, k * 6) * Math.min(1, (1 - k) * 4);
-    ctx.globalAlpha = Math.max(0, a) * (p.kind === 'snow' ? 0.9 : 0.95);
+    var pa = p.kind === 'snow' ? 0.62 : p.kind === 'maple' ? 0.62 : p.kind === 'leaf' ? 0.55 : p.kind === 'butterfly' ? 0.5 : 0.52;
+    ctx.globalAlpha = Math.max(0, a) * pa;
     drawPart(ctx, p);
   }
   ctx.globalAlpha = 1;
@@ -1313,6 +1303,14 @@ function saveScroll(){
       var ctx = cv.getContext('2d');
       ctx.fillStyle = '#F2EDE1'; ctx.fillRect(0, 0, W, H);
       ctx.drawImage(img, 0, padTop, W, ah);
+      try{
+        if(leafOverlay && leafOverlay.complete && leafOverlay.naturalWidth){
+          ctx.globalAlpha = 1;
+          ctx.drawImage(leafOverlay,
+            0.066138 * W, padTop + 0.732943 * ah,
+            0.208995 * W, 0.218324 * ah);
+        }
+      }catch(e){}
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
       var y = padTop + ah + 82;
       ctx.fillStyle = '#2B241C'; ctx.font = '800 54px ' + serif;
@@ -1404,7 +1402,7 @@ function boot(){
   var shared = m ? decPayload(m) : null;
   if(m && !shared) toast('링크가 올바르지 않아 새 한 해로 열었어요');
   if(shared){
-    S.msg = shared.msg; S.from = shared.from; S.lines = shared.lines;
+    S.msg = shared.msg; S.from = shared.from;
     syncCompose();
     openPlay(true);
   } else {
@@ -1418,7 +1416,7 @@ else setTimeout(boot, 0);
 
 /* QA · 진단용 */
 window.__tree = {
-  state: function(){ return { screen:S.screen, phase:S.phase, p:S.p, si:curSeason, msg:S.msg, from:S.from, lines:S.lines.slice(), fromShare:S.fromShare, counts:(window.__treeCounts || []).slice(), rev:AB.rev, ab:{ x:AB.x, y:AB.y, w:AB.w, h:AB.h } }; },
+  state: function(){ return { screen:S.screen, phase:S.phase, p:S.p, si:curSeason, msg:S.msg, from:S.from, fromShare:S.fromShare, counts:(window.__treeCounts || []).slice(), rev:AB.rev, ab:{ x:AB.x, y:AB.y, w:AB.w, h:AB.h } }; },
   setP: setP, complete: function(){ setP(1); onComplete(); },
   openPlay: openPlay, showCompose: showCompose, buildShareUrl: buildShareUrl,
   layoutScene: layoutScene, save: saveScroll, parts: function(){ return FX.parts.length; }
