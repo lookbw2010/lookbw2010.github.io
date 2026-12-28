@@ -1,0 +1,18 @@
+{
+  "slug": "pendulum-letter",
+  "title": "똑딱 진심 추",
+  "sub": "도자기 메달을 흔드는 진심 편지",
+  "description": "하트·달·별·꽃 도자기 메달을 길게 흔들면 한 마디가 어절마다 크게 바뀌고, 정중앙에 멈추면 온 문장이 따뜻한 빛으로 완성돼요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": [
+    "메달",
+    "진심",
+    "편지"
+  ],
+  "cap": "메달을 흔들면 진심이 팡팡",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}

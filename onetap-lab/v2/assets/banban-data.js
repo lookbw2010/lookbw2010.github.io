@@ -96,6 +96,16 @@
       published: true, pinned: false, order: 3.95
     },
     {
+      slug: 'pendulum-letter', title: '똑딱 진심 추', sub: '도자기 메달을 흔드는 편지', cat: 'letter',
+      desc: '하트·달·별·꽃 도자기 메달을 길게 흔들면 한 마디가 어절마다 크게 바뀌고, 정중앙에 멈추면 온 문장이 따뜻한 빛으로 완성돼요.',
+      tags: [['메달', 't-butter'], ['진심', 't-peach'], ['편지', 't-mint']],
+      cap: '메달을 흔들면 진심이 팡팡',
+      url: 'apps/pendulum-letter/',
+      tint: '#F4F3EE', accent: '#2F5D50', cta1: '#E8C680', cta2: '#B98E47',
+      thumb: 'apps/pendulum-letter/thumb.jpg',
+      published: true, pinned: false, order: 3.97
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],
