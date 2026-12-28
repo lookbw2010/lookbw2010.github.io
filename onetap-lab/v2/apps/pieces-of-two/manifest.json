@@ -1,0 +1,18 @@
+{
+  "slug": "pieces-of-two",
+  "title": "둘의 조각",
+  "sub": "10자음 55조각 조합",
+  "description": "초성 두 개를 고르면 두 세라믹 조각이 찰칵 맞물려 55가지 사물로 완성돼요. 마음을 담은 한 줄과 함께 저장하고 보내요.",
+  "category": "game",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": [
+    "초성",
+    "조합",
+    "세라믹"
+  ],
+  "cap": "초성 둘이 만나면 뭐가 될까?",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28"
+}

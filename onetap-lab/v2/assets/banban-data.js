@@ -86,6 +86,16 @@
       published: true, pinned: false, order: 3.9
     },
     {
+      slug: 'pieces-of-two', title: '둘의 조각', sub: '10자음 55조각 조합', cat: 'game',
+      desc: '초성 두 개를 고르면 두 세라믹 조각이 찰칵 맞물려 55가지 사물로 완성돼요. 마음을 담은 한 줄과 함께 저장하고 보내요.',
+      tags: [['초성', 't-peach'], ['조합', 't-butter'], ['세라믹', 't-lilac']],
+      cap: '초성 둘이 만나면 뭐가 될까?',
+      url: 'apps/pieces-of-two/',
+      tint: '#F7F4EE', accent: '#3E5C9E', cta1: '#5476BF', cta2: '#D97153',
+      thumb: 'apps/pieces-of-two/thumb.jpg',
+      published: true, pinned: false, order: 3.95
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],
