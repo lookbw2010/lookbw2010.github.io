@@ -76,6 +76,16 @@
       published: true, pinned: false, order: 3.85
     },
     {
+      slug: 'season-tree', title: '겨울에서 끌어올리는 한 해', sub: '4계절 수채화 족자', cat: 'letter',
+      desc: '겨울 가지 끝 꽃봉오리를 위로 끌어올리면 가을·여름·봄을 뚫고 한 그루 나무가 만개해요. 네 계절 수채화 족자에 한 마디를 담아 보내요.',
+      tags: [['수채화', 't-butter'], ['4계절', 't-mint'], ['편지', 't-peach']],
+      cap: '겨울에서 위로 끌어올려 봐요',
+      url: 'apps/season-tree/',
+      tint: '#F4EFE2', accent: '#8B5E3C', cta1: '#F0C273', cta2: '#C9813F',
+      thumb: 'apps/season-tree/thumb.jpg',
+      published: true, pinned: false, order: 3.9
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],
