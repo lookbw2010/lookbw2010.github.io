@@ -847,7 +847,8 @@ function layoutPlay(){
   var dockH = dock.offsetHeight || 82;
   var dockTop = H - dockH;
   var D = Math.round(Math.max(84, Math.min(122, W * 0.265)));
-  var L = Math.min(0.66 * H, 570, dockTop - 8 - D / 2 - 104);
+  /* 스윙 중에는 66% 긴 줄을 유지하고, 완성 문장은 fitDone()이 필요할 때만 줄 길이를 조금 줄여 맞춘다 */
+  var L = Math.min(0.66 * H, 570, dockTop - 8 - D / 2 - 60);
   L = Math.max(190, Math.round(L));
   S.D = D; S.L = L; S.baseL = L;
   stage.style.setProperty('--D', D + 'px');
@@ -873,7 +874,7 @@ function fitDone(){
   var startFs = glen(S.msg) > 34 ? (narrow ? 21 : 24) : (narrow ? 24 : 27);
   var fs = Math.max(18, Math.min(28, startFs));
   var minFs = narrow ? 17 : 22;            /* 390px 이상에서는 22px 아래로 내리기 전에 줄을 조금 줄여 본다 */
-  var minL = Math.max(230, Math.round(H * (H < 600 ? 0.50 : 0.56)));
+  var minL = Math.max(245, Math.round(H * (H < 600 ? 0.45 : 0.56)));
   function avail(){
     var wt = -8 + S.L + S.D / 2 + 14;
     return scene.clientHeight - wt - 14;
