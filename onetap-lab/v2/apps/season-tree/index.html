@@ -182,7 +182,7 @@ img{-webkit-user-drag:none;user-select:none}
 .scene{
   position:absolute;left:0;right:0;top:0;bottom:var(--dock-h);
   display:flex;flex-direction:column;
-  padding-top:calc(var(--safe-t) + 62px);
+  padding-top:calc(var(--safe-t) + 60px);
   overflow:hidden;
   background-color:#F2EDE1;
   background-image:
@@ -195,15 +195,17 @@ img{-webkit-user-drag:none;user-select:none}
   outline:none;
 }
 .head{
-  flex:0 0 auto;height:84px;display:flex;align-items:center;justify-content:center;
-  padding:0 20px;position:relative;z-index:12;pointer-events:none;
+  flex:0 0 auto;min-height:40px;display:flex;align-items:center;justify-content:center;
+  padding:0 12px;position:relative;z-index:12;pointer-events:none;
 }
 .hintT{
-  margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(25px,7.1vw,30px);
-  line-height:1.28;letter-spacing:-.02em;color:#2e281f;text-align:center;
+  margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(19px,6.1vw,24px);
+  line-height:1.25;letter-spacing:-.02em;color:#2e281f;text-align:center;white-space:nowrap;
   transition:opacity .32s ease, transform .32s ease;
 }
 .started .hintT{opacity:0;transform:translateY(-5px)}
+/* 완성 화면에서는 안내 문구 자리를 비워 나무가 화면 위쪽까지 크게 차지하게 한다 */
+.done .head{display:none}
 .artArea{position:relative;flex:1 1 auto;min-height:0;z-index:10}
 .artBox{
   position:absolute;left:0;top:0;width:300px;height:400px;
@@ -263,7 +265,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 /* 하단 캡션(계절 한 마디 · 완성 문구) */
 .capArea{
   flex:0 0 auto;position:relative;z-index:12;
-  min-height:92px;padding:4px 18px calc(var(--safe-b) + 8px);
+  min-height:68px;padding:4px 18px 8px;
   display:flex;align-items:center;justify-content:center;text-align:center;
   pointer-events:none;
 }
@@ -274,20 +276,21 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .slbl .sdot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#5b76b8;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
 .sline{margin:0;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.36;color:#332b22;letter-spacing:-.01em;white-space:pre-line;word-break:keep-all}
 .doneCap{display:flex;flex-direction:column;align-items:center}
-.dphrase{margin:0;max-width:100%;text-align:center;font-family:var(--serif);font-weight:800;font-size:clamp(24px,6.6vw,28px);line-height:1.3;letter-spacing:-.02em;color:#2b241c;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-.dfrom{margin:8px 0 0;font-size:18px;font-weight:700;color:#6f6558;overflow-wrap:anywhere}
+.dphrase{margin:0;max-width:100%;text-align:center;font-family:var(--serif);font-weight:800;font-size:clamp(24px,6.6vw,28px);line-height:1.24;letter-spacing:-.02em;color:#2b241c;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.dfrom{margin:3px 0 0;font-size:17px;font-weight:700;color:#6f6558;overflow-wrap:anywhere}
+.againRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
 .againLink{
-  margin-top:8px;display:inline-flex;align-items:center;gap:5px;
-  font-size:15px;font-weight:800;color:#6f6457;padding:8px 14px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;
+  font-size:16px;font-weight:800;color:#6f6457;padding:0 14px;border-radius:999px;white-space:nowrap;
   background:rgba(255,255,255,.62);border:1px solid rgba(43,36,28,.13);
 }
 .againLink:active{transform:scale(.97)}
-.againLink svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.againLink svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
 /* ══════════ 하단 엄지 독 (1줄 · 버튼 2개) ══════════ */
 .dock{
   position:absolute;left:0;right:0;bottom:0;z-index:70;
-  padding:10px 12px calc(var(--safe-b) + 10px);
+  padding:8px 12px calc(var(--safe-b) + 8px);
   background:linear-gradient(180deg, rgba(250,247,240,.92) 0%, rgba(248,244,236,.99) 46%);
   -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);
   border-top:1px solid rgba(43,36,28,.10);
@@ -383,13 +386,21 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   .dock{padding-left:8px;padding-right:8px}
   .dock .row{gap:6px}
   .cmpTitle{font-size:27px}
-  .head{height:76px}
+  .head{min-height:38px}
   .sline{font-size:20px}
+  .againLink{font-size:15px;padding:0 11px;gap:4px}
 }
 @media (max-height:680px){
-  .head{height:72px}
-  .capArea{min-height:82px}
-  .hintT{font-size:23px}
+  .head{min-height:38px}
+  .capArea{min-height:62px}
+  .hintT{font-size:clamp(18px,5.8vw,22px)}
+}
+@media (max-height:600px){
+  .capArea{padding-top:2px;padding-bottom:6px}
+  .dfrom{margin-top:2px}
+  .againRow{margin-top:5px}
+  .againLink{height:36px}
+  .dock{padding-top:7px;padding-bottom:calc(var(--safe-b) + 7px)}
 }
 @media (prefers-reduced-motion:reduce){
   .screen.on{animation:none}
@@ -407,6 +418,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M6 12H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/></symbol>
     <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19.2 8.8a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.4 7.6l2.9 2.9"/></symbol>
   </defs>
 </svg>
 
@@ -453,7 +465,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   <section class="screen" id="play" hidden aria-label="겨울에서 끌어올리는 한 해 — 위로 끌어올리기" data-phase="idle">
     <div class="scene" id="scene" role="slider" tabindex="0" aria-label="겨울에서 위로 끌어올려 한 해를 피워요" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="head" id="head">
-        <h1 class="hintT" id="hintT">겨울에서 위로<br>끌어올려 보세요</h1>
+        <h1 class="hintT" id="hintT">겨울에서 위로 끌어올려 보세요</h1>
       </div>
       <div class="artArea" id="artArea">
         <div class="artBox" id="artBox">
@@ -498,7 +510,10 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
         <div class="doneCap" id="doneCap" hidden>
           <p class="dphrase" id="doneMsg" hidden></p>
           <p class="dfrom" id="doneFrom" hidden></p>
-          <button class="againLink" id="againBtn" type="button"><svg aria-hidden="true"><use href="#i-again"/></svg><span>새로 만들기</span></button>
+          <div class="againRow" id="againRow">
+            <button class="againLink" id="replayBtn" type="button" aria-label="겨울부터 다시 위로 끌어올려 보기"><svg aria-hidden="true"><use href="#i-again"/></svg><span>다시 보기</span></button>
+            <button class="againLink" id="againBtn" type="button" aria-label="새 한 해 만들기"><svg aria-hidden="true"><use href="#i-pencil"/></svg><span>새로 만들기</span></button>
+          </div>
         </div>
       </div>
       <canvas class="fx" id="fx" aria-hidden="true"></canvas>
@@ -535,7 +550,9 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
       <li><b>한 해 피우기</b>를 누르면 맨 아래 <b>겨울 한 칸</b>만 열린 채 시작해요. 위쪽 세 칸은 연필로 그린 빈 액자예요.</li>
       <li>꽃봉오리나 화면을 <b>위로 끌어올리면</b> 줄기가 가을 → 여름 → 봄 액자를 차례로 뚫고 자라며, 단풍잎·나비·벚꽃잎이 틀 밖으로 흩날려요. 화면 위쪽을 <b>톡 눌러도</b> 그 높이까지 자라요.</li>
       <li>봄꽃이 다 피면 내가 적은 <b>한 마디</b>가 족자 아래에 큰 문구로 놓이고, 그 아래에 <b>보내는 사람</b>이 붙어요. <b>저장하기</b>로 4계절 족자 그림을, <b>공유하기</b>로 링크를 복사해 보내요.</li>
+      <li>완성된 화면에서 <b>↺ 다시 보기</b>를 누르면 적어 둔 한 마디와 보내는 사람은 그대로 둔 채 <b>겨울 한 칸</b>으로 돌아가요. 처음부터 다시 위로 끌어올려 볼 수 있고, <b>새로 만들기</b>를 누르면 새 한 해를 적으러 돌아가요.</li>
     </ol>
+    <details class="faq"><summary>완성한 뒤 다시 볼 수 있나요?</summary><div class="a">완성된 화면에서 <b>다시 보기</b>를 누르면 한 마디와 보내는 사람은 그대로 남은 채 겨울 한 칸에서 다시 시작해요. 처음처럼 위로 끌어올리면 같은 족자가 다시 피어나요. 내용을 새로 쓰려면 <b>새로 만들기</b>를 누르세요.</div></details>
     <details class="faq"><summary>받는 사람은 어떻게 열어요?</summary><div class="a">링크를 열면 항상 겨울 한 칸에서 시작해요. 받는 분이 직접 위로 끌어올려야 가을·여름·봄이 차례로 피어나요.</div></details>
     <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">한 마디, 보내는 사람이 담긴 주소가 클립보드에 복사돼요. 받은 링크에서 공유하기를 다시 눌러도 같은 주소가 복사돼요.</div></details>
     <details class="faq"><summary>내가 쓴 내용이 저장되나요?</summary><div class="a">아니요. 서버에 아무것도 저장하지 않아요. 내용은 링크 주소에만 담겨 전달돼요.</div></details>
@@ -581,7 +598,7 @@ var SEASONS = [
 var TRUNK_X = [[75.83,48.9],[53.80,45.6],[31.38,43.2],[7.21,41.6],[0,41.0]];
 
 /* ══════════ 상태 ══════════ */
-var S = { screen:'compose', phase:'idle', p:0, msg:'', from:'', fromShare:false };
+var S = { screen:'compose', phase:'idle', p:0, msg:'', from:'', fromShare:false, replayed:false };
 var AB = { x:0, y:0, w:0, h:0, rev:REV0*100 };
 var curSeason = -1, curTop = false, dragging = false;
 var animRaf = 0;
@@ -591,7 +608,7 @@ var stage = $('#stage'), composeEl = $('#compose'), playEl = $('#play');
 var scene = $('#scene'), artArea = $('#artArea'), artBox = $('#artBox'), artMask = $('#artMask'), treeImg = $('#treeImg');
 var bud = $('#bud'), fxCanvas = $('#fx');
 var seasonsCap = $('#seasonsCap'), seasonNameEl = $('#seasonName'), seasonLineEl = $('#seasonLine'), seasonDotEl = $('#seasonDot');
-var doneCap = $('#doneCap'), doneMsgEl = $('#doneMsg'), doneFromEl = $('#doneFrom'), againBtn = $('#againBtn');
+var doneCap = $('#doneCap'), doneMsgEl = $('#doneMsg'), doneFromEl = $('#doneFrom'), againBtn = $('#againBtn'), replayBtn = $('#replayBtn');
 var cmpScroll = $('#cmpScroll');
 var msgInput = $('#msgInput'), msgCount = $('#msgCount'), fromInput = $('#fromInput'), fromCount = $('#fromCount');
 var leafOverlay = $('#leafOverlay');
@@ -801,6 +818,8 @@ againBtn.addEventListener('click', function(){
   showCompose(true);
   toast('새 한 해를 만들어 볼게요');
 });
+/* 다시 보기: 한 마디·보내는 사람은 그대로 두고 겨울 1칸으로 되감아 처음부터 다시 끌어올린다 */
+replayBtn.addEventListener('click', function(){ replayPlay(); });
 
 /* ══════════ 뷰포트 · 독 높이 ══════════ */
 function fitViewport(){
@@ -943,12 +962,29 @@ function onComplete(){
   saveBtn.classList.remove('off');
   againBtn.hidden = false;
   petalRain(7); butterflySpread(2);
-  count('done');
+  /* 다시 보기로 재시청한 완성은 done 카운트를 중복 호출하지 않는다 */
+  if(!S.replayed) count('done');
   setTimeout(layoutScene, 40);
   setTimeout(layoutScene, 320);
 }
+function replayPlay(){
+  if(S.screen !== 'play') return;
+  if(animRaf){ cancelAnimationFrame(animRaf); animRaf = 0; }
+  animTarget = 0;
+  S.phase = 'idle'; S.p = 0; curSeason = -1; curTop = false; dragging = false; S.replayed = true;
+  playEl.setAttribute('data-phase', 'idle');
+  scene.classList.remove('done');
+  seasonsCap.hidden = false; doneCap.hidden = true;
+  saveBtn.classList.add('off'); againBtn.hidden = true;
+  FX.parts.length = 0; FX.ambT = 0;
+  layoutScene();
+  setP(0, { silent:true, instant:true });
+  requestAnimationFrame(layoutScene);
+  setTimeout(layoutScene, 80); setTimeout(layoutScene, 360);
+  try{ scene.focus({ preventScroll:true }); }catch(e){}
+}
 function resetPlayState(){
-  S.phase = 'idle'; S.p = 0; curSeason = -1; curTop = false; dragging = false;
+  S.phase = 'idle'; S.p = 0; curSeason = -1; curTop = false; dragging = false; S.replayed = false;
   playEl.setAttribute('data-phase', 'idle');
   playEl.classList.remove('started');
   scene.classList.remove('done');
@@ -975,7 +1011,7 @@ function openPlay(isShare){
   if(isShare) setTimeout(function(){ count('view'); }, 80);
 }
 function showCompose(clean){
-  S.screen = 'compose'; S.phase = 'idle'; S.p = 0;
+  S.screen = 'compose'; S.phase = 'idle'; S.p = 0; S.replayed = false;
   if(animRaf){ cancelAnimationFrame(animRaf); animRaf = 0; }
   FX.parts.length = 0;
   setPlayingClass(false);
@@ -1408,7 +1444,7 @@ else setTimeout(boot, 0);
 
 /* QA · 진단용 */
 window.__tree = {
-  state: function(){ return { screen:S.screen, phase:S.phase, p:S.p, si:curSeason, msg:S.msg, from:S.from, fromShare:S.fromShare, counts:(window.__treeCounts || []).slice(), rev:AB.rev, ab:{ x:AB.x, y:AB.y, w:AB.w, h:AB.h } }; },
+  state: function(){ return { screen:S.screen, phase:S.phase, p:S.p, si:curSeason, msg:S.msg, from:S.from, fromShare:S.fromShare, replayed:S.replayed, counts:(window.__treeCounts || []).slice(), rev:AB.rev, ab:{ x:AB.x, y:AB.y, w:AB.w, h:AB.h } }; },
   setP: setP, complete: function(){ setP(1); onComplete(); },
   openPlay: openPlay, showCompose: showCompose, buildShareUrl: buildShareUrl,
   layoutScene: layoutScene, save: saveScroll, parts: function(){ return FX.parts.length; }
