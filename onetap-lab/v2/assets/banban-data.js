@@ -87,9 +87,9 @@
     },
     {
       slug: 'pieces-of-two', title: '둘의 조각', sub: '10자음 55조각 조합', cat: 'game',
-      desc: '초성 두 개를 고르면 두 세라믹 조각이 찰칵 맞물려 55가지 사물로 완성돼요. 마음을 담은 한 줄과 함께 저장하고 보내요.',
+      desc: '내 조각 하나만 고르면 링크를 받은 상대가 나머지 조각을 맞춰 55가지 세라믹 사물로 완성해요. 완성된 결과는 돌려보내고 카드로 저장해요.',
       tags: [['초성', 't-peach'], ['조합', 't-butter'], ['세라믹', 't-lilac']],
-      cap: '초성 둘이 만나면 뭐가 될까?',
+      cap: '내 조각 하나만 고르면 상대가 완성해요',
       url: 'apps/pieces-of-two/',
       tint: '#F7F4EE', accent: '#3E5C9E', cta1: '#5476BF', cta2: '#D97153',
       thumb: 'apps/pieces-of-two/thumb.jpg',
