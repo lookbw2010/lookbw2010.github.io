@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#F7F4EE">
 <meta name="format-detection" content="telephone=no">
 <title>둘의 조각 — 초성 둘이 만나면 뭐가 될까? | 반반 BANBAN</title>
-<meta name="description" content="내 조각 하나를 고르면 상대가 나머지 조각을 맞춰 55가지 3D 세라믹 사물로 완성하는 2인 릴레이 초성 놀이. 완성된 조각을 돌려보내고 결과 카드로 저장해요.">
+<meta name="description" content="내 조각 하나를 고르면 상대가 나머지 조각을 맞춰 105가지 3D 세라믹 사물로 완성하는 2인 릴레이 초성 놀이. 완성된 조각을 돌려보내고 결과 카드로 저장해요.">
 <link rel="canonical" href="https://banban.co.kr/apps/pieces-of-two/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="반반 BANBAN">
 <meta property="og:title" content="둘의 조각 — 초성 둘이 만나면 뭐가 될까? | 반반 BANBAN">
-<meta property="og:description" content="내 조각 하나를 고르면 상대가 나머지 조각을 맞춰 55가지 3D 세라믹 사물로 완성하는 2인 릴레이 초성 놀이. 완성된 조각을 돌려보내고 결과 카드로 저장해요.">
+<meta property="og:description" content="내 조각 하나를 고르면 상대가 나머지 조각을 맞춰 105가지 3D 세라믹 사물로 완성하는 2인 릴레이 초성 놀이. 완성된 조각을 돌려보내고 결과 카드로 저장해요.">
 <meta property="og:url" content="https://banban.co.kr/apps/pieces-of-two/">
 <meta property="og:image" content="https://banban.co.kr/apps/pieces-of-two/thumb.jpg">
 <meta property="og:image:width" content="720">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="코발트 블루와 코랄 세라믹 조각 반쪽이 찰칵 맞물려 미소 짓는 하트가 된 둘의 조각 — 하나">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="둘의 조각 — 초성 둘이 만나면 뭐가 될까?">
-<meta name="twitter:description" content="내 조각 하나를 보내면 상대가 나머지 조각을 맞춰 55가지 세라믹 사물로 완성해요.">
+<meta name="twitter:description" content="내 조각 하나를 보내면 상대가 나머지 조각을 맞춰 105가지 세라믹 사물로 완성해요.">
 <meta name="twitter:image" content="https://banban.co.kr/apps/pieces-of-two/thumb.jpg">
 <link rel="stylesheet" href="../../assets/banban-app.css?v=20261216b">
 <style>
@@ -225,9 +225,15 @@ img{-webkit-user-drag:none;user-select:none}
 
 /* 자음 그리드 */
 .grid{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+  display:grid;grid-template-columns:repeat(10,1fr);gap:8px;
   margin-top:clamp(10px,2vh,18px);
 }
+/* 14자음 5+5+4 (3줄 가운데 정렬) */
+.grid .key{grid-column:span 2}
+.grid .key:nth-child(11){grid-column:2/span 2}
+.grid .key:nth-child(12){grid-column:4/span 2}
+.grid .key:nth-child(13){grid-column:6/span 2}
+.grid .key:nth-child(14){grid-column:8/span 2}
 .key{
   position:relative;display:grid;place-items:center;
   height:clamp(48px,8.6vh,66px);
@@ -440,7 +446,7 @@ img{-webkit-user-drag:none;user-select:none}
 .dexCell .dx{
   position:absolute;inset:2px;border-radius:11px;pointer-events:none;
   background-image:url(./assets/dex.webp?v=1);background-repeat:no-repeat;
-  background-size:500% 1100%;background-position:var(--bx,0%) var(--by,0%);
+  background-size:500% 2100%;background-position:var(--bx,0%) var(--by,0%);
 }
 .dexCell.off{background:rgba(255,255,255,.55);border-style:dashed;box-shadow:none}
 .dexCell.off .dx{background-image:url(./assets/dex-sil.webp?v=1);opacity:.36}
@@ -464,16 +470,26 @@ img{-webkit-user-drag:none;user-select:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ── 작은 화면 보정 ── */
+@media (max-height:860px) and (min-height:701px){
+  .selScroll{padding-top:calc(var(--safe-t) + 62px)}
+  .slots{margin-top:clamp(10px,1.8vh,16px)}
+  .slot{width:clamp(84px,26vw,116px);height:clamp(84px,26vw,116px)}
+  .grid{margin-top:clamp(8px,1.5vh,13px)}
+  .key{height:clamp(46px,7.4vh,62px)}
+  .miniRow{margin-top:clamp(6px,1.2vh,10px)}
+  .selFoot{padding-top:12px}
+}
 @media (max-height:700px){
   .selScroll{padding-top:calc(var(--safe-t) + 58px);padding-bottom:calc(var(--dock-h) + 8px)}
   .selLead{margin-top:5px}
   .slots{margin-top:5px}
   .slotCap{height:17px;font-size:13px}
   .slotWrap{gap:5px}
+  .slot{width:clamp(82px,25vw,108px);height:clamp(82px,25vw,108px);border-radius:20px}
   .grid{margin-top:7px;gap:7px}
-  .key{height:clamp(46px,8vh,62px)}
+  .key{height:clamp(44px,7.2vh,58px)}
   .miniRow{margin-top:4px}
-  .selFoot{padding-top:10px;font-size:14.5px;line-height:1.4}
+  .selFoot{padding-top:8px;font-size:14px;line-height:1.35}
   .sentCard{margin-top:5px;margin-bottom:5px;padding-top:7px;padding-bottom:7px}
   .resScroll{padding-top:calc(var(--safe-t) + 60px)}
   .badge{height:42px;font-size:21px;padding:0 18px}
@@ -484,14 +500,14 @@ img{-webkit-user-drag:none;user-select:none}
   .selScroll{padding-top:calc(var(--safe-t) + 58px);padding-bottom:calc(var(--dock-h) + 4px)}
   .eyebrowRow{margin-bottom:2px}
   .eyebrow{font-size:12px;margin-bottom:2px}
-  .selTitle{font-size:clamp(30px,9vw,38px)}
+  .selTitle{font-size:clamp(29px,8.4vw,36px)}
   .selLead{font-size:clamp(17px,4.6vw,20px);margin-top:4px}
   .slots{margin-top:4px}
   .slotCap{height:16px;font-size:12px}
-  .slot{width:clamp(84px,25vw,112px);height:clamp(84px,25vw,112px);border-radius:20px}
+  .slot{width:clamp(80px,21.5vw,100px);height:clamp(80px,21.5vw,100px);border-radius:20px}
   .plus{margin-top:22px}
   .grid{gap:6px}
-  .key{height:clamp(42px,8.4vh,54px);border-radius:14px}
+  .key{height:clamp(44px,8vh,52px);border-radius:14px}
   .miniRow{margin-top:4px}
   .mini{min-height:38px;font-size:14.5px;padding:0 11px}
   .sentCard{margin-top:4px;margin-bottom:4px;padding:6px 8px 6px 9px}
@@ -560,7 +576,7 @@ img{-webkit-user-drag:none;user-select:none}
   <section class="screen on" id="select" aria-label="둘의 조각 — 조각 고르기">
     <div class="selScroll" id="selScroll">
       <div class="eyebrowRow" id="eyebrowRow">
-        <p class="eyebrow">한글 자음 55조각</p>
+        <p class="eyebrow">한글 자음 105조각</p>
         <button class="modeChip" id="modeChip" type="button" hidden>내 조각 보내기 모드로</button>
       </div>
       <h1 class="selTitle">둘의 조각</h1>
@@ -589,11 +605,11 @@ img{-webkit-user-drag:none;user-select:none}
         </div>
       </div>
 
-      <div class="grid" id="grid" role="group" aria-label="열 개의 자음"></div>
+      <div class="grid" id="grid" role="group" aria-label="열네 개의 자음"></div>
 
       <div class="miniRow">
         <button class="mini" id="randomBtn" type="button" aria-label="랜덤으로 내 조각 뽑기"><svg aria-hidden="true"><use href="#i-dice"/></svg><span id="randomTxt">랜덤 조각</span></button>
-        <button class="mini" id="dexBtn1" type="button" aria-label="조각 도감 열기"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>조각 도감 <b id="dexCount1">0/55</b></span></button>
+        <button class="mini" id="dexBtn1" type="button" aria-label="조각 도감 열기"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>조각 도감 <b id="dexCount1">0/105</b></span></button>
       </div>
       <p class="selFoot" id="selFoot">보내는 링크에는 내 조각만 담겨요 · 결과는 상대가 맞출 때까지 비밀</p>
     </div>
@@ -618,7 +634,7 @@ img{-webkit-user-drag:none;user-select:none}
         <div class="chipRow">
           <button class="mini" id="replayBtn" type="button" aria-label="같은 조각 다시 맞추기">↺ 다시 맞추기</button>
           <button class="mini" id="toSendBtn" type="button" aria-label="나도 내 조각 보내기">나도 보내기</button>
-          <button class="mini" id="dexBtn2" type="button" aria-label="조각 도감 열기"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>도감 <b id="dexCount2">0/55</b></span></button>
+          <button class="mini" id="dexBtn2" type="button" aria-label="조각 도감 열기"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>도감 <b id="dexCount2">0/105</b></span></button>
         </div>
       </div>
     </div>
@@ -640,14 +656,14 @@ img{-webkit-user-drag:none;user-select:none}
       <h2 id="howTitle">? 플레이 방법</h2>
       <button class="xbtn" type="button" data-close aria-label="닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <p class="sub">열 개의 초성 중 <b>내 조각 하나</b>를 고르면, 링크를 받은 상대가 나머지 조각 하나를 골라 <b>찰칵!</b> 맞물리며 하나의 세라믹 사물을 완성해요. 열 개가 만드는 조합은 모두 <b>55가지</b>예요.</p>
+    <p class="sub">열네 개의 초성(ㄱ~ㅎ, 거센소리 ㅊ ㅋ ㅌ ㅍ 포함) 중 <b>내 조각 하나</b>를 고르면, 링크를 받은 상대가 나머지 조각 하나를 골라 <b>찰칵!</b> 맞물리며 하나의 세라믹 사물을 완성해요. 열네 개가 만드는 조합은 모두 <b>105가지</b>예요.</p>
     <ol class="steps">
       <li><b>내 조각 고르기</b> — 코발트 블루 조각에 초성 하나를 고르고 <b>내 조각 보내기</b>를 누르면, 내 조각 하나만 담긴 링크가 복사돼요. 결과는 상대가 맞출 때까지 비밀이에요.</li>
       <li><b>상대가 조각 맞추기</b> — 링크를 받은 사람은 받은 조각이 잠긴 화면에서 코랄 조각 하나를 고르고 <b>조각 맞춰 보기</b>를 눌러요. 두 조각이 양옆에서 달려와 <b>찰칵</b> 맞물리고, 완성된 3D 세라믹 사물과 이름·한 줄 문구가 나타나요.</li>
       <li><b>완성 결과 돌려보내기</b> — 상대가 <b>결과 돌려보내기</b>로 완성된 링크를 보내면, 보낸 사람도 같은 완성 조각을 만나요. <b>저장하기</b>는 조각·조합·이름·문구가 담긴 결과 카드 PNG로 남겨요.</li>
-      <li><b>혼자 해보기</b> — 두 조각을 직접 골라 바로 맞춰 볼 수도 있어요. 만난 조각은 <b>조각 도감</b>에 차곡차곡 쌓여요. 모은 조각은 컬러로, 아직 못 만난 조각은 실루엣으로 보여요. (55조각 · 이 기기에만 저장)</li>
+      <li><b>혼자 해보기</b> — 두 조각을 직접 골라 바로 맞춰 볼 수도 있어요. 만난 조각은 <b>조각 도감</b>에 차곡차곡 쌓여요. 모은 조각은 컬러로, 아직 못 만난 조각은 실루엣으로 보여요. (105조각 · 이 기기에만 저장)</li>
     </ol>
-    <details class="faq"><summary>순서를 바꾸면 다른 조각인가요?</summary><div class="a">아니요. ㄱ을 먼저 고르든 ㄴ을 먼저 고르든 두 초성이 만드는 조각은 같아요. 그래서 10 × 11 ÷ 2 = 55가지 조각이에요.</div></details>
+    <details class="faq"><summary>순서를 바꾸면 다른 조각인가요?</summary><div class="a">아니요. ㄱ을 먼저 고르든 ㄴ을 먼저 고르든 두 초성이 만드는 조각은 같아요. 그래서 14 × 15 ÷ 2 = 105가지 조각이에요.</div></details>
     <details class="faq"><summary>랜덤 조각은 뭔가요?</summary><div class="a">초성을 무작위로 골라 내 조각 슬롯에 담아 줘요. 혼자 해보기에서는 두 조각을 한 번에 뽑아요. 어떤 조각이 나올지 모르니 도감을 채우기 좋아요.</div></details>
     <details class="faq"><summary>받은 링크는 어떻게 열리나요?</summary><div class="a">내 조각이 담긴 링크를 열면 보낸 사람의 조각이 파란 슬롯에 잠긴 채로 도착하고, 내 조각 하나만 고르면 돼요. 완성된 링크를 열면 합체 연출이 자동으로 재생되고 같은 3D 세라믹 조각과 문구를 바로 만나요.</div></details>
     <details class="faq"><summary>링크에 무엇이 담기나요?</summary><div class="a">자음 한 글자(완성 링크는 두 글자)만 담기고, 이름·연락처·결과는 담기지 않아요. 서버에도 아무것도 보내지 않아요.</div></details>
@@ -658,7 +674,7 @@ img{-webkit-user-drag:none;user-select:none}
   <!-- 조각 도감 시트 -->
   <section class="sheet" id="dexSheet" role="dialog" aria-modal="true" aria-labelledby="dexTitle" hidden>
     <div class="sheet-h">
-      <h2 id="dexTitle">조각 도감 <span class="cnt2" id="dexHCount">0 / 55</span></h2>
+      <h2 id="dexTitle">조각 도감 <span class="cnt2" id="dexHCount">0 / 105</span></h2>
       <button class="xbtn" type="button" data-close aria-label="닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <p class="sub">모은 조각은 컬러로, 아직 못 만난 조각은 실루엣으로 보여요. 조각을 누르면 이름을 확인할 수 있어요.</p>
@@ -686,10 +702,10 @@ img{-webkit-user-drag:none;user-select:none}
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-/* ══════════ 데이터 — 10자음 55조합 (pairs-55.md 마스터) ══════════ */
-var CONS = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅎ'];
-var CNAME = ['기역','니은','디귿','리을','미음','비읍','시옷','이응','지읒','히읗'];
-/* [첫 자음, 둘째 자음, 완성 이름, 한 줄 문구] — 1~55번이 assets/p01.webp ~ p55.webp */
+/* ══════════ 데이터 — 14자음 105조합 (pairs-55.md + pairs-50-extra.md 마스터) ══════════ */
+var CONS = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+var CNAME = ['기역','니은','디귿','리을','미음','비읍','시옷','이응','지읒','치읓','키읔','티읕','피읖','히읗'];
+/* [첫 자음, 둘째 자음, 완성 이름, 한 줄 문구] — 1~105번이 assets/p01.webp ~ p105.webp */
 var PAIRS = [
   ['ㄱ','ㄴ','딱 맞는 집','따로면 꺾여 있는데, 만나면 딱 집이 되네.'],
   ['ㄱ','ㄱ','건너는 다리','같은 방향으로 꺾여도, 겹치면 건널 길이 돼.'],
@@ -745,9 +761,59 @@ var PAIRS = [
   ['ㅇ','ㅎ','궤도 도는 행성','안 부딪히고 서로를 제일 잘 비춰 주는 거리.'],
   ['ㅈ','ㅈ','닮은 눈결정','똑같은 건 없어도 결이 똑 닮았어.'],
   ['ㅈ','ㅎ','창가 별등','조용히 걸어 두기만 해도 기분이 풀려.'],
-  ['ㅎ','ㅎ','두 개의 미소','이유 없이 봐도 그냥 같이 웃게 되는 사이.']
+  ['ㅎ','ㅎ','두 개의 미소','이유 없이 봐도 그냥 같이 웃게 되는 사이.'],
+  ['ㅊ','ㄱ','작은 촛불','어두운 밤, 하나만 켜도 네 자리가 환해져.'],
+  ['ㅊ','ㄴ','보글보글 주전자','부글부글 끓여 두면 네가 올 시간이 돼.'],
+  ['ㅊ','ㄷ','구멍 난 치즈','구멍 사이로 웃음이 몽글몽글 새어 나와.'],
+  ['ㅊ','ㄹ','가운데 빈 도넛','가운데가 비어도 네가 오면 가득 채워져.'],
+  ['ㅊ','ㅁ','하루 끝 침대','하루 끝에 가장 먼저 돌아가고 싶은 자리.'],
+  ['ㅊ','ㅂ','한 입 쿠키','한 입만 뺏어 가도 미울 수가 없어.'],
+  ['ㅊ','ㅅ','바다 소리 소라','바다 소리를 담아 네 귀에 대고 싶어.'],
+  ['ㅊ','ㅇ','물 위의 오리','물 위를 둥둥, 너와 있으면 어디든 놀이터.'],
+  ['ㅊ','ㅈ','데굴데굴 주사위','매번 다른 눈이 나와서 우리 둘은 안 질려.'],
+  ['ㅊ','ㅊ','한 칸 초콜릿','한 칸씩 나눠 먹을수록 더 달콤해져.'],
+  ['ㅊ','ㅎ','하늘로 퍼지는 하프','손끝이 스치면 마음속이 맑은 소리로 풀려.'],
+  ['ㅋ','ㄱ','천천히 거북이','느려도 괜찮아, 네 옆을 같이 기어갈게.'],
+  ['ㅋ','ㄴ','길 잃지 않는 나침반','어느 쪽에 서 있어도 네가 있는 곳을 가리켜.'],
+  ['ㅋ','ㄷ','두드리는 드럼','두드릴수록 신 나는 우리 둘만의 박자.'],
+  ['ㅋ','ㄹ','주고받는 라켓','주고받을수록 시원하게 통해.'],
+  ['ㅋ','ㅁ','노래하는 마이크','네 목소리 하나로 조용하던 방이 노래해.'],
+  ['ㅋ','ㅂ','웃는 바나나','겉은 투박해도 속은 달콤한 너.'],
+  ['ㅋ','ㅅ','씩씩한 선인장','가시가 있어도 곁에 두면 든든해.'],
+  ['ㅋ','ㅇ','왔다 갔다 요요','올렸다 내렸다, 네가 당기면 마음도 왔다 갔다.'],
+  ['ㅋ','ㅈ','어디든 자동차','어디로든 같이 떠나고 싶은 작은 차.'],
+  ['ㅋ','ㅊ','꼭대기 컵케이크','작아도 맨 위에 올린 달콤함이 제일 커.'],
+  ['ㅋ','ㅋ','마음 넓은 코끼리','긴 코로 네 걱정을 살며시 집어 줘.'],
+  ['ㅋ','ㅎ','겹겹 햄버거','겹겹이 쌓일수록 배가 든든해.'],
+  ['ㅌ','ㄱ','한 줄 기타','한 줄만 튕겨도 우리 노래가 나와.'],
+  ['ㅌ','ㄴ','힘찬 트럼펫','힘찬 소리로 기분 좋은 날을 알려.'],
+  ['ㅌ','ㄷ','기다리는 탁상시계','네가 올 시간만 기다리는 시계.'],
+  ['ㅌ','ㄹ','반짝 트로피','둘이 같이 들어야 비로소 반짝여.'],
+  ['ㅌ','ㅁ','겹겹 마카롱','작고 동그랗게 겹겹이 달콤함을 숨겼어.'],
+  ['ㅌ','ㅂ','비 온 뒤 버섯','비 온 뒤 슬며시 같이 올라오는 사이.'],
+  ['ㅌ','ㅅ','여름 수박','한 입 베어 물면 여름이 가득 물들어.'],
+  ['ㅌ','ㅇ','우리 둘의 왕관','너에게만 씌워 주고 싶은 반짝이는 자리.'],
+  ['ㅌ','ㅈ','따뜻한 장갑','추운 날에도 손끝까지 따뜻하게 잡아 줘.'],
+  ['ㅌ','ㅊ','앞서 가는 체스 말','한 수 앞을 내다보는 우리 둘의 두뇌 싸움.'],
+  ['ㅌ','ㅋ','초록 키위','까만 점이 많아도 속은 초록빛 달콤함.'],
+  ['ㅌ','ㅌ','깡충 토끼','깡충 뛰는 것만 봐도 마음이 풀려.'],
+  ['ㅌ','ㅎ','한 손 핫도그','한 손에 쏙, 어딜 가든 같이 먹는 즐거움.'],
+  ['ㅍ','ㄱ','하늘로 풍선','네가 놓지만 않으면 하늘로 날아가.'],
+  ['ㅍ','ㄴ','뒤뚱 펭귄','뒤뚱뒤뚱 걸어도 함께면 귀여워.'],
+  ['ㅍ','ㄷ','빨간 딸기','빨간 얼굴에 작은 씨앗까지 사랑스러워.'],
+  ['ㅍ','ㄹ','소용돌이 롤리팝','끝까지 녹여 볼수록 달콤한 기억.'],
+  ['ㅍ','ㅁ','여덟 팔 문어','여러 팔로 한꺼번에 안아 주고 싶어.'],
+  ['ㅍ','ㅂ','울리는 바이올린','현 하나 울리면 우리 이야기가 시작돼.'],
+  ['ㅍ','ㅅ','한 짝 운동화','한 짝만으론 못 걸어, 둘이라서 발이 돼.'],
+  ['ㅍ','ㅇ','같은 팀 야구 모자','쓰는 순간 우리 둘은 같은 팀이 돼.'],
+  ['ㅍ','ㅈ','한 조각 피자','한 조각 떼어 줘도 아깝지 않은 사이.'],
+  ['ㅍ','ㅊ','도시락 바구니','별거 없어도 밖에 나가면 제일 맛있어.'],
+  ['ㅍ','ㅋ','겹겹 팬케이크','겹겹이 쌓여 더 부드러운 아침.'],
+  ['ㅍ','ㅌ','노릇한 토스트','노릇노릇 구워진 우리 둘의 아침.'],
+  ['ㅍ','ㅍ','펑펑 팝콘','펑펑 터지는 만큼 웃음도 터져.'],
+  ['ㅍ','ㅎ','곁을 맴도는 팽이','한 번 돌리면 우리 둘 곁을 맴돌아.']
 ];
-/* 순서 무관 정규화: min-max 인덱스 키 → 1..55 */
+/* 순서 무관 정규화: min-max 인덱스 키 → 1..105 */
 var INDEX = {};
 (function(){
   for(var i=0;i<PAIRS.length;i++){
@@ -788,7 +854,7 @@ var S = {
   flow: 'relay',       // 결과 화면 진입 흐름: 'receive' | 'solo' | 'link'
   a: 0, b: -1,         // a = 코발트 블루(첫째) 자음, b = 코랄(둘째) 자음 (receive에서 고르기 전 -1)
   active: 'a',          // solo에서 지금 고르는 중인 슬롯
-  no: 0,                // 현재 조각 번호 1..55
+  no: 0,                // 현재 조각 번호 1..105
   fromLink: false,
   rolled: false
 };
@@ -799,7 +865,7 @@ try{
   if(rawDex){
     var arr = JSON.parse(rawDex);
     if(Object.prototype.toString.call(arr) === '[object Array]'){
-      for(var di=0; di<arr.length; di++){ var dv = +arr[di]; if(dv >= 1 && dv <= 55) dexSet[dv] = 1; }
+      for(var di=0; di<arr.length; di++){ var dv = +arr[di]; if(dv >= 1 && dv <= 105) dexSet[dv] = 1; }
     }
   }
 }catch(e){ dexSet = {}; }
@@ -893,7 +959,7 @@ var LEAD_SOLO = '초성 둘이 만나면 뭐가 될까?';
 var FOOT = {
   relay: '보내는 링크에는 내 조각만 담겨요 · 결과는 상대가 맞출 때까지 비밀',
   receive: '받은 조각에 내 조각 하나를 더하면 둘의 조각이 완성돼요',
-  solo: 'ㄱ+ㄴ과 ㄴ+ㄱ은 같은 조각 · 모두 55조각'
+  solo: 'ㄱ+ㄴ과 ㄴ+ㄱ은 같은 조각 · 모두 105조각'
 };
 function leadReceive(){ return CONS[S.a] + ' 조각이 도착했어요! 당신의 조각 하나를 골라 주세요'; }
 function updateSelectUI(){
@@ -1177,7 +1243,7 @@ function showResult(i, j, opts){
       animTimers.push(setTimeout(function(){
         var n = dexCount();
         if(!toastEl.classList.contains('on')){
-          toast(n >= 55 ? '55조각을 모두 모았어요! 대단해요' : '조각 도감에 담았어요 (' + n + ' / 55)');
+          toast(n >= 105 ? '105조각을 모두 모았어요! 대단해요' : '조각 도감에 담았어요 (' + n + ' / 105)');
         }
       }, 1050));
     }
@@ -1187,9 +1253,9 @@ function showResult(i, j, opts){
 /* ══════════ 도감 ══════════ */
 function buildDex(){
   var html = '';
-  for(var no=1; no<=55; no++){
+  for(var no=1; no<=105; no++){
     var c = (no - 1) % 5, r = Math.floor((no - 1) / 5);
-    var bx = (c * 25) + '%', by = (r * 10) + '%';
+    var bx = (c * 25) + '%', by = (r * 5) + '%';
     html += '<button type="button" class="dexCell off" data-no="' + no + '" aria-label="' + no + '번 조각 — 아직 못 만남"><i class="dx" style="--bx:' + bx + ';--by:' + by + '"></i></button>';
   }
   dexGrid.innerHTML = html;
@@ -1204,10 +1270,10 @@ function buildDex(){
 }
 function refreshDexCounts(){
   var n = dexCount();
-  dexCount1.textContent = n + '/55';
-  dexCount2.textContent = n + '/55';
-  dexHCount.textContent = n + ' / 55';
-  dexBarFill.style.width = (n / 55 * 100).toFixed(1) + '%';
+  dexCount1.textContent = n + '/105';
+  dexCount2.textContent = n + '/105';
+  dexHCount.textContent = n + ' / 105';
+  dexBarFill.style.width = (n / 105 * 100).toFixed(1) + '%';
 }
 function refreshDexSheet(keepPick){
   var n = dexCount();
@@ -1596,7 +1662,7 @@ function parseP(){
   try{ q = new URLSearchParams(location.search); }catch(e){}
   var raw = q ? q.get('p') : null;
   if(!raw) return null;
-  var s = String(raw).replace(/[^ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅎ]/g, '');
+  var s = String(raw).replace(/[^ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ]/g, '');
   if(s.length < 2) return null;
   var i = CONS.indexOf(s.charAt(0)), j = CONS.indexOf(s.charAt(1));
   if(i < 0 || j < 0) return null;

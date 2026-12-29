@@ -86,8 +86,8 @@
       published: true, pinned: false, order: 3.9
     },
     {
-      slug: 'pieces-of-two', title: '둘의 조각', sub: '10자음 55조각 조합', cat: 'game',
-      desc: '내 조각 하나만 고르면 링크를 받은 상대가 나머지 조각을 맞춰 55가지 세라믹 사물로 완성해요. 완성된 결과는 돌려보내고 카드로 저장해요.',
+      slug: 'pieces-of-two', title: '둘의 조각', sub: '14자음 105조각 조합', cat: 'game',
+      desc: '내 조각 하나만 고르면 링크를 받은 상대가 나머지 조각을 맞춰 105가지 세라믹 사물로 완성해요. 완성된 결과는 돌려보내고 카드로 저장해요.',
       tags: [['초성', 't-peach'], ['조합', 't-butter'], ['세라믹', 't-lilac']],
       cap: '내 조각 하나만 고르면 상대가 완성해요',
       url: 'apps/pieces-of-two/',
