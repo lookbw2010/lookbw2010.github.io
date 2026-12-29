@@ -113,7 +113,8 @@
       url: 'apps/arrow-letter/',
       tint: '#FBF1E3', accent: '#D9555F', cta1: '#FF8A7A', cta2: '#E04B5A',
       thumb: 'apps/arrow-letter/thumb.jpg',
-      published: true, pinned: false, order: 3.98
+      /* 2026-12-29 따거 폐기 결정(2.5D 원화 확대 방식의 Z축 비행감 한계) — 공개 목록에서 내림, 앱 폴더·원본 자산은 보관 */
+      published: false, pinned: false, order: 3.98
     },
     {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
