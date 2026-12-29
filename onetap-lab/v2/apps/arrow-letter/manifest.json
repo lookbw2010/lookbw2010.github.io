@@ -1,0 +1,18 @@
+{
+  "slug": "arrow-letter",
+  "title": "큐피드 한 방 편지",
+  "sub": "활시위를 당겨 하트 문에 꽂는 한 마디",
+  "description": "활시위를 아래로 당겼다 놓으면 화살이 하트 문에 꽂히며 두루마리 편지가 펼쳐져요. 숲길·골목·언덕·해변 4가지 길에서 한 마디를 쏘아요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": [
+    "활시위",
+    "편지",
+    "큐피드"
+  ],
+  "cap": "당겨서 쏘면 하트 문에 탁!",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}

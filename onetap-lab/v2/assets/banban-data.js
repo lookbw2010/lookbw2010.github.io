@@ -106,6 +106,16 @@
       published: true, pinned: false, order: 3.97
     },
     {
+      slug: 'arrow-letter', title: '큐피드 한 방 편지', sub: '활시위를 당겨 하트 문에 꽂는 편지', cat: 'letter',
+      desc: '활시위를 아래로 당겼다 놓으면 화살이 하트 문에 꽂히며 두루마리 편지가 펼쳐져요. 숲길·골목·언덕·해변 4가지 길에서 한 마디를 쏘아요.',
+      tags: [['활시위', 't-peach'], ['큐피드', 't-rose'], ['편지', 't-mint']],
+      cap: '당겨서 쏘면 하트 문에 탁!',
+      url: 'apps/arrow-letter/',
+      tint: '#FBF1E3', accent: '#D9555F', cta1: '#FF8A7A', cta2: '#E04B5A',
+      thumb: 'apps/arrow-letter/thumb.jpg',
+      published: true, pinned: false, order: 3.98
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],
