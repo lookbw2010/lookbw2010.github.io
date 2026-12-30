@@ -117,6 +117,26 @@
       published: false, pinned: false, order: 3.98
     },
     {
+      slug: 'bloom-wheel', title: '꽃잎 휠 조합 편지', sub: '6종 꽃 · 15조합 석조 아치', cat: 'letter',
+      desc: '여섯 송이 꽃 중 두 송이를 고르면, 석조 아치 안에 그 꽃이 피어난 엽서가 열려요. 열다섯 조합마다 꽃말 문구와 어울리는 한 줄이 있어요.',
+      tags: [['꽃', 't-peach'], ['조합', 't-butter'], ['아치 엽서', 't-lilac']],
+      cap: '꽃 두 송이로 여는 아치 엽서',
+      url: 'apps/bloom-wheel/',
+      tint: '#F4F0E8', accent: '#8A6242', cta1: '#A07650', cta2: '#6B4629',
+      thumb: 'apps/bloom-wheel/thumb.jpg',
+      published: true, pinned: false, order: 3.99
+    },
+    {
+      slug: 'season-glass', title: '사계절 유리 오브제 엽서', sub: '봄·여름·가을·겨울 유리 원반', cat: 'letter',
+      desc: '봄·여름·가을·겨울 네 계절의 꽃이 유리 원반 뒤로 피어나는 엽서. 계절을 고르고 한 줄 안부를 적으면 링크 하나로 마음을 전해요.',
+      tags: [['사계절', 't-butter'], ['유리 오브제', 't-mint'], ['엽서', 't-peach']],
+      cap: '네 계절 유리 원반 엽서',
+      url: 'apps/season-glass/',
+      tint: '#F4F0E8', accent: '#B9647A', cta1: '#C87D91', cta2: '#96465C',
+      thumb: 'apps/season-glass/thumb.jpg',
+      published: true, pinned: false, order: 3.995
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],

@@ -1,0 +1,18 @@
+{
+  "slug": "bloom-wheel",
+  "title": "꽃잎 휠 조합 편지",
+  "sub": "6종 꽃 · 15조합 석조 아치 엽서",
+  "description": "여섯 송이 꽃 중 두 송이를 고르면, 석조 아치 안에 그 꽃이 피어난 엽서가 열려요. 열다섯 조합마다 꽃말 문구와 어울리는 한 줄이 있어요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": [
+    "꽃",
+    "조합",
+    "아치 엽서"
+  ],
+  "cap": "꽃 두 송이로 여는 아치 엽서",
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30"
+}
