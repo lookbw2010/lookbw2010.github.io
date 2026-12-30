@@ -137,6 +137,16 @@
       published: true, pinned: false, order: 3.995
     },
     {
+      slug: 'drone-letter', title: '2,000 드론 편지', sub: '내 마음을 띄우는 밤 · 배경 4곳 × 모양 6종', cat: 'letter',
+      desc: '밤하늘 2,000대 드론이 하트·케이크·복주머니 모양으로 빛나다가, 하늘을 탭하면 한 줄 마음을 도트 문장으로 그려요. 한강·광안대교·별밤 호수·노을 바다 네 배경, 여섯 가지 드론 모양.',
+      tags: [['드론 2,000대', 't-lilac'], ['밤하늘', 't-sky'], ['편지', 't-peach']],
+      cap: '밤하늘 2,000대 드론이 내 마음을 그려요',
+      url: 'apps/drone-letter/',
+      tint: '#0C1428', accent: '#FFC86B', cta1: '#FFD789', cta2: '#E9A248',
+      thumb: 'apps/drone-letter/thumb.jpg',
+      published: true, pinned: false, order: 3.997
+    },
+    {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
       desc: '생일·졸업·결혼·개업 날짜가 파스텔 3D 도미노로 서고, 톡 밀면 차례로 넘어지며 그 자리에 편지가 펼쳐집니다.',
       tags: [['축하 카드', 't-rose'], ['3D', 't-lilac'], ['생일', 't-butter']],
