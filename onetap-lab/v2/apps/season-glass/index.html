@@ -202,23 +202,20 @@ img{-webkit-user-drag:none;user-select:none}
 }
 @keyframes pcIn{from{opacity:.2;transform:scale(1.035)}to{opacity:1;transform:none}}
 
-/* 유리 원반 안에 새긴 글씨 */
+/* 유리 원반 — 가운데만 부드럽게 덮는 반투명 프로스트 베일 (가장자리는 유리 그대로) */
 .pcGlass{
   position:absolute;z-index:13;border-radius:50%;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 42%,rgba(255,253,249,.24) 0%,rgba(255,253,249,.10) 58%,rgba(255,253,249,.02) 84%,rgba(255,253,249,0) 100%);
-  -webkit-backdrop-filter:blur(1.4px) saturate(1.02);backdrop-filter:blur(1.4px) saturate(1.02);
+  background:radial-gradient(circle closest-side at 50% 50%,rgba(255,252,246,.52) 0%,rgba(255,252,246,.32) 55%,rgba(255,252,246,.06) 88%,rgba(255,252,246,0) 100%);
+  -webkit-backdrop-filter:blur(2px) saturate(1.03);backdrop-filter:blur(2px) saturate(1.03);
   box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.5),inset 0 2px 18px rgba(255,255,255,.34),inset 0 -16px 30px rgba(110,85,60,.07);
   pointer-events:none;opacity:0;transition:opacity .5s ease;
 }
 #postcard.on .pcGlass{opacity:1}
-.gt{--gtfs:18px;display:flex;flex-direction:column;align-items:center;text-align:center;width:72%}
-.gtKick{margin:0;font-size:calc(var(--gtfs)*.58);font-weight:800;letter-spacing:.24em;text-indent:.24em;color:var(--accent-d);line-height:1.25}
-.gtVerse{margin:.42em 0 0;font-family:var(--serif);font-size:calc(var(--gtfs)*.72);font-weight:600;line-height:1.42;letter-spacing:-.01em;color:#5a4a3b;word-break:keep-all;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.gtMsg{margin:.6em 0 0;font-family:var(--serif);font-size:var(--gtfs);font-weight:700;line-height:1.42;letter-spacing:-.02em;color:#2a2018;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.55),0 0 16px rgba(255,252,246,.5)}
-.gtFrom{margin:.62em 0 0;font-family:var(--serif);font-size:calc(var(--gtfs)*.74);font-weight:700;letter-spacing:.01em;color:#46362a;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.gtFrom .en{font-style:italic;font-weight:600;letter-spacing:.03em;color:#7a5a44}
-.gt.noVerse .gtVerse{display:none}
+.gt{--gtfs:24px;--gtfrs:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:76%}
+.gtMsg{margin:0;font-family:var(--serif);font-size:var(--gtfs);font-weight:700;line-height:1.34;letter-spacing:-.02em;color:#211A16;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:balance;text-shadow:0 0 8px rgba(255,252,246,.85),0 1px 2px rgba(255,252,246,.9)}
+.gtFrom{margin:.46em 0 0;font-family:var(--serif);font-size:var(--gtfrs);font-weight:700;line-height:1.25;letter-spacing:.01em;color:#2a211b;text-shadow:0 0 8px rgba(255,252,246,.85),0 1px 2px rgba(255,252,246,.9)}
+.gtFrom .en{font-style:italic;font-weight:600;letter-spacing:.03em;color:#5c4737}
 
 .pcBar{
   position:absolute;left:14px;right:14px;top:calc(var(--safe-t) + 68px);z-index:20;
@@ -236,6 +233,12 @@ img{-webkit-user-drag:none;user-select:none}
 .chip:active{transform:scale(.96)}
 .chip svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .pcFoot{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#6f6154;white-space:nowrap;padding:6px 11px;border-radius:999px;background:rgba(253,251,246,.66);-webkit-backdrop-filter:blur(8px) saturate(1.05);backdrop-filter:blur(8px) saturate(1.05);box-shadow:0 2px 8px rgba(66,46,28,.06)}
+@media (max-width:420px){
+  .pcBar{gap:8px}
+  .pcBar .chip{font-size:15px;padding:0 12px;gap:5px}
+  .pcBar .chip svg{width:16px;height:16px}
+  .pcFoot{font-size:10.5px;letter-spacing:.02em;padding:6px 9px}
+}
 @media (max-width:370px){ .pcFoot{display:none} }
 
 /* ══════════ 하단 엄지 독 (1줄 · 버튼 2개) ══════════ */
@@ -384,7 +387,7 @@ img{-webkit-user-drag:none;user-select:none}
       </div>
 
       <div class="photo" id="photo">
-        <img class="ly on" id="imgA" src="./assets/spring.webp?v=20261230b" alt="" width="756" height="1344" decoding="async">
+        <img class="ly on" id="imgA" src="./assets/spring.webp?v=20261230c" alt="" width="756" height="1344" decoding="async">
         <img class="ly" id="imgB" alt="" width="756" height="1344" decoding="async">
       </div>
       <div class="phCap" aria-live="polite">
@@ -416,11 +419,9 @@ img{-webkit-user-drag:none;user-select:none}
   <!-- ══════════ 2. 완성 엽서 화면 ══════════ -->
   <section class="screen" id="postcard" hidden aria-label="완성된 사계절 유리 오브제 엽서">
     <div class="pc">
-      <img class="pcImg" id="pcImg" src="./assets/spring.webp?v=20261230b" alt="" width="756" height="1344" decoding="async">
+      <img class="pcImg" id="pcImg" src="./assets/spring.webp?v=20261230c" alt="" width="756" height="1344" decoding="async">
       <div class="pcGlass" id="pcGlass">
         <div class="gt" id="gt">
-          <p class="gtKick" id="pcKick">봄 엽서</p>
-          <p class="gtVerse" id="pcVerse">벚꽃이 먼저 봄을 건네요</p>
           <p class="gtMsg" id="pcMsg"></p>
           <p class="gtFrom" id="pcFrom" hidden></p>
         </div>
@@ -458,9 +459,9 @@ img{-webkit-user-drag:none;user-select:none}
     </div>
     <p class="sub">계절을 고르고 한 줄 안부를 적으면, 유리 원반 뒤로 그 계절의 꽃이 피어난 엽서 한 장이 열려요.</p>
     <ol class="steps">
-      <li>위쪽 <b>봄 · 여름 · 가을 · 겨울</b> 탭을 누르면 유리 원반 오브제와 계절의 한 줄 시구가 살며시 바뀌어요.</li>
+      <li>위쪽 <b>봄 · 여름 · 가을 · 겨울</b> 탭을 누르면 유리 원반 오브제와 계절의 꽃 사진이 살며시 바뀌어요.</li>
       <li>아래에 <b>한 줄 안부</b>(40자까지)와 <b>보내는 사람</b>(선택, 10자까지)을 적어요. 보내는 사람을 적으면 유리 원반 아래에 <b>From.</b> 서명으로 남아요.</li>
-      <li><b>엽서 보기</b>를 누르면 유리 원반 안에 시구와 내 한 줄이 담긴 완성 엽서가 열려요.</li>
+      <li><b>엽서 보기</b>를 누르면 유리 원반 안에 내 한 줄과 <b>From.</b> 서명이 큼직하게 담긴 완성 엽서가 열려요.</li>
       <li><b>공유하기</b>를 누르면 계절과 한 줄이 담긴 링크가 복사돼요. 받는 분은 링크를 여는 순간 같은 엽서를 봐요.</li>
     </ol>
     <details class="faq"><summary>받는 사람은 어떻게 열어요?</summary><div class="a">보낸 링크를 열면 고른 계절과 한 줄이 그대로 담긴 유리 원반 엽서가 바로 열려요. [다른 계절 고르기]로 계절을 바꾸거나 [나도 만들기]로 내 엽서를 새로 만들 수 있어요.</div></details>
@@ -498,22 +499,22 @@ var GEOM = {
   winter:{ cx:435.3, cy:911.6, r:223.2 }
 };
 var SEASONS = {
-  spring: { name:'봄',   accent:'#b9647a', accentD:'#96465c', img:'./assets/spring.webp?v=20261230b',
+  spring: { name:'봄',   accent:'#b9647a', accentD:'#96465c', img:'./assets/spring.webp?v=20261230c',
             verse:'벚꽃이 먼저 봄을 건네요',
             hint:'연분홍 벚꽃과 하얀 튤립이 잔잔한 물 위 유리 원반 뒤로 피어난 봄.',
             ph:'봄이 왔다는 소식, 제일 먼저 전하고 싶었어',
             alt:'연분홍 벚꽃과 하얀 튤립, 목련이 유리 원반 뒤로 피어난 봄 유리 오브제' },
-  summer: { name:'여름', accent:'#c2605a', accentD:'#9c453f', img:'./assets/summer.webp?v=20261230b',
+  summer: { name:'여름', accent:'#c2605a', accentD:'#9c453f', img:'./assets/summer.webp?v=20261230c',
             verse:'진한 꽃일수록 그늘이 깊어요',
             hint:'분홍 안스리움과 짙은 코스모스가 유리 원반 뒤로 무성한 여름.',
             ph:'무더운 날에도 네 곁이 제일 시원해',
             alt:'분홍 안스리움과 짙은 코스모스, 금빛 수초가 유리 원반 뒤로 피어난 여름 유리 오브제' },
-  autumn: { name:'가을', accent:'#a6462f', accentD:'#82331f', img:'./assets/autumn.webp?v=20261230b',
+  autumn: { name:'가을', accent:'#a6462f', accentD:'#82331f', img:'./assets/autumn.webp?v=20261230c',
             verse:'붉은 잎이 물결에 잠기는 오후',
             hint:'붉은 단풍과 버건디 다알리아가 호박빛 물결 위로 번진 가을.',
             ph:'바람이 시원해졌어. 잘 지내고 있지?',
             alt:'붉은 단풍잎과 버건디 다알리아, 찔레열매가 유리 원반 곁에 놓인 가을 유리 오브제' },
-  winter: { name:'겨울', accent:'#5c7682', accentD:'#415a66', img:'./assets/winter.webp?v=20261230b',
+  winter: { name:'겨울', accent:'#5c7682', accentD:'#415a66', img:'./assets/winter.webp?v=20261230c',
             verse:'조용한 계절일수록 마음은 맑아요',
             hint:'하얀 크리스마스 로즈와 서리 낀 유리 원반이 고요한 겨울.',
             ph:'날이 추워졌어. 따뜻하게 입고 다녀',
@@ -528,7 +529,7 @@ var imgA = $('#imgA'), imgB = $('#imgB'), phSeason = $('#phSeason'), phVerse = $
 var msgInput = $('#msgInput'), msgCount = $('#msgCount'), msgClear = $('#msgClear');
 var fromInput = $('#fromInput'), fromCount = $('#fromCount'), fromClear = $('#fromClear');
 var dock = $('#dock'), previewBtn = $('#previewBtn'), shareC = $('#shareC'), shareP = $('#shareP'), newBtn = $('#newBtn'), btnSeason = $('#btnSeason');
-var pcImg = $('#pcImg'), pcKick = $('#pcKick'), pcVerse = $('#pcVerse'), pcMsg = $('#pcMsg'), pcFrom = $('#pcFrom');
+var pcImg = $('#pcImg'), pcMsg = $('#pcMsg'), pcFrom = $('#pcFrom');
 var pcGlass = $('#pcGlass'), gt = $('#gt');
 var composeTop = composeEl.querySelector('.top');
 var toastEl = $('#toast'), scrim = $('#scrim'), howSheet = $('#howSheet');
@@ -788,8 +789,6 @@ function openPostcard(){
   pcImg.style.animation = 'none';
   void pcImg.offsetWidth;
   pcImg.style.animation = '';
-  pcKick.textContent = se.name + ' 엽서';
-  pcVerse.textContent = se.verse;
   pcMsg.textContent = S.msg.trim();
   pcMsg.hidden = !S.msg.trim();
   if(S.from.trim()){
@@ -832,18 +831,19 @@ function placeGlass(){
   fitGlassText(r);
 }
 function fitGlassText(R){
-  gt.style.width = (R * 1.44).toFixed(1) + 'px';
-  var fs = Math.min(27, Math.max(13, R * 0.17));
-  var noVerse = false;
-  gt.classList.remove('noVerse');
-  for(var i = 0; i < 60; i++){
+  /* 원반 안에는 내 한 줄과 From. 서명 두 가지만 — 글씨를 큼직하게 */
+  var w = Math.round(R * 1.5);
+  gt.style.width = w + 'px';
+  var frs = Math.max(14, Math.min(18, R * 0.125));
+  gt.style.setProperty('--gtfrs', frs.toFixed(1) + 'px');
+  var fs = Math.min(28, Math.max(14, R * 0.19));
+  var lim = R * 0.9, halfW = w / 2;
+  var maxH = 2 * Math.sqrt(Math.max(0, lim * lim - halfW * halfW));
+  for(var i = 0; i < 80; i++){
     gt.style.setProperty('--gtfs', fs.toFixed(2) + 'px');
-    var w = gt.offsetWidth, h = gt.offsetHeight;
-    var lim = R * 0.9;
-    if((w / 2) * (w / 2) + (h / 2) * (h / 2) <= lim * lim) break;
+    if(gt.offsetHeight <= maxH) break;
     fs -= 0.5;
-    if(fs < 14 && !noVerse){ noVerse = true; gt.classList.add('noVerse'); }
-    if(fs <= 8) break;
+    if(fs <= 11) break;
   }
   gt.dataset.fs = fs.toFixed(1);
 }
