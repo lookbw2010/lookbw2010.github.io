@@ -108,11 +108,12 @@ img{-webkit-user-drag:none;user-select:none}
 
 /* ══════════ 1. 작성 화면 ══════════ */
 .cmpScroll{
-  position:absolute;left:0;right:0;top:0;bottom:0;z-index:12;
+  position:absolute;left:0;right:0;top:var(--hdr-h, 58px);bottom:0;z-index:12;
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   touch-action:pan-y;
-  padding:calc(var(--safe-t) + 74px) 20px calc(var(--dock-h) + 30px);
+  padding:12px 20px calc(var(--dock-h) + 30px);
 }
+#compose>.top{background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 86%,rgba(244,240,232,0) 100%);padding-bottom:10px}
 .cmpHead{margin:0 0 14px}
 .kicker{margin:0 0 8px;font-size:14px;font-weight:800;letter-spacing:.16em;color:var(--accent-d);text-transform:none}
 .cmpTitle{margin:0;font-family:var(--serif);font-size:33px;font-weight:700;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
@@ -138,24 +139,20 @@ img{-webkit-user-drag:none;user-select:none}
 
 /* 계절 사진 (크로스페이드) */
 .photo{
-  position:relative;width:100%;aspect-ratio:4/5;border-radius:26px;overflow:hidden;
+  position:relative;width:100%;aspect-ratio:5/6;border-radius:26px;overflow:hidden;
   background:#e9e2d4;
   box-shadow:0 20px 44px rgba(70,50,30,.2),0 2px 6px rgba(70,50,30,.1),inset 0 0 0 1px rgba(255,255,255,.35);
 }
 .photo .ly{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;
   opacity:0;transition:opacity .56s ease;will-change:opacity;
 }
 .photo .ly.on{opacity:1}
-.photo .phGrad{
-  position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
-  background:linear-gradient(180deg,rgba(250,247,240,0) 0%,rgba(250,247,240,.72) 58%,rgba(250,247,240,.94) 100%);
-}
-.phCap{position:absolute;left:0;right:0;bottom:0;padding:0 22px 18px;text-align:left}
-.phCap .sn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;letter-spacing:.14em;color:var(--accent-d)}
+.phCap{display:flex;align-items:baseline;gap:10px;padding:14px 4px 0;text-align:left}
+.phCap .sn{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;font-size:14px;font-weight:800;letter-spacing:.14em;color:var(--accent-d)}
 .phCap .sn::before{content:"";width:18px;height:1.5px;background:currentColor;border-radius:2px}
-.phCap .sv{margin:6px 0 0;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.38;letter-spacing:-.02em;color:#33291f;word-break:keep-all}
-.phHint{margin:14px 2px 0;font-size:17px;line-height:1.6;font-weight:600;color:#6f6053;word-break:keep-all}
+.phCap .sv{margin:0;font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.36;letter-spacing:-.02em;color:#33291f;word-break:keep-all}
+.phHint{margin:8px 4px 0;font-size:16.5px;line-height:1.6;font-weight:600;color:#6f6053;word-break:keep-all}
 
 /* 입력 카드 */
 .formStack{margin-top:20px;display:flex;flex-direction:column;gap:14px}
@@ -193,7 +190,7 @@ img{-webkit-user-drag:none;user-select:none}
   .field input,.field textarea{font-size:19px}
   .field textarea{padding:12px 54px 12px 0;line-height:28px}
   .cmpTitle{font-size:30px}
-  .phCap .sv{font-size:24px}
+  .phCap .sv{font-size:21px}
 }
 
 /* ══════════ 2. 완성 엽서 화면 ══════════ */
@@ -204,42 +201,42 @@ img{-webkit-user-drag:none;user-select:none}
   animation:pcIn .7s ease both;
 }
 @keyframes pcIn{from{opacity:.2;transform:scale(1.035)}to{opacity:1;transform:none}}
-#postcard .pcGrad{
-  position:absolute;left:0;right:0;bottom:0;height:70%;pointer-events:none;
-  background:linear-gradient(180deg,rgba(250,247,240,0) 0%,rgba(250,247,240,.34) 26%,rgba(250,247,240,.84) 52%,rgba(250,247,240,.97) 78%,rgba(250,247,240,.99) 100%);
+
+/* 유리 원반 안에 새긴 글씨 */
+.pcGlass{
+  position:absolute;z-index:13;border-radius:50%;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,rgba(255,253,249,.24) 0%,rgba(255,253,249,.10) 58%,rgba(255,253,249,.02) 84%,rgba(255,253,249,0) 100%);
+  -webkit-backdrop-filter:blur(1.4px) saturate(1.02);backdrop-filter:blur(1.4px) saturate(1.02);
+  box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.5),inset 0 2px 18px rgba(255,255,255,.34),inset 0 -16px 30px rgba(110,85,60,.07);
+  pointer-events:none;opacity:0;transition:opacity .5s ease;
 }
-.pcText{
-  position:absolute;left:0;right:0;bottom:0;z-index:14;
-  padding:0 26px calc(var(--dock-h) + 16px);
+#postcard.on .pcGlass{opacity:1}
+.gt{--gtfs:18px;display:flex;flex-direction:column;align-items:center;text-align:center;width:72%}
+.gtKick{margin:0;font-size:calc(var(--gtfs)*.58);font-weight:800;letter-spacing:.24em;text-indent:.24em;color:var(--accent-d);line-height:1.25}
+.gtVerse{margin:.42em 0 0;font-family:var(--serif);font-size:calc(var(--gtfs)*.72);font-weight:600;line-height:1.42;letter-spacing:-.01em;color:#5a4a3b;word-break:keep-all;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.gtMsg{margin:.6em 0 0;font-family:var(--serif);font-size:var(--gtfs);font-weight:700;line-height:1.42;letter-spacing:-.02em;color:#2a2018;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.55),0 0 16px rgba(255,252,246,.5)}
+.gtFrom{margin:.62em 0 0;font-family:var(--serif);font-size:calc(var(--gtfs)*.74);font-weight:700;letter-spacing:.01em;color:#46362a;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.gtFrom .en{font-style:italic;font-weight:600;letter-spacing:.03em;color:#7a5a44}
+.gt.noVerse .gtVerse{display:none}
+
+.pcBar{
+  position:absolute;left:14px;right:14px;top:calc(var(--safe-t) + 68px);z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;
 }
-.pcKick{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--accent-d)}
-.pcKick::before{content:"";width:20px;height:1.5px;background:currentColor;border-radius:2px}
-.pcVerse{margin:8px 0 0;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.5;color:#5c4d3f;word-break:keep-all}
-.pcMsg{
-  margin:12px 0 0;font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.46;letter-spacing:-.02em;
-  color:#2f261d;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:balance;
-  text-shadow:0 1px 0 rgba(255,252,246,.7);
-}
-.pcTo{margin:12px 0 0;font-size:19px;font-weight:700;letter-spacing:-.01em;color:#6c5b4c}
-.pcActs{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pcBar>*{pointer-events:auto}
 .chip{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 16px;border-radius:999px;
-  font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:#463a30;white-space:nowrap;
-  background:rgba(253,251,246,.92);border:1px solid rgba(74,55,38,.18);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 15px;border-radius:999px;
+  font-size:16px;font-weight:800;letter-spacing:-.01em;color:#463a30;white-space:nowrap;
+  background:rgba(253,251,246,.9);border:1px solid rgba(74,55,38,.17);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   box-shadow:0 4px 12px rgba(66,46,28,.1);
   transition:transform .12s ease;
 }
 .chip:active{transform:scale(.96)}
 .chip svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.pcFoot{
-  margin:16px 0 0;text-align:left;
-  font-size:12.5px;font-weight:700;letter-spacing:.1em;color:#9a8a78;pointer-events:none;
-}
-@media (max-width:405px){
-  .pcMsg{font-size:26px}
-  .pcVerse{font-size:18px}
-  .pcText{padding-left:22px;padding-right:22px}
-}
+.pcFoot{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#6f6154;white-space:nowrap;padding:6px 11px;border-radius:999px;background:rgba(253,251,246,.66);-webkit-backdrop-filter:blur(8px) saturate(1.05);backdrop-filter:blur(8px) saturate(1.05);box-shadow:0 2px 8px rgba(66,46,28,.06)}
+@media (max-width:370px){ .pcFoot{display:none} }
 
 /* ══════════ 하단 엄지 독 (1줄 · 버튼 2개) ══════════ */
 .dock{
@@ -327,30 +324,18 @@ img{-webkit-user-drag:none;user-select:none}
   .dock{padding-left:8px;padding-right:8px}
   .dock .row{gap:6px}
   .tab{font-size:16px;height:44px}
-  .phCap{padding:0 16px 14px}
-  .phCap .sv{font-size:22px}
+  .phCap{padding:12px 2px 0;gap:8px}
+  .phCap .sv{font-size:19.5px}
   .cmpTitle{font-size:27px}
-  .pcText{padding-left:18px;padding-right:18px}
-  .pcMsg{font-size:24px}
 }
 @media (max-height:760px){
-  .pcFoot{display:none}
-  .pcText{padding-bottom:calc(var(--dock-h) + 8px)}
-  .pcKick{font-size:14px}
-  .pcVerse{font-size:18px;margin-top:6px}
-  .pcMsg{font-size:25px;line-height:1.4;margin-top:8px}
-  .pcTo{margin-top:8px;font-size:18px}
-  .pcActs{margin-top:10px}
-  .chip{height:44px;font-size:16px}
-  #postcard .pcGrad{height:74%;background:linear-gradient(180deg,rgba(250,247,240,0) 0%,rgba(250,247,240,.4) 28%,rgba(250,247,240,.84) 52%,rgba(250,247,240,.97) 76%,rgba(250,247,240,.99) 100%)}
+  .pcBar{top:calc(var(--safe-t) + 64px)}
 }
 @media (max-height:640px){
-  .cmpScroll{padding-top:calc(var(--safe-t) + 62px)}
   .cmpTitle{font-size:27px}
   .photo{aspect-ratio:5/6}
   .top{padding-top:calc(var(--safe-t) + 6px)}
   .top .bb-home,.pill{height:44px;font-size:16px}
-  .pcMsg{font-size:23px}
 }
 @media (prefers-reduced-motion:reduce){
   .screen.on{animation:none}
@@ -398,14 +383,13 @@ img{-webkit-user-drag:none;user-select:none}
         <button class="tab" type="button" role="tab" data-s="winter" aria-selected="false">겨울</button>
       </div>
 
-      <div class="photo" id="photo" aria-live="polite">
+      <div class="photo" id="photo">
         <img class="ly on" id="imgA" src="./assets/spring.webp" alt="" width="756" height="1344" decoding="async">
         <img class="ly" id="imgB" alt="" width="756" height="1344" decoding="async">
-        <div class="phGrad" aria-hidden="true"></div>
-        <div class="phCap">
-          <span class="sn" id="phSeason">봄</span>
-          <p class="sv" id="phVerse">벚꽃이 먼저 봄을 건네요</p>
-        </div>
+      </div>
+      <div class="phCap" aria-live="polite">
+        <span class="sn" id="phSeason">봄</span>
+        <p class="sv" id="phVerse">벚꽃이 먼저 봄을 건네요</p>
       </div>
       <p class="phHint" id="phHint">연분홍 벚꽃과 하얀 튤립이 잔잔한 물 위 유리 원반 뒤로 피어난 봄.</p>
 
@@ -417,11 +401,11 @@ img{-webkit-user-drag:none;user-select:none}
             <button class="clr" id="msgClear" type="button" aria-label="한 줄 안부 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
         </div>
-        <div class="formCard frow" id="toCard">
-          <div class="flabel"><label for="toInput">받는 분 <span class="opt">(선택)</span></label><span class="cnt" id="toCount">0/10</span></div>
+        <div class="formCard frow" id="fromCard">
+          <div class="flabel"><label for="fromInput">보내는 사람 <span class="opt">(선택)</span></label><span class="cnt" id="fromCount">0/10</span></div>
           <div class="field">
-            <input id="toInput" type="text" maxlength="256" data-max="10" placeholder="지은" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="받는 분 (선택, 최대 10자)">
-            <button class="clr" id="toClear" type="button" aria-label="받는 분 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+            <input id="fromInput" type="text" maxlength="256" data-max="10" placeholder="이름 또는 별명" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="보내는 사람 (선택, 최대 10자)">
+            <button class="clr" id="fromClear" type="button" aria-label="보내는 사람 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
         </div>
       </div>
@@ -433,16 +417,13 @@ img{-webkit-user-drag:none;user-select:none}
   <section class="screen" id="postcard" hidden aria-label="완성된 사계절 유리 오브제 엽서">
     <div class="pc">
       <img class="pcImg" id="pcImg" src="./assets/spring.webp" alt="" width="756" height="1344" decoding="async">
-      <div class="pcGrad" aria-hidden="true"></div>
-      <div class="pcText">
-        <p class="pcKick" id="pcKick">봄 엽서</p>
-        <p class="pcVerse" id="pcVerse">벚꽃이 먼저 봄을 건네요</p>
-        <p class="pcMsg" id="pcMsg"></p>
-        <p class="pcTo" id="pcTo" hidden></p>
-        <div class="pcActs">
-          <button class="chip" id="btnSeason" type="button"><svg aria-hidden="true"><use href="#i-again"/></svg><span>다른 계절 고르기</span></button>
+      <div class="pcGlass" id="pcGlass">
+        <div class="gt" id="gt">
+          <p class="gtKick" id="pcKick">봄 엽서</p>
+          <p class="gtVerse" id="pcVerse">벚꽃이 먼저 봄을 건네요</p>
+          <p class="gtMsg" id="pcMsg"></p>
+          <p class="gtFrom" id="pcFrom" hidden></p>
         </div>
-        <div class="pcFoot">반반 · 사계절 유리 오브제 엽서</div>
       </div>
     </div>
     <header class="top">
@@ -451,6 +432,10 @@ img{-webkit-user-drag:none;user-select:none}
         <span class="qmark" aria-hidden="true">?</span><span>플레이 방법</span>
       </button>
     </header>
+    <div class="pcBar">
+      <button class="chip" id="btnSeason" type="button"><svg aria-hidden="true"><use href="#i-again"/></svg><span>다른 계절 고르기</span></button>
+      <span class="pcFoot">반반 · 사계절 유리 오브제 엽서</span>
+    </div>
   </section>
 
   <!-- ══════════ 하단 엄지 독 ══════════ -->
@@ -474,12 +459,12 @@ img{-webkit-user-drag:none;user-select:none}
     <p class="sub">계절을 고르고 한 줄 안부를 적으면, 유리 원반 뒤로 그 계절의 꽃이 피어난 엽서 한 장이 열려요.</p>
     <ol class="steps">
       <li>위쪽 <b>봄 · 여름 · 가을 · 겨울</b> 탭을 누르면 유리 원반 오브제와 계절의 한 줄 시구가 살며시 바뀌어요.</li>
-      <li>아래에 <b>한 줄 안부</b>(40자까지)와 <b>받는 분</b>(선택, 10자까지)을 적어요.</li>
-      <li><b>엽서 보기</b>를 누르면 사진 위에 시구와 내 한 줄이 담긴 완성 엽서가 열려요.</li>
+      <li>아래에 <b>한 줄 안부</b>(40자까지)와 <b>보내는 사람</b>(선택, 10자까지)을 적어요. 보내는 사람을 적으면 유리 원반 아래에 <b>From.</b> 서명으로 남아요.</li>
+      <li><b>엽서 보기</b>를 누르면 유리 원반 안에 시구와 내 한 줄이 담긴 완성 엽서가 열려요.</li>
       <li><b>공유하기</b>를 누르면 계절과 한 줄이 담긴 링크가 복사돼요. 받는 분은 링크를 여는 순간 같은 엽서를 봐요.</li>
     </ol>
-    <details class="faq"><summary>받는 사람은 어떻게 열어요?</summary><div class="a">보낸 링크를 열면 고른 계절과 한 줄이 그대로 담긴 엽서가 바로 열려요. [다른 계절 고르기]로 계절을 바꾸거나 [나도 만들기]로 내 엽서를 새로 만들 수 있어요.</div></details>
-    <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">계절, 받는 분, 한 줄 안부가 담긴 주소가 클립보드에 복사돼요. 받은 링크에서 공유하기를 다시 눌러도 같은 주소가 복사돼요.</div></details>
+    <details class="faq"><summary>받는 사람은 어떻게 열어요?</summary><div class="a">보낸 링크를 열면 고른 계절과 한 줄이 그대로 담긴 유리 원반 엽서가 바로 열려요. [다른 계절 고르기]로 계절을 바꾸거나 [나도 만들기]로 내 엽서를 새로 만들 수 있어요.</div></details>
+    <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">계절, 보내는 사람, 한 줄 안부가 담긴 주소가 클립보드에 복사돼요. 받은 링크에서 공유하기를 다시 눌러도 같은 주소가 복사돼요.</div></details>
     <details class="faq"><summary>내가 쓴 내용이 저장되나요?</summary><div class="a">아니요. 서버에 아무것도 저장하지 않아요. 내용은 링크 주소에만 담겨 전달돼요.</div></details>
   </section>
 
@@ -503,7 +488,15 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
 /* ══════════ 설정 ══════════ */
-var MAX_MSG = 40, MAX_TO = 10;
+var MAX_MSG = 40, MAX_FROM = 10;
+/* 유리 원반 기하 (756×1344 원본 좌표) — 원반 중심과 반지름 */
+var GEOM = {
+  W:756, H:1344,
+  spring:{ cx:403.6, cy:930.1, r:249.4 },
+  summer:{ cx:406.9, cy:873.6, r:226.5 },
+  autumn:{ cx:438.9, cy:879.9, r:227.6 },
+  winter:{ cx:435.3, cy:911.6, r:223.2 }
+};
 var SEASONS = {
   spring: { name:'봄',   accent:'#b9647a', accentD:'#96465c', img:'./assets/spring.webp',
             verse:'벚꽃이 먼저 봄을 건네요',
@@ -533,14 +526,16 @@ var composeEl = $('#compose'), postcardEl = $('#postcard');
 var cmpScroll = $('#cmpScroll'), tabs = $('#tabs');
 var imgA = $('#imgA'), imgB = $('#imgB'), phSeason = $('#phSeason'), phVerse = $('#phVerse'), phHint = $('#phHint');
 var msgInput = $('#msgInput'), msgCount = $('#msgCount'), msgClear = $('#msgClear');
-var toInput = $('#toInput'), toCount = $('#toCount'), toClear = $('#toClear');
+var fromInput = $('#fromInput'), fromCount = $('#fromCount'), fromClear = $('#fromClear');
 var dock = $('#dock'), previewBtn = $('#previewBtn'), shareC = $('#shareC'), shareP = $('#shareP'), newBtn = $('#newBtn'), btnSeason = $('#btnSeason');
-var pcImg = $('#pcImg'), pcKick = $('#pcKick'), pcVerse = $('#pcVerse'), pcMsg = $('#pcMsg'), pcTo = $('#pcTo');
+var pcImg = $('#pcImg'), pcKick = $('#pcKick'), pcVerse = $('#pcVerse'), pcMsg = $('#pcMsg'), pcFrom = $('#pcFrom');
+var pcGlass = $('#pcGlass'), gt = $('#gt');
+var composeTop = composeEl.querySelector('.top');
 var toastEl = $('#toast'), scrim = $('#scrim'), howSheet = $('#howSheet');
 var copyModal = $('#copyModal'), copyUrl = $('#copyUrl'), copyClose = $('#copyClose');
 var howBtns = [$('#howBtn'), $('#howBtn2')];
 
-var S = { screen:'compose', season:'spring', msg:'', to:'', fromShare:false, viewCounted:false, front:'A' };
+var S = { screen:'compose', season:'spring', msg:'', from:'', fromShare:false, viewCounted:false, front:'A' };
 
 var pre = {};
 SKEYS.forEach(function(k){ var im = new Image(); im.src = SEASONS[k].img; pre[k] = im; });
@@ -631,9 +626,9 @@ function autoGrowMsg(){
 }
 function updateCounts(){
   msgCount.textContent = glen(msgInput.value) + '/' + MAX_MSG;
-  toCount.textContent = glen(toInput.value) + '/' + MAX_TO;
+  fromCount.textContent = glen(fromInput.value) + '/' + MAX_FROM;
   msgClear.setAttribute('data-empty', msgInput.value.length ? 'false' : 'true');
-  toClear.setAttribute('data-empty', toInput.value.length ? 'false' : 'true');
+  fromClear.setAttribute('data-empty', fromInput.value.length ? 'false' : 'true');
 }
 msgInput.addEventListener('input', function(){
   var v = msgInput.value;
@@ -647,16 +642,16 @@ msgInput.addEventListener('input', function(){
   updateCounts();
   autoGrowMsg();
 });
-toInput.addEventListener('input', function(){
-  var cut = gcut(toInput.value.replace(/[\r\n]+/g, ' '), MAX_TO);
-  if(cut !== toInput.value) toInput.value = cut;
-  S.to = toInput.value;
+fromInput.addEventListener('input', function(){
+  var cut = gcut(fromInput.value.replace(/[\r\n]+/g, ' '), MAX_FROM);
+  if(cut !== fromInput.value) fromInput.value = cut;
+  S.from = fromInput.value;
   updateCounts();
 });
 msgInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); msgInput.blur(); } });
-toInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); toInput.blur(); } });
+fromInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); fromInput.blur(); } });
 msgClear.addEventListener('click', function(){ msgInput.value = ''; S.msg = ''; updateCounts(); autoGrowMsg(); try{ msgInput.focus(); }catch(e){} });
-toClear.addEventListener('click', function(){ toInput.value = ''; S.to = ''; updateCounts(); try{ toInput.focus(); }catch(e){} });
+fromClear.addEventListener('click', function(){ fromInput.value = ''; S.from = ''; updateCounts(); try{ fromInput.focus(); }catch(e){} });
 
 function revealField(el, smooth, force){
   if(S.screen !== 'compose' || !el || !cmpScroll) return;
@@ -676,7 +671,7 @@ function revealField(el, smooth, force){
   if(smooth){ try{ cmpScroll.scrollTo({top: top, behavior:'smooth'}); return; }catch(e){} }
   cmpScroll.scrollTop = top;
 }
-[msgInput, toInput].forEach(function(el){
+[msgInput, fromInput].forEach(function(el){
   el.addEventListener('focus', function(){
     setTimeout(function(){ revealField(el, true); }, 90);
     setTimeout(function(){ revealField(el, true); }, 340);
@@ -700,12 +695,12 @@ tabs.addEventListener('keydown', function(e){
   if(nb) try{ nb.focus(); }catch(e2){}
 });
 
-/* ══════════ 공유 링크 (?s=&m=&to=) ══════════ */
+/* ══════════ 공유 링크 (?s=&m=&from=) ══════════ */
 function buildShareUrl(){
   var q = new URLSearchParams();
   q.set('s', S.season);
   q.set('m', S.msg.trim());
-  if(S.to.trim()) q.set('to', S.to.trim());
+  if(S.from.trim()) q.set('from', S.from.trim());
   return location.origin + location.pathname + '?' + q.toString();
 }
 function parseShare(){
@@ -715,9 +710,10 @@ function parseShare(){
   var s = String(q.get('s') || '').toLowerCase();
   if(!SEASONS[s]) return null;
   var m = gcut(String(q.get('m') || '').replace(/[\r\n]+/g, ' ').trim(), MAX_MSG);
-  var to = gcut(String(q.get('to') || '').replace(/[\r\n]+/g, ' ').trim(), MAX_TO);
-  if(!m) return { s:s, m:'', to:to, complete:false };
-  return { s:s, m:m, to:to, complete:true };
+  var fr0 = q.get('from'); if(fr0 === null || fr0 === '') fr0 = q.get('to'); /* 예전 to= 링크도 읽음 */
+  var fr = gcut(String(fr0 || '').replace(/[\r\n]+/g, ' ').trim(), MAX_FROM);
+  if(!m) return { s:s, m:'', from:fr, complete:false };
+  return { s:s, m:m, from:fr, complete:true };
 }
 
 /* ══════════ 복사 (clipboard → execCommand 폴백 → 직접 복사 모달) ══════════ */
@@ -781,6 +777,7 @@ function showCompose(focusMsg){
   postcardEl.hidden = true; postcardEl.classList.remove('on');
   composeEl.hidden = false; composeEl.classList.add('on');
   syncDock();
+  updateHdrH();
   updateCounts(); autoGrowMsg();
   if(focusMsg) setTimeout(function(){ revealField(msgInput, false, true); }, 80);
   try{ window.scrollTo(0, 0); }catch(e){}
@@ -795,25 +792,82 @@ function openPostcard(){
   pcVerse.textContent = se.verse;
   pcMsg.textContent = S.msg.trim();
   pcMsg.hidden = !S.msg.trim();
-  if(S.to.trim()){ pcTo.textContent = '— ' + S.to.trim() + '에게'; pcTo.hidden = false; }
-  else { pcTo.hidden = true; }
+  if(S.from.trim()){
+    pcFrom.textContent = '';
+    var en = document.createElement('span'); en.className = 'en'; en.textContent = 'From.';
+    pcFrom.appendChild(en);
+    pcFrom.appendChild(document.createTextNode(' ' + S.from.trim()));
+    pcFrom.hidden = false;
+  } else { pcFrom.hidden = true; }
   applyAccent();
   S.screen = 'postcard';
   composeEl.hidden = true; composeEl.classList.remove('on');
   postcardEl.hidden = false; postcardEl.classList.add('on');
   syncDock();
+  placeGlass();
+  requestAnimationFrame(function(){ placeGlass(); });
+  setTimeout(placeGlass, 90);
+  setTimeout(placeGlass, 380);
+  if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+    document.fonts.ready.then(function(){ if(S.screen === 'postcard') placeGlass(); });
+  }
+}
+
+/* ══════════ 유리 원반 안 글씨 배치 ══════════ */
+function updateHdrH(){
+  var h = composeTop ? composeTop.offsetHeight : 0;
+  if(h > 0) stage.style.setProperty('--hdr-h', h + 'px');
+}
+function placeGlass(){
+  if(S.screen !== 'postcard') return;
+  var g = GEOM[S.season]; if(!g) return;
+  var sw = stage.clientWidth, sh = stage.clientHeight;
+  var sc = Math.max(sw / GEOM.W, sh / GEOM.H);   /* object-fit: cover, 50% 50% */
+  var ox = (sw - GEOM.W * sc) / 2, oy = (sh - GEOM.H * sc) / 2;
+  var cx = ox + g.cx * sc, cy = oy + g.cy * sc, r = g.r * sc;
+  pcGlass.style.left = (cx - r).toFixed(1) + 'px';
+  pcGlass.style.top  = (cy - r).toFixed(1) + 'px';
+  pcGlass.style.width  = (2 * r).toFixed(1) + 'px';
+  pcGlass.style.height = (2 * r).toFixed(1) + 'px';
+  fitGlassText(r);
+}
+function fitGlassText(R){
+  gt.style.width = (R * 1.44).toFixed(1) + 'px';
+  var fs = Math.min(27, Math.max(13, R * 0.17));
+  var noVerse = false;
+  gt.classList.remove('noVerse');
+  for(var i = 0; i < 60; i++){
+    gt.style.setProperty('--gtfs', fs.toFixed(2) + 'px');
+    var w = gt.offsetWidth, h = gt.offsetHeight;
+    var lim = R * 0.9;
+    if((w / 2) * (w / 2) + (h / 2) * (h / 2) <= lim * lim) break;
+    fs -= 0.5;
+    if(fs < 14 && !noVerse){ noVerse = true; gt.classList.add('noVerse'); }
+    if(fs <= 8) break;
+  }
+  gt.dataset.fs = fs.toFixed(1);
+}
+function glassInfo(){
+  if(S.screen !== 'postcard') return null;
+  var g = pcGlass.getBoundingClientRect(), t = gt.getBoundingClientRect();
+  if(!g.width) return null;
+  var cx = g.left + g.width / 2, cy = g.top + g.height / 2, R = g.width / 2;
+  var pts = [[t.left, t.top], [t.right, t.top], [t.left, t.bottom], [t.right, t.bottom]];
+  var maxD = 0;
+  pts.forEach(function(c){ var d = Math.sqrt(Math.pow(c[0] - cx, 2) + Math.pow(c[1] - cy, 2)); if(d > maxD) maxD = d; });
+  return { cx:cx, cy:cy, r:R, textW:t.width, textH:t.height, maxCorner:maxD, inside:maxD <= R, ratio:maxD / R, fs:gt.dataset.fs || '' };
 }
 
 previewBtn.addEventListener('click', function(){
   if(!msgInput.value.trim()){ toast('한 줄 안부를 먼저 적어 주세요'); try{ msgInput.focus(); }catch(e){} return; }
   S.msg = msgInput.value.replace(/\s+$/, '');
-  S.to = toInput.value.trim();
+  S.from = fromInput.value.trim();
   openPostcard();
 });
 shareC.addEventListener('click', function(){
   if(!msgInput.value.trim()){ toast('한 줄 안부를 먼저 적어 주세요'); try{ msgInput.focus(); }catch(e){} return; }
   S.msg = msgInput.value.replace(/\s+$/, '');
-  S.to = toInput.value.trim();
+  S.from = fromInput.value.trim();
   copyText(buildShareUrl(), '링크가 복사되었어요!');
 });
 shareP.addEventListener('click', function(){
@@ -821,7 +875,7 @@ shareP.addEventListener('click', function(){
 });
 newBtn.addEventListener('click', function(){
   if(S.screen !== 'postcard') return;
-  S.msg = ''; S.to = ''; msgInput.value = ''; toInput.value = '';
+  S.msg = ''; S.from = ''; msgInput.value = ''; fromInput.value = '';
   try{ history.replaceState(null, '', location.pathname); }catch(e){}
   showCompose(true);
   toast('빈 엽서로 새로 시작했어요');
@@ -871,7 +925,8 @@ function updateDockH(){
 var rTimer = 0;
 function afterResize(){
   fitViewport(); updateDockH();
-  if(S.screen === 'compose') autoGrowMsg();
+  if(S.screen === 'compose'){ updateHdrH(); autoGrowMsg(); }
+  else if(S.screen === 'postcard') placeGlass();
 }
 function onResize(){ clearTimeout(rTimer); rTimer = setTimeout(afterResize, 80); }
 window.addEventListener('resize', onResize);
@@ -887,17 +942,17 @@ if(window.ResizeObserver){
 
 /* ══════════ 부팅 ══════════ */
 function boot(){
-  fitViewport(); updateDockH();
+  fitViewport(); updateDockH(); updateHdrH();
   var shared = parseShare();
   if(shared && shared.complete){
-    S.msg = shared.m; S.to = shared.to; S.fromShare = true;
-    msgInput.value = S.msg; toInput.value = S.to;
+    S.msg = shared.m; S.from = shared.from; S.fromShare = true;
+    msgInput.value = S.msg; fromInput.value = S.from;
     showSeason(shared.s, true);
     updateCounts(); autoGrowMsg();
     openPostcard();
     if(!S.viewCounted){ S.viewCounted = true; setTimeout(function(){ count('view'); }, 70); }
   } else if(shared){
-    msgInput.value = ''; toInput.value = shared.to;
+    msgInput.value = ''; fromInput.value = shared.from;
     showSeason(shared.s, true);
     updateCounts(); autoGrowMsg();
     showCompose(false);
@@ -914,10 +969,12 @@ else setTimeout(boot, 0);
 /* QA · 진단용 */
 window.__sg = {
   state: function(){
-    return { screen:S.screen, season:S.season, msg:S.msg, to:S.to, fromShare:S.fromShare,
-      counts:(window.__sgCounts||[]).slice(), scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth };
+    return { screen:S.screen, season:S.season, msg:S.msg, from:S.from, fromShare:S.fromShare,
+      counts:(window.__sgCounts||[]).slice(), glass:glassInfo(),
+      scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth };
   },
-  showSeason: showSeason
+  showSeason: showSeason,
+  place: placeGlass
 };
 })();
 </script>

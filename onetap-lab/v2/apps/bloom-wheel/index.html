@@ -107,67 +107,64 @@ img{-webkit-user-drag:none;user-select:none}
 
 /* ══════════ 1. 꽃잎 휠 화면 ══════════ */
 .cmpScroll{
-  position:absolute;left:0;right:0;top:0;bottom:0;z-index:12;
+  position:absolute;left:0;right:0;top:var(--hdr-h, 58px);bottom:0;z-index:12;
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   touch-action:pan-y;
-  padding:calc(var(--safe-t) + 74px) 20px calc(var(--dock-h) + 30px);
+  padding:12px 20px calc(var(--dock-h) + 30px);
 }
+#wheelScreen>.top{background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 86%,rgba(244,240,232,0) 100%);padding-bottom:10px}
 .cmpHead{margin:0 0 12px}
 .kicker{margin:0 0 8px;font-size:14px;font-weight:800;letter-spacing:.16em;color:var(--accent-d)}
 .cmpTitle{margin:0;font-family:var(--serif);font-size:33px;font-weight:700;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
 .cmpSub{margin:10px 0 0;font-size:17px;line-height:1.6;font-weight:600;color:#77685b;word-break:keep-all}
 
-/* 휠 */
-.wheelWrap{display:flex;justify-content:center;margin:10px 0 4px}
-.wheel{
-  position:relative;width:min(100%, 336px);aspect-ratio:1/1;
-  filter:drop-shadow(0 18px 28px rgba(70,50,30,.18)) drop-shadow(0 2px 4px rgba(70,50,30,.1));
-  touch-action:manipulation;
+/* 꽃 아치 갤러리 (3×2) — 석조 아치 엽서를 닮은 미니 아치 카드 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0 2px}
+.bloom{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  padding:6px 6px 11px;border-radius:20px 20px 16px 16px;
+  background:linear-gradient(180deg,#fdfbf5 0%,#f7f1e5 100%);
+  border:1.5px solid rgba(120,95,70,.13);
+  box-shadow:0 8px 18px rgba(80,58,36,.08),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .2s cubic-bezier(.2,.8,.24,1),border-color .18s ease,box-shadow .2s ease,opacity .2s ease;
+  cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;
 }
-.wheel .disc{
-  position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle at 50% 38%,#fdfbf6 0%,#f3eee3 58%,#e9e1d2 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+.bloom .arch{
+  position:relative;display:block;width:100%;padding:4px;
+  border-radius:999px 999px 13px 13px;
+  background:linear-gradient(160deg,#f2ebde 0%,#e4d9c6 54%,#d7c9b2 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 5px rgba(80,58,36,.14);
+  transition:background .18s ease;
 }
-.wd{
-  position:absolute;inset:0;border-radius:50%;overflow:hidden;
-  clip-path:var(--sector);background:transparent;
-  /* 터치 영역은 부채꼴만 받는다 */
-  outline-offset:-4px;
+.bloom .arch img{
+  display:block;width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:50% 48%;
+  border-radius:999px 999px 10px 10px;background:#e6edf3;
+  transition:transform .3s cubic-bezier(.2,.8,.24,1),filter .2s ease;
 }
-.wd .ph{
-  position:absolute;width:46%;aspect-ratio:1/1;
-  transform:translate(-50%,-50%) scale(1);
-  background-size:contain;background-repeat:no-repeat;background-position:center;
-  transition:transform .3s cubic-bezier(.2,.8,.24,1),filter .26s ease;
-  will-change:transform;pointer-events:none;
+.bloom .nm{display:block;margin:9px 0 0;font-family:var(--serif);font-size:clamp(14.5px,4.3vw,18px);font-weight:700;letter-spacing:-.03em;color:#33291f;line-height:1.2;white-space:nowrap}
+.bloom .mn{display:block;margin:3px 0 0;font-size:clamp(12px,3.3vw,13.5px);font-weight:700;letter-spacing:.06em;color:#8f7d68;line-height:1.2;white-space:nowrap}
+.bloom .badge{
+  position:absolute;top:9px;right:9px;z-index:3;display:grid;place-items:center;
+  width:27px;height:27px;border-radius:50%;
+  background:linear-gradient(180deg,#a47a55,#7a5434);color:#fffaf1;
+  font-family:var(--serif);font-size:15px;font-weight:800;line-height:1;
+  box-shadow:0 4px 10px rgba(70,45,25,.34),inset 0 1px 0 rgba(255,255,255,.32);
+  opacity:0;transform:scale(.5);transition:opacity .16s ease,transform .24s cubic-bezier(.2,.9,.3,1.25);
 }
-.wd:hover .ph{transform:translate(-50%,-50%) scale(1.04)}
-.wd[aria-pressed="true"] .ph{transform:translate(-50%,-50%) scale(1.12);filter:saturate(1.06) brightness(1.03)}
-.wheel[data-count="2"] .wd[aria-pressed="false"] .ph{filter:saturate(.82) brightness(.965)}
-.wheel .rims{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.wheel .rims path{
-  fill:none;stroke:rgba(74,55,38,.26);stroke-width:.55;stroke-linejoin:round;
-  transition:stroke .2s ease,stroke-width .2s ease;
+.bloom[aria-pressed="true"]{
+  border-color:#8a6242;
+  background:linear-gradient(180deg,#fffdf9 0%,#f9f1e1 100%);
+  box-shadow:0 0 0 2px rgba(138,98,66,.26),0 14px 24px rgba(80,58,36,.17),inset 0 1px 0 rgba(255,255,255,.95);
+  transform:translateY(-3px) scale(1.03);
 }
-.wheel .rims path.sel{stroke:#4a372a;stroke-width:1.15}
-.wheel .rims circle{fill:none;stroke:rgba(74,55,38,.32);stroke-width:.55}
-.hub{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:16.5%;aspect-ratio:1/1;border-radius:50%;z-index:5;
-  display:grid;place-items:center;cursor:pointer;
-  background:radial-gradient(circle at 38% 30%,#fffdf8 0%,#f6f1e6 62%,#e9e1d2 100%);
-  box-shadow:0 4px 10px rgba(70,50,30,.22),inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(74,55,38,.1);
-  color:#5a4636;font-family:var(--serif);font-weight:700;
-  transition:color .2s ease,box-shadow .25s ease;
-}
-.hub:active{transform:translate(-50%,-50%) scale(.95)}
-.hub .plus{font-size:clamp(22px,6.4vw,28px);font-weight:500;line-height:1;margin-top:-2px;letter-spacing:0}
-.hub .num{font-size:clamp(14px,3.9vw,16.5px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.wheel[data-count="1"] .hub{color:#6b4629;box-shadow:0 4px 12px rgba(70,50,30,.26),inset 0 1px 0 rgba(255,255,255,.95),0 0 0 2px rgba(138,98,66,.45)}
-.wheel[data-count="2"] .hub{color:#fffaf1;background:radial-gradient(circle at 38% 30%,#a67a54 0%,#8a6242 58%,#6b4629 100%);box-shadow:0 6px 16px rgba(90,60,30,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.bloom[aria-pressed="true"] .arch{background:linear-gradient(160deg,#d9b48c 0%,#b98d62 52%,#8a6242 100%)}
+.bloom[aria-pressed="true"] .badge{opacity:1;transform:none}
+.bloom[aria-pressed="true"] .arch img{transform:scale(1.035)}
+.bloom:active{transform:translateY(-1px) scale(.985)}
+.gallery[data-count="2"] .bloom[aria-pressed="false"]{opacity:.9}
+.gallery[data-count="2"] .bloom[aria-pressed="false"] .arch img{filter:saturate(.82) brightness(.985)}
 
-.pickLine{margin:6px 0 0;text-align:center;font-size:18px;font-weight:700;letter-spacing:-.01em;color:#6f6053;min-height:26px;word-break:keep-all}
+.pickLine{margin:12px 0 0;text-align:center;font-size:18px;font-weight:700;letter-spacing:-.01em;color:#6f6053;min-height:26px;word-break:keep-all}
 .pickLine b{color:var(--accent-d);font-weight:800}
 .picks{display:flex;justify-content:center;gap:8px;margin:10px 0 0;min-height:0}
 .pickChip{
@@ -247,7 +244,8 @@ img{-webkit-user-drag:none;user-select:none}
   color:#3a2f25;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap;
   text-shadow:0 1px 0 rgba(255,252,246,.6);
 }
-.pcTo{margin:10px 0 0;font-size:19px;font-weight:700;letter-spacing:-.01em;color:#6c5b4c}
+.pcFrom{margin:12px 0 0;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.01em;color:#4c3c2f}
+.pcFrom .en{font-style:italic;font-weight:600;letter-spacing:.03em;color:#8a6a52}
 .pcActs{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .chip{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 16px;border-radius:999px;
@@ -358,6 +356,9 @@ img{-webkit-user-drag:none;user-select:none}
   .pcText{padding-left:18px;padding-right:18px}
   .pcPhrase{font-size:23px}
   .pickChip{font-size:15.5px;padding:0 12px}
+  .gallery{gap:8px}
+  .bloom{padding:5px 5px 9px;border-radius:18px 18px 14px 14px}
+  .bloom .nm{margin-top:7px}
 }
 @media (max-height:760px){
   .pcFoot{display:none}
@@ -366,24 +367,22 @@ img{-webkit-user-drag:none;user-select:none}
   .pcPhrase{font-size:25px;line-height:1.36;margin-top:6px}
   .pcTag{margin-top:10px;font-size:13px}
   .pcMsg{font-size:19.5px;line-height:1.5;margin-top:3px}
-  .pcTo{margin-top:8px;font-size:18px}
+  .pcFrom{margin-top:8px;font-size:18px}
   .pcActs{margin-top:10px}
   .chip{height:44px;font-size:16px}
   #postcard .pcGrad{height:76%;background:linear-gradient(180deg,rgba(246,242,234,0) 0%,rgba(246,242,234,.5) 26%,rgba(246,242,234,.9) 50%,rgba(246,242,234,.98) 74%,rgba(246,242,234,.99) 100%)}
 }
 @media (max-height:640px){
-  .cmpScroll{padding-top:calc(var(--safe-t) + 62px)}
   .cmpTitle{font-size:27px}
-  .wheel{width:min(100%, 290px)}
   .top{padding-top:calc(var(--safe-t) + 6px)}
   .top .bb-home,.pill{height:44px;font-size:16px}
   .pcPhrase{font-size:23px}
   .pcMsg{font-size:18.5px}
-  .pcTo{font-size:17px}
+  .pcFrom{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){
   .screen.on{animation:none}
-  .wd .ph{transition-duration:.1s}
+  .bloom .arch img{transition-duration:.1s}
   #postcard .pcImg{animation:none}
   .sheet{transition-duration:.12s}
   .btn.acc.nudge{animation:none}
@@ -419,17 +418,11 @@ img{-webkit-user-drag:none;user-select:none}
       <div class="cmpHead">
         <p class="kicker">여섯 송이, 열다섯 아치</p>
         <h1 class="cmpTitle">꽃잎 휠 조합 편지</h1>
-        <p class="cmpSub">휠에서 꽃 두 송이를 고르면, 석조 아치 안에 그 꽃들이 피어난 엽서가 열려요.</p>
+        <p class="cmpSub">여섯 송이 아치 갤러리에서 꽃 두 송이를 고르면, 석조 아치 안에 그 꽃들이 피어난 엽서가 열려요.</p>
       </div>
 
-      <div class="wheelWrap">
-        <div class="wheel" id="wheel" data-count="0" role="group" aria-label="꽃 여섯 송이 중 두 송이 고르기">
-          <div class="disc" id="disc"></div>
-          <svg class="rims" id="rims" viewBox="0 0 100 100" aria-hidden="true"></svg>
-          <button class="hub" id="hub" type="button" aria-label="가운데 동그라미 — 꽃 두 송이를 고르면 엽서를 열어요"><span class="hubTxt" id="hubTxt">+</span></button>
-        </div>
-      </div>
-      <p class="pickLine" id="pickLine" aria-live="polite">휠에서 꽃 두 송이를 골라 주세요</p>
+      <div class="gallery" id="gallery" data-count="0" role="group" aria-label="꽃 여섯 송이 중 두 송이 고르기"></div>
+      <p class="pickLine" id="pickLine" aria-live="polite">꽃 두 송이를 골라 주세요</p>
       <div class="picks" id="picks">
         <button class="pickChip" type="button" data-slot="0" data-empty="true" aria-label="첫 번째 꽃 자리"><span class="n">첫째</span><span class="nm">꽃 하나</span></button>
         <button class="pickChip" type="button" data-slot="1" data-empty="true" aria-label="두 번째 꽃 자리"><span class="n">둘째</span><span class="nm">꽃 하나</span></button>
@@ -443,11 +436,11 @@ img{-webkit-user-drag:none;user-select:none}
             <button class="clr" id="msgClear" type="button" aria-label="한 줄 마음 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
         </div>
-        <div class="formCard frow" id="toCard">
-          <div class="flabel"><label for="toInput">받는 분 <span class="opt">(선택)</span></label><span class="cnt" id="toCount">0/10</span></div>
+        <div class="formCard frow" id="fromCard">
+          <div class="flabel"><label for="fromInput">보내는 사람 <span class="opt">(선택)</span></label><span class="cnt" id="fromCount">0/10</span></div>
           <div class="field">
-            <input id="toInput" type="text" maxlength="256" data-max="10" placeholder="지은" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="받는 분 (선택, 최대 10자)">
-            <button class="clr" id="toClear" type="button" aria-label="받는 분 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+            <input id="fromInput" type="text" maxlength="256" data-max="10" placeholder="이름 또는 별명" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="보내는 사람 (선택, 최대 10자)">
+            <button class="clr" id="fromClear" type="button" aria-label="보내는 사람 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
         </div>
       </div>
@@ -465,7 +458,7 @@ img{-webkit-user-drag:none;user-select:none}
         <p class="pcPhrase" id="pcPhrase"></p>
         <p class="pcTag" id="pcTag">추천 한 줄</p>
         <p class="pcMsg" id="pcMsg"></p>
-        <p class="pcTo" id="pcTo" hidden></p>
+        <p class="pcFrom" id="pcFrom" hidden></p>
         <div class="pcActs">
           <button class="chip" id="makeBtn" type="button"><svg aria-hidden="true"><use href="#i-pen"/></svg><span>나도 꽃 두 송이 골라 보기</span></button>
         </div>
@@ -498,15 +491,15 @@ img{-webkit-user-drag:none;user-select:none}
       <h2 id="howTitle">? 플레이 방법</h2>
       <button class="xbtn" type="button" data-close aria-label="닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <p class="sub">꽃잎 휠에서 꽃 두 송이를 고르면, 석조 아치 안에 두 꽃이 나란히 피어난 엽서가 열려요.</p>
+    <p class="sub">여섯 송이 아치 갤러리에서 꽃 두 송이를 고르면, 석조 아치 안에 두 꽃이 나란히 피어난 엽서가 열려요.</p>
     <ol class="steps">
-      <li>휠의 <b>꽃 여섯 송이</b>(양귀비 · 아이리스 · 수국 · 오키드 · 백합 · 라넌큘러스) 가운데 두 송이를 차례로 눌러요. 가운데 동그라미가 <b>+ → 1/2 → 2/2</b>로 바뀌어요.</li>
+      <li>아치 갤러리의 <b>꽃 여섯 송이</b>(양귀비 · 아이리스 · 수국 · 오키드 · 백합 · 라넌큘러스) 가운데 두 송이를 차례로 눌러요. 고른 꽃에는 <b>1</b> · <b>2</b> 숫자 배지가 붙어요.</li>
       <li>고른 꽃을 다시 누르면 풀려요. 두 송이를 고른 뒤 다른 꽃을 누르면 먼저 고른 꽃이 바뀌어요.</li>
-      <li>원하면 <b>한 줄 마음</b>(40자까지)과 <b>받는 분</b>(선택, 10자까지)을 적어요. 비워 두면 조합에 어울리는 추천 한 줄이 함께해요.</li>
+      <li>원하면 <b>한 줄 마음</b>(40자까지)과 <b>보내는 사람</b>(선택, 10자까지)을 적어요. 보내는 사람을 적으면 엽서 아래에 <b>From.</b> 서명으로 남아요. 비워 두면 조합에 어울리는 추천 한 줄이 함께해요.</li>
       <li><b>엽서 열기</b>를 누르면 열다섯 조합 가운데 그 조합의 아치 엽서가 열려요. <b>공유하기</b>를 누르면 조합과 한 줄이 담긴 링크가 복사돼요.</li>
     </ol>
     <details class="faq"><summary>받는 사람은 어떻게 열어요?</summary><div class="a">보낸 링크를 열면 두 꽃과 한 줄이 그대로 담긴 아치 엽서가 바로 열려요. [다시 고르기]로 꽃을 바꾸거나 [나도 꽃 두 송이 골라 보기]로 내 엽서를 새로 만들 수 있어요.</div></details>
-    <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">고른 꽃 두 송이와 받는 분, 한 줄 마음이 담긴 주소가 클립보드에 복사돼요. 받은 링크에서 공유하기를 다시 눌러도 같은 주소가 복사돼요.</div></details>
+    <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">고른 꽃 두 송이와 보내는 사람, 한 줄 마음이 담긴 주소가 클립보드에 복사돼요. 받은 링크에서 공유하기를 다시 눌러도 같은 주소가 복사돼요.</div></details>
     <details class="faq"><summary>내가 쓴 내용이 저장되나요?</summary><div class="a">아니요. 서버에 아무것도 저장하지 않아요. 내용은 링크 주소에만 담겨 전달돼요.</div></details>
   </section>
 
@@ -530,18 +523,16 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
 /* ══════════ 설정 ══════════ */
-var MAX_MSG = 40, MAX_TO = 10;
+var MAX_MSG = 40, MAX_FROM = 10;
 var ORDER = ['poppy','iris','hydrangea','orchid','lily','ranunculus'];   /* 조합 키 정규 순서 */
 var FLOWERS = {
-  poppy:      { name:'양귀비',     mean:'위로 · 달램',  img:'./assets/flower-poppy.webp' },
-  iris:       { name:'아이리스',   mean:'희망 · 지혜',  img:'./assets/flower-iris.webp' },
-  hydrangea:  { name:'수국',       mean:'진심 · 감사',  img:'./assets/flower-hydrangea.webp' },
-  orchid:     { name:'오키드',     mean:'우아함 · 존경', img:'./assets/flower-orchid.webp' },
-  lily:       { name:'백합',       mean:'순수 · 축복',  img:'./assets/flower-lily.webp' },
-  ranunculus: { name:'라넌큘러스', mean:'매력 · 기쁨',  img:'./assets/flower-ranunculus.webp' }
+  poppy:      { name:'양귀비',     mn:'위로', mean:'위로 · 달램',   spec:'./assets/spec-poppy.webp' },
+  iris:       { name:'아이리스',   mn:'희망', mean:'희망 · 지혜',   spec:'./assets/spec-iris.webp' },
+  hydrangea:  { name:'수국',       mn:'진심', mean:'진심 · 감사',   spec:'./assets/spec-hydrangea.webp' },
+  orchid:     { name:'오키드',     mn:'우아', mean:'우아함 · 존경', spec:'./assets/spec-orchid.webp' },
+  lily:       { name:'백합',       mn:'순수', mean:'순수 · 축복',   spec:'./assets/spec-lily.webp' },
+  ranunculus: { name:'라넌큘러스', mn:'매력', mean:'매력 · 기쁨',   spec:'./assets/spec-ranunculus.webp' }
 };
-/* 시계 방향(12시부터): 아이리스 · 수국 · 오키드 · 백합 · 라넌큘러스 · 양귀비 (승인 시안 1a와 동일 배치) */
-var WHEEL_ORDER = ['iris','hydrangea','orchid','lily','ranunculus','poppy'];
 
 /* 15조합 — 꽃말 조합 문구 + 추천 짧은 편지 한 줄 (직접 기획) */
 var PAIRS = {
@@ -570,74 +561,41 @@ function pairKey(a, b){
 
 var stage = $('#stage');
 var wheelScreen = $('#wheelScreen'), postcardEl = $('#postcard');
-var hub = $('#hub');
-var cmpScroll = $('#cmpScroll'), wheel = $('#wheel'), disc = $('#disc'), rims = $('#rims'), hubTxt = $('#hubTxt');
+var cmpScroll = $('#cmpScroll'), gallery = $('#gallery'), composeTop = wheelScreen.querySelector('.top');
 var pickLine = $('#pickLine'), picksEl = $('#picks');
 var msgInput = $('#msgInput'), msgCount = $('#msgCount'), msgClear = $('#msgClear');
-var toInput = $('#toInput'), toCount = $('#toCount'), toClear = $('#toClear');
+var fromInput = $('#fromInput'), fromCount = $('#fromCount'), fromClear = $('#fromClear');
 var dock = $('#dock'), openBtn = $('#openBtn'), shareW = $('#shareW'), shareP = $('#shareP'), againBtn = $('#againBtn'), makeBtn = $('#makeBtn');
-var pcImg = $('#pcImg'), pcPair = $('#pcPair'), pcPhrase = $('#pcPhrase'), pcTag = $('#pcTag'), pcMsg = $('#pcMsg'), pcTo = $('#pcTo');
+var pcImg = $('#pcImg'), pcPair = $('#pcPair'), pcPhrase = $('#pcPhrase'), pcTag = $('#pcTag'), pcMsg = $('#pcMsg'), pcFrom = $('#pcFrom');
 var toastEl = $('#toast'), scrim = $('#scrim'), howSheet = $('#howSheet');
 var copyModal = $('#copyModal'), copyUrl = $('#copyUrl'), copyClose = $('#copyClose');
 var howBtns = [$('#howBtn'), $('#howBtn2')];
 
-var S = { screen:'wheel', picks:[], msg:'', to:'', fromShare:false, viewCounted:false };
-var wedgeEls = {}, rimEls = {};
+var S = { screen:'wheel', picks:[], msg:'', from:'', fromShare:false, viewCounted:false };
+var cardEls = {}, badgeEls = {};
 
-/* ══════════ 휠 만들기 ══════════ */
-var GAP = 1.5, RAD = 49.4;
-function polar(aDeg, r){
-  var a = aDeg * Math.PI / 180;
-  return [50 + r * Math.sin(a), 50 - r * Math.cos(a)];
-}
-function sectorPoints(a0, a1, r){
-  var pts = [[50, 50]];
-  var steps = Math.max(2, Math.ceil((a1 - a0) / 4));
-  for(var i = 0; i <= steps; i++) pts.push(polar(a0 + (a1 - a0) * i / steps, r));
-  return pts;
-}
-function polygonCss(pts){
-  return 'polygon(' + pts.map(function(p){ return p[0].toFixed(3) + '% ' + p[1].toFixed(3) + '%'; }).join(',') + ')';
-}
-function pathD(pts){
-  return pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(2) + ' ' + p[1].toFixed(2); }).join(' ') + ' Z';
-}
-function buildWheel(){
-  var svgNS = 'http://www.w3.org/2000/svg';
-  WHEEL_ORDER.forEach(function(id, i){
-    var st = i * 60, en = st + 60;
-    var a0 = st + GAP / 2, a1 = en - GAP / 2;
+/* ══════════ 꽃 아치 갤러리 만들기 (3×2) ══════════ */
+function buildGallery(){
+  ORDER.forEach(function(id){
     var f = FLOWERS[id];
-    /* 부채꼴 버튼 */
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'wd';
+    btn.className = 'bloom';
     btn.setAttribute('data-f', id);
     btn.setAttribute('aria-pressed', 'false');
     btn.setAttribute('aria-label', f.name + ' 꽃 고르기 — ' + f.mean);
-    btn.style.setProperty('--sector', polygonCss(sectorPoints(a0, a1, RAD)));
-    btn.style.clipPath = polygonCss(sectorPoints(a0, a1, RAD));
-    var ph = document.createElement('span');
-    ph.className = 'ph';
-    ph.style.backgroundImage = 'url(' + f.img + ')';
-    var mid = (st + en) / 2;
-    var c = polar(mid, 29.5);
-    ph.style.left = c[0].toFixed(2) + '%';
-    ph.style.top = c[1].toFixed(2) + '%';
-    btn.appendChild(ph);
+    var arch = document.createElement('span'); arch.className = 'arch';
+    var img = document.createElement('img');
+    img.src = f.spec; img.alt = ''; img.width = 220; img.height = 220; img.decoding = 'async'; img.draggable = false;
+    arch.appendChild(img);
+    var badge = document.createElement('span'); badge.className = 'badge'; badge.setAttribute('aria-hidden', 'true');
+    var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = f.name;
+    var mn = document.createElement('span'); mn.className = 'mn'; mn.textContent = f.mn;
+    btn.appendChild(arch); btn.appendChild(badge); btn.appendChild(nm); btn.appendChild(mn);
     btn.addEventListener('click', function(){ togglePick(id); });
-    disc.appendChild(btn);
-    wedgeEls[id] = btn;
-    /* 테두리(path) */
-    var p = document.createElementNS(svgNS, 'path');
-    p.setAttribute('d', pathD(sectorPoints(a0, a1, RAD)));
-    p.setAttribute('data-f', id);
-    rims.appendChild(p);
-    rimEls[id] = p;
+    gallery.appendChild(btn);
+    cardEls[id] = btn; badgeEls[id] = badge;
   });
-  var c = document.createElementNS(svgNS, 'circle');
-  c.setAttribute('cx', '50'); c.setAttribute('cy', '50'); c.setAttribute('r', String(RAD));
-  rims.appendChild(c);
 }
 
 /* ══════════ 선택 상태 ══════════ */
@@ -656,17 +614,15 @@ function togglePick(id){
 }
 function syncWheel(){
   var n = S.picks.length;
-  wheel.setAttribute('data-count', String(n));
-  WHEEL_ORDER.forEach(function(id){
-    var on = S.picks.indexOf(id) >= 0;
-    wedgeEls[id].setAttribute('aria-pressed', String(on));
-    if(on) rimEls[id].classList.add('sel'); else rimEls[id].classList.remove('sel');
+  gallery.setAttribute('data-count', String(n));
+  ORDER.forEach(function(id){
+    var idx = S.picks.indexOf(id);
+    cardEls[id].setAttribute('aria-pressed', String(idx >= 0));
+    badgeEls[id].textContent = (idx >= 0) ? String(idx + 1) : '';
   });
-  hubTxt.innerHTML = (n === 0) ? '+' : (n + '/2');
-  hubTxt.className = (n === 0) ? 'hubTxt plus' : 'hubTxt num';
 
   /* 문구 */
-  if(n === 0) pickLine.innerHTML = '휠에서 꽃 두 송이를 골라 주세요';
+  if(n === 0) pickLine.innerHTML = '꽃 두 송이를 골라 주세요';
   else if(n === 1) pickLine.innerHTML = '<b>' + FLOWERS[S.picks[0]].name + '</b> — 한 송이 더 골라요';
   else {
     var k = pairKey(S.picks[0], S.picks[1]);
@@ -689,10 +645,6 @@ function syncWheel(){
     openBtn.classList.remove('ready');
   }
 }
-hub.addEventListener('click', function(){
-  if(S.picks.length === 2){ openBtn.click(); }
-  else { toast(S.picks.length === 0 ? '휠에서 꽃 두 송이를 골라 주세요' : '한 송이 더 고르면 엽서가 열려요'); }
-});
 picksEl.addEventListener('click', function(e){
   var ch = e.target.closest && e.target.closest('.pickChip'); if(!ch) return;
   var slot = +ch.getAttribute('data-slot');
@@ -732,9 +684,9 @@ function autoGrowMsg(){
 }
 function updateCounts(){
   msgCount.textContent = glen(msgInput.value) + '/' + MAX_MSG;
-  toCount.textContent = glen(toInput.value) + '/' + MAX_TO;
+  fromCount.textContent = glen(fromInput.value) + '/' + MAX_FROM;
   msgClear.setAttribute('data-empty', msgInput.value.length ? 'false' : 'true');
-  toClear.setAttribute('data-empty', toInput.value.length ? 'false' : 'true');
+  fromClear.setAttribute('data-empty', fromInput.value.length ? 'false' : 'true');
 }
 msgInput.addEventListener('input', function(){
   var v = msgInput.value;
@@ -748,16 +700,16 @@ msgInput.addEventListener('input', function(){
   updateCounts();
   autoGrowMsg();
 });
-toInput.addEventListener('input', function(){
-  var cut = gcut(toInput.value.replace(/[\r\n]+/g, ' '), MAX_TO);
-  if(cut !== toInput.value) toInput.value = cut;
-  S.to = toInput.value;
+fromInput.addEventListener('input', function(){
+  var cut = gcut(fromInput.value.replace(/[\r\n]+/g, ' '), MAX_FROM);
+  if(cut !== fromInput.value) fromInput.value = cut;
+  S.from = fromInput.value;
   updateCounts();
 });
 msgInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); msgInput.blur(); } });
-toInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); toInput.blur(); } });
+fromInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); fromInput.blur(); } });
 msgClear.addEventListener('click', function(){ msgInput.value = ''; S.msg = ''; updateCounts(); autoGrowMsg(); try{ msgInput.focus(); }catch(e){} });
-toClear.addEventListener('click', function(){ toInput.value = ''; S.to = ''; updateCounts(); try{ toInput.focus(); }catch(e){} });
+fromClear.addEventListener('click', function(){ fromInput.value = ''; S.from = ''; updateCounts(); try{ fromInput.focus(); }catch(e){} });
 
 function revealField(el, smooth, force){
   if(S.screen !== 'wheel' || !el || !cmpScroll) return;
@@ -777,7 +729,7 @@ function revealField(el, smooth, force){
   if(smooth){ try{ cmpScroll.scrollTo({top: top, behavior:'smooth'}); return; }catch(e){} }
   cmpScroll.scrollTop = top;
 }
-[msgInput, toInput].forEach(function(el){
+[msgInput, fromInput].forEach(function(el){
   el.addEventListener('focus', function(){
     setTimeout(function(){ revealField(el, true); }, 90);
     setTimeout(function(){ revealField(el, true); }, 340);
@@ -785,7 +737,7 @@ function revealField(el, smooth, force){
   });
 });
 
-/* ══════════ 공유 링크 (?a=&b=&m=&to=) ══════════ */
+/* ══════════ 공유 링크 (?a=&b=&m=&from=) ══════════ */
 function buildShareUrl(){
   var p = null;
   if(S.picks.length === 2){ var k = pairKey(S.picks[0], S.picks[1]); if(k) p = PAIRS[k]; }
@@ -793,7 +745,7 @@ function buildShareUrl(){
   var q = new URLSearchParams();
   q.set('a', p.a); q.set('b', p.b);
   q.set('m', S.msg.trim());
-  if(S.to.trim()) q.set('to', S.to.trim());
+  if(S.from.trim()) q.set('from', S.from.trim());
   return location.origin + location.pathname + '?' + q.toString();
 }
 function parseShare(){
@@ -805,8 +757,9 @@ function parseShare(){
   var k = pairKey(a, b);
   if(!k) return null;
   var m = gcut(String(q.get('m') || '').replace(/[\r\n]+/g, ' ').trim(), MAX_MSG);
-  var to = gcut(String(q.get('to') || '').replace(/[\r\n]+/g, ' ').trim(), MAX_TO);
-  return { key:k, a:PAIRS[k].a, b:PAIRS[k].b, m:m, to:to };
+  var fr0 = q.get('from'); if(fr0 === null || fr0 === '') fr0 = q.get('to'); /* 예전 to= 링크도 읽음 */
+  var fr = gcut(String(fr0 || '').replace(/[\r\n]+/g, ' ').trim(), MAX_FROM);
+  return { key:k, a:PAIRS[k].a, b:PAIRS[k].b, m:m, from:fr };
 }
 
 /* ══════════ 복사 (clipboard → execCommand 폴백 → 직접 복사 모달) ══════════ */
@@ -866,10 +819,11 @@ function syncDock(){
   $$('.top', postcardEl).forEach(function(t){ t.style.display = pc ? '' : 'none'; });
 }
 function showWheel(clean){
-  if(clean){ S.picks = []; S.msg = ''; S.to = ''; msgInput.value = ''; toInput.value = ''; }
+  if(clean){ S.picks = []; S.msg = ''; S.from = ''; msgInput.value = ''; fromInput.value = ''; }
   S.screen = 'wheel';
   postcardEl.hidden = true; postcardEl.classList.remove('on');
   wheelScreen.hidden = false; wheelScreen.classList.add('on');
+  updateHdrH();
   syncWheel(); updateCounts(); autoGrowMsg(); syncDock();
   try{ window.scrollTo(0, 0); }catch(e){}
 }
@@ -888,8 +842,13 @@ function openPostcard(){
   var mine = S.msg.trim();
   if(mine){ pcTag.textContent = '내가 적은 한 줄'; pcMsg.textContent = mine; }
   else { pcTag.textContent = '추천 한 줄'; pcMsg.textContent = p.letter; }
-  if(S.to.trim()){ pcTo.textContent = '— ' + S.to.trim() + '에게'; pcTo.hidden = false; }
-  else pcTo.hidden = true;
+  if(S.from.trim()){
+    pcFrom.textContent = '';
+    var en = document.createElement('span'); en.className = 'en'; en.textContent = 'From.';
+    pcFrom.appendChild(en);
+    pcFrom.appendChild(document.createTextNode(' ' + S.from.trim()));
+    pcFrom.hidden = false;
+  } else pcFrom.hidden = true;
   S.screen = 'postcard';
   wheelScreen.hidden = true; wheelScreen.classList.remove('on');
   postcardEl.hidden = false; postcardEl.classList.add('on');
@@ -900,17 +859,17 @@ openBtn.addEventListener('click', function(){
   if(S.picks.length < 2){
     toast('꽃 두 송이를 먼저 골라 주세요');
     openBtn.classList.remove('nudge'); void openBtn.offsetWidth; openBtn.classList.add('nudge');
-    try{ wheel.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+    try{ gallery.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
     return;
   }
   S.msg = msgInput.value.replace(/\s+$/, '');
-  S.to = toInput.value.trim();
+  S.from = fromInput.value.trim();
   openPostcard();
 });
 shareW.addEventListener('click', function(){
   if(S.picks.length < 2){ toast('꽃 두 송이를 먼저 골라 주세요'); return; }
   S.msg = msgInput.value.replace(/\s+$/, '');
-  S.to = toInput.value.trim();
+  S.from = fromInput.value.trim();
   copyText(buildShareUrl(), '링크가 복사되었어요!');
 });
 shareP.addEventListener('click', function(){
@@ -964,10 +923,14 @@ function updateDockH(){
   var h = dock.offsetHeight || 82;
   stage.style.setProperty('--dock-h', h + 'px');
 }
+function updateHdrH(){
+  var h = composeTop ? composeTop.offsetHeight : 0;
+  if(h > 0) stage.style.setProperty('--hdr-h', h + 'px');
+}
 var rTimer = 0;
 function afterResize(){
   fitViewport(); updateDockH();
-  if(S.screen === 'wheel') autoGrowMsg();
+  if(S.screen === 'wheel'){ updateHdrH(); autoGrowMsg(); }
 }
 function onResize(){ clearTimeout(rTimer); rTimer = setTimeout(afterResize, 80); }
 window.addEventListener('resize', onResize);
@@ -983,13 +946,13 @@ if(window.ResizeObserver){
 
 /* ══════════ 부팅 ══════════ */
 function boot(){
-  buildWheel();
-  fitViewport(); updateDockH();
+  buildGallery();
+  fitViewport(); updateDockH(); updateHdrH();
   var shared = parseShare();
   if(shared){
     S.picks = [shared.a, shared.b];
-    S.msg = shared.m; S.to = shared.to; S.fromShare = true;
-    msgInput.value = S.msg; toInput.value = S.to;
+    S.msg = shared.m; S.from = shared.from; S.fromShare = true;
+    msgInput.value = S.msg; fromInput.value = S.from;
     syncWheel(); updateCounts(); autoGrowMsg();
     openPostcard();
     if(!S.viewCounted){ S.viewCounted = true; setTimeout(function(){ count('view'); }, 70); }
@@ -1009,8 +972,11 @@ else setTimeout(boot, 0);
 window.__bw = {
   state: function(){
     var k = (S.picks.length === 2) ? pairKey(S.picks[0], S.picks[1]) : null;
-    return { screen:S.screen, picks:S.picks.slice(), pair:k, msg:S.msg, to:S.to, fromShare:S.fromShare,
-      counts:(window.__bwCounts||[]).slice(), hub:hubTxt.textContent,
+    var cards = $$('.bloom', gallery).map(function(c){ var r = c.getBoundingClientRect(); return { f:c.getAttribute('data-f'), on:c.getAttribute('aria-pressed'), badge:(c.querySelector('.badge')||{}).textContent||'', w:Math.round(r.width), h:Math.round(r.height) }; });
+    return { screen:S.screen, picks:S.picks.slice(), pair:k, msg:S.msg, from:S.from, fromShare:S.fromShare,
+      counts:(window.__bwCounts||[]).slice(), cards:cards,
+      pickLine: pickLine.textContent, pickChips: $$('.pickChip', picksEl).map(function(c){ return c.textContent.trim(); }),
+      pcFromText: pcFrom.hidden ? '' : pcFrom.textContent,
       scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth };
   },
   pick: function(id){ togglePick(id); }
