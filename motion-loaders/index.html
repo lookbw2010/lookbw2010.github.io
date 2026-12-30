@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0E">
+<title>25가지 대기 모션 라이브러리 — Motion Loaders Studio</title>
+<meta name="description" content="AI가 생각할 때의 25가지 대기 모션을 이미지 없이 순수 코드로. 색·속도·크기를 바꾸고 개별 단독 HTML·라이브러리 코드·JSON으로 바로 복사하세요.">
+<style>
+  :root{
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", "Liberation Sans", Arial, "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+    --accent: #FF6B57;
+    --accent-soft: rgba(255,107,87,.14);
+    --accent-ink: #FFFFFF;
+    --radius: 18px;
+  }
+  body[data-theme="dark"]{
+    --bg:#0B0B0E; --bg-2:#141419; --bg-glass:rgba(11,11,14,.84);
+    --card:#121216; --card-2:#18181E; --chip:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.18);
+    --ink:#F5F4F0; --ink-2:#A8A8B0; --ink-3:#70707A;
+    --stage:#0E0E13; --shadow:0 26px 60px rgba(0,0,0,.5);
+  }
+  body[data-theme="light"]{
+    --bg:#F6F5F1; --bg-2:#FFFFFF; --bg-glass:rgba(246,245,241,.88);
+    --card:#FFFFFF; --card-2:#F1F0EA; --chip:rgba(20,20,25,.05);
+    --line:rgba(20,20,25,.10); --line-2:rgba(20,20,25,.20);
+    --ink:#17171B; --ink-2:#575761; --ink-3:#8B8B94;
+    --stage:#EDECE6; --shadow:0 26px 60px rgba(20,20,25,.14);
+  }
+  body[data-theme="paper"]{
+    --bg:#F4F0E8; --bg-2:#FBF8F1; --bg-glass:rgba(244,240,232,.9);
+    --card:#FBF8F1; --card-2:#EFE9DC; --chip:rgba(60,45,25,.06);
+    --line:rgba(60,45,25,.14); --line-2:rgba(60,45,25,.28);
+    --ink:#2B2620; --ink-2:#675D50; --ink-3:#9A8F7E;
+    --stage:#ECE5D6; --shadow:0 26px 60px rgba(60,45,25,.16);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html.lock, html.lock body{overflow:hidden}
+  body{
+    margin:0; font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", "Liberation Sans", Arial, "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; font-size:17px; line-height:1.55;
+    background:var(--bg); color:var(--ink);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    transition:background .35s ease, color .35s ease;
+  }
+  button,input{font-family:inherit}
+  button{color:inherit}
+  h1,h2,h3,p{margin:0}
+  [hidden]{display:none !important}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:10px;z-index:300}
+  .skip:focus{left:8px}
+
+  /* ambient glow */
+  .ambient{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(62vw 42vw at 88% -8%, var(--accent-soft), transparent 70%),
+      radial-gradient(46vw 30vw at -6% 2%, var(--accent-soft), transparent 72%);
+    opacity:.9; transition:background .35s ease;
+  }
+
+  /* ───────────── hero ───────────── */
+  .hero{position:relative;z-index:1;padding:clamp(18px,2.6vw,36px) clamp(16px,4vw,56px) clamp(16px,2.4vw,28px)}
+  .hero-inner{max-width:1280px;margin:0 auto}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:clamp(22px,3.6vw,50px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase}
+  .pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);flex:none}
+  .hero-top-right{display:flex;align-items:center;gap:16px}
+  .hero-meta{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--ink-3)}
+  .share-btn{border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;transition:.18s;min-height:44px}
+  .share-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .share-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .hero-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:clamp(20px,4vw,64px);align-items:end}
+  h1{font-size:clamp(34px,5.1vw,66px);line-height:1.05;letter-spacing:-.035em;font-weight:800;word-break:keep-all}
+  h1 .hl{color:var(--accent)}
+  .lead{font-size:clamp(17px,1.35vw,20px);color:var(--ink-2);line-height:1.62;word-break:keep-all}
+  .hero-stats{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .hero-stats>div{display:flex;align-items:baseline;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  .hero-stats b{font:700 18px/1 var(--mono);color:var(--accent)}
+  .hero-stats span{font-size:13.5px;color:var(--ink-2)}
+
+  /* ───────────── deck ───────────── */
+  .deck{position:relative;z-index:1;padding:0 clamp(16px,4vw,56px)}
+  .deck-inner{max-width:1280px;margin:0 auto;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:clamp(14px,2vw,22px);display:grid;gap:16px}
+  .deck-row{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end}
+  .field{display:grid;gap:8px;min-width:0;max-width:100%}
+  .field-label{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ink-3)}
+  .seg{display:inline-flex;background:var(--chip);padding:4px;border-radius:999px;border:1px solid var(--line);max-width:100%;flex-wrap:wrap;gap:2px}
+  .seg button{border:0;background:transparent;border-radius:999px;padding:9px 15px;font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:.18s;min-height:40px}
+  .seg button.on{background:var(--ink);color:var(--bg)}
+  .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .seg .sw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--line-2);margin-right:7px;vertical-align:-1px}
+  .accents{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .acc-btn{width:40px;height:40px;border-radius:50%;border:2px solid transparent;background:transparent;padding:3px;cursor:pointer;transition:transform .15s,border-color .15s}
+  .acc-btn i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+  .acc-btn:hover{transform:scale(1.07)}
+  .acc-btn.on{border-color:var(--ink)}
+  .acc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .acc-hex{font:600 13px/1 var(--mono);color:var(--ink-3);margin-left:4px}
+  .cats{display:flex;gap:8px;flex-wrap:wrap}
+  .cat-btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:9px 15px;font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.18s;white-space:nowrap;min-height:40px}
+  .cat-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .cat-btn:hover{border-color:var(--line-2);color:var(--ink)}
+  .cat-btn.on:hover{color:var(--accent)}
+  .cat-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+  /* ───────────── sticky custom bar ───────────── */
+  .cbar{position:sticky;top:0;z-index:40;margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .cbar-inner{max-width:1280px;margin:0 auto;padding:10px clamp(16px,4vw,56px);display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+  .sl{display:flex;align-items:center;gap:10px;flex:1 1 190px;min-width:0;min-height:40px}
+  .sl-k{font-size:14px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .sl input[type=range]{flex:1;min-width:70px;accent-color:var(--accent);height:30px;cursor:pointer}
+  .sl output{font:600 13px/1 var(--mono);color:var(--ink);min-width:46px;text-align:right}
+  .swatch-field{display:flex;align-items:center;gap:10px;min-height:40px}
+  .swatch-field input[type=color]{width:42px;height:34px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);padding:3px;cursor:pointer}
+  .pause-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:44px;transition:.18s}
+  .pause-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .pause-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .pause-btn svg{width:13px;height:13px;flex:none}
+
+  /* ───────────── views ───────────── */
+  main{position:relative;z-index:1}
+  .view{max-width:1280px;margin:0 auto;padding:clamp(18px,2.8vw,32px) clamp(16px,4vw,56px) 40px}
+  .view-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:14px}
+  .count{font:700 14px/1.2 var(--mono);letter-spacing:.06em;color:var(--accent)}
+  .hint{font-size:15px;color:var(--ink-3)}
+
+  .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .card{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:0;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 12px 14px;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s;min-width:0;font:inherit;color:inherit;width:100%}
+  .card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .card-no{font:700 13px/1 var(--mono);color:var(--ink-3);letter-spacing:.04em}
+  .card-cat{font-size:11.5px;font-weight:600;color:var(--ink-3);background:var(--chip);border-radius:999px;padding:4px 8px;white-space:nowrap;line-height:1.3}
+  .card-preview{height:calc(var(--pv, 112px) + 24px);display:flex;align-items:center;justify-content:center;min-width:0}
+  .card-mount{display:flex;align-items:center;justify-content:center}
+  .card-body{display:grid;gap:4px;min-width:0}
+  .card-name{font-size:17.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere;transition:color .18s}
+  .card:hover .card-name{color:var(--accent)}
+  .card-desc{font-size:13.5px;line-height:1.5;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+
+  @media (max-width:1180px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr)); --pv:100px} }
+  @media (max-width:600px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;--pv:92px}
+    .card{padding:10px 10px 12px;border-radius:16px}
+    .card-name{font-size:16.5px}
+    .card-desc{font-size:13px}
+  }
+
+  /* ───────────── detail view ───────────── */
+  .detail-layout{display:grid;grid-template-columns:286px minmax(0,1fr);gap:18px;align-items:start}
+  .dlist{position:sticky;top:70px;max-height:calc(100vh - 94px);overflow:auto;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:8px;display:grid;gap:2px;scrollbar-width:thin}
+  .dlist-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;text-align:left;min-width:0;transition:.15s}
+  .dlist-item .n{font:700 12px/1 var(--mono);color:var(--ink-3);width:22px;flex:none}
+  .dlist-item .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dlist-item .en{font-size:12px;color:var(--ink-3);font-weight:500;flex:none}
+  .dlist-item:hover{background:var(--chip);color:var(--ink)}
+  .dlist-item.on{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+  .dlist-item.on .n{color:var(--accent)}
+  .dlist-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  @media (max-width:900px){
+    .detail-layout{grid-template-columns:1fr}
+    .dlist{position:static;max-height:none;display:flex;overflow-x:auto;padding:6px;gap:6px;scrollbar-width:none}
+    .dlist::-webkit-scrollbar{display:none}
+    .dlist-item{flex:none;width:auto;padding:8px 12px;font-size:14px;border:1px solid var(--line)}
+    .dlist-item .nm{max-width:120px}
+    .dlist-item .en{display:none}
+  }
+
+  .detail{display:grid;gap:16px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:clamp(14px,2.2vw,24px);min-width:0}
+  .detail-head{display:flex;align-items:center;gap:14px}
+  .detail-no{font:800 15px/1 var(--mono);color:var(--accent);border:1px solid var(--line-2);border-radius:12px;padding:10px 10px;background:var(--chip);flex:none}
+  .detail-titles{flex:1;min-width:0}
+  .detail-name{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+  .detail-sub{font-size:14px;color:var(--ink-3);margin-top:4px;font-weight:600}
+  .x-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line-2);background:var(--card);font-size:17px;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:.18s;line-height:1}
+  .x-btn:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+  .x-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .detail-desc{font-size:16px;color:var(--ink-2);line-height:1.62;word-break:keep-all}
+  .use-label{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-3);margin-bottom:7px}
+  .uses{display:flex;gap:8px;flex-wrap:wrap}
+  .use-tag{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--ink);line-height:1.35}
+
+  .stage{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--stage);min-height:264px;display:flex;align-items:center;justify-content:center;padding:34px 12px 24px;overflow:hidden}
+  .stage-meta{position:absolute;left:14px;top:12px;font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--ink-3)}
+  .stage-mount{display:flex;align-items:center;justify-content:center;max-width:100%}
+
+  .controls{display:grid;gap:14px}
+  .d-slider{display:flex;align-items:center;gap:12px;min-height:40px}
+  .d-k{font-size:14px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .d-slider input{flex:1;accent-color:var(--accent);min-width:0;height:30px;cursor:pointer}
+  .d-slider output{font:600 13px/1 var(--mono);min-width:52px;text-align:right}
+  .d-row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+  .d-text{display:flex;align-items:center;gap:10px;flex:1 1 190px;min-width:0}
+  .d-inputwrap{position:relative;flex:1;min-width:0;display:flex}
+  .d-text input{flex:1;min-width:0;width:100%;border:1px solid var(--line-2);background:var(--bg-2);border-radius:10px;padding:11px 46px 11px 12px;min-height:44px;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.04em}
+  .d-text input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .d-clear{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:var(--chip);color:var(--ink-2);font-size:13px;font-weight:700;cursor:pointer;display:none;place-items:center;line-height:1}
+  .d-clear:hover{background:var(--line);color:var(--ink)}
+  .d-clear:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .d-inputwrap.has-val .d-clear{display:grid}
+  .d-acc{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .d-acc .acc-btn{width:36px;height:36px}
+  .copies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .copy{border:1px solid var(--line-2);background:var(--chip);border-radius:12px;padding:13px 10px;font-size:14px;font-weight:700;cursor:pointer;transition:.18s;color:var(--ink);min-height:50px;line-height:1.3;white-space:nowrap}
+  .copy:hover{border-color:var(--accent);color:var(--accent)}
+  .copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .copy.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .copy.primary:hover{filter:brightness(1.07);color:var(--accent-ink)}
+  .codebox{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);overflow:hidden}
+  .codebox summary{padding:13px 14px;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:46px}
+  .codebox summary::-webkit-details-marker{display:none}
+  .codebox summary::after{content:"＋";color:var(--ink-3);font-weight:700}
+  .codebox[open] summary::after{content:"－"}
+  .codebox pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);font:500 12.5px/1.68 var(--mono);color:var(--ink-2);overflow-x:auto;white-space:pre;-webkit-overflow-scrolling:touch}
+
+  @media (max-width:640px){
+    .copies{grid-template-columns:1fr}
+    .stage{min-height:230px}
+  }
+
+  /* ───────────── modal drawer ───────────── */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(4,4,7,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .2s ease}
+  .modal-drawer{position:relative;width:min(500px,100vw);height:100dvh;background:var(--bg);border-left:1px solid var(--line);box-shadow:var(--shadow);overflow-y:auto;overscroll-behavior:contain;animation:slideIn .28s cubic-bezier(.2,.8,.2,1)}
+  .modal-body{padding-bottom:36px}
+  .modal-drawer .detail{border:0;border-radius:0;background:transparent;padding:clamp(14px,2.4vw,22px)}
+  @media (max-width:640px){
+    .modal{align-items:flex-end}
+    .modal-drawer{width:100%;height:auto;max-height:90dvh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;animation:sheetIn .3s cubic-bezier(.2,.8,.2,1)}
+  }
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideIn{from{transform:translateX(44px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes sheetIn{from{transform:translateY(44px);opacity:0}to{transform:none;opacity:1}}
+
+  /* ───────────── footer + toast ───────────── */
+  .foot{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:18px clamp(16px,4vw,56px) 44px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+  .foot code{font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:200;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 28px);text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:860px){
+    .hero-main{grid-template-columns:1fr}
+    .hero-meta{display:none}
+  }
+  @media (max-width:760px){
+    body{font-size:16px}
+    .cbar-inner{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:8px 14px;align-items:center}
+    .sl{flex:none}
+    .sl input[type=range]{min-width:0}
+    .pause-btn{padding:10px 14px}
+    .swatch-field{justify-content:flex-start}
+    .hint{font-size:14px}
+  }
+  @media (max-width:360px){
+    .sl-k{font-size:13px}
+    .sl output{min-width:40px;font-size:12px}
+    .seg button{padding:8px 11px;font-size:14px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body data-theme="dark">
+<a class="skip" href="#deck">스튜디오 설정으로 건너뛰기</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>AI STATE SPECIMEN · VOL. 01</div>
+      <div class="hero-top-right">
+        <span class="hero-meta">ONE STATE / 25 MOTIONS</span>
+        <button class="share-btn" id="shareBtn" type="button">공유</button>
+      </div>
+    </div>
+    <div class="hero-main">
+      <h1>25가지 <span class="hl">대기 모션</span><br>라이브러리</h1>
+      <div class="hero-side">
+        <p class="lead">AI가 생각할 때의 25가지 표정을 이미지 없이 순수 코드로 그렸어요. 마음에 드는 모션을 골라 색·속도·크기를 바꾸고, 코드 한 줄로 복사해 가세요.</p>
+        <div class="hero-stats" aria-label="구성 요약">
+          <div><b>25</b><span>모션</span></div>
+          <div><b>1</b><span>JS 파일</span></div>
+          <div><b>0</b><span>이미지 · 의존성</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="deck" id="deck" aria-label="스튜디오 설정">
+    <div class="deck-inner">
+      <div class="deck-row">
+        <div class="field">
+          <span class="field-label" id="viewLabel">보기</span>
+          <div class="seg" id="viewSeg" role="tablist" aria-label="보기 전환">
+            <button type="button" role="tab" data-view="grid" class="on" aria-selected="true">5×5 전체 보기</button>
+            <button type="button" role="tab" data-view="detail" aria-selected="false">개별 상세·커스터마이즈</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">테마</span>
+          <div class="seg" id="themeSeg" role="group" aria-label="테마">
+            <button type="button" data-theme="dark" class="on" aria-pressed="true"><i class="sw" style="background:#0B0B0E" aria-hidden="true"></i>다크</button>
+            <button type="button" data-theme="light" aria-pressed="false"><i class="sw" style="background:#FFFFFF" aria-hidden="true"></i>라이트</button>
+            <button type="button" data-theme="paper" aria-pressed="false"><i class="sw" style="background:#F4F0E8" aria-hidden="true"></i>한지 크림</button>
+          </div>
+        </div>
+      </div>
+      <div class="deck-row">
+        <div class="field">
+          <span class="field-label">강조색 프리셋</span>
+          <div class="accents" id="accentSwatches" role="group" aria-label="강조색 프리셋"></div>
+        </div>
+        <div class="field" style="flex:1 1 320px">
+          <span class="field-label">카테고리</span>
+          <div class="cats" id="catFilters" role="tablist" aria-label="카테고리 필터"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cbar" id="customBar">
+    <div class="cbar-inner">
+      <label class="sl" for="rSpeed"><span class="sl-k">속도</span><input id="rSpeed" type="range" min="0.25" max="3" step="0.05" value="1"><output id="oSpeed" for="rSpeed">1.00×</output></label>
+      <label class="sl" for="rSize"><span class="sl-k">크기</span><input id="rSize" type="range" min="32" max="240" step="2" value="84"><output id="oSize" for="rSize">84px</output></label>
+      <label class="sl" for="rStroke"><span class="sl-k">선 굵기</span><input id="rStroke" type="range" min="0.6" max="2" step="0.05" value="1"><output id="oStroke" for="rStroke">1.00×</output></label>
+      <label class="swatch-field" for="accentPicker"><span class="sl-k">강조색</span><input id="accentPicker" type="color" value="#ff6b57" aria-label="강조색 직접 선택"></label>
+      <button type="button" id="pauseBtn" class="pause-btn" aria-pressed="false"></button>
+    </div>
+  </div>
+
+  <section class="view view-grid" id="gridView" aria-label="25종 전체 보기">
+    <div class="view-head">
+      <p class="count" id="countLabel">25종 전체</p>
+      <p class="hint">카드를 누르면 크게 보고, 내 코드로 복사할 수 있어요.</p>
+    </div>
+    <div class="grid" id="cardGrid"></div>
+  </section>
+
+  <section class="view view-detail" id="detailView" aria-label="개별 상세·커스터마이즈" hidden>
+    <div class="detail-layout">
+      <nav class="dlist" id="detailList" aria-label="모션 목록"></nav>
+      <div class="dpanel" id="detailPanel"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>MotionLoaders v1.0.0 · 순수 코드 25종</span>
+  <span>그려진 코드 · <code>motion-loaders.js</code> 하나로 어디서든</span>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-drawer" role="dialog" aria-modal="true" aria-label="모션 커스터마이즈">
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px">이 스튜디오를 쓰려면 JavaScript를 켜 주세요.</p></noscript>
+
+<script src="motion-loaders.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ML = window.MotionLoaders;
+  if (!ML) return;
+
+  var META = ML.list();
+  var BY_ID = {};
+  META.forEach(function (m) { BY_ID[m.id] = m; });
+  var GRID_IDS = META.map(function (m) { return m.id; });
+  var DEFAULT_ACCENT = '#FF6B57';
+
+  var state = {
+    view: 'grid',
+    theme: 'dark',
+    accent: DEFAULT_ACCENT,
+    speed: 1,
+    size: 84,
+    stroke: 1,
+    paused: false,
+    cat: 'all',
+    selected: null,
+    texts: {}
+  };
+
+  var gridInsts = {};
+  var detailInst = null;
+  var detailCtx = null;   // { id, modal, size }
+  var modalOpen = false;
+  var lastFocus = null;
+  var toastTimer = 0;
+  var urlTimer = 0;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ---------- tiny utils ---------- */
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function hexRgb(hex) {
+    var h = String(hex || '#000000').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16); if (isNaN(n)) n = 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgba(hex, a) { var c = hexRgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function accentInk(hex) {
+    var c = hexRgb(hex);
+    var lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+    return lum > 0.62 ? '#101014' : '#FFFFFF';
+  }
+  function fmtSpeed(v) { return Number(v).toFixed(2) + '×'; }
+  function fmtStroke(v) { return Number(v).toFixed(2) + '×'; }
+  function catName(id) {
+    for (var i = 0; i < ML.categories.length; i++) if (ML.categories[i].id === id) return ML.categories[i].ko;
+    return id;
+  }
+  function debounce(fn, ms) {
+    var t = 0;
+    return function () { clearTimeout(t); t = setTimeout(fn, ms); };
+  }
+
+  /* ---------- toast ---------- */
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2200);
+  }
+
+  /* ---------- clipboard ---------- */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text, okMsg) {
+    function done(ok) { toast(ok ? okMsg : '복사가 안 됐어요. 코드 상자를 펼쳐 길게 눌러 복사해 주세요.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ---------- theme / accent ---------- */
+  function applyAccentVars() {
+    var root = document.documentElement;
+    root.style.setProperty('--accent', state.accent);
+    root.style.setProperty('--accent-soft', rgba(state.accent, 0.14));
+    root.style.setProperty('--accent-ink', accentInk(state.accent));
+  }
+  function syncAccentUI() {
+    $$('.acc-btn').forEach(function (b) {
+      var on = (b.dataset.accent || '').toUpperCase() === state.accent;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var picker = $('#accentPicker');
+    if (picker) picker.value = state.accent.toLowerCase();
+    var hex = $('#accentHex');
+    if (hex) hex.textContent = state.accent;
+  }
+  function setAccent(hex, silent) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+    state.accent = hex.toUpperCase();
+    applyAccentVars();
+    syncAccentUI();
+    applyAll();
+    if (!silent) syncURLSoon();
+  }
+  function setTheme(th) {
+    if (!ML.themes[th]) th = 'dark';
+    state.theme = th;
+    document.body.dataset.theme = th;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', ML.themes[th].pageBg);
+    syncControlLabels();
+    applyAll();
+    syncURL();
+  }
+
+  /* ---------- global options ---------- */
+  function globalOpts() {
+    return { theme: state.theme, accent: state.accent, speed: state.speed, stroke: state.stroke, paused: state.paused };
+  }
+  function gridMaxSize() {
+    var w = window.innerWidth;
+    if (w <= 600) return 92;
+    if (w <= 900) return 100;
+    return 112;
+  }
+  function refreshGridScale() {
+    var max = gridMaxSize();
+    var s = Math.min(1, max / state.size);
+    GRID_IDS.forEach(function (id) {
+      var inst = gridInsts[id]; if (!inst) return;
+      inst.el.style.transformOrigin = 'center center';
+      inst.el.style.transform = s < 1 ? 'scale(' + s + ')' : 'none';
+    });
+  }
+  function applyAll() {
+    var go = globalOpts();
+    var max = gridMaxSize();
+    var s = Math.min(1, max / state.size);
+    GRID_IDS.forEach(function (id) {
+      var inst = gridInsts[id]; if (!inst) return;
+      inst.update(Object.assign({}, go, { size: state.size }));
+      inst.el.style.transformOrigin = 'center center';
+      inst.el.style.transform = s < 1 ? 'scale(' + s + ')' : 'none';
+    });
+    if (detailInst && detailCtx) {
+      detailInst.update(Object.assign({}, go, detailLocalOpts()));
+    }
+  }
+  function detailLocalOpts() {
+    if (!detailCtx) return {};
+    var m = BY_ID[detailCtx.id];
+    var o = { size: detailCtx.size };
+    if (m.hasText) o.text = state.texts[detailCtx.id] != null ? state.texts[detailCtx.id] : m.defaultText;
+    return o;
+  }
+
+  /* ---------- controls sync ---------- */
+  function syncControlLabels() {
+    $('#rSpeed').value = state.speed;
+    $('#oSpeed').textContent = fmtSpeed(state.speed);
+    $('#rSize').value = state.size;
+    $('#oSize').textContent = state.size + 'px';
+    $('#rStroke').value = state.stroke;
+    $('#oStroke').textContent = fmtStroke(state.stroke);
+    $$('#themeSeg button').forEach(function (b) {
+      var on = b.dataset.theme === state.theme;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var PAUSE_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3.2" height="10" rx="1" fill="currentColor"/><rect x="7.3" y="1" width="3.2" height="10" rx="1" fill="currentColor"/></svg>';
+  var PLAY_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 1.4v9.2a.6.6 0 0 0 .92.5l7.3-4.6a.6.6 0 0 0 0-1L3.32.9a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg>';
+  function syncPauseBtn() {
+    var b = $('#pauseBtn');
+    if (!b) return;
+    b.setAttribute('aria-pressed', state.paused ? 'true' : 'false');
+    b.innerHTML = (state.paused ? PLAY_ICON + '재생' : PAUSE_ICON + '일시정지');
+  }
+
+  /* ---------- URL state ---------- */
+  function buildQuery() {
+    var p = new URLSearchParams();
+    if (state.theme !== 'dark') p.set('theme', state.theme);
+    if (state.accent !== DEFAULT_ACCENT) p.set('accent', state.accent.replace('#', ''));
+    if (state.speed !== 1) p.set('speed', String(state.speed));
+    if (state.size !== 84) p.set('size', String(state.size));
+    if (state.stroke !== 1) p.set('stroke', String(state.stroke));
+    if (state.paused) p.set('paused', '1');
+    if (state.cat !== 'all') p.set('cat', state.cat);
+    var showDetail = state.view === 'detail' || modalOpen;
+    if (showDetail && state.selected) {
+      p.set('view', 'detail');
+      p.set('loader', state.selected);
+      var m = BY_ID[state.selected];
+      if (m && m.hasText && state.texts[m.id] != null) p.set('text', state.texts[m.id]);
+    }
+    return p.toString();
+  }
+  function syncURL() {
+    var q = buildQuery();
+    try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
+  }
+  function syncURLSoon() { clearTimeout(urlTimer); urlTimer = setTimeout(syncURL, 120); }
+  function readURL() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    var th = q.get('theme'); if (th && ML.themes[th]) state.theme = th;
+    var acc = q.get('accent');
+    if (acc) { acc = acc.charAt(0) === '#' ? acc : '#' + acc; if (/^#[0-9a-fA-F]{6}$/.test(acc)) state.accent = acc.toUpperCase(); }
+    if (q.get('speed') != null) { var sp = parseFloat(q.get('speed')); if (sp >= 0.25 && sp <= 3) state.speed = Math.round(sp * 100) / 100; }
+    if (q.get('size') != null) { var sz = parseInt(q.get('size'), 10); if (sz >= 32 && sz <= 240) state.size = sz; }
+    if (q.get('stroke') != null) { var st = parseFloat(q.get('stroke')); if (st >= 0.6 && st <= 2) state.stroke = Math.round(st * 100) / 100; }
+    if (q.get('paused') === '1') state.paused = true;
+    var cat = q.get('cat');
+    if (cat && ML.categories.some(function (c) { return c.id === cat; })) state.cat = cat;
+    var ld = q.get('loader'); if (ld && BY_ID[ld]) state.selected = ld;
+    if (state.selected && q.get('text')) state.texts[state.selected] = q.get('text').slice(0, 18);
+    if (q.get('view') === 'detail' && state.selected) state.view = 'detail';
+  }
+
+  /* ---------- deck builders ---------- */
+  function buildAccentSwatches() {
+    var el = $('#accentSwatches');
+    var html = ML.accents.map(function (a) {
+      return '<button type="button" class="acc-btn" data-accent="' + a.hex + '" title="' + esc(a.ko) + ' ' + a.hex + '" aria-label="' + esc(a.ko) + ' ' + a.hex + '" aria-pressed="false"><i style="background:' + a.hex + '"></i></button>';
+    }).join('');
+    html += '<span class="acc-hex" id="accentHex">' + state.accent + '</span>';
+    el.innerHTML = html;
+    $$('.acc-btn', el).forEach(function (b) {
+      b.addEventListener('click', function () { setAccent(b.dataset.accent); });
+    });
+  }
+  function buildCatFilters() {
+    var el = $('#catFilters');
+    el.innerHTML = ML.categories.map(function (c) {
+      return '<button type="button" role="tab" class="cat-btn" data-cat="' + c.id + '" aria-selected="false">' + esc(c.ko) + '</button>';
+    }).join('');
+    $$('.cat-btn', el).forEach(function (b) {
+      b.addEventListener('click', function () { setCat(b.dataset.cat); });
+    });
+  }
+  function buildGrid() {
+    var grid = $('#cardGrid');
+    META.forEach(function (m) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'card';
+      card.dataset.id = m.id;
+      card.dataset.cat = m.category;
+      card.setAttribute('aria-label', pad(m.no) + '번 ' + m.name + ' — ' + m.ko + '. 자세히 보고 커스터마이즈하기');
+      card.innerHTML =
+        '<div class="card-top"><span class="card-no">' + pad(m.no) + '</span><span class="card-cat">' + esc(m.categoryKo) + '</span></div>' +
+        '<div class="card-preview"><span class="card-mount" data-card-mount></span></div>' +
+        '<div class="card-body"><h3 class="card-name">' + esc(m.name) + '</h3><p class="card-desc">' + esc(m.descKo) + '</p></div>';
+      grid.appendChild(card);
+      var mountEl = card.querySelector('[data-card-mount]');
+      var opts = {
+        theme: state.theme, accent: state.accent, speed: state.speed, stroke: state.stroke,
+        paused: state.paused, size: state.size
+      };
+      if (state.texts[m.id] != null) opts.text = state.texts[m.id];
+      gridInsts[m.id] = ML.mount(mountEl, m.id, opts);
+      card.addEventListener('click', function () { openModalDetail(m.id); });
+    });
+    refreshGridScale();
+  }
+
+  /* ---------- category ---------- */
+  function applyCat(cat) {
+    if (!ML.categories.some(function (c) { return c.id === cat; })) cat = 'all';
+    state.cat = cat;
+    $$('#catFilters .cat-btn').forEach(function (b) {
+      var on = b.dataset.cat === cat;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var visible = 0;
+    $$('.card', $('#cardGrid')).forEach(function (card) {
+      var show = cat === 'all' || card.dataset.cat === cat;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    $('#countLabel').textContent = cat === 'all' ? '25종 전체' : catName(cat) + ' · ' + visible + '종';
+    buildDetailList();
+  }
+  function setCat(cat) {
+    applyCat(cat);
+    if (state.view === 'detail') {
+      var visibleIds = visibleMeta().map(function (m) { return m.id; });
+      if (state.selected && visibleIds.indexOf(state.selected) >= 0) {
+        highlightDetailList();
+      } else if (visibleIds.length) {
+        state.selected = visibleIds[0];
+        highlightDetailList();
+        renderDetail($('#detailPanel'), state.selected, false);
+      }
+    }
+    syncURL();
+  }
+  function visibleMeta() {
+    return META.filter(function (m) { return state.cat === 'all' || m.category === state.cat; });
+  }
+
+  /* ---------- detail list ---------- */
+  function buildDetailList() {
+    var nav = $('#detailList');
+    if (!nav) return;
+    nav.innerHTML = '';
+    visibleMeta().forEach(function (m) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dlist-item' + (m.id === state.selected ? ' on' : '');
+      b.dataset.id = m.id;
+      b.innerHTML = '<span class="n">' + pad(m.no) + '</span><span class="nm">' + esc(m.ko) + '</span><span class="en">' + esc(m.name) + '</span>';
+      b.addEventListener('click', function () {
+        if (state.selected === m.id && detailInst) return;
+        state.selected = m.id;
+        highlightDetailList();
+        renderDetail($('#detailPanel'), m.id, false);
+        syncURL();
+      });
+      nav.appendChild(b);
+    });
+  }
+  function highlightDetailList() {
+    $$('#detailList .dlist-item').forEach(function (b) { b.classList.toggle('on', b.dataset.id === state.selected); });
+    var cur = $('#detailList .dlist-item.on');
+    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+  }
+
+  /* ---------- detail HTML / rendering ---------- */
+  function detailHTML(m, asModal) {
+    var swatches = ML.accents.map(function (a) {
+      return '<button type="button" class="acc-btn" data-accent="' + a.hex + '" title="' + esc(a.ko) + ' ' + a.hex + '" aria-label="' + esc(a.ko) + ' ' + a.hex + '" aria-pressed="false"><i style="background:' + a.hex + '"></i></button>';
+    }).join('');
+    var uses = m.uses.map(function (u) { return '<span class="use-tag">' + esc(u) + '</span>'; }).join('');
+    var textVal = state.texts[m.id] != null ? state.texts[m.id] : (m.defaultText || '');
+    return '' +
+      '<article class="detail" data-detail-id="' + m.id + '">' +
+        '<header class="detail-head">' +
+          '<div class="detail-no" aria-hidden="true">' + pad(m.no) + '</div>' +
+          '<div class="detail-titles"><h2 class="detail-name" id="modalTitle">' + esc(m.name) + '</h2>' +
+          '<p class="detail-sub">' + esc(m.ko) + ' · ' + esc(m.categoryKo) + '</p></div>' +
+          '<button type="button" class="x-btn" data-close aria-label="' + (asModal ? '닫기' : '전체 보기로 돌아가기') + '" title="' + (asModal ? '닫기' : '전체 보기로 돌아가기') + '">✕</button>' +
+        '</header>' +
+        '<p class="detail-desc">' + esc(m.descKo) + '</p>' +
+        '<div class="use-block"><p class="use-label">반반플레이 추천 활용처</p><div class="uses">' + uses + '</div></div>' +
+        '<div class="stage"><span class="stage-meta">LIVE PREVIEW</span><div class="stage-mount" data-mount></div></div>' +
+        '<div class="controls">' +
+          '<label class="d-slider"><span class="d-k">크게 보기</span><input type="range" min="32" max="240" step="2" data-dsize aria-label="미리보기 크기"><output data-dsize-out></output></label>' +
+          '<div class="d-row">' +
+            (m.hasText ? '<div class="d-text"><span class="d-k">문구</span><span class="d-inputwrap' + (textVal ? ' has-val' : '') + '"><input type="text" maxlength="16" data-dtext aria-label="커스텀 문구" placeholder="' + esc(m.defaultText) + '" value="' + esc(textVal) + '"><button type="button" class="d-clear" data-textclear aria-label="문구 지우기" title="문구 지우기">✕</button></span></div>' : '') +
+            '<div class="d-acc"><span class="d-k">강조색</span><div class="accents" data-dacc>' + swatches + '</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="copies">' +
+          '<button type="button" class="copy primary" data-copy="snippet">단독 HTML 복사</button>' +
+          '<button type="button" class="copy" data-copy="mount">호출 코드 복사</button>' +
+          '<button type="button" class="copy" data-copy="json">JSON 복사</button>' +
+        '</div>' +
+        '<details class="codebox"><summary>라이브러리 호출 코드 미리보기</summary><pre><code data-code></code></pre></details>' +
+      '</article>';
+  }
+
+  function destroyDetailInst() {
+    if (detailInst) { try { detailInst.destroy(); } catch (e) {} }
+    detailInst = null;
+    detailCtx = null;
+  }
+
+  function renderDetail(container, id, asModal) {
+    destroyDetailInst();
+    var m = BY_ID[id];
+    if (!m) return;
+    container.innerHTML = detailHTML(m, asModal);
+    detailCtx = { id: id, modal: !!asModal, size: clamp(Math.max(state.size, 160), 32, 240) };
+
+    var dsize = container.querySelector('[data-dsize]');
+    var dsizeOut = container.querySelector('[data-dsize-out]');
+    dsize.value = detailCtx.size;
+    dsizeOut.textContent = detailCtx.size + 'px';
+    dsize.addEventListener('input', function () {
+      if (!detailCtx) return;
+      detailCtx.size = parseInt(dsize.value, 10);
+      dsizeOut.textContent = detailCtx.size + 'px';
+      if (detailInst) detailInst.update({ size: detailCtx.size });
+      updateDetailCode();
+    });
+
+    var dtext = container.querySelector('[data-dtext]');
+    var dwrap = container.querySelector('.d-inputwrap');
+    var dclear = container.querySelector('[data-textclear]');
+    function applyText(v) {
+      if (v.trim() === '') delete state.texts[id]; else state.texts[id] = v;
+      if (dwrap) dwrap.classList.toggle('has-val', v.length > 0);
+      if (detailInst) detailInst.update({ text: v });
+      if (gridInsts[id]) gridInsts[id].update({ text: v });
+      updateDetailCode();
+      syncURLSoon();
+    }
+    if (dtext) {
+      dtext.addEventListener('input', function () {
+        var v = dtext.value.slice(0, 18);
+        applyText(v);
+      });
+    }
+    if (dclear && dtext) {
+      dclear.addEventListener('click', function () {
+        dtext.value = '';
+        applyText('');
+        dtext.focus();
+      });
+    }
+
+    $$('[data-dacc] .acc-btn', container).forEach(function (b) {
+      b.addEventListener('click', function () { setAccent(b.dataset.accent); });
+    });
+
+    var mountEl = container.querySelector('[data-mount]');
+    detailInst = ML.mount(mountEl, id, Object.assign({}, globalOpts(), detailLocalOpts()));
+    syncAccentUI();
+
+    var xb = container.querySelector('[data-close]');
+    xb.addEventListener('click', function () {
+      if (detailCtx && detailCtx.modal) closeModal(); else setView('grid');
+    });
+
+    $$('[data-copy]', container).forEach(function (b) {
+      b.addEventListener('click', function () { copyByKind(b.dataset.copy); });
+    });
+
+    updateDetailCode();
+  }
+
+  /* ---------- copy payloads ---------- */
+  function detailSnippetOpts() {
+    var m = BY_ID[detailCtx.id];
+    var o = {
+      theme: state.theme, accent: state.accent, size: detailCtx.size,
+      speed: state.speed, stroke: state.stroke
+    };
+    if (m.hasText) o.text = state.texts[m.id] != null ? state.texts[m.id] : m.defaultText;
+    if (state.paused) o.paused = true;
+    return o;
+  }
+  function mountCode(id) {
+    var o = detailSnippetOpts();
+    var compact = {};
+    Object.keys(o).forEach(function (k) { if (o[k] !== false && o[k] != null) compact[k] = o[k]; });
+    var S = '<' + 'script', SE = '<' + '/script>';
+    return [
+      '<!-- 1) 라이브러리 한 번만 불러오기 -->',
+      S + ' src="motion-loaders.js">' + SE,
+      '',
+      '<!-- 2) 모션을 담을 자리 -->',
+      '<div id="loader"></div>',
+      '',
+      S + '>',
+      "  const loader = MotionLoaders.mount('#loader', '" + id + "', " + JSON.stringify(compact) + ');',
+      "  // 상태: 'thinking' · 'idle' · 'active' · 'done'",
+      "  loader.setState('thinking');",
+      "  // loader.update({ accent: '#4C8DFF', speed: 1.4 });",
+      "  // loader.pause(); loader.resume(); loader.destroy();",
+      SE
+    ].join('\n');
+  }
+  function configJSON(id) {
+    var m = BY_ID[id];
+    var th = ML.themes[state.theme];
+    var o = detailSnippetOpts();
+    var options = {
+      theme: state.theme,
+      accent: o.accent,
+      primary: th.primary,
+      muted: th.muted,
+      bg: 'transparent',
+      size: o.size,
+      speed: o.speed,
+      stroke: o.stroke
+    };
+    if (m.hasText) options.text = o.text;
+    options.paused = !!state.paused;
+    options.reducedMotion = 'auto';
+    options.state = 'thinking';
+    return JSON.stringify({ id: m.id, no: m.no, name: m.name, ko: m.ko, options: options }, null, 2);
+  }
+  function updateDetailCode() {
+    if (!detailCtx) return;
+    var code = $('[data-code]');
+    if (code) code.textContent = mountCode(detailCtx.id);
+  }
+  function copyByKind(kind) {
+    if (!detailCtx) return;
+    var id = detailCtx.id;
+    if (kind === 'snippet') {
+      var html = ML.snippet(id, detailSnippetOpts());
+      copyText(html, '개별 단독 HTML을 복사했어요 — 빈 .html 파일에 붙여넣으면 바로 열려요.');
+    } else if (kind === 'mount') {
+      copyText(mountCode(id), '라이브러리 호출 코드를 복사했어요.');
+    } else if (kind === 'json') {
+      copyText(configJSON(id), '설정 JSON을 복사했어요.');
+    }
+  }
+
+  /* ---------- views / modal ---------- */
+  function setView(v, opts) {
+    var prev = state.view;
+    state.view = v === 'detail' ? 'detail' : 'grid';
+    $$('#viewSeg button').forEach(function (b) {
+      var on = b.dataset.view === state.view;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#gridView').hidden = state.view !== 'grid';
+    $('#detailView').hidden = state.view !== 'detail';
+    if (state.view === 'detail') {
+      if (modalOpen) closeModal();
+      var vis = visibleMeta();
+      if (!state.selected || !BY_ID[state.selected] || (state.cat !== 'all' && BY_ID[state.selected].category !== state.cat)) {
+        state.selected = vis.length ? vis[0].id : null;
+      }
+      buildDetailList();
+      if (state.selected) renderDetail($('#detailPanel'), state.selected, false);
+      if (opts && opts.scroll && prev !== 'detail') {
+        setTimeout(function () {
+          var el = $('#detailView');
+          var y = el.getBoundingClientRect().top + window.pageYOffset - 70;
+          try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+        }, 40);
+      }
+    } else {
+      destroyDetailInst();
+      $('#detailPanel').innerHTML = '';
+      if (opts && opts.scroll && prev !== 'grid') {
+        setTimeout(function () {
+          var el = $('#gridView');
+          var y = el.getBoundingClientRect().top + window.pageYOffset - 70;
+          try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+        }, 40);
+      }
+    }
+    syncURL();
+  }
+
+  function openModalDetail(id) {
+    if (!BY_ID[id]) return;
+    state.selected = id;
+    lastFocus = document.activeElement;
+    renderDetail($('#modalBody'), id, true);
+    $('#modal').hidden = false;
+    modalOpen = true;
+    document.documentElement.classList.add('lock');
+    setTimeout(function () {
+      var xb = $('#modalBody .x-btn');
+      if (xb) xb.focus();
+    }, 40);
+    syncURL();
+  }
+  function closeModal() {
+    if (!modalOpen) return;
+    $('#modal').hidden = true;
+    modalOpen = false;
+    document.documentElement.classList.remove('lock');
+    destroyDetailInst();
+    $('#modalBody').innerHTML = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    syncURL();
+  }
+
+  /* ---------- bind controls ---------- */
+  function bindControls() {
+    $$('#viewSeg button').forEach(function (b) {
+      b.addEventListener('click', function () { setView(b.dataset.view, { scroll: true }); });
+    });
+    $$('#themeSeg button').forEach(function (b) {
+      b.addEventListener('click', function () { setTheme(b.dataset.theme); });
+    });
+    $('#rSpeed').addEventListener('input', function (e) {
+      state.speed = clamp(parseFloat(e.target.value), 0.25, 3);
+      $('#oSpeed').textContent = fmtSpeed(state.speed);
+      applyAll(); syncURLSoon();
+    });
+    $('#rSize').addEventListener('input', function (e) {
+      state.size = clamp(parseInt(e.target.value, 10), 32, 240);
+      $('#oSize').textContent = state.size + 'px';
+      applyAll(); syncURLSoon();
+    });
+    $('#rStroke').addEventListener('input', function (e) {
+      state.stroke = clamp(parseFloat(e.target.value), 0.6, 2);
+      $('#oStroke').textContent = fmtStroke(state.stroke);
+      applyAll(); syncURLSoon();
+    });
+    $('#accentPicker').addEventListener('input', function (e) {
+      setAccent(e.target.value);
+    });
+    $('#pauseBtn').addEventListener('click', function () {
+      state.paused = !state.paused;
+      syncPauseBtn();
+      applyAll();
+      syncURL();
+    });
+    $('#shareBtn').addEventListener('click', function () {
+      syncURL();
+      copyText(location.href, '링크를 복사했어요 — 지금 설정 그대로 열려요.');
+    });
+    $('#modal .modal-backdrop').addEventListener('click', closeModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalOpen) closeModal();
+    });
+    window.addEventListener('resize', debounce(function () {
+      refreshGridScale();
+    }, 120));
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    readURL();
+    document.body.dataset.theme = state.theme;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', ML.themes[state.theme].pageBg);
+    applyAccentVars();
+    buildAccentSwatches();
+    buildCatFilters();
+    buildGrid();
+    bindControls();
+    applyCat(state.cat);
+    syncControlLabels();
+    syncPauseBtn();
+    syncAccentUI();
+    if (state.view === 'detail' && state.selected) {
+      setView('detail');
+      setTimeout(function () {
+        var el = $('#detailView');
+        if (!el) return;
+        var y = el.getBoundingClientRect().top + window.pageYOffset - 70;
+        try { window.scrollTo({ top: Math.max(0, y), behavior: 'auto' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+      }, 60);
+    } else {
+      state.view = 'grid';
+      $$('#viewSeg button').forEach(function (b) {
+        var on = b.dataset.view === 'grid';
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      syncURL();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
