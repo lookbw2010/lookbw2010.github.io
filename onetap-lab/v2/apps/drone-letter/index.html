@@ -329,6 +329,12 @@ img{-webkit-user-drag:none;user-select:none}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* 터치 기기(iOS Safari/WKWebView): 애니메이션 캔버스 위 backdrop-filter 블러는 프레임마다 재계산되어 GPU를 크게 잡아먹으므로 불투명 유리 배경으로 대체 */
+@media (pointer:coarse),(hover:none){
+  .top .bb-home,.pill{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,18,38,.88)}
+  .prompt{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,12,26,.84)}
+  .dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(6,10,22,.92) 0%,rgba(5,8,18,.985) 48%)}
+}
 @media (max-height:640px){
   .cmpTitle{font-size:28px}
   .top .bb-home,.pill{height:44px;font-size:16px}
@@ -510,7 +516,7 @@ img{-webkit-user-drag:none;user-select:none}
   <p class="sr" id="srLive" aria-live="polite"></p>
 </div><!-- /#stage -->
 
-<script src="./assets/shapes3d.js?v=20261231b"></script>
+<script src="./assets/shapes3d.js?v=20261231c"></script>
 <script>
 (function(){
 "use strict";
@@ -776,8 +782,13 @@ document.addEventListener('keydown', function(e){
    ═══════════════════════════════════════════════════════════════ */
 var canvas = $('#sky'), ctx = canvas.getContext('2d', {alpha:false});
 var ledCv = document.createElement('canvas'), lctx = ledCv.getContext('2d');
-var bgCv = document.createElement('canvas'), bctx = bgCv.getContext('2d');
+var reflCv = document.createElement('canvas'), rctx = reflCv.getContext('2d');
 var CW = 0, CH = 0, DPR = 1;
+/* iOS WebKit 안전 모드 — 터치 기기는 DPR 상한 1.5, LED 층은 CSS 1× 해상도, 모프 꼬리 1겹, 반사는 1/4 저해상도 버퍼 */
+var COARSE = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints > 1);
+var DPR_MAX = COARSE ? 1.5 : 2;
+var TRAIL_N = COARSE ? 1 : 2;
+var RDPR = 2, RSTRIPS = 14; /* 수면 반사 버퍼 1/2 해상도(빌리니어 2×2 박스 필터로 점 광량 보존) · 스트립 14개(기존 54~100개) */
 var bgImgs = {}, bgReady = false, bgRect = {dx:0, dy:0, s:1, dw:0, dh:0}, horizonY = 0;
 var SPR = 64;
 var FONT_MAIN = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",sans-serif';
@@ -792,33 +803,28 @@ function bgImage(k){
   return bgImgs[k];
 }
 
-function paintBgCache(){
+/* 배경은 오프스크린 bgCv(풀사이즈 캔버스 · 메모리 3배)를 없애고 이미지 원본을 매 프레임 1회 drawImage — 여기서는 위치·배율만 계산 */
+function layoutBg(){
   var im = bgImage(S.bg);
-  bctx.setTransform(1,0,0,1,0,0);
-  bctx.clearRect(0, 0, bgCv.width, bgCv.height);
-  bctx.setTransform(DPR,0,0,DPR,0,0);
-  bctx.fillStyle = '#050912'; bctx.fillRect(0, 0, CW, CH);
   bgReady = false;
-  if(im && im.complete && im.naturalWidth){
+  if(CW > 0 && CH > 0 && im && im.complete && im.naturalWidth){
     var iw = im.naturalWidth, ih = im.naturalHeight;
     var s = Math.max(CW/iw, CH/ih);
     var dw = iw*s, dh = ih*s, dx = (CW-dw)/2, dy = (CH-dh)/2;
-    try{ bctx.imageSmoothingQuality = 'high'; }catch(e){}
-    bctx.drawImage(im, dx, dy, dw, dh);
     bgRect = {dx:dx, dy:dy, s:s, dw:dw, dh:dh};
     horizonY = dy + BG[S.bg].hor * dh;
     bgReady = true;
-  } else {
+  } else if(CW > 0 && CH > 0){
     bgRect = {dx:0, dy:0, s:1, dw:CW, dh:CH};
     horizonY = CH * 0.66;
   }
 }
 function ensureBg(){
   var im = bgImage(S.bg);
-  if(im.complete && im.naturalWidth){ if(CW>0 && CH>0) paintBgCache(); return; }
-  im.addEventListener('load', function(){ if(CW>0 && CH>0){ paintBgCache(); } });
+  if(im.complete && im.naturalWidth){ if(CW>0 && CH>0) layoutBg(); return; }
+  im.addEventListener('load', function(){ if(CW>0 && CH>0) layoutBg(); });
   im.addEventListener('error', function(){});
-  try{ if(im.decode) im.decode().then(function(){ if(CW>0 && CH>0 && S.screen==='show') paintBgCache(); }, function(){}); }catch(e){}
+  try{ if(im.decode) im.decode().then(function(){ if(CW>0 && CH>0) layoutBg(); }, function(){}); }catch(e){}
 }
 
 function hexToRgb(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
@@ -826,7 +832,7 @@ function hexToRgb(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), 
 /* ── 전역 팔레트 · LED 아틀라스 · 색 혼합 LUT ── */
 var GPAL_OFF = {}, TEXT_OFF = 0;
 var GR = null, GG = null, GB = null, GN = 0;
-var ASPR = 56, atlasCv = null, MIXLUT = null;
+var ASPR = 56, ACOLS = 16, ASX = null, ASY = null, atlasCv = null, MIXLUT = null;
 
 function ensurePal(){
   if(GR) return;
@@ -857,10 +863,15 @@ function buildLut(){
   MIXLUT = L;
 }
 function buildAtlas(){
-  var c = document.createElement('canvas'); c.width = ASPR * GN; c.height = ASPR;
+  /* iOS 최대 텍스처 한도(4096~8192px) 안전 — 한 줄 12,208×56 아틀라스를 16열 격자 896×784로 교체 */
+  var rows = Math.ceil(GN / ACOLS);
+  var c = document.createElement('canvas'); c.width = ACOLS * ASPR; c.height = rows * ASPR;
   var g = c.getContext('2d');
+  ASX = new Uint16Array(GN); ASY = new Uint16Array(GN);
   for(var i = 0; i < GN; i++){
-    var cr = GR[i], cg = GG[i], cb = GB[i], cx = i * ASPR + ASPR / 2, cy = ASPR / 2, R = ASPR / 2;
+    var ax = (i % ACOLS) * ASPR, ay = ((i / ACOLS) | 0) * ASPR;
+    ASX[i] = ax; ASY[i] = ay;
+    var cr = GR[i], cg = GG[i], cb = GB[i], cx = ax + ASPR / 2, cy = ay + ASPR / 2, R = ASPR / 2;
     var lr = Math.min(255, Math.round(cr + (255 - cr) * 0.5)), lg = Math.min(255, Math.round(cg + (255 - cg) * 0.5)), lb = Math.min(255, Math.round(cb + (255 - cb) * 0.5));
     var gr = g.createRadialGradient(cx, cy, 0, cx, cy, R);
     gr.addColorStop(0, 'rgba(' + lr + ',' + lg + ',' + lb + ',1)');
@@ -1170,16 +1181,16 @@ var fcxSky = 0, fcySky = 0;
 function resizeCanvas(){
   var r = stage.getBoundingClientRect();
   var w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
-  var d = Math.min(window.devicePixelRatio || 1, 2);
+  var d = Math.min(window.devicePixelRatio || 1, DPR_MAX);
   if(w === CW && h === CH && d === DPR && canvas.width) return;
   CW = w; CH = h; DPR = d;
   canvas.width = Math.round(CW * DPR); canvas.height = Math.round(CH * DPR);
-  ledCv.width = canvas.width; ledCv.height = canvas.height;
-  bgCv.width = canvas.width; bgCv.height = canvas.height;
+  /* LED 층은 CSS 1× 해상도(예: 390×844) — 합성할 때 DPR로 확대되어 발광이 자연스럽게 번짐. 메모리·필레이트 1/4 */
+  ledCv.width = CW; ledCv.height = CH;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  lctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  paintBgCache();
+  lctx.setTransform(1, 0, 0, 1, 0, 0);
+  lctx.clearRect(0, 0, ledCv.width, ledCv.height);
+  layoutBg();
   for(var i = 0; i < allForms.length; i++) layoutForm(allForms[i]);
   if(curF) computePositions();
 }
@@ -1458,30 +1469,32 @@ function frame(now){
 
 /* ── LED 렌더 — 겹쳐도 색이 죽지 않는 source-over LED 층 + 짧은 꼬리 ── */
 function drawParticles(t){
-  lctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  lctx.setTransform(1, 0, 0, 1, 0, 0);
   lctx.globalCompositeOperation = 'source-over';
   lctx.globalAlpha = 1;
   lctx.clearRect(0, 0, CW, CH);
   if(!curF && !M.active) return;
   var alphaBase = M.active ? 0.95 : ((curF && curF.kind === 'text') ? 0.90 : 0.93);
-  var atl = atlasCv, AS = ASPR;
+  var atl = atlasCv, AS = ASPR, ax = ASX, ay = ASY, trail = TRAIL_N;
   for(var i = 0; i < N; i++){
     var px = X[i], py = Y[i], size = DSZ[i], half = size * 0.5;
     if(px < -half - 4 || px > CW + half + 4 || py < -half - 4 || py > CH + half + 4){ LX[i] = px; LY[i] = py; continue; }
-    var idx = IDX[i];
+    var idx = IDX[i], sx = ax[idx], sy = ay[idx];
     var a = SH[i] * alphaBase; if(a > 1) a = 1;
-    if(M.active){
+    if(M.active && trail > 0){
       var vx = px - LX[i], vy = py - LY[i], v = Math.sqrt(vx * vx + vy * vy);
       if(v > 0.7){
         var f = Math.min(0.55, 3.2 / v);
-        lctx.globalAlpha = a * 0.30;
-        lctx.drawImage(atl, idx * AS, 0, AS, AS, px - vx * f * 0.5 - half, py - vy * f * 0.5 - half, size, size);
-        lctx.globalAlpha = a * 0.13;
-        lctx.drawImage(atl, idx * AS, 0, AS, AS, px - vx * f - half, py - vy * f - half, size, size);
+        lctx.globalAlpha = a * (trail > 1 ? 0.30 : 0.22);
+        lctx.drawImage(atl, sx, sy, AS, AS, px - vx * f * 0.5 - half, py - vy * f * 0.5 - half, size, size);
+        if(trail > 1){
+          lctx.globalAlpha = a * 0.13;
+          lctx.drawImage(atl, sx, sy, AS, AS, px - vx * f - half, py - vy * f - half, size, size);
+        }
       }
     }
     lctx.globalAlpha = a;
-    lctx.drawImage(atl, idx * AS, 0, AS, AS, px - half, py - half, size, size);
+    lctx.drawImage(atl, sx, sy, AS, AS, px - half, py - half, size, size);
     LX[i] = px; LY[i] = py;
   }
   lctx.globalAlpha = 1;
@@ -1492,36 +1505,52 @@ function drawFrame(t){
   ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1;
   if(bgReady){
-    ctx.drawImage(bgCv, 0, 0, CW, CH);
+    ctx.drawImage(bgImage(S.bg), bgRect.dx, bgRect.dy, bgRect.dw, bgRect.dh);
   } else {
     var gr = ctx.createLinearGradient(0, 0, 0, CH);
     gr.addColorStop(0, '#0a1328'); gr.addColorStop(1, '#04060e');
     ctx.fillStyle = gr; ctx.fillRect(0, 0, CW, CH);
   }
-  /* 2) 물결 반사 — 하늘의 드론 빛을 수면에 뒤집어 비추며 흔든다 */
-  if(bgReady){
+  /* 2) 물결 반사 — LED 층을 1/2 저해상도 반사 버퍼(reflCv)에 한 번 뒤집어 담고,
+        그 작은 버퍼를 14개 스트립으로만 흔들어 합성
+        (기존: 풀사이즈 ledCv를 매 프레임 54~100조각 sourceRect drawImage + lighter) */
+  if(bgReady && curF){
     var hy = horizonY, dmax = CH - hy;
-    if(dmax > 8 && curF){
-      var refl = BG[S.bg].refl * 0.92;
-      var strip = 5;
-      var wdev = ledCv.width, hdev = ledCv.height;
-      ctx.globalCompositeOperation = 'lighter';
-      try{ ctx.imageSmoothingQuality = 'low'; }catch(e){}
-      for(var y = hy; y < CH; y += strip){
-        var d = y - hy;
-        var yS = hy - d - 1.5;
-        if(yS < 0) break;
-        var dd = d / dmax;
-        var amp = 1.2 + 8.6 * dd;
-        var off = Math.sin(d * 0.085 - t * 2.0) * amp + Math.sin(d * 0.033 + t * 1.15) * amp * 0.55;
-        var a = refl * (1 - 0.72 * Math.pow(dd, 1.15));
-        ctx.globalAlpha = a < 0 ? 0 : a;
-        ctx.drawImage(ledCv, 0, Math.max(0, yS * DPR), wdev, Math.min(strip * DPR, hdev - yS * DPR), off, y, CW, strip + 0.7);
+    if(dmax > 8){
+      var sy0 = hy - 1.5, dh = Math.min(dmax, sy0);
+      if(dh > 6){
+        var RW = Math.max(8, Math.ceil(CW / RDPR)), RH = Math.max(4, Math.ceil(dh / RDPR));
+        if(reflCv.width !== RW || reflCv.height !== RH){ reflCv.width = RW; reflCv.height = RH; }
+        rctx.setTransform(1, 0, 0, 1, 0, 0);
+        rctx.globalCompositeOperation = 'source-over';
+        rctx.globalAlpha = 1;
+        rctx.clearRect(0, 0, RW, RH);
+        rctx.imageSmoothingEnabled = true;
+        rctx.setTransform(1, 0, 0, -1, 0, RH);
+        rctx.drawImage(ledCv, 0, sy0 - dh, CW, dh, 0, 0, RW, RH);
+        rctx.setTransform(1, 0, 0, 1, 0, 0);
+        var refl = BG[S.bg].refl * 0.92;
+        var stripH = dh / RSTRIPS, rScale = RH / dh;
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.imageSmoothingEnabled = true;
+        try{ ctx.imageSmoothingQuality = 'low'; }catch(e){}
+        for(var si = 0; si < RSTRIPS; si++){
+          var d0 = si * stripH, y = hy + d0;
+          var dd = d0 / dmax;
+          var amp = 1.2 + 8.6 * dd;
+          var off = Math.sin(d0 * 0.085 - t * 2.0) * amp + Math.sin(d0 * 0.033 + t * 1.15) * amp * 0.55;
+          var a = refl * (1 - 0.72 * Math.pow(dd, 1.15));
+          ctx.globalAlpha = a < 0 ? 0 : a;
+          var sy = d0 * rScale, sh = stripH * rScale + 1;
+          if(sy + sh > RH) sh = RH - sy;
+          if(sh <= 0) break;
+          ctx.drawImage(reflCv, 0, sy, RW, sh, off, y, CW, stripH + 0.8);
+        }
+        ctx.globalAlpha = 1;
       }
-      ctx.globalAlpha = 1;
     }
   }
-  /* 3) 하늘의 드론 LED 층 합성 */
+  /* 3) 하늘의 드론 LED 층 합성(1× LED 층 → DPR 해상도로 확대) */
   ctx.globalCompositeOperation = 'lighter';
   ctx.globalAlpha = 0.97;
   ctx.drawImage(ledCv, 0, 0, CW, CH);
@@ -1538,7 +1567,7 @@ function openShow(){
   ensurePal();
   ensureBg();
   resizeCanvas();
-  paintBgCache();
+  layoutBg();
 
   var f = decodeShape(S.shape);
   if(!f) return;
@@ -1551,7 +1580,7 @@ function openShow(){
   S.mode = 'shape';
   INTRO.active = true; INTRO.age = 0; INTRO.dur = 0.9;
   tsec = 0; lastTs = 0;
-  lctx.setTransform(1,0,0,1,0,0); lctx.clearRect(0, 0, ledCv.width, ledCv.height); lctx.setTransform(DPR,0,0,DPR,0,0);
+  lctx.setTransform(1,0,0,1,0,0); lctx.clearRect(0, 0, ledCv.width, ledCv.height);
   computePositions();
   updateShowUI();
   if(!rafId) rafId = requestAnimationFrame(frame);
@@ -1686,7 +1715,10 @@ window.__dl = {
       mode: S.mode, morphKind: M.kind, morphAge: Math.round(M.age * 1000) / 1000,
       morphTotal: Math.round(M.total * 1000) / 1000,
       morphFrac: M.active ? Math.round(Math.min(1, M.age / M.total) * 1000) / 1000 : 1,
-      count: N, cw: CW, ch: CH, dpr: DPR, horizonY: Math.round(horizonY), bgReady: bgReady,
+      count: N, cw: CW, ch: CH, dpr: DPR, dprMax: DPR_MAX, coarse: COARSE, trail: TRAIL_N,
+      atlas: atlasCv ? [atlasCv.width, atlasCv.height] : null,
+      ledBuf: ledCv ? [ledCv.width, ledCv.height] : null, reflBuf: reflCv ? [reflCv.width, reflCv.height] : null,
+      horizonY: Math.round(horizonY), bgReady: bgReady,
       fps: Math.round(fpsAvg * 10) / 10, frameDt: Math.round(frameDt * 100) / 100,
       frames: perf.frames, framesMorph: perf.framesMorph,
       shapeSc: (curF && curF.kind === 'shape') ? Math.round(curF.sc * 10) / 10 : null,
