@@ -242,16 +242,19 @@ img{-webkit-user-drag:none;user-select:none}
   border-top:1px solid rgba(255,255,255,.1);
   box-shadow:0 -8px 24px rgba(0,0,0,.36);
 }
-.dock .row{display:flex;align-items:stretch;gap:10px}
+.dock .row{display:flex;align-items:stretch;gap:8px}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;flex:1 1 0;
-  height:60px;padding:0 8px;border-radius:17px;
-  font-family:inherit;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;flex:1 1 0;
+  height:60px;padding:0 10px;border-radius:17px;
+  font-family:inherit;font-size:17.5px;font-weight:800;letter-spacing:-.01em;line-height:1;
   white-space:nowrap;cursor:pointer;border:1px solid transparent;
   transition:transform .12s ease,box-shadow .2s ease,background .2s ease;
 }
 .btn:active{transform:scale(.975)}
-.btn svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.btn svg{display:none;width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:431px){
+  .btn{font-size:17px;gap:6px;padding:0 10px}
+}
 .btn.white{
   color:#f8f2e2;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.19);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
@@ -265,17 +268,15 @@ img{-webkit-user-drag:none;user-select:none}
   .btn{font-size:17px}
 }
 @media (max-width:360px){
-  .btn{font-size:16.5px;gap:5px;padding:0 5px}
-  .btn svg{width:18px;height:18px}
+  .btn{font-size:16px;gap:5px;padding:0 8px}
   .dock{padding-left:8px;padding-right:8px}
   .dock .row{gap:6px}
   .prompt{font-size:17px;padding:12px 18px}
   .prompt.hint{font-size:15px}
 }
-@media (max-width:330px){
-  .btn{font-size:16px;gap:4px;padding:0 3px}
-  .btn svg{width:16px;height:16px}
-  .dock .btn svg{display:none}
+@media (max-width:340px){
+  .btn{font-size:15px;gap:4px;padding:0 4px}
+  .dock{padding-left:6px;padding-right:6px}
   .top .bb-home,.pill{height:44px;font-size:16px}
   .top .bb-home{padding:0 14px 0 10px}
   .pill{padding:0 12px}
@@ -399,32 +400,32 @@ img{-webkit-user-drag:none;user-select:none}
       <h2 class="secT">드론 모양 <span>6종</span><em>하늘에 그릴 도형</em></h2>
       <div class="shapeGrid" id="shapeGrid" role="radiogroup" aria-label="드론 모양 고르기">
         <button class="opt shOpt" type="button" role="radio" data-shape="heart" aria-checked="true">
-          <span class="optIm"><img src="./assets/shape-heart.webp?v=20261231a" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="optIm"><img src="./assets/shape-heart.webp?v=20261231b" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
           <span class="optTx"><b>하트</b><i>사랑·고백</i></span>
           <span class="ck" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </button>
         <button class="opt shOpt" type="button" role="radio" data-shape="cake" aria-checked="false">
-          <span class="optIm"><img src="./assets/shape-cake.webp?v=20261231a" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="optIm"><img src="./assets/shape-cake.webp?v=20261231b" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
           <span class="optTx"><b>생일 케이크</b><i>생일·기념일</i></span>
           <span class="ck" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </button>
         <button class="opt shOpt" type="button" role="radio" data-shape="pouch" aria-checked="false">
-          <span class="optIm"><img src="./assets/shape-pouch.webp?v=20261231a" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="optIm"><img src="./assets/shape-pouch.webp?v=20261231b" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
           <span class="optTx"><b>복주머니</b><i>새해·명절</i></span>
           <span class="ck" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </button>
         <button class="opt shOpt" type="button" role="radio" data-shape="gift" aria-checked="false">
-          <span class="optIm"><img src="./assets/shape-gift.webp?v=20261231a" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="optIm"><img src="./assets/shape-gift.webp?v=20261231b" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
           <span class="optTx"><b>선물 상자</b><i>감사·축하</i></span>
           <span class="ck" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </button>
         <button class="opt shOpt" type="button" role="radio" data-shape="flower" aria-checked="false">
-          <span class="optIm"><img src="./assets/shape-flower.webp?v=20261231a" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="optIm"><img src="./assets/shape-flower.webp?v=20261231b" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
           <span class="optTx"><b>꽃 한 송이</b><i>안부·응원</i></span>
           <span class="ck" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </button>
         <button class="opt shOpt" type="button" role="radio" data-shape="moon" aria-checked="false">
-          <span class="optIm"><img src="./assets/shape-moon.webp?v=20261231a" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="optIm"><img src="./assets/shape-moon.webp?v=20261231b" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
           <span class="optTx"><b>초승달·별</b><i>위로·잘 자</i></span>
           <span class="ck" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </button>
@@ -469,7 +470,7 @@ img{-webkit-user-drag:none;user-select:none}
     <div class="row">
       <button class="btn acc grow" id="previewBtn" type="button">드론 편지 보기</button>
       <button class="btn white" id="shareC" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg><span>공유하기</span></button>
-      <button class="btn acc grow" id="toggleBtn" type="button" hidden><span id="toggleLbl">문장 보기</span></button>
+      <button class="btn acc" id="toggleBtn" type="button" hidden><span id="toggleLbl">문장 보기</span></button>
       <button class="btn white" id="shareS" type="button" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><span>공유하기</span></button>
       <button class="btn white" id="newBtn" type="button" hidden><svg aria-hidden="true"><use href="#i-pen"/></svg><span>나도 만들기</span></button>
     </div>
@@ -509,7 +510,7 @@ img{-webkit-user-drag:none;user-select:none}
   <p class="sr" id="srLive" aria-live="polite"></p>
 </div><!-- /#stage -->
 
-<script src="./assets/dots.js?v=20261231a"></script>
+<script src="./assets/shapes3d.js?v=20261231b"></script>
 <script>
 (function(){
 "use strict";
@@ -774,7 +775,7 @@ document.addEventListener('keydown', function(e){
    드론 엔진 — 2,000대 LED 파티클 · 궤적 · 물결 반사 (Canvas 2D)
    ═══════════════════════════════════════════════════════════════ */
 var canvas = $('#sky'), ctx = canvas.getContext('2d', {alpha:false});
-var trailCv = document.createElement('canvas'), tctx = trailCv.getContext('2d');
+var ledCv = document.createElement('canvas'), lctx = ledCv.getContext('2d');
 var bgCv = document.createElement('canvas'), bctx = bgCv.getContext('2d');
 var CW = 0, CH = 0, DPR = 1;
 var bgImgs = {}, bgReady = false, bgRect = {dx:0, dy:0, s:1, dw:0, dh:0}, horizonY = 0;
@@ -822,29 +823,86 @@ function ensureBg(){
 
 function hexToRgb(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
 
-/* ── 도형 편대 — dots.js 팩 디코드 ── */
+/* ── 전역 팔레트 · LED 아틀라스 · 색 혼합 LUT ── */
+var GPAL_OFF = {}, TEXT_OFF = 0;
+var GR = null, GG = null, GB = null, GN = 0;
+var ASPR = 56, atlasCv = null, MIXLUT = null;
+
+function ensurePal(){
+  if(GR) return;
+  var r = [], g = [], b = [], k, i, c;
+  for(k = 0; k < SHAPEKEYS.length; k++){
+    var key = SHAPEKEYS[k], d = window.DRONE_SHAPES && window.DRONE_SHAPES[key];
+    GPAL_OFF[key] = r.length;
+    if(d && d.pal){ for(i = 0; i < d.pal.length; i++){ c = hexToRgb(d.pal[i]); r.push(c[0]); g.push(c[1]); b.push(c[2]); } }
+  }
+  TEXT_OFF = r.length;
+  for(i = 0; i < TEXT_PAL.length; i++){ r.push(TEXT_PAL[i][0]); g.push(TEXT_PAL[i][1]); b.push(TEXT_PAL[i][2]); }
+  GR = new Uint8Array(r); GG = new Uint8Array(g); GB = new Uint8Array(b); GN = r.length;
+  buildLut(); buildAtlas();
+}
+function buildLut(){
+  var L = new Uint16Array(32 * 32 * 32);
+  for(var r = 0; r < 32; r++){
+    var cr = r * 8 + 4;
+    for(var g = 0; g < 32; g++){
+      var cg = g * 8 + 4;
+      for(var b = 0; b < 32; b++){
+        var cb = b * 8 + 4, best = 0, bd = 1e9;
+        for(var k = 0; k < GN; k++){ var dr = cr - GR[k], dg = cg - GG[k], db = cb - GB[k]; var d = dr * dr + dg * dg + db * db; if(d < bd){ bd = d; best = k; } }
+        L[(r << 10) | (g << 5) | b] = best;
+      }
+    }
+  }
+  MIXLUT = L;
+}
+function buildAtlas(){
+  var c = document.createElement('canvas'); c.width = ASPR * GN; c.height = ASPR;
+  var g = c.getContext('2d');
+  for(var i = 0; i < GN; i++){
+    var cr = GR[i], cg = GG[i], cb = GB[i], cx = i * ASPR + ASPR / 2, cy = ASPR / 2, R = ASPR / 2;
+    var lr = Math.min(255, Math.round(cr + (255 - cr) * 0.5)), lg = Math.min(255, Math.round(cg + (255 - cg) * 0.5)), lb = Math.min(255, Math.round(cb + (255 - cb) * 0.5));
+    var gr = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+    gr.addColorStop(0, 'rgba(' + lr + ',' + lg + ',' + lb + ',1)');
+    gr.addColorStop(0.16, 'rgba(' + cr + ',' + cg + ',' + cb + ',0.90)');
+    gr.addColorStop(0.34, 'rgba(' + cr + ',' + cg + ',' + cb + ',0.32)');
+    gr.addColorStop(0.58, 'rgba(' + cr + ',' + cg + ',' + cb + ',0.085)');
+    gr.addColorStop(0.82, 'rgba(' + cr + ',' + cg + ',' + cb + ',0)');
+    gr.addColorStop(1, 'rgba(' + cr + ',' + cg + ',' + cb + ',0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill();
+  }
+  atlasCv = c;
+}
+
+/* ── 도형 편대 — shapes3d.js (3D 점구름 팩) 디코드 ── */
 var shapeForms = {}, allForms = [];
 function decodeShape(key){
   if(shapeForms[key]) return shapeForms[key];
-  var d = window.DRONE_DOTS && window.DRONE_DOTS[key];
+  ensurePal();
+  var d = window.DRONE_SHAPES && window.DRONE_SHAPES[key];
   if(!d) return null;
-  var n = d.n >>> 0;
+  var n = d.n >>> 0, m = d.meta;
   var raw = atob(d.b64), len = raw.length;
   var u8 = new Uint8Array(len);
-  for(var i=0;i<len;i++) u8[i] = raw.charCodeAt(i);
+  for(var q = 0; q < len; q++) u8[q] = raw.charCodeAt(q);
   var dv = new DataView(u8.buffer);
-  var x = new Float32Array(n), y = new Float32Array(n), sz = new Float32Array(n), pi = new Uint8Array(n);
-  for(i=0;i<n;i++){
-    var o = i*6;
-    x[i] = dv.getUint16(o, true)/65535 - 0.5;
-    y[i] = dv.getUint16(o+2, true)/65535 - 0.5;
-    pi[i] = u8[o+4];
-    sz[i] = u8[o+5]/255;
+  var x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n), sz = new Float32Array(n);
+  var role = new Uint8Array(n), ph = new Float32Array(n), pi = new Uint8Array(n);
+  var ext = m.ext || 0.5, zmax = m.zmax || 0.3;
+  for(var i = 0; i < n; i++){
+    var o = i * 10;
+    x[i] = (dv.getUint16(o, true) / 65535 - 0.5) * 2 * ext;
+    y[i] = (dv.getUint16(o + 2, true) / 65535 - 0.5) * 2 * ext;
+    z[i] = (dv.getUint16(o + 4, true) / 65535 - 0.5) * 2 * zmax;
+    pi[i] = u8[o + 6];
+    sz[i] = (u8[o + 7] / 255) * 1.3;
+    role[i] = u8[o + 8];
+    ph[i] = (u8[o + 9] / 255) * 6.2832;
   }
   var f = {
-    id:'shape:'+key, kind:'shape', key:key, n:n, ar:d.ar,
-    pal:d.pal.map(hexToRgb), x:x, y:y, pi:pi, sz:sz,
-    tx:null, ty:null, dot:11, atlas:null, meta:null
+    id: 'shape:' + key, kind: 'shape', key: key, n: n, ar: d.ar, palOff: GPAL_OFF[key],
+    x: x, y: y, z: z, pi: pi, sz: sz, role: role, ph: ph, meta: m,
+    cx: 0, cy: 0, sc: 1, dot: 8, _yaw: 0
   };
   shapeForms[key] = f; allForms.push(f);
   return f;
@@ -915,6 +973,7 @@ function buildTextFormation(msg, from){
   msg = String(msg || '').trim(); from = String(from || '').trim();
   var key = msg + '\u0001' + from;
   if(textCache.key === key && textCache.form) return textCache.form;
+  ensurePal();
 
   var lines = wrapMsg(msg);
   var fromText = from ? ('From. ' + from) : '';
@@ -1042,7 +1101,7 @@ function buildTextFormation(msg, from){
 
   var f = {
     id:'text:' + key, kind:'text', key:key, n:N, ar:[bw/span, bh/span],
-    pal:TEXT_PAL, x:nx, y:ny, pi:pi, sz:sz,
+    pal:TEXT_PAL, palOff:TEXT_OFF, x:nx, y:ny, pi:pi, sz:sz,
     tx:null, ty:null, dot:12, dotAuto:true, atlas:null,
     meta:{ lines:lines, fontSize:size, fromSize:fromSize, VW:VW, VH:VH, from:fromText, cand:M, span:span, inkPx:inkPx, avgSpV:avgSpV }
   };
@@ -1053,73 +1112,60 @@ function buildTextFormation(msg, from){
   return f;
 }
 
-/* ── 아틀라스 스프라이트(팔레트 색별 LED 글로우) ── */
-function buildAtlas(f){
-  if(f.atlas) return f.atlas;
-  var cntPal = f.pal.length;
-  var c = document.createElement('canvas'); c.width = SPR * cntPal; c.height = SPR;
-  var g = c.getContext('2d');
-  for(var i = 0; i < cntPal; i++){
-    var col = f.pal[i], cx = i*SPR + SPR/2, cy = SPR/2;
-    var gr = g.createRadialGradient(cx, cy, 0, cx, cy, SPR/2);
-    gr.addColorStop(0, 'rgba(255,255,255,1)');
-    gr.addColorStop(0.18, 'rgba('+col[0]+','+col[1]+','+col[2]+',0.92)');
-    gr.addColorStop(0.34, 'rgba('+col[0]+','+col[1]+','+col[2]+',0.40)');
-    gr.addColorStop(0.56, 'rgba('+col[0]+','+col[1]+','+col[2]+',0.10)');
-    gr.addColorStop(0.82, 'rgba('+col[0]+','+col[1]+','+col[2]+',0)');
-    gr.addColorStop(1, 'rgba('+col[0]+','+col[1]+','+col[2]+',0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, SPR/2, 0, 6.2832); g.fill();
-    var cg = g.createRadialGradient(cx, cy, 0, cx, cy, SPR*0.15);
-    var lr = Math.min(255, Math.round(col[0] + (255-col[0])*0.55));
-    var lg = Math.min(255, Math.round(col[1] + (255-col[1])*0.55));
-    var lb = Math.min(255, Math.round(col[2] + (255-col[2])*0.55));
-    cg.addColorStop(0, 'rgba('+lr+','+lg+','+lb+',1)');
-    cg.addColorStop(0.5, 'rgba('+col[0]+','+col[1]+','+col[2]+',0.96)');
-    cg.addColorStop(1, 'rgba('+col[0]+','+col[1]+','+col[2]+',0)');
-    g.fillStyle = cg; g.beginPath(); g.arc(cx, cy, SPR*0.15, 0, 6.2832); g.fill();
-  }
-  f.atlas = c;
-  return c;
-}
-
+/* ── 배치(layout) — 문장은 기존 비율, 3D 도형은 하늘 가운데 60% 폭 ── */
 function layoutForm(f){
   if(!f || !CW || !CH) return;
-  var isText = (f.kind === 'text');
-  var boxW = CW * (isText ? 0.92 : 0.84);
-  var boxH = CH * (isText ? 0.42 : 0.44);
-  var cyp = CH * (isText ? 0.365 : 0.372);
-  var aw = Math.max(1e-4, f.ar[0]), ah = Math.max(1e-4, f.ar[1]);
-  var sc = Math.min(boxW/aw, boxH/ah);
-  if(!f.tx){ f.tx = new Float32Array(f.n); f.ty = new Float32Array(f.n); }
-  for(var i = 0; i < f.n; i++){
-    f.tx[i] = CW/2 + f.x[i]*sc;
-    f.ty[i] = cyp + f.y[i]*sc;
-  }
-  f.scale = sc;
-  if(isText && f.meta){
-    var kpx = sc / f.meta.span;                 /* 화면 px / 가상 px */
-    f.meta.fontPx = Math.round(f.meta.fontSize * kpx * 10) / 10;
-    f.meta.fromPx = Math.round(f.meta.fromSize * kpx * 10) / 10;
-    f.meta.avgSpPx = Math.round(f.meta.avgSpV * kpx * 100) / 100;
-    if(f.dotAuto) f.dot = Math.max(2.4, Math.min(9.5, f.meta.avgSpPx * 2.35));
+  if(f.kind === 'text'){
+    var boxW = CW * 0.92, boxH = CH * 0.42, cyp = CH * 0.365;
+    var aw = Math.max(1e-4, f.ar[0]), ah = Math.max(1e-4, f.ar[1]);
+    var sc = Math.min(boxW / aw, boxH / ah);
+    if(!f.tx){ f.tx = new Float32Array(f.n); f.ty = new Float32Array(f.n); }
+    for(var i = 0; i < f.n; i++){
+      f.tx[i] = CW / 2 + f.x[i] * sc;
+      f.ty[i] = cyp + f.y[i] * sc;
+    }
+    f.scale = sc;
+    if(f.meta){
+      var kpx = sc / f.meta.span;
+      f.meta.fontPx = Math.round(f.meta.fontSize * kpx * 10) / 10;
+      f.meta.fromPx = Math.round(f.meta.fromSize * kpx * 10) / 10;
+      f.meta.avgSpPx = Math.round(f.meta.avgSpV * kpx * 100) / 100;
+      if(f.dotAuto) f.dot = Math.max(2.6, Math.min(9.5, f.meta.avgSpPx * 2.45));
+    }
+  } else {
+    f.cx = CW / 2; f.cy = CH * LAY.y;
+    f.sc = Math.min(CW * LAY.w / Math.max(1e-4, f.ar[0]), CH * LAY.h / Math.max(1e-4, f.ar[1]));
+    f.dot = Math.max(5.2, Math.min(34, f.sc * 0.043));
   }
 }
+var LAY = { w: 0.60, h: 0.40, y: 0.365 };
 
-/* ── 파티클 상태 ── */
-var X = new Float32Array(N), Y = new Float32Array(N), VX = new Float32Array(N), VY = new Float32Array(N);
-var AX = new Float32Array(N), AY = new Float32Array(N);
-var PH = new Float32Array(N), SD = new Float32Array(N), PH2 = new Float32Array(N), SP = new Float32Array(N);
+/* ── 파티클 상태 (운동학적 편대 · 포인터 오프셋 스프링) ── */
+var X = new Float32Array(N), Y = new Float32Array(N), LX = new Float32Array(N), LY = new Float32Array(N);
+var IDX = new Uint16Array(N), SH = new Float32Array(N), DSZ = new Float32Array(N), GLW = new Float32Array(N);
+var OX = new Float32Array(N), OY = new Float32Array(N), OVX = new Float32Array(N), OVY = new Float32Array(N);
+var PX = new Float32Array(N), PY = new Float32Array(N), PSH = new Float32Array(N), PSZ = new Float32Array(N);
+var SD = new Float32Array(N), PH = new Float32Array(N), PH2 = new Float32Array(N), SP = new Float32Array(N);
 var slot = new Uint16Array(N);
-var curF = null;
-var M = { active:false, age:0, fromF:null, fromSlot:null, toF:null, toSlot:null, kind:'text', cool:0 };
-var autoTextAfterShape = false;
-var breathAmp = 0.8, trailFade = 0.21;
 for(var i0 = 0; i0 < N; i0++){
-  SD[i0] = (Math.sin(i0 * 12.9898) * 43758.5453) % 1; SD[i0] = Math.abs(SD[i0]);
+  slot[i0] = i0;
+  SD[i0] = Math.abs((Math.sin(i0 * 12.9898) * 43758.5453) % 1);
   PH[i0] = (i0 * 2.399963) % 6.2832;
   PH2[i0] = (i0 * 1.7 + SD[i0] * 3.1) % 6.2832;
   SP[i0] = 0.75 + SD[i0] * 1.1;
 }
+var curF = null;
+var INTRO = { active: false, age: 0, dur: 0.9 };
+var M = {
+  active: false, age: 0, total: 0, kind: 'text', toF: null,
+  toSlot: new Uint16Array(N), x0: new Float32Array(N), y0: new Float32Array(N),
+  ctrlX: new Float32Array(N), ctrlY: new Float32Array(N),
+  delay: new Float32Array(N), dur: new Float32Array(N),
+  fromCi: new Uint16Array(N), toCi: new Uint16Array(N),
+  fromSh: new Float32Array(N), fromDsz: new Float32Array(N)
+};
+var autoTextAfterShape = false;
+var fcxSky = 0, fcySky = 0;
 
 function resizeCanvas(){
   var r = stage.getBoundingClientRect();
@@ -1128,56 +1174,177 @@ function resizeCanvas(){
   if(w === CW && h === CH && d === DPR && canvas.width) return;
   CW = w; CH = h; DPR = d;
   canvas.width = Math.round(CW * DPR); canvas.height = Math.round(CH * DPR);
-  trailCv.width = canvas.width; trailCv.height = canvas.height;
+  ledCv.width = canvas.width; ledCv.height = canvas.height;
   bgCv.width = canvas.width; bgCv.height = canvas.height;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  lctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   paintBgCache();
   for(var i = 0; i < allForms.length; i++) layoutForm(allForms[i]);
-  if(curF && S.screen === 'show'){
-    /* 크기 변경 시 현재 편대 위치로 스냅 */
-    if(M.active){ for(i=0;i<N;i++){ var j = M.toSlot[i]; AX[i] = M.toF.tx[j]; AY[i] = M.toF.ty[j]; X[i]=AX[i]; Y[i]=AY[i]; VX[i]=0; VY[i]=0; } }
-    else { for(i=0;i<N;i++){ var j2 = slot[i]; AX[i] = curF.tx[j2]; AY[i] = curF.ty[j2]; X[i]=AX[i]; Y[i]=AY[i]; VX[i]=0; VY[i]=0; } }
+  if(curF) computePositions();
+}
+
+/* ── 3D 투영 — 도형은 천천히 도는 yaw ± sway, 깊이별 밝기·크기 ── */
+var D_CAM = 2.4;
+function projectForm(f, t){
+  if(f.kind !== 'shape'){
+    for(var s = 0; s < f.n; s++){ PX[s] = f.tx[s]; PY[s] = f.ty[s]; PSH[s] = 1; PSZ[s] = 1; }
+    return;
+  }
+  var m = f.meta;
+  var yawDeg = m.yaw + m.amp * Math.sin(t * 6.283185 / m.period);
+  f._yaw = yawDeg;
+  var yaw = yawDeg * 0.0174533, pit = m.pitch * 0.0174533;
+  var cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit);
+  var sc = f.sc, ccx = f.cx, ccy = f.cy;
+  var xa = f.x, ya = f.y, za = f.z, ro = f.role, phs = f.ph;
+  var fY = (m.flameY || 0), fH = (m.flameH || 1), zr = (m.zmax + 0.06);
+  for(var i = 0; i < f.n; i++){
+    var lx = xa[i], ly = ya[i], lz = za[i], rl = ro[i], sh = 1, szm = 1;
+    if(rl === 1){                                  /* 촛불 — 살랑 흔들림 + 일렁임 */
+      var q = (fY - ly) / fH; if(q < 0) q = 0; else if(q > 1.3) q = 1.3;
+      lx += Math.sin(t * 6.6 + phs[i]) * 0.016 * q;
+      ly += Math.sin(t * 9.1 + phs[i] * 1.7) * 0.004 * q;
+      sh = 0.80 + 0.20 * Math.sin(t * 12.3 + phs[i] * 2.3);
+    } else if(rl === 2){                           /* 별 — 반짝임 */
+      var tw = 0.5 + 0.5 * Math.sin(t * 2.2 + phs[i]);
+      sh = 0.40 + 0.75 * tw; szm = 0.78 + 0.42 * tw;
+    }
+    var x1 = lx * cyw + lz * syw;
+    var z1 = -lx * syw + lz * cyw;
+    var y2 = ly * cp + z1 * sp;
+    var z2 = -ly * sp + z1 * cp;
+    var persp = D_CAM / (D_CAM - z2);
+    PX[i] = ccx + x1 * sc * persp; PY[i] = ccy + y2 * sc * persp;
+    var d = 0.5 + z2 / (2 * zr); if(d < 0) d = 0; else if(d > 1) d = 1;
+    PSH[i] = (0.58 + 0.42 * d) * sh;
+    PSZ[i] = (0.82 + 0.30 * d) * szm;
   }
 }
 
-function angleMap(toF){
-  var cx = CW/2, cy = CH * 0.372;
-  var ip = new Array(N), is = new Array(N), i;
-  for(i = 0; i < N; i++){ ip[i] = i; is[i] = i; }
-  ip.sort(function(a, b){ return Math.atan2(AY[a]-cy, AX[a]-cx) - Math.atan2(AY[b]-cy, AX[b]-cx); });
-  is.sort(function(a, b){ return Math.atan2(toF.ty[a]-cy, toF.tx[a]-cx) - Math.atan2(toF.ty[b]-cy, toF.tx[b]-cx); });
-  var out = new Uint16Array(N);
-  for(i = 0; i < N; i++) out[ip[i]] = is[i];
-  return out;
+function easeIO(p){ return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+
+/* ── 매 프레임 위치·색 확정 ── */
+function computePositions(){
+  var t = tsec, i, j;
+  if(M.active){
+    var toF = M.toF; projectForm(toF, t);
+    var fcx = CW / 2, fcy = CH * 0.365;
+    var age = M.age, toSlot = M.toSlot, x0 = M.x0, y0 = M.y0, ctrlX = M.ctrlX, ctrlY = M.ctrlY;
+    var dly = M.delay, dur = M.dur, fci = M.fromCi, tci = M.toCi, fsh = M.fromSh, fds = M.fromDsz;
+    var dotTo = toF.dot, toSz = toF.sz;
+    for(i = 0; i < N; i++){
+      j = toSlot[i];
+      var p = (age - dly[i]) / dur[i];
+      var e = p <= 0 ? 0 : (p >= 1 ? 1 : easeIO(p));
+      var u = 1 - e, tx = PX[j], ty = PY[j];
+      var bx = u * u * x0[i] + 2 * u * e * ctrlX[i] + e * e * tx;
+      var by = u * u * y0[i] + 2 * u * e * ctrlY[i] + e * e * ty;
+      var bl = Math.sin(3.14159265 * e);
+      if(bl > 0.0001){ var s = 1 + 0.045 * bl; bx = fcx + (bx - fcx) * s; by = fcy + (by - fcy) * s; }
+      X[i] = bx; Y[i] = by;
+      var a = fci[i], b = tci[i];
+      var rr = GR[a] + (GR[b] - GR[a]) * e, gg = GG[a] + (GG[b] - GG[a]) * e, bb = GB[a] + (GB[b] - GB[a]) * e;
+      IDX[i] = MIXLUT[(((rr | 0) >> 3) << 10) | (((gg | 0) >> 3) << 5) | ((bb | 0) >> 3)];
+      var tsh = PSH[j] * (0.85 + 0.15 * e);
+      SH[i] = (fsh[i] * (1 - e) + tsh * e) * (1 + 0.10 * bl);
+      var tds = dotTo * (0.62 + 0.6 * toSz[j]) * PSZ[j];
+      DSZ[i] = (fds[i] * (1 - e) + tds * e) * (1 + 0.10 * bl);
+    }
+    return;
+  }
+  if(!curF) return;
+  projectForm(curF, t);
+  var isText = curF.kind === 'text';
+  var po = curF.palOff, pi = curF.pi, sz = curF.sz, dot = curF.dot;
+  var intro = INTRO.active;
+  var ief = intro ? Math.min(1, INTRO.age / INTRO.dur) : 1;
+  var ie = ief * ief * (3 - 2 * ief);
+  for(i = 0; i < N; i++){
+    j = slot[i];
+    var px = PX[j], py = PY[j];
+    if(isText){ px += OX[i]; py += OY[i]; }
+    if(intro){
+      var ang = PH[i] * 1.7, rad = (1 - ie) * (10 + SD[i] * 30);
+      px += Math.cos(ang) * rad; py += Math.sin(ang) * rad;
+    }
+    X[i] = px; Y[i] = py;
+    IDX[i] = po + pi[j];
+    var twk = isText ? (0.93 + 0.07 * Math.sin(t * 1.35 * SP[i] + PH2[i])) : (0.88 + 0.12 * Math.sin(t * 1.7 * SP[i] + PH2[i]));
+    var sh = PSH[j] * twk;
+    if(isText && GLW[i] > 0.001) sh *= (1 + GLW[i]);
+    if(intro) sh *= (0.25 + 0.75 * ie);
+    SH[i] = sh;
+    var ds = dot * (0.62 + 0.6 * sz[j]) * PSZ[j];
+    if(intro) ds *= (0.72 + 0.28 * ie);
+    DSZ[i] = ds;
+  }
+}
+
+/* ── 공간 채우기(Morton Z-order) 매칭 — 교차 최소화 ── */
+function morton2(x, y){
+  var ix = Math.max(0, Math.min(1023, (x * 1023) | 0)), iy = Math.max(0, Math.min(1023, (y * 1023) | 0));
+  var k = 0;
+  for(var b = 0; b < 10; b++){ k |= ((ix >> b) & 1) << (2 * b); k |= ((iy >> b) & 1) << (2 * b + 1); }
+  return k;
 }
 
 function startMorph(toF, kind){
-  layoutForm(toF); buildAtlas(toF);
-  var fromF, fromSlot;
-  if(M.active){ fromF = M.toF; fromSlot = M.toSlot; }
-  else { fromF = curF; fromSlot = slot; }
-  var toSlot = angleMap(toF);
-  var swirlDir = (kind === 'text') ? 1 : -1;
-  for(var i = 0; i < N; i++){
-    var j = toSlot[i];
-    var tx = toF.tx[j], ty = toF.ty[j];
-    var dx = tx - X[i], dy = ty - Y[i];
-    var d = Math.sqrt(dx*dx + dy*dy) || 1;
-    var k0 = swirlDir * 1.15 * Math.min(d, 200) * (0.55 + 0.9 * SD[i]);
-    VX[i] += (-dy/d) * k0;
-    VY[i] += ( dx/d) * k0;
-    AX[i] = tx; AY[i] = ty;
+  layoutForm(toF); ensurePal();
+  var t = tsec, i, k;
+  projectForm(toF, t);
+  /* 1) 출발 도트 ↔ 도착 슬롯: Morton 순서로 정렬해 짝짓기 */
+  var srcOrd = new Array(N), tgtOrd = new Array(N), sk = new Float32Array(N), tk = new Float32Array(N);
+  for(i = 0; i < N; i++){
+    srcOrd[i] = i; tgtOrd[i] = i;
+    sk[i] = morton2(X[i] / CW, Y[i] / CH);
+    tk[i] = morton2(PX[i] / CW, PY[i] / CH);
   }
-  M.active = true; M.age = 0; M.fromF = fromF; M.fromSlot = fromSlot; M.toF = toF; M.toSlot = toSlot; M.kind = kind;
+  srcOrd.sort(function(a, b){ return sk[a] - sk[b]; });
+  tgtOrd.sort(function(a, b){ return tk[a] - tk[b]; });
+  for(k = 0; k < N; k++) M.toSlot[srcOrd[k]] = tgtOrd[k];
+
+  /* 2) 파도 스태거 기준 축 (문장: 좌→우 / 도형: 아래→위) */
+  var minTx = 1e9, maxTx = -1e9, minTy = 1e9, maxTy = -1e9;
+  for(i = 0; i < N; i++){
+    var j = M.toSlot[i], tx = PX[j], ty = PY[j];
+    if(tx < minTx) minTx = tx; if(tx > maxTx) maxTx = tx;
+    if(ty < minTy) minTy = ty; if(ty > maxTy) maxTy = ty;
+  }
+  fcxSky = CW / 2; fcySky = CH * 0.365;
+  var spanX = Math.max(1e-3, maxTx - minTx), spanY = Math.max(1e-3, maxTy - minTy);
+  var total = 0;
+  for(i = 0; i < N; i++){
+    var jj = M.toSlot[i];
+    var tx2 = PX[jj], ty2 = PY[jj];
+    var x0i = X[i], y0i = Y[i];
+    var dx = tx2 - x0i, dy = ty2 - y0i, dist = Math.sqrt(dx * dx + dy * dy);
+    var dly;
+    if(kind === 'text') dly = ((tx2 - minTx) / spanX) * 0.34;
+    else dly = ((maxTy - ty2) / spanY) * 0.30;
+    dly += SD[i] * 0.05;
+    var dur = 1.12 + 0.50 * Math.min(1, dist / (CW * 0.95)) + SD[i] * 0.05;
+    M.delay[i] = dly; M.dur[i] = dur;
+    if(dly + dur > total) total = dly + dur;
+    /* 3) 부드러운 아크 — 하늘 중심 바깥으로 살짝 부풀며, 위로 살짝 솟는 곡선 */
+    var mx = (x0i + tx2) * 0.5, my = (y0i + ty2) * 0.5;
+    var ox = mx - fcxSky, oy = my - fcySky, ol = Math.sqrt(ox * ox + oy * oy);
+    var bul = 0.12 * dist;
+    if(ol > 2){ M.ctrlX[i] = mx + ox / ol * bul; M.ctrlY[i] = my + oy / ol * bul - 0.05 * dist; }
+    else { M.ctrlX[i] = mx; M.ctrlY[i] = my - 0.05 * dist; }
+    M.x0[i] = x0i; M.y0[i] = y0i;
+    M.fromCi[i] = IDX[i]; M.toCi[i] = toF.palOff + toF.pi[jj];
+    M.fromSh[i] = SH[i]; M.fromDsz[i] = DSZ[i];
+  }
+  M.toF = toF; M.kind = kind; M.age = 0; M.total = total; M.active = true;
   S.mode = 'morph';
+  INTRO.active = false;
   updateShowUI();
 }
 
 function completeMorph(){
   curF = M.toF; slot.set(M.toSlot);
-  M.active = false; M.cool = 0;
+  M.active = false; M.age = 0;
   S.mode = M.kind;
   if(S.mode === 'text'){
     srLive.textContent = (S.msg ? S.msg : '') + (S.from ? '. 보내는 사람 ' + S.from : '');
@@ -1196,6 +1363,7 @@ function triggerMorph(kind){
   var toF;
   if(kind === 'text'){
     if(!S.msg.trim()) return;
+    ensurePal();
     toF = buildTextFormation(S.msg, S.from);
   } else {
     toF = decodeShape(S.shape);
@@ -1206,16 +1374,18 @@ function triggerMorph(kind){
 }
 
 function pushAt(x, y, power){
-  var R = 82, R2 = R*R, K = 120 * power;
+  var R = 78, R2 = R * R, K = 340 * power;
   for(var i = 0; i < N; i++){
-    var dx = X[i] - x, dy = Y[i] - y, d2 = dx*dx + dy*dy;
-    if(d2 < R2 && d2 > 0.25){
-      var d = Math.sqrt(d2), f = 1 - d/R, ff = f * f;
-      VX[i] += (dx/d) * K * ff;
-      VY[i] += (dy/d) * K * ff;
+    var dx = X[i] - x, dy = Y[i] - y, d2 = dx * dx + dy * dy;
+    if(d2 < R2 && d2 > 0.5){
+      var d = Math.sqrt(d2), f = 1 - d / R, ff = f * f;
+      OVX[i] += (dx / d) * K * ff;
+      OVY[i] += (dy / d) * K * ff;
+      if(GL0(i) > 0.001 || true){ if(ff * 0.55 > GLW[i]) GLW[i] = ff * 0.55; }
     }
   }
 }
+function GL0(i){ return GLW[i]; }
 
 function updateShowUI(){
   var logical = (S.mode === 'morph') ? M.kind : S.mode;
@@ -1244,93 +1414,77 @@ function updateShowUI(){
 }
 
 /* ── 프레임 루프 ── */
-var lastTs = 0, rafId = 0;
-var fpsAvg = 60, frameDt = 16.7, tsec = 0;
-var TIME_SCALE = 1;   /* QA 촬영용 감속 훅 (기본 1) */
-var perf = { frames:0, framesMorph:0, dtSum:0, dtSumMorph:0 };
+var lastTs = 0, rafId = 0, fpsAvg = 60, frameDt = 16.7, tsec = 0, TIME_SCALE = 1, QA_HOLD = false;
+var perf = { frames: 0, framesMorph: 0, dtSum: 0, dtSumMorph: 0 };
 
-function stepPhysics(dt, t){
-  var morphing = M.active;
-  var k = morphing ? 24 : 92;
-  var c = morphing ? 6.9 : 19.2;
-  var damp = Math.exp(-c * dt);
-  var bAmp = morphing ? 0.0 : breathAmp;
-  var swirl = morphing ? (M.kind === 'text' ? 11.5 : -11.5) * Math.exp(-M.age * 2.1) : 0;
-  var errSum = 0;
+function stepOffsets(dt){
+  var damp = Math.exp(-17 * dt), k = 150;
   for(var i = 0; i < N; i++){
-    var bx = 0, by = 0;
-    if(bAmp > 0){
-      var p1 = PH[i], s1 = SP[i];
-      bx = Math.sin(t * 1.15 * s1 + p1) * bAmp;
-      by = Math.cos(t * 0.95 * s1 + p1 * 1.7) * bAmp;
-    }
-    var dx = AX[i] + bx - X[i], dy = AY[i] + by - Y[i];
-    var ax = dx * k, ay = dy * k;
-    if(morphing){
-      var d = Math.sqrt(dx*dx + dy*dy) + 0.001;
-      var pu = Math.min(d, 150) * swirl;
-      ax += (-dy / d) * pu; ay += ( dx / d) * pu;
-      errSum += d;
-    }
-    VX[i] = (VX[i] + ax * dt) * damp;
-    VY[i] = (VY[i] + ay * dt) * damp;
-    X[i] += VX[i] * dt;
-    Y[i] += VY[i] * dt;
-  }
-  if(morphing){
-    M.age += dt;
-    var err = errSum / N;
-    if((M.age > 0.75 && err < 1.5) || M.age > 2.9) completeMorph();
+    if(GLW[i] > 0.002) GLW[i] *= Math.exp(-5.5 * dt); else GLW[i] = 0;
+    OVX[i] = (OVX[i] - k * OX[i] * dt) * damp;
+    OVY[i] = (OVY[i] - k * OY[i] * dt) * damp;
+    OX[i] += OVX[i] * dt; OY[i] += OVY[i] * dt;
+    var m2 = OX[i] * OX[i] + OY[i] * OY[i];
+    if(m2 > 4900){ var mm = 70 / Math.sqrt(m2); OX[i] *= mm; OY[i] *= mm; }
   }
 }
 
-/* 렌더 튜닝 (QA에서 조정 가능) */
-var TUNE = { alphaShape:0.60, alphaText:0.52, fadeIdle:0.62, fadeMorph:0.16, alphaMorph:0.8 };
+function simulate(dt){
+  if(dt > 0.06) dt = 0.06; if(dt < 0) dt = 0;
+  var sdt = dt * TIME_SCALE;
+  tsec += sdt;
+  if(INTRO.active){ INTRO.age += sdt; if(INTRO.age >= INTRO.dur) INTRO.active = false; }
+  if(M.active){ M.age += sdt; if(M.age >= M.total) completeMorph(); }
+  stepOffsets(sdt);
+  computePositions();
+}
 
+function frame(now){
+  rafId = requestAnimationFrame(frame);
+  if(S.screen !== 'show'){ lastTs = now; return; }
+  if(document.hidden) return;
+  if(QA_HOLD){ lastTs = now; return; }
+  var dt = lastTs ? (now - lastTs) / 1000 : 0.016;
+  lastTs = now;
+  if(dt < 0.001) dt = 0.001;
+  frameDt = dt * 1000;
+  fpsAvg = fpsAvg * 0.94 + (1000 / Math.max(1, dt * 1000)) * 0.06;
+  perf.frames++; perf.dtSum += dt;
+  if(M.active){ perf.framesMorph++; perf.dtSumMorph += dt; }
+  simulate(dt);
+  drawParticles(tsec);
+  drawFrame(tsec);
+}
+
+/* ── LED 렌더 — 겹쳐도 색이 죽지 않는 source-over LED 층 + 짧은 꼬리 ── */
 function drawParticles(t){
-  var fade = M.active ? TUNE.fadeMorph : TUNE.fadeIdle;
-  trailFade += (fade - trailFade) * 0.35;
-  tctx.globalCompositeOperation = 'destination-out';
-  tctx.fillStyle = 'rgba(0,0,0,' + trailFade.toFixed(3) + ')';
-  tctx.fillRect(0, 0, CW, CH);
-  tctx.globalCompositeOperation = 'lighter';
-
-  var morphing = M.active;
-  var m = 0;
-  if(morphing){ m = Math.min(1, M.age / 0.85); m = m*m*(3 - 2*m); }
-  var tf = morphing ? M.toF : curF;
-  var atl = tf.atlas;
-  var dotBase = tf.dot;
-  var fa = morphing ? M.fromF : null;
-  var fatl = fa ? fa.atlas : null;
-
-  var alphaBase = (S.mode === 'text' || (morphing && M.kind === 'text')) ? TUNE.alphaText : TUNE.alphaShape;
-  if(morphing) alphaBase *= TUNE.alphaMorph;
+  lctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  lctx.globalCompositeOperation = 'source-over';
+  lctx.globalAlpha = 1;
+  lctx.clearRect(0, 0, CW, CH);
+  if(!curF && !M.active) return;
+  var alphaBase = M.active ? 0.95 : ((curF && curF.kind === 'text') ? 0.90 : 0.93);
+  var atl = atlasCv, AS = ASPR;
   for(var i = 0; i < N; i++){
-    var j = morphing ? M.toSlot[i] : slot[i];
-    var tw = 0.80 + 0.20 * (0.5 + 0.5 * Math.sin(t * 1.7 * SP[i] + PH2[i]));
-    if(S.mode === 'text' && !morphing) tw = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(t * 1.3 * SP[i] + PH2[i]));
-    tw *= alphaBase;
-    var szv = tf.sz[j];
-    var dot = dotBase * (0.62 + 0.6 * szv);
-    var half = dot * 0.5;
-    var px = X[i], py = Y[i];
-    if(morphing && m < 0.999){
-      var a0 = tw * (1 - m);
-      if(a0 > 0.02){
-        var js = M.fromSlot[i];
-        var osz = dotBase * (0.62 + 0.6 * fa.sz[js]);
-        tctx.globalAlpha = a0;
-        tctx.drawImage(fatl, fa.pi[js] * SPR, 0, SPR, SPR, px - osz*0.5, py - osz*0.5, osz, osz);
+    var px = X[i], py = Y[i], size = DSZ[i], half = size * 0.5;
+    if(px < -half - 4 || px > CW + half + 4 || py < -half - 4 || py > CH + half + 4){ LX[i] = px; LY[i] = py; continue; }
+    var idx = IDX[i];
+    var a = SH[i] * alphaBase; if(a > 1) a = 1;
+    if(M.active){
+      var vx = px - LX[i], vy = py - LY[i], v = Math.sqrt(vx * vx + vy * vy);
+      if(v > 0.7){
+        var f = Math.min(0.55, 3.2 / v);
+        lctx.globalAlpha = a * 0.30;
+        lctx.drawImage(atl, idx * AS, 0, AS, AS, px - vx * f * 0.5 - half, py - vy * f * 0.5 - half, size, size);
+        lctx.globalAlpha = a * 0.13;
+        lctx.drawImage(atl, idx * AS, 0, AS, AS, px - vx * f - half, py - vy * f - half, size, size);
       }
-      tctx.globalAlpha = tw * m;
-      tctx.drawImage(atl, tf.pi[j] * SPR, 0, SPR, SPR, px - half, py - half, dot, dot);
-    } else {
-      tctx.globalAlpha = tw;
-      tctx.drawImage(atl, tf.pi[j] * SPR, 0, SPR, SPR, px - half, py - half, dot, dot);
     }
+    lctx.globalAlpha = a;
+    lctx.drawImage(atl, idx * AS, 0, AS, AS, px - half, py - half, size, size);
+    LX[i] = px; LY[i] = py;
   }
-  tctx.globalAlpha = 1;
+  lctx.globalAlpha = 1;
 }
 
 function drawFrame(t){
@@ -1347,10 +1501,10 @@ function drawFrame(t){
   /* 2) 물결 반사 — 하늘의 드론 빛을 수면에 뒤집어 비추며 흔든다 */
   if(bgReady){
     var hy = horizonY, dmax = CH - hy;
-    if(dmax > 8){
-      var refl = BG[S.bg].refl;
+    if(dmax > 8 && curF){
+      var refl = BG[S.bg].refl * 0.92;
       var strip = 5;
-      var wdev = trailCv.width, hdev = trailCv.height;
+      var wdev = ledCv.width, hdev = ledCv.height;
       ctx.globalCompositeOperation = 'lighter';
       try{ ctx.imageSmoothingQuality = 'low'; }catch(e){}
       for(var y = hy; y < CH; y += strip){
@@ -1358,39 +1512,21 @@ function drawFrame(t){
         var yS = hy - d - 1.5;
         if(yS < 0) break;
         var dd = d / dmax;
-        var amp = 1.3 + 9.5 * dd;
+        var amp = 1.2 + 8.6 * dd;
         var off = Math.sin(d * 0.085 - t * 2.0) * amp + Math.sin(d * 0.033 + t * 1.15) * amp * 0.55;
         var a = refl * (1 - 0.72 * Math.pow(dd, 1.15));
         ctx.globalAlpha = a < 0 ? 0 : a;
-        ctx.drawImage(trailCv, 0, Math.max(0, yS * DPR), wdev, Math.min(strip * DPR, hdev - yS * DPR), off, y, CW, strip + 0.7);
+        ctx.drawImage(ledCv, 0, Math.max(0, yS * DPR), wdev, Math.min(strip * DPR, hdev - yS * DPR), off, y, CW, strip + 0.7);
       }
       ctx.globalAlpha = 1;
     }
   }
-  /* 3) 하늘의 드론 빛(잔상 포함) 합성 */
+  /* 3) 하늘의 드론 LED 층 합성 */
   ctx.globalCompositeOperation = 'lighter';
-  ctx.drawImage(trailCv, 0, 0, CW, CH);
+  ctx.globalAlpha = 0.97;
+  ctx.drawImage(ledCv, 0, 0, CW, CH);
   ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1;
-}
-
-function frame(now){
-  rafId = requestAnimationFrame(frame);
-  if(S.screen !== 'show'){ lastTs = now; return; }
-  if(document.hidden) return;
-  var dt = lastTs ? (now - lastTs) / 1000 : 0.016;
-  lastTs = now;
-  if(dt > 0.06) dt = 0.06;
-  if(dt < 0.001) dt = 0.001;
-  frameDt = dt * 1000;
-  fpsAvg = fpsAvg * 0.94 + (1000 / (dt * 1000)) * 0.06;
-  var sdt = dt * TIME_SCALE;
-  tsec += sdt;
-  perf.frames++; perf.dtSum += dt;
-  if(M.active){ perf.framesMorph++; perf.dtSumMorph += dt; }
-  stepPhysics(sdt, tsec);
-  drawParticles(tsec);
-  drawFrame(tsec);
 }
 
 /* ── 화면 열기 ── */
@@ -1399,28 +1535,24 @@ function openShow(){
   composeEl.hidden = true; composeEl.classList.remove('on');
   showEl.hidden = false; showEl.classList.add('on');
   syncDock(); updateDockH();
+  ensurePal();
   ensureBg();
   resizeCanvas();
   paintBgCache();
 
   var f = decodeShape(S.shape);
   if(!f) return;
-  layoutForm(f); buildAtlas(f);
+  layoutForm(f);
   curF = f;
   for(var i = 0; i < N; i++){
-    slot[i] = i;
-    var tx = f.tx[i], ty = f.ty[i];
-    /* 열리자마자 편대로 살짝 모여드는 시작 */
-    var ang = PH[i] * 1.7, rad = 10 + SD[i] * 22;
-    X[i] = tx + Math.cos(ang) * rad; Y[i] = ty + Math.sin(ang) * rad;
-    VX[i] = 0; VY[i] = 0; AX[i] = tx; AY[i] = ty;
+    slot[i] = i; OX[i] = 0; OY[i] = 0; OVX[i] = 0; OVY[i] = 0; GLW[i] = 0; LX[i] = 0; LY[i] = 0;
   }
   M.active = false; M.age = 0;
   S.mode = 'shape';
-  breathAmp = 0.8;
+  INTRO.active = true; INTRO.age = 0; INTRO.dur = 0.9;
   tsec = 0; lastTs = 0;
-  /* 잔상 캔버스 초기화 */
-  tctx.setTransform(1,0,0,1,0,0); tctx.clearRect(0, 0, trailCv.width, trailCv.height); tctx.setTransform(DPR,0,0,DPR,0,0);
+  lctx.setTransform(1,0,0,1,0,0); lctx.clearRect(0, 0, ledCv.width, ledCv.height); lctx.setTransform(DPR,0,0,DPR,0,0);
+  computePositions();
   updateShowUI();
   if(!rafId) rafId = requestAnimationFrame(frame);
 }
@@ -1551,14 +1683,19 @@ window.__dl = {
     var tf = textCache.form;
     return {
       screen: S.screen, bg: S.bg, shape: S.shape, msg: S.msg, from: S.from, fromShare: S.fromShare,
-      mode: S.mode, morphKind: M.kind, morphAge: M.age, mix: M.active ? Math.min(1, M.age/0.85) : 1,
-      count: N, cw: CW, ch: CH, dpr: DPR, horizonY: horizonY, bgReady: bgReady,
+      mode: S.mode, morphKind: M.kind, morphAge: Math.round(M.age * 1000) / 1000,
+      morphTotal: Math.round(M.total * 1000) / 1000,
+      morphFrac: M.active ? Math.round(Math.min(1, M.age / M.total) * 1000) / 1000 : 1,
+      count: N, cw: CW, ch: CH, dpr: DPR, horizonY: Math.round(horizonY), bgReady: bgReady,
       fps: Math.round(fpsAvg * 10) / 10, frameDt: Math.round(frameDt * 100) / 100,
       frames: perf.frames, framesMorph: perf.framesMorph,
+      shapeSc: (curF && curF.kind === 'shape') ? Math.round(curF.sc * 10) / 10 : null,
+      shapeYaw: (curF && curF.kind === 'shape') ? Math.round((curF._yaw || 0) * 10) / 10 : null,
+      shapeDot: (curF && curF.kind === 'shape') ? Math.round(curF.dot * 10) / 10 : null,
+      palette: GN, intro: INTRO.active,
       text: tf ? { lines: tf.meta.lines, fontPx: tf.meta.fontPx, fromPx: tf.meta.fromPx, cand: tf.meta.cand, from: tf.meta.from } : null,
       counts: (window.__dlCounts || []).slice(),
-      scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth,
-      particlesUnique: (function(){ var set = {}, c = 0; for(var i=0;i<N;i++){ var k = curF ? curF.pi[slot[i]] : 0; if(!set[k]){ set[k]=1; c++; } } return c; })()
+      scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth
     };
   },
   morphTo: triggerMorph,
@@ -1573,8 +1710,27 @@ window.__dl = {
   layoutForm: layoutForm,
   shareUrl: buildShareUrl,
   timeScale: function(x){ TIME_SCALE = (x > 0 ? x : 1); return TIME_SCALE; },
-  TUNE: TUNE,
-  tune: function(o){ if(o) for(var k in o) TUNE[k] = o[k]; return TUNE; }
+  hold: function(v){ QA_HOLD = (v !== false); return QA_HOLD; },
+  advance: function(dt){ var left = dt || 0.016; while(left > 1e-6){ var h = Math.min(0.05, left); simulate(h); left -= h; } drawParticles(tsec); drawFrame(tsec); return this.state(); },
+  morphAt: function(frac, kind){
+    if(!M.active){
+      var target = kind || 'text';
+      if(S.mode !== target) triggerMorph(target);
+    }
+    if(M.active){
+      M.age = Math.max(0, Math.min(1, frac)) * M.total;
+      INTRO.active = false;
+      computePositions(); drawParticles(tsec); drawFrame(tsec);
+    }
+    return this.state();
+  },
+  setT: function(t){ tsec = t; INTRO.active = false; computePositions(); drawParticles(tsec); drawFrame(tsec); return this.state(); },
+  frame: function(w, h, y){
+    if(w > 0) LAY.w = w; if(h > 0) LAY.h = h; if(y > 0) LAY.y = y;
+    for(var i = 0; i < allForms.length; i++) layoutForm(allForms[i]);
+    computePositions(); drawParticles(tsec); drawFrame(tsec);
+    return { w: LAY.w, h: LAY.h, y: LAY.y };
+  }
 };
 })();
 </script>
