@@ -144,7 +144,8 @@
       url: 'apps/drone-letter/',
       tint: '#0C1428', accent: '#FFC86B', cta1: '#FFD789', cta2: '#E9A248',
       thumb: 'apps/drone-letter/thumb.jpg',
-      published: true, pinned: false, order: 3.997
+      /* 2026-12-31 따거 폐기 결정(너무 조잡하다) — 공개 목록에서 내림, 앱 폴더·원본 자산은 보관 */
+      published: false, pinned: false, order: 3.997
     },
     {
       slug: 'birthday-domino', title: '도미노 데이', sub: '숫자가 넘어지며 열리는 편지', cat: 'letter',
