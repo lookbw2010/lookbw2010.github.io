@@ -137,6 +137,16 @@
       published: true, pinned: false, order: 3.995
     },
     {
+      slug: 'typewriter-letter', title: '타자기 편지', sub: '종이가 드르륵 올라와 한 글자씩 찍히는 편지', cat: 'letter',
+      desc: '편지 받기를 누르면 면지가 드르륵 올라오고, 타자기가 한글 자모를 차곡차곡 합쳐 한 글자씩 타닥타닥 찍어 편지를 완성해요. 내 편지를 적어 링크 하나로 보내 보세요.',
+      tags: [['타자기', 't-butter'], ['자모 조합', 't-peach'], ['편지', 't-mint']],
+      cap: '타자기로 한 글자씩 찍히는 편지',
+      url: 'apps/typewriter-letter/',
+      tint: '#EFEBE0', accent: '#3B2B1D', cta1: '#4E3725', cta2: '#2E1F13',
+      thumb: 'apps/typewriter-letter/thumb.jpg',
+      published: true, pinned: false, order: 3.998
+    },
+    {
       slug: 'vault-dial', title: '금고 다이얼', sub: '3칸을 맞추면 철컥 열리는 비밀 편지', cat: 'letter',
       desc: '힌트를 보고 12칸 금고 다이얼을 딸깍딸깍 돌려 정답 3칸을 위쪽 주황 괄호 안에 맞추면, 철컥! 하고 크림빛 비밀 편지가 열려요. 나만의 힌트·12칸 테마·정답 3칸·편지를 적어 링크 하나로 보내요.',
       tags: [['금고 다이얼', 't-peach'], ['비밀 편지', 't-butter'], ['5060 추천', 't-mint']],

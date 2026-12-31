@@ -1,0 +1,18 @@
+{
+  "slug": "typewriter-letter",
+  "title": "타자기 편지",
+  "sub": "종이가 드르륵 올라와 한 글자씩 찍히는 편지",
+  "description": "편지 받기를 누르면 종이가 드르륵 올라오고, 타자기가 한글 자모를 차례로 합쳐 한 글자씩 타닥타닥 찍어 편지를 완성해요. 줄이 바뀔 때마다 띠링 종소리가 울리고, 내 편지를 적어 링크 하나로 보내요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "2.0.0",
+  "tags": [
+    "타자기",
+    "편지",
+    "감성"
+  ],
+  "cap": "타자기로 한 글자씩 찍히는 편지",
+  "createdAt": "2027-01-01",
+  "updatedAt": "2027-01-01"
+}
