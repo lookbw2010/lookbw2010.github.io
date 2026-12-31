@@ -144,7 +144,8 @@
       url: 'apps/vault-dial/',
       tint: '#F3EAEE', accent: '#C24A1C', cta1: '#F1662A', cta2: '#D9501A',
       thumb: 'apps/vault-dial/thumb.jpg',
-      published: true, pinned: false, order: 3.996
+      /* 2026-12-31 따거 폐기 결정(재미가 없다) — 공개 목록에서 내림, 앱 폴더·원본 자산은 보관 */
+      published: false, pinned: false, order: 3.996
     },
     {
       slug: 'drone-letter', title: '2,000 드론 편지', sub: '내 마음을 띄우는 밤 · 배경 4곳 × 모양 6종', cat: 'letter',
