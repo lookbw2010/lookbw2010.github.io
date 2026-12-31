@@ -391,6 +391,10 @@ a{color:inherit;text-decoration:none}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+@media (max-width:350px){
+  /* 320px 등 아주 좁은 화면 — 좌우 여백을 줄여 기본 편지가 시안처럼 세 줄로 들어가게 */
+  .letter{padding:0 calc(var(--W) * 0.072)}
+}
 @media (max-height:700px){
   .coverKicker{margin-bottom:8px}
   .coverSub{margin-top:10px}
