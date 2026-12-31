@@ -1,0 +1,18 @@
+{
+  "slug": "vault-dial",
+  "title": "금고 다이얼",
+  "sub": "3칸을 맞추면 철컥 열리는 비밀 편지",
+  "description": "힌트를 보고 12칸 금고 다이얼을 돌려 정답 3칸을 주황 괄호 안에 맞추면, 철컥! 하고 비밀 편지가 열려요. 나도 금고를 만들어 링크 하나로 보내 보세요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "1.0.0",
+  "tags": [
+    "금고",
+    "다이얼",
+    "비밀 편지"
+  ],
+  "cap": "다이얼을 돌려 3칸을 맞추면 철컥",
+  "createdAt": "2026-12-31",
+  "updatedAt": "2026-12-31"
+}

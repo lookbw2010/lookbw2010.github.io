@@ -137,6 +137,16 @@
       published: true, pinned: false, order: 3.995
     },
     {
+      slug: 'vault-dial', title: '금고 다이얼', sub: '3칸을 맞추면 철컥 열리는 비밀 편지', cat: 'letter',
+      desc: '힌트를 보고 12칸 금고 다이얼을 딸깍딸깍 돌려 정답 3칸을 위쪽 주황 괄호 안에 맞추면, 철컥! 하고 크림빛 비밀 편지가 열려요. 나만의 힌트·12칸 테마·정답 3칸·편지를 적어 링크 하나로 보내요.',
+      tags: [['금고 다이얼', 't-peach'], ['비밀 편지', 't-butter'], ['5060 추천', 't-mint']],
+      cap: '다이얼을 돌려 3칸을 맞추면 철컥',
+      url: 'apps/vault-dial/',
+      tint: '#F3EAEE', accent: '#C24A1C', cta1: '#F1662A', cta2: '#D9501A',
+      thumb: 'apps/vault-dial/thumb.jpg',
+      published: true, pinned: false, order: 3.996
+    },
+    {
       slug: 'drone-letter', title: '2,000 드론 편지', sub: '내 마음을 띄우는 밤 · 배경 4곳 × 모양 6종', cat: 'letter',
       desc: '밤하늘 2,000대 드론이 하트·케이크·복주머니 모양으로 빛나다가, 하늘을 탭하면 한 줄 마음을 도트 문장으로 그려요. 한강·광안대교·별밤 호수·노을 바다 네 배경, 여섯 가지 드론 모양.',
       tags: [['드론 2,000대', 't-lilac'], ['밤하늘', 't-sky'], ['편지', 't-peach']],
