@@ -7,20 +7,20 @@
 <meta name="theme-color" content="#DDD9CF">
 <meta name="format-detection" content="telephone=no">
 <title>정성 담긴 족자 편지가 도착했어요</title>
-<meta name="description" content="족자를 펼쳐 붉은 낙관이 찍히는 순간을 보세요.">
+<meta name="description" content="족자를 펼쳐 낙관이 찍히는 순간을 보세요.">
 <link rel="canonical" href="https://banban.co.kr/apps/scroll-letter/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="반반 BANBAN">
 <meta property="og:title" content="정성 담긴 족자 편지가 도착했어요">
-<meta property="og:description" content="족자를 펼쳐 붉은 낙관이 찍히는 순간을 보세요.">
+<meta property="og:description" content="족자를 펼쳐 낙관이 찍히는 순간을 보세요.">
 <meta property="og:url" content="https://banban.co.kr/apps/scroll-letter/">
 <meta property="og:image" content="https://banban.co.kr/apps/scroll-letter/thumb.jpg">
 <meta property="og:image:width" content="720">
 <meta property="og:image:height" content="1280">
-<meta property="og:image:alt" content="햇살 드는 밝은 벽에 걸린 나무 봉 족자 — 한지에 붓글씨로 ‘새해 복 많이 받으세요, 늘 평안하시길 바랍니다’가 세로로 써 있고 왼쪽 줄 아래 붉은 낙관에 ‘반반’이 찍혀 있어요">
+<meta property="og:image:alt" content="햇살 드는 밝은 벽에 걸린 나무 봉 족자 — 한지에 붓글씨로 ‘새해 복 많이 받으세요, 늘 평안하시길’이 세로로 써 있고 왼쪽 줄 아래 붉은 음각 낙관에 ‘반반’이 하얗게 새겨져 있어요">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="정성 담긴 족자 편지가 도착했어요">
-<meta name="twitter:description" content="족자를 펼쳐 붉은 낙관이 찍히는 순간을 보세요.">
+<meta name="twitter:description" content="족자를 펼쳐 낙관이 찍히는 순간을 보세요.">
 <meta name="twitter:image" content="https://banban.co.kr/apps/scroll-letter/thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,7 +117,7 @@ a{color:inherit;text-decoration:none}
 /* ── 붓글씨 ── */
 #ink{position:absolute;inset:0;z-index:4;pointer-events:none}
 .col{
-  position:absolute;top:438px;left:0;
+  position:absolute;top:418px;left:0;
   display:flex;flex-direction:column;align-items:center;
   font-family:var(--brush);font-weight:400;line-height:1;
   transform:translateX(-50%);
@@ -131,18 +131,22 @@ a{color:inherit;text-decoration:none}
   transition:filter .12s linear, opacity .12s linear;
 }
 .col .g.wet i{filter:blur(.6px);opacity:.62}
-/* ── 낙관(붉은 직인) ── 전각(篆刻) 배치: 글자 수에 맞춰 칸을 가득 채운다 */
+/* ── 낙관(직인) ── 전각(篆刻) 배치: 글자 수에 맞춰 칸을 가득 채운다 · 48×50(1.5배 확대) */
 .seal{
-  position:absolute;top:919px;left:0;width:32px;height:34px;z-index:4;
+  position:absolute;top:899px;left:0;width:48px;height:50px;z-index:4;
   box-sizing:border-box;display:grid;padding:.048em;
-  border:2.1px solid var(--seal-red);border-radius:2.5px;
-  font-family:var(--seal);font-weight:900;font-size:15px;line-height:1;
+  border:3.15px solid var(--seal-red);border-radius:3.75px;
+  font-family:var(--seal);font-weight:900;font-size:22.5px;line-height:1;
   color:var(--seal-red);
   mix-blend-mode:multiply;opacity:.94;
   filter:blur(.15px);
   transform-origin:50% 50%;
   pointer-events:none;
 }
+/* 직인 방식 — 음각(기본: 붉은 바탕에 흰 글씨) / 먹빛(먹빛 테두리·글씨, 붉은색 없음) / 양각(흰 바탕·붉은 테두리·붉은 글씨) */
+.seal[data-style="i"]{background:var(--seal-red);color:#FCF8EE;border-color:var(--seal-red)}
+.seal[data-style="k"]{color:#3C352C;border-color:#3C352C}
+.seal[data-style="r"]{color:var(--seal-red);border-color:var(--seal-red)}
 .seal[data-n="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
 .seal[data-n="2"]{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr)}
 .seal[data-n="3"],.seal[data-n="4"]{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
@@ -356,6 +360,9 @@ a{color:inherit;text-decoration:none}
 .sealPrev.empty::after{content:"낙관";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--ui);font-size:11px;font-weight:800;color:#B4A58C;letter-spacing:.02em}
 .sealPrev[data-n="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
 .sealPrev[data-n="2"]{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr)}
+.sealPrev[data-style="i"]{background:var(--seal-red);color:#FCF8EE;border-color:var(--seal-red)}
+.sealPrev[data-style="k"]{color:#3C352C;border-color:#3C352C}
+.sealPrev[data-style="r"]{color:var(--seal-red);border-color:var(--seal-red)}
 .sealPrev[data-n="3"],.sealPrev[data-n="4"]{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
 .sealPrev .sc{display:grid;place-items:center;min-width:0;font-weight:900;letter-spacing:-.02em;line-height:1;transform:translateY(-.048em)}
 .sealPrev[data-n="1"] .sc{font-size:1.84em}
@@ -364,6 +371,29 @@ a{color:inherit;text-decoration:none}
 .sealPrev[data-n="3"] .sc,.sealPrev[data-n="4"] .sc{font-size:.87em}
 .sealPrev .sc.han{letter-spacing:0}
 .sealNote{margin:0;font-size:14.5px;font-weight:600;color:#8E7C66;line-height:1.5;word-break:keep-all}
+
+/* 직인 방식 선택 — 음각·먹빛·양각 */
+.sealStyleHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-top:12px}
+.sealStyleHead .lb{flex:0 0 auto;font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:#4A3A28;white-space:nowrap}
+.sealStyleHead .opt{font-size:14px;font-weight:700;color:#96846C;word-break:keep-all}
+.sealStyles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.sstyle{
+  height:50px;border-radius:999px;border:1.5px solid #DDD1BB;padding:0 6px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:rgba(255,253,247,.72);color:#4A3A28;
+  font-size:clamp(16.5px,4.7vw,18px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+  transition:border-color .15s ease,background .15s ease,color .15s ease;
+}
+.sstyle:active{transform:scale(.97)}
+.sstyle[aria-pressed="true"]{border-color:#B4894C;background:rgba(180,137,76,.14);color:#6B4A22}
+.sstyle .sw{
+  width:20px;height:21px;border-radius:2.5px;flex:0 0 auto;
+  display:inline-grid;place-items:center;
+  font-family:var(--seal);font-weight:900;font-size:12px;line-height:1;letter-spacing:0;
+}
+.sw.sw-i{background:var(--seal-red);color:#FCF8EE;border:1.5px solid var(--seal-red)}
+.sw.sw-k{color:#3C352C;border:1.5px solid #3C352C}
+.sw.sw-r{color:var(--seal-red);border:1.5px solid var(--seal-red)}
 
 /* ── 시트·모달·토스트 ── */
 .scrim{position:absolute;inset:0;z-index:80;background:rgba(24,16,8,.5);opacity:0;transition:opacity .24s ease}
@@ -504,12 +534,12 @@ a{color:inherit;text-decoration:none}
         <div class="formStack">
           <!-- 편지 내용 -->
           <div class="formCard">
-            <div class="flabel"><label for="cmpMsg">족자에 쓸 글 <span class="opt">(필수 · 줄바꿈 가능)</span></label><span class="cnt" id="cmpMsgCount">0/22</span></div>
+            <div class="flabel"><label for="cmpMsg">족자에 쓸 글 <span class="opt">(필수 · 줄바꿈 가능)</span></label><span class="cnt" id="cmpMsgCount">0/33</span></div>
             <div class="field">
-              <textarea id="cmpMsg" rows="4" maxlength="22" placeholder="새해 복 많이 받으세요&#10;늘 평안하시길" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="족자에 쓸 글 (필수, 최대 22자, 줄바꿈 가능)"></textarea>
+              <textarea id="cmpMsg" rows="4" maxlength="33" placeholder="새해 복 많이 받으세요&#10;늘 평안하시길" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="족자에 쓸 글 (필수, 최대 33자, 줄바꿈 가능)"></textarea>
               <button class="clr" id="cmpMsgClear" type="button" aria-label="글 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
-            <p class="fhelp">한 줄은 11칸(띄어쓰기는 반 칸)까지, 최대 2줄 22자까지 써요. 길면 왼쪽 줄로 이어져요.</p>
+            <p class="fhelp">한 줄은 11칸(띄어쓰기는 반 칸)까지, 최대 3줄 33자까지 써요. 길면 왼쪽 줄로 이어져요.</p>
           </div>
 
           <!-- 빠른 시작 -->
@@ -530,9 +560,15 @@ a{color:inherit;text-decoration:none}
               <input id="cmpFrom" type="text" maxlength="4" placeholder="낙관에 찍힐 이름 (최대 4자)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="낙관 이름 (선택, 최대 4자)">
               <button class="clr" id="cmpFromClear" type="button" aria-label="낙관 이름 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
+            <div class="sealStyleHead"><span class="lb" id="sealStyleLb">직인 방식</span><span class="opt">기본 · 음각(붉은 바탕에 흰 글씨)</span></div>
+            <div class="sealStyles" id="sealStyles" role="group" aria-labelledby="sealStyleLb">
+              <button class="sstyle" type="button" data-style="i" aria-pressed="true" aria-label="음각 (기본) — 붉은 바탕에 흰 글씨"><span class="sw sw-i" aria-hidden="true">印</span>음각</button>
+              <button class="sstyle" type="button" data-style="k" aria-pressed="false" aria-label="먹빛 — 먹빛 테두리와 글씨, 붉은색 없음"><span class="sw sw-k" aria-hidden="true">印</span>먹빛</button>
+              <button class="sstyle" type="button" data-style="r" aria-pressed="false" aria-label="양각 — 흰 바탕에 붉은 테두리와 붉은 글씨"><span class="sw sw-r" aria-hidden="true">印</span>양각</button>
+            </div>
             <div class="sealRow">
               <div class="sealPrevBox" aria-hidden="true"><div class="sealPrev empty" id="sealPrev"></div></div>
-              <p class="sealNote" id="sealNote">이름을 적으면 이 자리에 붉은 낙관이 찍혀요. 비워 두면 낙관 없이 보내요.</p>
+              <p class="sealNote" id="sealNote">이름을 적으면 이 자리에 낙관이 찍혀요. 비워 두면 낙관 없이 보내요.</p>
             </div>
           </div>
         </div>
@@ -557,13 +593,13 @@ a{color:inherit;text-decoration:none}
     <ol class="steps">
       <li><b>족자 펴기</b>·<b>미리 보기</b>를 누르면 나무 봉이 스르르 내려오며 한지가 펴져요.</li>
       <li>붓글씨는 <b>오른쪽 줄부터 한 자씩</b> 써 내려가요. 다 쓰기 전에 <b>건너뛰기</b>로 바로 완성본을 볼 수 있어요.</li>
-      <li>글씨가 끝나면 이름을 적은 경우 <b>붉은 낙관</b>이 탁! 찍혀요.</li>
+      <li>글씨가 끝나면 이름을 적은 경우 <b>낙관(직인)</b>이 탁! 찍혀요. 직인 방식은 <b>음각</b>(붉은 바탕에 흰 글씨) · <b>먹빛</b> · <b>양각</b> 중에 고를 수 있어요.</li>
       <li>다 펴지면 <b>다시 보기 · 공유</b>와 <b>내 족자 쓰기</b>(받은 족자는 <b>답장 쓰기</b>)를 고를 수 있어요.</li>
     </ol>
-    <details class="faq"><summary>받은 사람은 어떻게 열어요?</summary><div class="a">보낸 링크를 열고 <b>족자 펴기</b>를 누르면 같은 족자 편지가 펴져요. 글과 낙관 이름은 링크 주소의 # 뒤에만 담겨요.</div></details>
-    <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">글과 낙관 이름이 담긴 주소가 클립보드에 복사돼요. 링크를 받은 사람은 같은 족자 편지를 그대로 받아요.</div></details>
+    <details class="faq"><summary>받은 사람은 어떻게 열어요?</summary><div class="a">보낸 링크를 열고 <b>족자 펴기</b>를 누르면 같은 족자 편지가 펴져요. 글과 낙관 이름, 직인 방식은 링크 주소의 # 뒤에만 담겨요.</div></details>
+    <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">글과 낙관 이름, 직인 방식이 담긴 주소가 클립보드에 복사돼요. 링크를 받은 사람은 같은 족자 편지를 그대로 받아요.</div></details>
     <details class="faq"><summary>내가 쓴 내용이 저장되나요?</summary><div class="a">아니요. 서버에 아무것도 저장하지 않아요. 내용은 링크 주소에만 담겨 전달돼요.</div></details>
-    <details class="faq"><summary>낙관은 꼭 찍어야 하나요?</summary><div class="a">아니요. 낙관 이름을 비워 두면 낙관 없이 글씨만 써서 보내요. 이름은 띄어쓰기 없이 최대 4자까지 찍혀요.</div></details>
+    <details class="faq"><summary>낙관은 꼭 찍어야 하나요?</summary><div class="a">아니요. 낙관 이름을 비워 두면 낙관 없이 글씨만 써서 보내요. 이름은 띄어쓰기 없이 최대 4자까지 찍혀요. 직인 방식은 기본 <b>음각</b>(붉은 바탕에 흰 글씨)이고, <b>먹빛</b>이나 <b>양각</b>도 고를 수 있어요.</div></details>
     <details class="faq"><summary>소리와 진동이 안 나요?</summary><div class="a">소리는 아이폰 무음 모드나 브라우저 설정에 따라 들리지 않을 수 있어요. 오른쪽 위 스피커 버튼으로 끄고 켤 수 있어요. 진동은 안드로이드에서만 울려요.</div></details>
     <button class="btn solid sheetCta" id="howCompose" type="button">지금 내 족자 쓰기 →</button>
   </section>
@@ -589,27 +625,29 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
 /* ══════════ 상수 ══════════ */
-/* 족자 글씨 기하 — 한지(sheet.webp 469×948) 실측 기준
-   · 꽃가지(분홍 꽃·봉오리·짙은 가지) 픽셀에서 20시안px 이상 떨어진 흰 한지 안전 박스:
-     시트 로컬 x 163..282 (폭 119), y 221..736 (높이 515)
-     → 디자인 좌표(756×1344, 시트 원점 144,217): x 307..426, y 438..953
-   · 글자 크기는 메시지 길이와 무관하게 고정 43px (DEMO 기준 크기, 절대 줄이지 않음)
+/* 족자 글씨 기하 — 한지(sheet.webp 469×948) 실측 기준 (v3: 오른쪽 위 매화 가지 제거)
+   · 오른쪽 위 가지를 지워 한지가 넓게 비었다. 왼쪽 아래 가지(디자인 x 184..447, y 752..1078)
+     픽셀에서 26디자인px 이상 떨어진 곳에만 글씨·낙관을 둔다.
+   · 글자 크기는 메시지 길이와 무관하게 고정 43px (절대 줄이지 않음)
    · 열 간격 64px, 한 칸(글자)=43px, 띄어쓰기=반 칸(21.5px)
-   · 한 열에 11칸(가장 긴 11글자), 최대 2열 → 2 × 11 = 22자
-   · 마지막(왼쪽) 열 아래 낙관 32×34 + 간격 8px까지 안전 박스 안에 든다
-     11칸(473px) + 8 + 34 = 515px = 안전 박스 높이와 정확히 일치 */
-var MAX_COLS = 2, MAX_UNITS_COL = 11;
+   · 한 열에 11칸(가장 긴 11글자), 최대 3열 → 3 × 11 = 33자
+   · 열 수와 무관하게 글줄 덩어리를 한지 가운데 축(COL_CX 400)에 나란히 세운다
+     (3열: 464·400·336, 2열: 432·368, 1열: 400)
+   · 마지막(왼쪽) 열 아래 낙관 48×50(1.5배)+간격 8px.
+     최대 3열×11자: 열 높이 473 + 8 + 50 = 531 → y 418..949 (왼쪽 가지와 26px 이상 띤다)
+   · 안전 박스(디자인 좌표 756×1344, 시트 원점 144,217): x 314..486, y 418..949 */
+var MAX_COLS = 3, MAX_UNITS_COL = 11;
 var FS_CALLIG = 43;                 /* 고정 붓글씨 크기(시안 px) — 메시지가 길어도 줄이지 않는다 */
-var MAX_MSG = MAX_COLS * MAX_UNITS_COL;   /* 22자 */
+var MAX_MSG = MAX_COLS * MAX_UNITS_COL;   /* 33자 */
 var MAX_FROM = 4;
 var DESIGN_W = 756, DESIGN_H = 1344;
 var GEO = {
   SHEET_L:144, SHEET_T:217, SHEET_W:469, SHEET_H:948,
   BOT_ANCHOR:188,            /* 아래 봉 스프라이트 top = 188 + h */
   PEEK:236,                  /* 표지에서 살짝 펴진 한지 높이(시안 px) */
-  SAFE_L:307, SAFE_R:426, SAFE_T:438, SAFE_B:953,   /* 흰 한지 안전 박스(디자인 좌표) */
-  COL_X0:398.5, COL_DX:64, COL_T:438, PITCH:FS_CALLIG, SPACE:.5,
-  SEAL_GAP:8, SEAL_T:919, SEAL_W:32, SEAL_H:34
+  SAFE_L:314, SAFE_R:486, SAFE_T:418, SAFE_B:949,   /* 글씨·낙관 안전 박스(디자인 좌표) */
+  COL_CX:400, COL_DX:64, COL_T:418, PITCH:FS_CALLIG, SPACE:.5,
+  SEAL_GAP:8, SEAL_W:48, SEAL_H:50
 };
 /* 족자 전체를 더 크게 — 폭 기준 1.18배(기존 대비 약 18% 확대), 세로는 상·하단 사이에 맞춤 */
 var SCROLL_ZOOM = 1.18;
@@ -627,7 +665,7 @@ function colMsFor(units){
   var u = (typeof units === 'number' && isFinite(units) && units > 0) ? units : 1;
   return Math.round(Math.max(COL_MS_MIN, Math.min(COL_MS_MAX, u * COL_MS_UNIT)));
 }
-var DEMO = { m: "새해 복 많이 받으세요\n늘 평안하시길", f: "반반" };
+var DEMO = { m: "새해 복 많이 받으세요\n늘 평안하시길", f: "반반", s: "i" };
 var PRESETS = {
   newyear: "새해 복 많이 받으세요\n늘 평안하시길",
   hello:   "요즘 잘 지내시죠?\n오늘도 평안하세요",
@@ -635,6 +673,12 @@ var PRESETS = {
 };
 var REDUCED = false;
 try{ REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+/* 직인 방식 설명 — 음각(기본) · 먹빛 · 양각 */
+var SEAL_STYLE_NOTE = {
+  i: '붉은 바탕에 흰 글씨(음각)가 새겨져요. 이름이 붉게 보이지 않아요.',
+  k: '먹빛 테두리와 글씨로 찍혀요. 붉은색이 없어요.',
+  r: '흰 바탕에 붉은 테두리와 붉은 글씨(양각)로 찍혀요.'
+};
 
 /* ══════════ DOM ══════════ */
 var stage = $('#stage');
@@ -651,6 +695,7 @@ var cmpScroll = $('#cmpScroll');
 var cmpMsg = $('#cmpMsg'), cmpMsgCount = $('#cmpMsgCount'), cmpMsgClear = $('#cmpMsgClear');
 var cmpFrom = $('#cmpFrom'), cmpFromCount = $('#cmpFromCount'), cmpFromClear = $('#cmpFromClear');
 var sealPrev = $('#sealPrev'), sealNote = $('#sealNote');
+var sealStylesEl = $('#sealStyles');
 var presetChips = $('#presetChips');
 var btnPreview = $('#btnPreview'), btnCopyLink = $('#btnCopyLink');
 var scrim = $('#scrim'), howSheet = $('#howSheet');
@@ -659,6 +704,7 @@ var toastEl = $('#toast');
 
 /* ══════════ 상태 ══════════ */
 var S = { screen:'play', state:'cover', letter:DEMO, origin:'demo', muted:false };
+var C = { s:'i' };                     /* 작성 화면에서 고른 직인 방식(i 음각·k 먹빛·r 양각) */
 var M = { W:390, H:844, s:.516, ox:0, oy:0 };
 var T = { timer:0, raf:0, cols:[], hasSeal:false, sealChars:[] };
 var revealed = GEO.PEEK;     /* 현재 펴진 한지 높이 (시안 px) */
@@ -688,7 +734,11 @@ function count(reason){
   }catch(e){}
 }
 
-/* ══════════ 링크 인코딩 (#base64url(JSON {v,m,f})) ══════════ */
+/* ══════════ 링크 인코딩 (#base64url(JSON {v,m,f,s})) ══════════
+   s(직인 방식)는 기본 'i'(음각)일 때는 넣지 않아 주소를 짧게 유지하고,
+   예전 링크(s 없음)는 기본 음각으로 읽는다. */
+function sealStyleOf(v){ return (v === 'k' || v === 'r') ? v : 'i'; }
+function setSealStyle(el, v){ if(!el) return; var st = sealStyleOf(v); if(el.getAttribute('data-style') !== st) el.setAttribute('data-style', st); }
 function b64uEnc(str){
   var bytes = new TextEncoder().encode(str), bin = '';
   for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -707,7 +757,12 @@ function cleanMsg(m){
 function cleanFrom(f){
   return gcut(String(f).replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim(), MAX_FROM);
 }
-function encodeLetter(l){ return b64uEnc(JSON.stringify({ v:1, m:l.m, f:l.f || '' })); }
+function encodeLetter(l){
+  var o = { v:1, m:l.m, f:l.f || '' };
+  var st = sealStyleOf(l.s);
+  if(st !== 'i') o.s = st;
+  return b64uEnc(JSON.stringify(o));
+}
 function decodeLetter(code){
   if(!/^[A-Za-z0-9_-]{8,}$/.test(code)) return null;
   try{
@@ -716,7 +771,7 @@ function decodeLetter(code){
     var m = cleanMsg(o.m);
     if(!m.trim()) return null;
     var f = (typeof o.f === 'string') ? cleanFrom(o.f) : '';
-    return { m:m, f:f };
+    return { m:m, f:f, s:sealStyleOf(o.s) };
   }catch(e){ return null; }
 }
 function hashLetter(){
@@ -903,7 +958,7 @@ function setReveal(h){
 }
 
 /* ══════════ 글줄 나누기 (오른쪽 줄부터 세로쓰기) ══════════
-   고정 43px·한 열 11칸(띄어쓰기 반 칸)·최대 2열. 글자 크기는 절대 줄이지 않고
+   고정 43px·한 열 11칸(띄어쓰기 반 칸)·최대 3열. 글자 크기는 절대 줄이지 않고
    안전 박스 안에서만 줄을 나눈다. */
 function unitsOfG(g){ return g === ' ' ? GEO.SPACE : 1; }
 function wrapUnits(gs, maxUnits){
@@ -1000,6 +1055,9 @@ function layoutSeal(container, name){
 function renderInk(cols){
   ink.textContent = '';
   T.cols = [];
+  /* 열 수와 무관하게 덩어리를 한지 가운데 축(COL_CX)에 나란히 세운다 */
+  var nCols = Math.max(cols.length, 1);
+  var firstCx = GEO.COL_CX + ((nCols - 1) * GEO.COL_DX) / 2;
   for(var i = 0; i < cols.length; i++){
     var gs = glist(cols[i]);
     var units = 0;
@@ -1007,7 +1065,7 @@ function renderInk(cols){
     var pitch = GEO.PITCH;
     var col = document.createElement('div');
     col.className = 'col';
-    col.style.left = (GEO.COL_X0 - i * GEO.COL_DX) + 'px';
+    col.style.left = (firstCx - i * GEO.COL_DX) + 'px';
     col.style.fontSize = pitch.toFixed(2) + 'px';
     col.style.setProperty('--ch', pitch.toFixed(2) + 'px');
     col.style.setProperty('--sp', (pitch * GEO.SPACE).toFixed(2) + 'px');
@@ -1037,7 +1095,7 @@ function renderInk(cols){
   }
   /* 낙관은 마지막(왼쪽) 열 바로 아래 — 안전 박스 안에만 놓는다 */
   var last = T.cols[T.cols.length - 1];
-  var lastCx = GEO.COL_X0 - (Math.max(cols.length, 1) - 1) * GEO.COL_DX;
+  var lastCx = firstCx - (Math.max(cols.length, 1) - 1) * GEO.COL_DX;
   seal.style.left = (lastCx - GEO.SEAL_W / 2).toFixed(2) + 'px';
   seal.style.top = (GEO.COL_T + (last ? last.h : 0) + GEO.SEAL_GAP).toFixed(2) + 'px';
 }
@@ -1045,6 +1103,7 @@ function buildLetterDOM(){
   var cols = buildColumns(S.letter.m);
   renderInk(cols);
   T.hasSeal = layoutSeal(seal, S.letter.f || '');
+  setSealStyle(seal, S.letter.s);
   seal.hidden = true;
   seal.classList.remove('press');
   return cols;
@@ -1292,7 +1351,11 @@ function openCompose(prefill){
   if(prefill && S.letter){
     setMsg(S.letter.m || '');
     setFrom(S.letter.f || '');
+    C.s = sealStyleOf(S.letter.s);
+  } else {
+    C.s = 'i';
   }
+  syncInputs();
   showScreen('compose');
   try{ cmpScroll.scrollTop = 0; }catch(e){}
 }
@@ -1303,12 +1366,12 @@ function backToPlay(){
 
 /* ══════════ 작성 입력 ══════════ */
 /* 한글 조합 보호 + 글자 수 즉시 차단(2027-01-01 수정):
-   - 입력 칸에 네이티브 maxlength(내용 22 / 낙관 이름 4)를 걸어, 한도에 닿으면
+   - 입력 칸에 네이티브 maxlength(내용 33 / 낙관 이름 4)를 걸어, 한도에 닿으면
      브라우저가 그 자리에서 더 이상 입력을 받지 않는다(blur 를 기다리지 않음).
      한국어 마지막 음절은 자모→음절이 모두 같은 UTF-16 칸 수 안에서 바뀌므로
      maxlength=4 라도 4번째 음절(반가워요)까지 깨끗이 조합된다.
    - beforeinput 가드로 한도가 꽉 찬 상태에서 새 글자를 넣으려 하면 바로 막고
-     '최대 22자까지예요' 안내를 띄운다. 마지막 음절이 자모(ㄴ→니→님)로 조합 중일
+     '최대 33자까지예요' 안내를 띄운다. 마지막 음절이 자모(ㄴ→니→님)로 조합 중일
      때는 막지 않는다.
    - iOS 는 input 중에 value 를 절대 자르지 않는다(조합 중 값 변조 금지).
      붙여넣기·자동완성 등으로 한도를 넘긴 값은 compositionend·blur·확정 시점에 정리한다. */
@@ -1342,12 +1405,18 @@ function syncInputs(){
   $$('.pchip', presetChips).forEach(function(b){
     b.setAttribute('aria-pressed', m === PRESETS[b.getAttribute('data-preset')] ? 'true' : 'false');
   });
-  /* 낙관 미리보기 — 한도가 넘어도 앞 4글자까지만 찍힌다 */
+  /* 낙관 미리보기 — 한도가 넘어도 앞 4글자까지만 찍힌다 · 고른 직인 방식을 그대로 보여 준다 */
   var ok = layoutSeal(sealPrev, f.trim());
   sealPrev.classList.toggle('empty', !ok);
+  if(ok) setSealStyle(sealPrev, C.s); else sealPrev.removeAttribute('data-style');
+  if(sealStylesEl){
+    $$('.sstyle', sealStylesEl).forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-style') === C.s ? 'true' : 'false');
+    });
+  }
   sealNote.textContent = !ok
-    ? '이름을 적으면 이 자리에 붉은 낙관이 찍혀요. 비워 두면 낙관 없이 보내요.'
-    : (fn > MAX_FROM ? '낙관에는 앞 ' + MAX_FROM + '글자까지만 찍혀요.' : '낙관에 이 이름이 찍혀요.');
+    ? '이름을 적으면 이 자리에 낙관이 찍혀요. 비워 두면 낙관 없이 보내요.'
+    : (fn > MAX_FROM ? '낙관에는 앞 ' + MAX_FROM + '글자까지만 찍혀요.' : '낙관에 이 이름이 찍혀요. ' + SEAL_STYLE_NOTE[C.s]);
 }
 /* 확정된 값이 한도를 넘었을 때만 그래핌 단위로 잘라 낸다(입력 중에는 부르지 않는다) */
 function trimToLimit(el, max){
@@ -1414,6 +1483,14 @@ presetChips.addEventListener('click', function(e){
   syncInputs();
   toast('예시 문구를 넣었어요. 마음대로 고쳐 보세요');
 });
+if(sealStylesEl) sealStylesEl.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.sstyle') : null;
+  if(!b) return;
+  var st = b.getAttribute('data-style');
+  if(!st) return;
+  C.s = sealStyleOf(st);
+  syncInputs();
+});
 function requireMsg(){
   /* 미리 보기·링크 복사 직전: 확정된 한도 초과분을 여기서 한 번 더 깔끔하게 정리한다 */
   var cut = false;
@@ -1427,7 +1504,7 @@ function requireMsg(){
     try{ cmpMsg.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
     return null;
   }
-  return { m:m, f:getFrom() };
+  return { m:m, f:getFrom(), s:C.s };
 }
 btnPreview.addEventListener('click', function(){
   var l = requireMsg(); if(!l) return;
@@ -1524,11 +1601,12 @@ window.__sl = {
       maxMsg: MAX_MSG, maxCols: MAX_COLS, maxUnitsCol: MAX_UNITS_COL, fs: FS_CALLIG,
       timings: { unfurlMs: UNFURL_MS, settleMs: UNFURL_SETTLE_MS, bez: UNFURL_BEZ.slice(), colMsUnit: COL_MS_UNIT, colMsMin: COL_MS_MIN, colMsMax: COL_MS_MAX, colBez: COL_BEZ.slice(), colGap: COL_GAP, stampPause: STAMP_PAUSE, stampMs: STAMP_MS },
       safe: { l: GEO.SAFE_L, r: GEO.SAFE_R, t: GEO.SAFE_T, b: GEO.SAFE_B, w: GEO.SAFE_R - GEO.SAFE_L, h: GEO.SAFE_B - GEO.SAFE_T },
-      letter: { m: S.letter && S.letter.m, f: S.letter && S.letter.f },
+      letter: { m: S.letter && S.letter.m, f: S.letter && S.letter.f, s: S.letter && S.letter.s },
+      compose: { style: C.s, sealPrevStyle: sealPrev.getAttribute('data-style'), sealPrevN: sealPrev.getAttribute('data-n') },
       W: M.W, H: M.H, s: +M.s.toFixed(5), ox: M.ox, oy: M.oy,
       revealed: +revealed.toFixed(1),
       cols: cols,
-      seal: { has: T.hasSeal, hidden: seal.hidden, n: seal.getAttribute('data-n'), left: seal.style.left, top: seal.style.top, text: seal.textContent },
+      seal: { has: T.hasSeal, hidden: seal.hidden, n: seal.getAttribute('data-n'), style: seal.getAttribute('data-style'), left: seal.style.left, top: seal.style.top, text: seal.textContent },
       cover: { title: coverTitle.textContent, sub: coverSubEl.textContent, cta: btnReceiveLabel.textContent, link: btnCoverCompose.textContent, hidden: coverUI.hidden },
       dock: { hidden: dockDone.hidden, primary: btnReply.textContent },
       skipHidden: skipWrap.hidden, sheetH: sheetClip.style.height,
@@ -1551,6 +1629,7 @@ window.__sl = {
   columns: buildColumns,
   demo: DEMO,
   presets: PRESETS,
+  setStyle: function(v){ C.s = sealStyleOf(v); syncInputs(); },
   toast: toast
 };
 })();
