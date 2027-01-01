@@ -7,21 +7,21 @@
 <meta name="theme-color" content="#0b0e15">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<title>웰컴 라이트 편지 — 내리기 전에 이거 봐 | 반반 BANBAN</title>
-<meta name="description" content="스마트키로 문을 열면 바닥에 빛으로 편지가 켜져요. 밤 배경·빛 색·아이콘을 골라 내리기 전에 한마디를 건네요.">
+<title>밤길을 비추는 빛 편지가 도착했어요</title>
+<meta name="description" content="불이 켜지는 순간을 눌러서 열어 보세요.">
 <link rel="canonical" href="https://banban.co.kr/apps/welcome-light/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="반반 BANBAN">
-<meta property="og:title" content="웰컴 라이트 편지 — 내리기 전에 이거 봐 | 반반 BANBAN">
-<meta property="og:description" content="스마트키로 문을 열면 바닥에 빛으로 편지가 켜져요. 밤 배경·빛 색·아이콘을 골라 내리기 전에 한마디를 건네요.">
+<meta property="og:title" content="밤길을 비추는 빛 편지가 도착했어요">
+<meta property="og:description" content="불이 켜지는 순간을 눌러서 열어 보세요.">
 <meta property="og:url" content="https://banban.co.kr/apps/welcome-light/">
 <meta property="og:image" content="https://banban.co.kr/apps/welcome-light/thumb.jpg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="1000">
-<meta property="og:image:alt" content="밤 한강 야경, 문이 열린 검은 세단과 바닥에 빛으로 맺힌 초승달 편지">
+<meta property="og:image:alt" content="밤 한강 야경, 문이 열린 검은 세단과 바닥에 빛으로 맺힌 초승달, “오늘도 고생하셨어요 / 내리기 전에 보세요” 빛 편지">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="웰컴 라이트 편지 — 내리기 전에 이거 봐">
-<meta name="twitter:description" content="스마트키로 문을 열면 바닥에 빛으로 편지가 켜져요. 밤 배경·빛 색·아이콘을 골라 내리기 전에 한마디를 건네요.">
+<meta name="twitter:title" content="밤길을 비추는 빛 편지가 도착했어요">
+<meta name="twitter:description" content="불이 켜지는 순간을 눌러서 열어 보세요.">
 <meta name="twitter:image" content="https://banban.co.kr/apps/welcome-light/thumb.jpg">
 <link rel="stylesheet" href="../../assets/banban-app.css?v=20261216b">
 <style>
@@ -666,13 +666,13 @@ img{-webkit-user-drag:none}
       <div class="blk">
         <div class="blk-h"><label class="lbl2" for="bodyInput">본문 편지 <span class="opt">2줄까지</span></label><span class="cnt" id="bodyCount">0/24</span></div>
         <div class="field">
-          <textarea id="bodyInput" rows="2" maxlength="24" placeholder="오늘도 정말 고생했어" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="본문 편지 (최대 24자, 2줄)">오늘도 정말 고생했어
-내리기 전에 이거 봐</textarea>
+          <textarea id="bodyInput" rows="2" maxlength="24" placeholder="오늘도 고생하셨어요" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="본문 편지 (최대 24자, 2줄)">오늘도 고생하셨어요
+내리기 전에 보세요</textarea>
           <button class="clr" id="bodyClear" type="button" aria-label="본문 편지 지우기" data-empty="false"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="presets" id="presets" role="group" aria-label="예시 문구">
-          <button class="preset" type="button" data-text="오늘 고생했어">오늘 고생했어</button>
-          <button class="preset" type="button" data-text="기다리고 있었어&#10;어서 타, 출발하자">기다리고 있었어</button>
+          <button class="preset" type="button" data-text="오늘 고생하셨어요">오늘 고생하셨어요</button>
+          <button class="preset" type="button" data-text="기다리고 있었어요&#10;어서 타세요, 출발해요">기다렸어요</button>
         </div>
       </div>
       <div class="cmpPad" aria-hidden="true"></div>
@@ -844,7 +844,7 @@ var ICONS = [
   { sym:'i-wine',   name:'와인잔' },
   { sym:'i-none',   name:'심플 링' }
 ];
-var DEFAULT = { bg:'river', color:'gold', icon:0, body:'오늘도 정말 고생했어\n내리기 전에 이거 봐' };
+var DEFAULT = { bg:'river', color:'gold', icon:0, body:'오늘도 고생하셨어요\n내리기 전에 보세요' };
 var HS_SIZE = 96;
 /* 전환 타임라인(ms) — 열림 총 2.25s · 닫힘 총 1.50s (ease-in-out, 급발진 없이 부드럽게) */
 var TL = {
