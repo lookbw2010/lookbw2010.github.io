@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://banban.co.kr/apps/typewriter-letter/thumb.jpg">
 <meta property="og:image:width" content="720">
 <meta property="og:image:height" content="1280">
-<meta property="og:image:alt" content="크림빛 타자기 띠와 은색 가이드 위로 따뜻한 미색 면지가 올라와 “2027년, 새해 복 많이 받아. 올해도 늘 곁에 있어 줘서 고마워. From. 반반”이 찍힌 타자기 편지">
+<meta property="og:image:alt" content="크림빛 타자기 띠와 은색 가이드 위로 따뜻한 미색 면지가 올라와 “2027년, 새해 복 많이 받으세요. 늘 곁에 있어 주셔서 고마워요. From. 반반”이 찍힌 타자기 편지">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="타자기 편지 — 종이가 드르륵 올라와 한 글자씩 찍히는 편지">
 <meta name="twitter:description" content="종이가 드르륵 올라오고 타자기가 한 글자씩 찍어 편지를 완성해요. 내 편지를 적어 링크로 보내요.">
@@ -493,7 +493,7 @@ a{color:inherit;text-decoration:none}
           <div class="formCard">
             <div class="flabel"><label for="cmpMsg">편지 내용 <span class="opt">(필수 · 줄바꿈 가능)</span></label><span class="cnt" id="cmpMsgCount">0/140</span></div>
             <div class="field">
-              <textarea id="cmpMsg" rows="4" placeholder="2027년,&#10;새해 복 많이 받아.&#10;올해도 늘 곁에 있어 줘서 고마워." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="편지 내용 (필수, 최대 140자, 줄바꿈 가능)"></textarea>
+              <textarea id="cmpMsg" rows="4" placeholder="2027년,&#10;새해 복 많이 받으세요.&#10;늘 곁에 있어 주셔서 고마워요." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="편지 내용 (필수, 최대 140자, 줄바꿈 가능)"></textarea>
               <button class="clr" id="cmpMsgClear" type="button" aria-label="편지 내용 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
           </div>
@@ -505,7 +505,7 @@ a{color:inherit;text-decoration:none}
             <div class="pchips" id="presetChips" role="group" aria-label="편지 예시 문구 고르기">
               <button class="pchip" type="button" data-preset="newyear" aria-pressed="false">새해 인사</button>
               <button class="pchip" type="button" data-preset="hello" aria-pressed="false">일상 안부</button>
-              <button class="pchip" type="button" data-preset="thanks" aria-pressed="false">고마워</button>
+              <button class="pchip" type="button" data-preset="thanks" aria-pressed="false">고마워요</button>
             </div>
           </div>
 
@@ -574,11 +574,11 @@ var RIBBON = 0.5856;        /* 바닥 → 띠 윗선 (W 대비) */
 var PEEK = 0.018;           /* 처음에 살짝 보이는 종이 끝 */
 var GAP_TYPE = 0.250;       /* 타자 중 현재 줄 아래 여백 (W 대비) */
 var GAP_DONE = 0.190;       /* 완성 편지 아래 여백 (W 대비) */
-var DEMO = { m: "2027년,\n새해 복 많이 받아.\n올해도 늘 곁에 있어 줘서 고마워.", f: "반반" };
+var DEMO = { m: "2027년,\n새해 복 많이 받으세요.\n늘 곁에 있어 주셔서 고마워요.", f: "반반" };
 var PRESETS = {
-  newyear: "2027년,\n새해 복 많이 받아.\n올해도 늘 곁에 있어 줘서 고마워.",
-  hello:   "오늘 하루는 어땠어?\n별일 없이 잘 지냈으면 좋겠어.\n주말에 밥 한번 먹자.",
-  thanks:  "늘 챙겨 줘서 고마워.\n덕분에 올 한 해 잘 버텼어.\n새해에도 잘 부탁해."
+  newyear: "2027년,\n새해 복 많이 받으세요.\n늘 곁에 있어 주셔서 고마워요.",
+  hello:   "오늘 하루는 어땠어요?\n별일 없이 잘 지내셨으면 해요.\n주말에 밥 한 번 같이 먹어요.",
+  thanks:  "늘 챙겨 주셔서 고마워요.\n덕분에 올 한 해 잘 버텼어요.\n새해에도 잘 부탁드려요."
 };
 
 /* ══════════ DOM ══════════ */
