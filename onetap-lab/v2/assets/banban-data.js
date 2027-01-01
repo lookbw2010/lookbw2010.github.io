@@ -147,6 +147,16 @@
       published: true, pinned: false, order: 3.998
     },
     {
+      slug: 'scroll-letter', title: '붓글씨 족자 편지', sub: '스르르 펴지며 붓글씨가 써 내려가는 족자 편지', cat: 'letter',
+      desc: '족자 펴기를 누르면 나무 봉이 스르르 내려오며 한지가 펴지고, 붓글씨가 오른쪽 줄부터 한 자씩 써 내려가요. 글씨가 끝나면 붉은 낙관이 탁! 찍히고, 내 족자를 적어 링크 하나로 보내요.',
+      tags: [['붓글씨', 't-butter'], ['족자', 't-peach'], ['낙관', 't-mint']],
+      cap: '붓글씨가 써 내려가 낙관이 탁 찍히는 족자 편지',
+      url: 'apps/scroll-letter/',
+      tint: '#EDE8DC', accent: '#3E2C1C', cta1: '#54402B', cta2: '#31231A',
+      thumb: 'apps/scroll-letter/thumb.jpg',
+      published: true, pinned: false, order: 3.999
+    },
+    {
       slug: 'vault-dial', title: '금고 다이얼', sub: '3칸을 맞추면 철컥 열리는 비밀 편지', cat: 'letter',
       desc: '힌트를 보고 12칸 금고 다이얼을 딸깍딸깍 돌려 정답 3칸을 위쪽 주황 괄호 안에 맞추면, 철컥! 하고 크림빛 비밀 편지가 열려요. 나만의 힌트·12칸 테마·정답 3칸·편지를 적어 링크 하나로 보내요.',
       tags: [['금고 다이얼', 't-peach'], ['비밀 편지', 't-butter'], ['5060 추천', 't-mint']],
