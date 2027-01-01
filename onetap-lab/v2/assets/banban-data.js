@@ -157,6 +157,16 @@
       published: true, pinned: false, order: 3.999
     },
     {
+      slug: 'handwriting-letter', title: '손글씨 편지', sub: '만년필과 연필로 한 줄씩 써 내려가는 손글씨 편지', cat: 'letter',
+      desc: '만년필과 연필 두 벌의 손글씨 중 하나를 골라요. 편지 받기를 누르면 펜 끝이 종이 위를 따라가며 한 줄씩 글씨를 써 내려가고, 다 쓰면 펜이 편지 옆에 살며시 내려놓아져요. 내 편지를 적어 링크 하나로 보내요.',
+      tags: [['손글씨', 't-butter'], ['만년필·연필', 't-peach'], ['편지', 't-mint']],
+      cap: '펜 끝이 따라가며 써지는 손글씨 편지',
+      url: 'apps/handwriting-letter/',
+      tint: '#EFE8DA', accent: '#1E2C3E', cta1: '#34475C', cta2: '#17222F',
+      thumb: 'apps/handwriting-letter/thumb.jpg',
+      published: true, pinned: false, order: 3.9995
+    },
+    {
       slug: 'vault-dial', title: '금고 다이얼', sub: '3칸을 맞추면 철컥 열리는 비밀 편지', cat: 'letter',
       desc: '힌트를 보고 12칸 금고 다이얼을 딸깍딸깍 돌려 정답 3칸을 위쪽 주황 괄호 안에 맞추면, 철컥! 하고 크림빛 비밀 편지가 열려요. 나만의 힌트·12칸 테마·정답 3칸·편지를 적어 링크 하나로 보내요.',
       tags: [['금고 다이얼', 't-peach'], ['비밀 편지', 't-butter'], ['5060 추천', 't-mint']],

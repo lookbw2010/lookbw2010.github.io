@@ -1,0 +1,19 @@
+{
+  "slug": "handwriting-letter",
+  "title": "손글씨 편지",
+  "sub": "만년필과 연필로 한 줄씩 써 내려가는 손글씨 편지",
+  "description": "만년필로 쓴 손글씨와 연필로 쓴 손글씨 두 가지를 골라 볼 수 있어요. 편지 받기를 누르면 펜 끝이 종이 위를 따라가며 한 줄씩 글씨가 써지고, 내 편지를 적어 링크 하나로 보내요.",
+  "category": "letter",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "version": "2.0.0",
+  "tags": [
+    "손글씨",
+    "만년필",
+    "연필",
+    "편지"
+  ],
+  "cap": "펜 끝이 따라가며 써지는 손글씨 편지",
+  "createdAt": "2027-01-01",
+  "updatedAt": "2027-01-01"
+}
