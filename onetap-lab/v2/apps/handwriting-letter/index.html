@@ -254,6 +254,18 @@ a{color:inherit;text-decoration:none}
   background:radial-gradient(90% 46% at 78% 4%,rgba(255,247,224,.95) 0%,rgba(255,247,224,0) 70%);
 }
 #compose>.top{position:absolute}
+/* 작성 화면 상단 바 — 스크롤되는 글이 버튼 뒤로 비치지 않도록 종이빛 불투명 받침(2027-01-01 보완) */
+#compose>.top::before{
+  content:"";position:absolute;left:0;right:0;top:0;bottom:-22px;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(70% 260% at 80% 0%,rgba(255,247,224,.4) 0%,rgba(255,247,224,0) 62%),
+    linear-gradient(180deg,#F7F3E9 0%,#F7F3E9 calc(100% - 22px),rgba(247,243,233,0) 100%);
+}
+/* 작성 화면 하단 독 — 독 아래로 지나가는 글이 비치지 않도록 화면 아래 끝까지 종이빛 불투명 받침 */
+#compose>.dock::before{
+  content:"";position:absolute;left:-12px;right:-12px;top:-24px;bottom:calc(-1 * (var(--safe-b) + 12px));z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(233,225,206,0) 0%,#E9E1CE 24px,#E9E1CE 100%);
+}
 .cmpScroll{
   position:absolute;left:0;right:0;top:0;bottom:0;z-index:12;
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
@@ -527,7 +539,7 @@ a{color:inherit;text-decoration:none}
           <div class="formCard">
             <div class="flabel"><label for="cmpMsg">편지 내용 <span class="opt">(필수 · 줄바꿈 가능)</span></label><span class="cnt" id="cmpMsgCount">0/140</span></div>
             <div class="field">
-              <textarea id="cmpMsg" rows="4" placeholder="2027년,&#10;새해 복 많이 받으세요.&#10;올해도 건강하고 행복하세요." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="편지 내용 (필수, 최대 140자, 줄바꿈 가능)"></textarea>
+              <textarea id="cmpMsg" rows="4" placeholder="2027년,&#10;새해 복 많이 받으세요.&#10;올해도 건강하고 행복하세요." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" maxlength="140" aria-label="편지 내용 (필수, 최대 140자, 줄바꿈 가능)"></textarea>
               <button class="clr" id="cmpMsgClear" type="button" aria-label="편지 내용 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
           </div>
@@ -547,7 +559,7 @@ a{color:inherit;text-decoration:none}
           <div class="formCard">
             <div class="flabel"><label for="cmpFrom">보내는 사람 <span class="opt">(선택)</span></label><span class="cnt" id="cmpFromCount">0/16</span></div>
             <div class="field">
-              <input id="cmpFrom" type="text" placeholder="From. 에 적힐 이름" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="보내는 사람 (선택, 최대 16자)">
+              <input id="cmpFrom" type="text" placeholder="From. 에 적힐 이름" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="16" aria-label="보내는 사람 (선택, 최대 16자)">
               <button class="clr" id="cmpFromClear" type="button" aria-label="보내는 사람 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
             <p class="fhelp" style="margin:6px 0 0">비워 두면 서명 없이 도착해요.</p>
@@ -1354,7 +1366,22 @@ function backToPlay(){
 }
 
 /* ══════════ 작성 입력 ══════════ */
+/* 한글 조합 보호 + 글자 수 즉시 차단(2027-01-01 보완):
+   - 네이티브 maxlength(내용 140 / 보내는 사람 16)로 한도에 닿으면 그 자리에서 더 받지 않는다(blur 를 기다리지 않음).
+     한국어 마지막 음절은 자모→음절이 같은 UTF-16 칸 안에서 바뀌므로 한도에 닿아도 마지막 음절까지 깨끗이 조합된다.
+   - beforeinput 가드로 한도가 꽉 찬 뒤 새 글자를 넣으려 하면 즉시 막고 안내를 띄운다. 마지막 음절이 자모(ㄴ→니→님)로 조합 중일 때와 조합 입력(e.isComposing)은 통과시킨다.
+   - iOS 는 input 중에 value 를 절대 자르지 않는다(조합 중 값 변조 금지). 붙여넣기 등으로 한도를 넘긴 값은 compositionend·blur·change 에서 정리한다. */
+var IS_IOS = /iP(hone|od|ad)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 var composingMsg = false, composingFrom = false;
+var MSG_OVER_TOAST = '편지 내용은 ' + MAX_MSG + '자까지예요 — 앞 ' + MAX_MSG + '자만 남겼어요';
+var FROM_OVER_TOAST = '보내는 사람은 ' + MAX_FROM + '글자까지예요 — 앞 ' + MAX_FROM + '글자만 남겼어요';
+var MSG_BLOCK_TOAST = '편지 내용은 최대 ' + MAX_MSG + '자까지예요';
+var FROM_BLOCK_TOAST = '보내는 사람은 최대 ' + MAX_FROM + '글자까지예요';
+function isJamoChar(ch){
+  if(!ch) return false;
+  var c = ch.charCodeAt(0);
+  return (c >= 0x1100 && c <= 0x11FF) || (c >= 0x3131 && c <= 0x318E) || (c >= 0xA960 && c <= 0xA97F) || (c >= 0xD7B0 && c <= 0xD7FF);
+}
 function setMsg(v){ cmpMsg.value = v; syncInputs(); }
 function setFrom(v){ cmpFrom.value = v; syncInputs(); }
 function getMsg(){ return cleanMsg(cmpMsg.value); }
@@ -1379,17 +1406,60 @@ function syncInputs(){
   if(c.trim()){ miniTx.classList.remove('empty'); miniTx.textContent = (f.trim() ? c + '\nFrom. ' + cleanFrom(f) : c); }
   else { miniTx.classList.add('empty'); miniTx.textContent = '여기에 적은 글이 손글씨로 보여요'; }
 }
-function enforceLimit(el, max, composing){
-  if(composing) return;
-  var g = glist(el.value);
-  if(g.length > max) el.value = g.slice(0, max).join('');
+/* 확정된 값이 한도를 넘었을 때만 그래핌 단위로 잘라 낸다(입력 중에는 부르지 않는다) */
+function trimToLimit(el, max){
+  if(glen(el.value) <= max) return false;
+  var out = gcut(el.value, max);
+  el.value = out;
+  try{ if(document.activeElement === el) el.setSelectionRange(out.length, out.length); }catch(e){}
+  return true;
 }
-cmpMsg.addEventListener('compositionstart', function(){ composingMsg = true; });
-cmpMsg.addEventListener('compositionend', function(){ composingMsg = false; enforceLimit(cmpMsg, MAX_MSG, false); syncInputs(); });
-cmpMsg.addEventListener('input', function(){ if(!composingMsg) enforceLimit(cmpMsg, MAX_MSG, false); syncInputs(); });
-cmpFrom.addEventListener('compositionstart', function(){ composingFrom = true; });
-cmpFrom.addEventListener('compositionend', function(){ composingFrom = false; enforceLimit(cmpFrom, MAX_FROM, false); syncInputs(); });
-cmpFrom.addEventListener('input', function(){ if(!composingFrom) enforceLimit(cmpFrom, MAX_FROM, false); syncInputs(); });
+function bindComposeField(el, kind, max, overToast, blockToast){
+  function composing(){ return kind === 'msg' ? composingMsg : composingFrom; }
+  function setComposing(v){ if(kind === 'msg') composingMsg = v; else composingFrom = v; }
+  /* 한도가 꽉 찬 뒤 새 글자를 넣는 입력은 beforeinput 에서 즉시 막는다.
+     (마지막 음절이 자모로 조합 중일 때는 통과시켜 한국어 마지막 음절이 깨지지 않게) */
+  el.addEventListener('beforeinput', function(e){
+    if(!e) return;
+    var t = e.inputType || '';
+    if(t !== 'insertText' && t !== 'insertReplacementText') return;
+    if(e.isComposing || composing()) return;
+    var v = el.value || '';
+    if(glen(v) < max) return;
+    var ss = null, se = null;
+    try{ ss = el.selectionStart; se = el.selectionEnd; }catch(err){}
+    if(ss != null && se != null){
+      if(se > ss) return;              /* 선택 영역을 바꾸는 입력은 네이티브 maxlength 에 맡긴다 */
+      if(ss < v.length) return;        /* 글자 사이 교체도 통과 */
+    }
+    var gs = glist(v), last = gs[gs.length - 1] || '';
+    if(isJamoChar(last)) return;       /* ㄴ→니→님 처럼 조합 중인 마지막 음절 */
+    e.preventDefault();
+    toast(blockToast);
+  });
+  el.addEventListener('compositionstart', function(){ setComposing(true); });
+  el.addEventListener('compositionend', function(){
+    setComposing(false);
+    if(trimToLimit(el, max)) toast(overToast);
+    syncInputs();
+  });
+  el.addEventListener('input', function(e){
+    var busy = composing() || (e && e.isComposing);
+    if(!busy && !IS_IOS && glen(el.value) > max) trimToLimit(el, max);
+    syncInputs();
+  });
+  el.addEventListener('blur', function(){
+    setComposing(false);
+    if(trimToLimit(el, max)) toast(overToast);
+    syncInputs();
+  });
+  el.addEventListener('change', function(){
+    if(trimToLimit(el, max)) toast(overToast);
+    syncInputs();
+  });
+}
+bindComposeField(cmpMsg, 'msg', MAX_MSG, MSG_OVER_TOAST, MSG_BLOCK_TOAST);
+bindComposeField(cmpFrom, 'from', MAX_FROM, FROM_OVER_TOAST, FROM_BLOCK_TOAST);
 cmpMsgClear.addEventListener('click', function(){ cmpMsg.value = ''; syncInputs(); try{ cmpMsg.focus(); }catch(e){} });
 cmpFromClear.addEventListener('click', function(){ cmpFrom.value = ''; syncInputs(); try{ cmpFrom.focus(); }catch(e){} });
 presetChips.addEventListener('click', function(e){
