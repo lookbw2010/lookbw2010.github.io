@@ -619,7 +619,14 @@ var SCROLL_VIS_H = SCROLL_VIS_BOT - SCROLL_VIS_TOP;   /* 1071 */
 /* 펼침은 1.9초 — 나무 봉이 무게를 싣고 천천히 구르다 사뿐히 멈춘다.
    멈춘 뒤 350ms 숨을 고른 다음 붓이 내려간다(한지·매화를 잠시 음미). */
 var UNFURL_MS = 1900, UNFURL_SETTLE_MS = 350, UNFURL_BEZ = [0.35, 0.05, 0.15, 1];
-var COL_MS = 400, COL_GAP = 90, STAMP_PAUSE = 320, STAMP_MS = 420;
+/* 붓글씨는 1.9초 펼침에 걸맞게 느긋하게 — 한 열의 길이(전각 단위)에 비례한다.
+   전각 1자당 150ms, 최소 650ms, 최대 1650ms(11자). 예: 11자 열 1.65초, 6.5단위 열 1.0초.
+   열과 열 사이 붓을 들어 숨 고르는 간격은 320ms. */
+var COL_MS_UNIT = 150, COL_MS_MIN = 650, COL_MS_MAX = 1650, COL_GAP = 320, STAMP_PAUSE = 320, STAMP_MS = 420;
+function colMsFor(units){
+  var u = (typeof units === 'number' && isFinite(units) && units > 0) ? units : 1;
+  return Math.round(Math.max(COL_MS_MIN, Math.min(COL_MS_MAX, u * COL_MS_UNIT)));
+}
 var DEMO = { m: "새해 복 많이 받으세요\n늘 평안하시길", f: "반반" };
 var PRESETS = {
   newyear: "새해 복 많이 받으세요\n늘 평안하시길",
@@ -733,6 +740,20 @@ var _bezXY = (function(){
   };
 })();
 function easeUnfurl(p){ return p <= 0 ? 0 : p >= 1 ? 1 : _bezXY(p); }
+/* 붓글씨 한 열의 필획 곡선 — 붓이 한지에 사뿐히 닿아(느린 출발) 힘있게 지나가고
+   끝에서 살며시 들리는 ease-in-out. 기계적인 급출발·급정지는 없다. */
+var COL_BEZ = [0.42, 0.03, 0.54, 0.97];
+var _colBez = (function(){
+  var x1 = COL_BEZ[0], y1 = COL_BEZ[1], x2 = COL_BEZ[2], y2 = COL_BEZ[3];
+  function bx(u){ return 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; }
+  function by(u){ return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }
+  return function(t){
+    if(t <= 0) return 0; if(t >= 1) return 1;
+    var lo = 0, hi = 1, u = t, i;
+    for(i = 0; i < 18; i++){ u = (lo + hi) / 2; if(bx(u) < t) lo = u; else hi = u; }
+    return by((lo + hi) / 2);
+  };
+})();
 
 /* ══════════ 사운드 (Web Audio · 첫 터치 뒤 활성) ══════════ */
 var AC = null, noiseBuf = null, master = null;
@@ -801,24 +822,25 @@ function sndUnfurl(){
     c.g.gain.setValueAtTime(0.0001, tk); c.g.gain.exponentialRampToValueAtTime(0.085, tk + 0.014); c.g.gain.exponentialRampToValueAtTime(0.0001, tk + 0.072);
   }catch(e){}
 }
-/* 2단계 — 한 열을 붓으로 써 내려갈 때의 사각사각 */
-function sndBrush(){
+/* 2단계 — 한 열을 붓으로 써 내려갈 때의 사각사각 (그 열의 실제 필획 시간에 맞춰 늘고 줄어든다) */
+function sndBrush(durMs){
   if(!achk()) return;
   try{
     var t = AC.currentTime, p = 0.9 + Math.random() * 0.2;
-    var n = noiseAt(t, 0.46, 'bandpass', 900 * p, 0.7);
+    var U = Math.max(0.3, (durMs || 1000) / 1000), tail = 0.06;
+    var n = noiseAt(t, U + tail, 'bandpass', 900 * p, 0.7);
     n.f.frequency.setValueAtTime(760 * p, t);
-    n.f.frequency.linearRampToValueAtTime(1900 * p, t + 0.16);
-    n.f.frequency.linearRampToValueAtTime(1250 * p, t + 0.42);
+    n.f.frequency.linearRampToValueAtTime(1900 * p, t + U * 0.35);
+    n.f.frequency.linearRampToValueAtTime(1250 * p, t + U * 0.92);
     var g = n.g.gain;
     g.setValueAtTime(0.0001, t);
-    g.exponentialRampToValueAtTime(0.068, t + 0.09);
-    g.exponentialRampToValueAtTime(0.05, t + 0.28);
-    g.exponentialRampToValueAtTime(0.0001, t + 0.46);
+    g.exponentialRampToValueAtTime(0.068, t + U * 0.2);
+    g.exponentialRampToValueAtTime(0.05, t + U * 0.62);
+    g.exponentialRampToValueAtTime(0.0001, t + U + tail);
     var o = AC.createOscillator(), og = AC.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(230, t); o.frequency.linearRampToValueAtTime(180, t + 0.4);
-    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.014, t + 0.1); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
-    o.connect(og); og.connect(master); o.start(t); o.stop(t + 0.46);
+    o.type = 'sine'; o.frequency.setValueAtTime(230, t); o.frequency.linearRampToValueAtTime(180, t + U * 0.9);
+    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.014, t + U * 0.22); og.gain.exponentialRampToValueAtTime(0.0001, t + U * 0.96);
+    o.connect(og); og.connect(master); o.start(t); o.stop(t + U + tail);
   }catch(e){}
 }
 /* 3단계 — 낙관을 탁! 찍는 소리 */
@@ -1114,7 +1136,9 @@ function beginWriting(){
     var idx = i++;
     revealColumn(idx, function(){
       if(S.state !== 'writing') return;
-      T.timer = setTimeout(next, COL_GAP);
+      /* 열과 열 사이에만 붓을 들어 320ms 숨을 고른다. 마지막 열 뒤에는 곧바로 320ms 여운 뒤 낙관. */
+      if(idx < T.cols.length - 1) T.timer = setTimeout(next, COL_GAP);
+      else T.timer = setTimeout(stampSeal, STAMP_PAUSE);
     });
   }
   /* 봉이 멈춘 뒤 350ms — 펴진 한지와 매화를 잠시 바라보는 숨 */
@@ -1123,13 +1147,14 @@ function beginWriting(){
 function revealColumn(idx, done){
   var c = T.cols[idx];
   if(!c){ done(); return; }
-  sndBrush(); vib(4);
+  var dur = colMsFor(c.units);
+  sndBrush(dur); vib(4);
   var t0 = 0;
   function frame(now){
     if(S.state !== 'writing') return;
     if(!t0) t0 = now;
-    var p = Math.min(1, (now - t0) / COL_MS);
-    var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    var p = Math.min(1, (now - t0) / dur);
+    var e = _colBez(p);
     c.el.style.clipPath = 'inset(0 0 ' + ((1 - e) * 100).toFixed(2) + '% 0)';
     var front = e * c.h;
     for(var k = 0; k < c.glyphs.length; k++){
@@ -1493,11 +1518,11 @@ try{ document.fonts && document.fonts.ready && document.fonts.ready.then(functio
 /* ══════════ QA 노출 ══════════ */
 window.__sl = {
   state: function(){
-    var cols = T.cols.map(function(c){ return { h: c.h, units: c.units, pitch: +c.pitch.toFixed(2), fs: +c.pitch.toFixed(2), text: c.el.textContent }; });
+    var cols = T.cols.map(function(c){ return { h: c.h, units: c.units, ms: colMsFor(c.units), pitch: +c.pitch.toFixed(2), fs: +c.pitch.toFixed(2), text: c.el.textContent }; });
     return {
       screen: S.screen, state: S.state, origin: S.origin, muted: S.muted,
       maxMsg: MAX_MSG, maxCols: MAX_COLS, maxUnitsCol: MAX_UNITS_COL, fs: FS_CALLIG,
-      timings: { unfurlMs: UNFURL_MS, settleMs: UNFURL_SETTLE_MS, bez: UNFURL_BEZ.slice(), colMs: COL_MS, colGap: COL_GAP, stampPause: STAMP_PAUSE, stampMs: STAMP_MS },
+      timings: { unfurlMs: UNFURL_MS, settleMs: UNFURL_SETTLE_MS, bez: UNFURL_BEZ.slice(), colMsUnit: COL_MS_UNIT, colMsMin: COL_MS_MIN, colMsMax: COL_MS_MAX, colBez: COL_BEZ.slice(), colGap: COL_GAP, stampPause: STAMP_PAUSE, stampMs: STAMP_MS },
       safe: { l: GEO.SAFE_L, r: GEO.SAFE_R, t: GEO.SAFE_T, b: GEO.SAFE_B, w: GEO.SAFE_R - GEO.SAFE_L, h: GEO.SAFE_B - GEO.SAFE_T },
       letter: { m: S.letter && S.letter.m, f: S.letter && S.letter.f },
       W: M.W, H: M.H, s: +M.s.toFixed(5), ox: M.ox, oy: M.oy,
