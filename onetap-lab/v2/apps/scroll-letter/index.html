@@ -152,11 +152,11 @@ a{color:inherit;text-decoration:none}
 .seal[data-n="2"] .sc i{display:block;font-style:normal;transform:scaleX(1.7)}
 .seal[data-n="3"] .sc,.seal[data-n="4"] .sc{font-size:.87em}
 .seal .sc.han{letter-spacing:0}
-.seal.press{animation:sealPress .38s cubic-bezier(.2,1.25,.3,1) both}
+/* 낙관은 위에서 묵직하게 내려앉아 그대로 멈춘다 — 되튀김 없음 */
+.seal.press{animation:sealPress .42s cubic-bezier(.4,.05,.25,1) both}
 @keyframes sealPress{
-  0%{opacity:0;transform:scale(1.55) rotate(-5deg)}
-  46%{opacity:1;transform:scale(.9) rotate(1.2deg)}
-  72%{opacity:1;transform:scale(1.04) rotate(-.4deg)}
+  0%{opacity:0;transform:scale(1.32) rotate(-2deg)}
+  62%{opacity:1;transform:scale(1) rotate(0)}
   100%{opacity:.94;transform:scale(1) rotate(0)}
 }
 
@@ -616,7 +616,10 @@ var SCROLL_ZOOM = 1.18;
 var SCROLL_VIS_TOP = 175;          /* 위 나무 봉 윗면(디자인 y) = -250 + 425 */
 var SCROLL_VIS_BOT = 1246;         /* 아래 봉 + 그림자 바닥 = 188 + 948 + 110 */
 var SCROLL_VIS_H = SCROLL_VIS_BOT - SCROLL_VIS_TOP;   /* 1071 */
-var UNFURL_MS = 900, COL_MS = 400, COL_GAP = 90, STAMP_PAUSE = 260, STAMP_MS = 420;
+/* 펼침은 1.9초 — 나무 봉이 무게를 싣고 천천히 구르다 사뿐히 멈춘다.
+   멈춘 뒤 350ms 숨을 고른 다음 붓이 내려간다(한지·매화를 잠시 음미). */
+var UNFURL_MS = 1900, UNFURL_SETTLE_MS = 350, UNFURL_BEZ = [0.35, 0.05, 0.15, 1];
+var COL_MS = 400, COL_GAP = 90, STAMP_PAUSE = 320, STAMP_MS = 420;
 var DEMO = { m: "새해 복 많이 받으세요\n늘 평안하시길", f: "반반" };
 var PRESETS = {
   newyear: "새해 복 많이 받으세요\n늘 평안하시길",
@@ -717,6 +720,20 @@ function shareUrlFor(l){
   return location.origin + location.pathname + '#' + encodeLetter(l);
 }
 
+/* 펼침 감속 곡선 — cubic-bezier(.35,.05,.15,1): 출발은 부드럽게, 속도는 평균을 넘지 않고,
+   끝은 길게 잦아들며 멈춘다(되튀김·급정거 없음). CSS 와 같은 값을 직접 푼다. */
+var _bezXY = (function(){
+  var x1 = UNFURL_BEZ[0], y1 = UNFURL_BEZ[1], x2 = UNFURL_BEZ[2], y2 = UNFURL_BEZ[3];
+  function bx(u){ return 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; }
+  function by(u){ return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }
+  return function(t){
+    var lo = 0, hi = 1, u = t, i;
+    for(i = 0; i < 18; i++){ u = (lo + hi) / 2; if(bx(u) < t) lo = u; else hi = u; }
+    return by((lo + hi) / 2);
+  };
+})();
+function easeUnfurl(p){ return p <= 0 ? 0 : p >= 1 ? 1 : _bezXY(p); }
+
 /* ══════════ 사운드 (Web Audio · 첫 터치 뒤 활성) ══════════ */
 var AC = null, noiseBuf = null, master = null;
 function resumeAC(){
@@ -757,27 +774,31 @@ function noiseAt(t, dur, type, freq, q){
 function sndUnfurl(){
   if(!achk()) return;
   try{
-    var t = AC.currentTime;
-    var n = noiseAt(t, 1.0, 'bandpass', 600, 0.8);
+    var t = AC.currentTime, U = UNFURL_MS / 1000;   /* 펼침 길이(1.9초)에 소리 전체를 맞춘다 */
+    /* 한지 바스락 — 15번의 결이 1.9초에 고르게 퍼지고, 주파수는 천천히 오르내린다 */
+    var n = noiseAt(t, U + 0.14, 'bandpass', 600, 0.8);
     n.f.frequency.setValueAtTime(520, t);
-    n.f.frequency.linearRampToValueAtTime(1280, t + 0.26);
-    n.f.frequency.linearRampToValueAtTime(860, t + 0.62);
-    n.f.frequency.linearRampToValueAtTime(430, t + 0.94);
+    n.f.frequency.linearRampToValueAtTime(1280, t + U * 0.28);
+    n.f.frequency.linearRampToValueAtTime(860, t + U * 0.66);
+    n.f.frequency.linearRampToValueAtTime(430, t + U * 0.98);
     var g = n.g.gain;
     g.setValueAtTime(0.0001, t);
-    g.exponentialRampToValueAtTime(0.13, t + 0.07);
+    g.exponentialRampToValueAtTime(0.11, t + 0.12);
     for(var i = 0; i < 15; i++){
-      var tt = t + 0.09 + i * 0.055;
-      g.exponentialRampToValueAtTime(0.125, tt + 0.014);
-      g.exponentialRampToValueAtTime(0.045, tt + 0.045);
+      var tt = t + 0.14 + i * ((U - 0.30) / 14);
+      g.exponentialRampToValueAtTime(0.105, tt + 0.016);
+      g.exponentialRampToValueAtTime(0.04, tt + 0.07);
     }
-    g.exponentialRampToValueAtTime(0.0001, t + 0.98);
+    g.exponentialRampToValueAtTime(0.0001, t + U + 0.04);
+    /* 나무 봉이 구르는 낮은 울림 — 72→48Hz 로 천천히 가라앉는다 */
     var o = AC.createOscillator(), og = AC.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(72, t); o.frequency.linearRampToValueAtTime(50, t + 0.9);
-    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.055, t + 0.1); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
-    o.connect(og); og.connect(master); o.start(t); o.stop(t + 0.98);
-    var c = noiseAt(t + 0.88, 0.06, 'lowpass', 640, 0.7);
-    c.g.gain.setValueAtTime(0.0001, t + 0.88); c.g.gain.exponentialRampToValueAtTime(0.09, t + 0.892); c.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.93);
+    o.type = 'sine'; o.frequency.setValueAtTime(72, t); o.frequency.linearRampToValueAtTime(48, t + U * 0.96);
+    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.05, t + 0.18); og.gain.exponentialRampToValueAtTime(0.0001, t + U * 0.98);
+    o.connect(og); og.connect(master); o.start(t); o.stop(t + U + 0.04);
+    /* 봉이 제자리에 사뿐히 앉는 소리 — 펼침이 끝나는 무렵 */
+    var tk = t + U * 0.94;
+    var c = noiseAt(tk, 0.08, 'lowpass', 600, 0.7);
+    c.g.gain.setValueAtTime(0.0001, tk); c.g.gain.exponentialRampToValueAtTime(0.085, tk + 0.014); c.g.gain.exponentialRampToValueAtTime(0.0001, tk + 0.072);
   }catch(e){}
 }
 /* 2단계 — 한 열을 붓으로 써 내려갈 때의 사각사각 */
@@ -1076,7 +1097,7 @@ function startSequence(){
     if(S.state !== 'unfurling') return;
     if(!t0) t0 = now;
     var p = Math.min(1, (now - t0) / UNFURL_MS);
-    var e = 1 - Math.pow(1 - p, 3);
+    var e = easeUnfurl(p);
     setReveal(h0 + (h1 - h0) * e);
     if(p < 1) T.raf = requestAnimationFrame(frame);
     else { setReveal(h1); beginWriting(); }
@@ -1096,7 +1117,8 @@ function beginWriting(){
       T.timer = setTimeout(next, COL_GAP);
     });
   }
-  T.timer = setTimeout(next, 110);
+  /* 봉이 멈춘 뒤 350ms — 펴진 한지와 매화를 잠시 바라보는 숨 */
+  T.timer = setTimeout(next, UNFURL_SETTLE_MS);
 }
 function revealColumn(idx, done){
   var c = T.cols[idx];
@@ -1475,6 +1497,7 @@ window.__sl = {
     return {
       screen: S.screen, state: S.state, origin: S.origin, muted: S.muted,
       maxMsg: MAX_MSG, maxCols: MAX_COLS, maxUnitsCol: MAX_UNITS_COL, fs: FS_CALLIG,
+      timings: { unfurlMs: UNFURL_MS, settleMs: UNFURL_SETTLE_MS, bez: UNFURL_BEZ.slice(), colMs: COL_MS, colGap: COL_GAP, stampPause: STAMP_PAUSE, stampMs: STAMP_MS },
       safe: { l: GEO.SAFE_L, r: GEO.SAFE_R, t: GEO.SAFE_T, b: GEO.SAFE_B, w: GEO.SAFE_R - GEO.SAFE_L, h: GEO.SAFE_B - GEO.SAFE_T },
       letter: { m: S.letter && S.letter.m, f: S.letter && S.letter.f },
       W: M.W, H: M.H, s: +M.s.toFixed(5), ox: M.ox, oy: M.oy,
