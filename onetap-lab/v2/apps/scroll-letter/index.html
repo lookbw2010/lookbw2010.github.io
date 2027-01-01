@@ -24,14 +24,14 @@
 <meta name="twitter:image" content="https://banban.co.kr/apps/scroll-letter/thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@900&display=swap">
 <link rel="stylesheet" href="../../assets/banban-app.css?v=20261216b">
 <style>
 :root{
   --ui:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",system-ui,sans-serif;
   --serif:"Gowun Batang","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang",serif;
   --brush:"Yeon Sung","Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;
-  --seal:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --seal:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
   --dock-h:98px;
@@ -131,21 +131,27 @@ a{color:inherit;text-decoration:none}
   transition:filter .12s linear, opacity .12s linear;
 }
 .col .g.wet i{filter:blur(.6px);opacity:.62}
-/* ── 낙관(붉은 직인) ── */
+/* ── 낙관(붉은 직인) ── 전각(篆刻) 배치: 글자 수에 맞춰 칸을 가득 채운다 */
 .seal{
   position:absolute;top:934px;left:0;width:32px;height:34px;z-index:4;
+  box-sizing:border-box;display:grid;padding:.048em;
   border:2.1px solid var(--seal-red);border-radius:2.5px;
-  font-family:var(--seal);font-size:15px;line-height:1;
+  font-family:var(--seal);font-weight:900;font-size:15px;line-height:1;
   color:var(--seal-red);
   mix-blend-mode:multiply;opacity:.94;
   filter:blur(.15px);
   transform-origin:50% 50%;
   pointer-events:none;
 }
-.seal .sc{position:absolute;transform:translate(-50%,-50%);font-weight:700;letter-spacing:-.02em;line-height:1}
-.seal[data-n="1"] .sc{font-size:1.3em}
-.seal[data-n="2"] .sc{font-size:.84em}
-.seal[data-n="3"] .sc,.seal[data-n="4"] .sc{font-size:.82em}
+.seal[data-n="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
+.seal[data-n="2"]{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr)}
+.seal[data-n="3"],.seal[data-n="4"]{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.seal .sc{display:grid;place-items:center;min-width:0;font-weight:900;letter-spacing:-.02em;line-height:1;transform:translateY(-.048em)}
+.seal[data-n="1"] .sc{font-size:1.84em}
+.seal[data-n="2"] .sc{font-size:.96em}
+.seal[data-n="2"] .sc i{display:block;font-style:normal;transform:scaleX(1.7)}
+.seal[data-n="3"] .sc,.seal[data-n="4"] .sc{font-size:.87em}
+.seal .sc.han{letter-spacing:0}
 .seal.press{animation:sealPress .38s cubic-bezier(.2,1.25,.3,1) both}
 @keyframes sealPress{
   0%{opacity:0;transform:scale(1.55) rotate(-5deg)}
@@ -340,16 +346,21 @@ a{color:inherit;text-decoration:none}
 .sealRow{display:flex;align-items:center;gap:14px;margin-top:10px;padding-top:12px;border-top:1px dashed #E0D5C0}
 .sealPrevBox{flex:0 0 auto;display:grid;place-items:center;width:56px;height:58px}
 .sealPrev{
-  position:relative;width:46px;height:48px;border:3px solid var(--seal-red);border-radius:3px;
-  font-family:var(--seal);font-size:21px;color:var(--seal-red);line-height:1;
+  position:relative;box-sizing:border-box;display:grid;padding:.048em;width:46px;height:48px;border:3px solid var(--seal-red);border-radius:3px;
+  font-family:var(--seal);font-weight:900;font-size:21px;color:var(--seal-red);line-height:1;
   mix-blend-mode:multiply;opacity:.94;
 }
 .sealPrev.empty{border-style:dashed;border-color:#CDBFA8;opacity:.75}
 .sealPrev.empty::after{content:"낙관";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--ui);font-size:11px;font-weight:800;color:#B4A58C;letter-spacing:.02em}
-.sealPrev .sc{position:absolute;transform:translate(-50%,-50%);font-weight:800;line-height:1}
-.sealPrev[data-n="1"] .sc{font-size:1.3em}
-.sealPrev[data-n="2"] .sc{font-size:1.0em}
-.sealPrev[data-n="3"] .sc,.sealPrev[data-n="4"] .sc{font-size:.82em}
+.sealPrev[data-n="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
+.sealPrev[data-n="2"]{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr)}
+.sealPrev[data-n="3"],.sealPrev[data-n="4"]{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.sealPrev .sc{display:grid;place-items:center;min-width:0;font-weight:900;letter-spacing:-.02em;line-height:1;transform:translateY(-.048em)}
+.sealPrev[data-n="1"] .sc{font-size:1.84em}
+.sealPrev[data-n="2"] .sc{font-size:.96em}
+.sealPrev[data-n="2"] .sc i{display:block;font-style:normal;transform:scaleX(1.7)}
+.sealPrev[data-n="3"] .sc,.sealPrev[data-n="4"] .sc{font-size:.87em}
+.sealPrev .sc.han{letter-spacing:0}
 .sealNote{margin:0;font-size:14.5px;font-weight:600;color:#8E7C66;line-height:1.5;word-break:keep-all}
 
 /* ── 시트·모달·토스트 ── */
@@ -850,28 +861,38 @@ function buildColumns(msg){
   return cols;
 }
 
-/* ══════════ 낙관 배치 ══════════ */
+/* ══════════ 낙관 배치 ══════════
+   전각(篆刻) 전통 배치 — CSS Grid 칸을 글자로 꽉 채운다.
+   1자: 가운데 한 칸 크게
+   2자: 위·아래 두 줄(한 줄에 한 글자, 전체 너비) — 대각 배치 아님
+   3자: 2×2 — 오른줄 위→아래(1·2자), 왼줄 위(3자)·아래(印)
+   4자: 2×2 — 오른줄 위→아래(1·2자), 왼줄 위→아래(3·4자)
+   DOM 순서는 읽는 순서(1→2→3→印) 그대로, 자리는 gridRow/gridColumn 으로 잡는다. */
 function layoutSeal(container, name){
   var chars = glist(String(name || '')).slice(0, 4);
   container.textContent = '';
   if(!chars.length){ container.removeAttribute('data-n'); return false; }
-  container.setAttribute('data-n', String(chars.length));
-  var cells;
-  if(chars.length === 1){
-    cells = [[50, 52, chars[0]]];
-  } else if(chars.length === 2){
-    cells = [[38, 31, chars[0]], [67, 68, chars[1]]];       /* 시안처럼 왼위 → 오른아래 대각 */
-  } else {
-    var order = [[70, 30], [70, 70], [30, 30], [30, 70]];  /* 전통 2×2: 오른줄 위→아래, 왼줄 위→아래 */
-    cells = [];
-    for(var i = 0; i < chars.length; i++) cells.push([order[i][0], order[i][1], chars[i]]);
-  }
-  for(var j = 0; j < cells.length; j++){
+  var n = chars.length;
+  container.setAttribute('data-n', String(n));
+  var place;
+  if(n === 1) place = [[1, 1]];
+  else if(n === 2) place = [[1, 1], [2, 1]];
+  else place = [[1, 2], [2, 2], [1, 1], [2, 1]];   /* 3·4자 공통 — 3자는 넷째 칸에 印 */
+  var cells = chars.slice();
+  if(n === 3) cells.push('印');            /* 3자는 넷째 칸(왼줄 아래)에 印 */
+  for(var i = 0; i < cells.length; i++){
     var sp = document.createElement('span');
     sp.className = 'sc';
-    sp.textContent = cells[j][2];
-    sp.style.left = cells[j][0] + '%';
-    sp.style.top = cells[j][1] + '%';
+    sp.style.gridRow = String(place[i][0]);
+    sp.style.gridColumn = String(place[i][1]);
+    var ch = cells[i];
+    if(ch === '印') sp.className = 'sc han';
+    if(n === 2){
+      /* 두 글자는 좌우로 살짝 펼쳐 낙관 너비를 채운다 */
+      var gi = document.createElement('i'); gi.textContent = ch; sp.appendChild(gi);
+    } else {
+      sp.textContent = ch;
+    }
     container.appendChild(sp);
   }
   return true;
