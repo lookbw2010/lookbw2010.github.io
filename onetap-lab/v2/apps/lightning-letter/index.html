@@ -14,17 +14,17 @@
 <meta property="og:title" content="번개를 가르고 편지가 도착했어요">
 <meta property="og:description" content="눌러서 불꽃 궤적과 함께 열리는 마음을 보세요.">
 <meta property="og:url" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/">
-<meta property="og:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/thumb.jpg?v=20270102a">
+<meta property="og:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/thumb.jpg?v=20270102b">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="1000">
 <meta property="og:image:alt" content="비 내리는 밤 거리, 번개가 내리친 하늘 아래 은회색 쿠페가 도로를 달리며 양쪽에 불꽃 궤적을 남긴 번개 편지">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="번개를 가르고 편지가 도착했어요">
 <meta name="twitter:description" content="눌러서 불꽃 궤적과 함께 열리는 마음을 보세요.">
-<meta name="twitter:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/thumb.jpg?v=20270102a">
-<link rel="preload" as="image" href="assets/bg-street-calm.webp?v=20270102a">
-<link rel="preload" as="image" href="assets/bg-street-fire.webp?v=20270102a">
-<link rel="preload" as="image" href="assets/car-silver.webp?v=20270102a">
+<meta name="twitter:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/thumb.jpg?v=20270102b">
+<link rel="preload" as="image" href="assets/bg-street-calm-v2.webp?v=20270102b">
+<link rel="preload" as="image" href="assets/bg-street-fire.webp?v=20270102b">
+<link rel="preload" as="image" href="assets/car-silver.webp?v=20270102b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -96,16 +96,28 @@ a{color:inherit;text-decoration:none}
   object-fit:fill;
 }
 .bg.calm{z-index:1}
-.bg.fire{
-  z-index:2;
-  clip-path:inset(100% 0 0 0);
-  will-change:clip-path;
+/* 불꽃 레이어 — 상단 10% 소프트 페더 마스크(투명→불투명)로 가속 중 불꽃이 수평 직선 없이 자연스럽게 피어오른다.
+   커튼(.firePane)을 아래로 100%→47% 이동 + 내부 이미지를 반대로 -100%→-47% 상쇄 이동하면
+   이미지는 제자리에 고정된 채 페더 경계만 화면 100%→57%까지 올라온다. (transform만 사용 → 합성 레이어) */
+.firePane{
+  position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;overflow:hidden;pointer-events:none;
+  visibility:hidden;                 /* 대기·작성 화면에서는 페인트 0 (WebKit 메모리 절약) */
+  transform:translate3d(0,100%,0);
 }
-.bg.fire.go{
-  clip-path:inset(57% 0 0 0);
-  transition:clip-path 2.55s cubic-bezier(.55,.05,.85,.4);
+.firePane .bg.fire{transform:translate3d(0,-100%,0)}
+.firePane.go,.firePane.full{visibility:visible}
+.firePane.go{
+  transform:translate3d(0,47%,0);
+  transition:transform 2.55s cubic-bezier(.55,.05,.85,.4);
+  will-change:transform;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 5%,#000 10%,#000 100%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 5%,#000 10%,#000 100%);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
 }
-.bg.fire.full{clip-path:inset(0 0 0 0)}
+.firePane.go .bg.fire{transform:translate3d(0,-47%,0);transition:transform 2.55s cubic-bezier(.55,.05,.85,.4);will-change:transform}
+.firePane.full{transform:none}
+.firePane.full .bg.fire{transform:none}
 .rain{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transition:opacity .5s ease}
 .rain.off{opacity:0}
 
@@ -470,7 +482,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   .screen.on{animation:none}
   .sheet,.toast,.scrim,.coverUI,.letterGlass{transition-duration:.01ms!important}
-  .bg.fire.go{transition:none}
+  .firePane.go,.firePane.go .bg.fire{transition:none}
   .car.go{transition:none}
   .car:not(.go):not(.gone) img{animation:none}
   .tail{animation:none}
@@ -494,11 +506,13 @@ a{color:inherit;text-decoration:none}
   <!-- ══════════ 1. 번개 편지 화면 ══════════ -->
   <section class="screen on" id="play" aria-label="번개를 가르고 온 편지 — 불꽃 궤적과 함께 도착하는 편지">
     <div class="scene" id="scene">
-      <img class="bg calm" id="bgCalm" src="assets/bg-street-calm.webp?v=20270102a" width="756" height="1344" alt="" aria-hidden="true" draggable="false">
-      <img class="bg fire" id="bgFire" src="assets/bg-street-fire.webp?v=20270102a" width="756" height="1344" alt="" aria-hidden="true" draggable="false">
+      <img class="bg calm" id="bgCalm" src="assets/bg-street-calm-v2.webp?v=20270102b" width="756" height="1344" alt="" aria-hidden="true" draggable="false">
+      <div class="firePane" id="firePane" aria-hidden="true">
+        <img class="bg fire" id="bgFire" src="assets/bg-street-fire.webp?v=20270102b" width="756" height="1344" alt="" aria-hidden="true" draggable="false">
+      </div>
       <canvas class="rain" id="rain" aria-hidden="true"></canvas>
       <div class="car" id="car" aria-hidden="true">
-        <img src="assets/car-silver.webp?v=20270102a" width="296" height="218" alt="" draggable="false">
+        <img src="assets/car-silver.webp?v=20270102b" width="296" height="218" alt="" draggable="false">
         <span class="tail tl"></span>
         <span class="tail tr"></span>
       </div>
@@ -651,7 +665,7 @@ var PRESETS = {
 /* ══════════ DOM ══════════ */
 var stage = $('#stage');
 var playEl = $('#play'), composeEl = $('#compose');
-var sceneEl = $('#scene'), bgFire = $('#bgFire'), bgCalm = $('#bgCalm');
+var sceneEl = $('#scene'), bgFire = $('#bgFire'), bgCalm = $('#bgCalm'), firePane = $('#firePane');
 var rainCv = $('#rain'), carEl = $('#car'), flashEl = $('#flash');
 var letterGlass = $('#letterGlass'), lgHead = $('#lgHead'), lgBody = $('#lgBody'), lgFrom = $('#lgFrom');
 var coverUI = $('#coverUI'), coverTitle = $('#coverTitle'), coverSubEl = $('#coverSub');
@@ -1036,11 +1050,13 @@ function later(fn, ms){ var id = setTimeout(fn, ms); T.timers.push(id); return i
 function resetPlayVisual(){
   clearTimers();
   carEl.style.transition = 'none';
+  firePane.style.transition = 'none';
   bgFire.style.transition = 'none';
   carEl.style.transform = '';
-  bgFire.style.clipPath = '';
+  firePane.style.transform = '';
+  bgFire.style.transform = '';
   carEl.classList.remove('go', 'gone');
-  bgFire.classList.remove('go', 'full');
+  firePane.classList.remove('go', 'full');
   flashEl.classList.remove('on');
   sceneEl.classList.remove('shake');
   letterGlass.classList.remove('in');
@@ -1048,6 +1064,7 @@ function resetPlayVisual(){
   skipWrap.hidden = true;
   void carEl.offsetWidth;
   carEl.style.transition = '';
+  firePane.style.transition = '';
   bgFire.style.transition = '';
   rain.speed = 1;
   rainCv.classList.remove('off');
@@ -1069,13 +1086,14 @@ function finishDone(){
   S.state = 'done';
   clearTimers();
   carEl.style.transform = '';
-  bgFire.style.clipPath = '';
+  firePane.style.transform = '';
+  bgFire.style.transform = '';
   skipWrap.hidden = true;
   /* 차량의 가속 전환을 즉시 끝내고(보이지 않는 레이어가 계속 움직이지 않게) 숨긴다 */
   carEl.style.transition = 'none';
   carEl.classList.remove('go');
   carEl.classList.add('gone');
-  bgFire.classList.remove('go'); bgFire.classList.add('full');
+  firePane.classList.remove('go'); firePane.classList.add('full');
   letterGlass.classList.add('in');
   updateDockLabels();
   dockDone.hidden = false;
@@ -1102,13 +1120,13 @@ function startSequence(){
   void sceneEl.offsetWidth;
   carEl.classList.remove('gone');
   carEl.classList.add('go');
-  bgFire.classList.add('go');
+  firePane.classList.add('go');
   later(function(){
     if(S.run !== run || S.state !== 'run') return;
     /* 번개 화이트아웃 + 2px 카메라 쉐이크 + 천둥 */
     carEl.classList.add('gone');
-    bgFire.classList.remove('go');
-    bgFire.classList.add('full');
+    firePane.classList.remove('go');
+    firePane.classList.add('full');
     flashEl.classList.remove('on');
     void flashEl.offsetWidth;
     flashEl.classList.add('on');
@@ -1453,7 +1471,7 @@ window.__ll = {
       letter: { m: S.letter && S.letter.m, f: S.letter && S.letter.f },
       W: M.W, H: M.H, sw: Math.round(M.sw), sh: Math.round(M.sh),
       glass: r(letterGlass), glassIn: letterGlass.classList.contains('in'),
-      car: r(carEl), carClass: carEl.className, fireClass: bgFire.className,
+      car: r(carEl), carClass: carEl.className, fireClass: firePane.className,
       cover: r(coverUI), coverHidden: coverUI.hidden,
       dockHidden: dockDone.hidden, skipHidden: skipWrap.hidden,
       scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth,
@@ -1475,13 +1493,16 @@ window.__ll = {
     coverUI.classList.add('out'); coverUI.hidden = true;
     rainStop(); rainCv.classList.add('off');
     skipWrap.hidden = false; dockDone.hidden = true; letterGlass.classList.remove('in');
-    carEl.style.transition = 'none'; bgFire.style.transition = 'none';
+    carEl.style.transition = 'none'; firePane.style.transition = 'none'; bgFire.style.transition = 'none';
     carEl.classList.remove('gone'); carEl.classList.add('go');
+    firePane.classList.add('go');
     carEl.style.transform = 'translate3d(0,' + (-72.5 * p).toFixed(2) + '%,0) scale(' + (1 - 0.865 * p).toFixed(4) + ')';
-    bgFire.style.clipPath = 'inset(' + (100 - 43 * p).toFixed(2) + '% 0 0 0)';
+    var fd = (100 - 53 * p).toFixed(2);
+    firePane.style.transform = 'translate3d(0,' + fd + '%,0)';
+    bgFire.style.transform = 'translate3d(0,-' + fd + '%,0)';
     return {p:p};
   },
-  resumeAnim: function(){ carEl.style.transition = ''; bgFire.style.transition = ''; carEl.style.transform = ''; carEl.style.clipPath = ''; },
+  resumeAnim: function(){ carEl.style.transition = ''; firePane.style.transition = ''; bgFire.style.transition = ''; carEl.style.transform = ''; firePane.style.transform = ''; bgFire.style.transform = ''; },
   skip: skipRun,
   replay: replayLetter,
   finish: finishDone,
