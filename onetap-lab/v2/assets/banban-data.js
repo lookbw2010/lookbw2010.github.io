@@ -177,6 +177,16 @@
       published: true, pinned: false, order: 4.0001
     },
     {
+      slug: 'relic-tablet-letter', title: '고대 유적 황금 석판 편지', sub: '석판이 갈라지며 나타난 편지, 돌먼지를 손가락으로 털어내요', cat: 'letter',
+      desc: '석판 열기를 누르면 고대 유적의 석판이 갈라지며 빛과 돌가루가 퍼져요. 마지막에 떠오른 석판에 쌓인 돌먼지를 손가락으로 문질러 털어내면 금빛 돌가루가 톡톡 튀며 숨겨진 편지가 드러나요. 내 편지를 적어 링크 하나로 보내요.',
+      tags: [['황금 석판', 't-butter'], ['돌먼지 털기', 't-peach'], ['편지', 't-mint']],
+      cap: '석판이 갈라지며 황금 각인 편지가 나타나요',
+      url: 'apps/relic-tablet-letter/',
+      tint: '#F3E3C3', accent: '#6B4318', cta1: '#D9A14E', cta2: '#9A6526',
+      thumb: 'apps/relic-tablet-letter/thumb.jpg',
+      published: true, pinned: false, order: 4.0002
+    },
+    {
       slug: 'vault-dial', title: '금고 다이얼', sub: '3칸을 맞추면 철컥 열리는 비밀 편지', cat: 'letter',
       desc: '힌트를 보고 12칸 금고 다이얼을 딸깍딸깍 돌려 정답 3칸을 위쪽 주황 괄호 안에 맞추면, 철컥! 하고 크림빛 비밀 편지가 열려요. 나만의 힌트·12칸 테마·정답 3칸·편지를 적어 링크 하나로 보내요.',
       tags: [['금고 다이얼', 't-peach'], ['비밀 편지', 't-butter'], ['5060 추천', 't-mint']],
