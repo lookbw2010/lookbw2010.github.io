@@ -167,6 +167,16 @@
       published: true, pinned: false, order: 3.9995
     },
     {
+      slug: 'lightning-letter', title: '번개를 가르고 온 편지', sub: '은회색 쿠페가 불꽃 궤적을 남기며 편지를 싣고 도착해요', cat: 'letter',
+      desc: '편지 받기를 누르면 은회색 쿠페가 번개 치는 밤 거리를 가속해 소실점으로 사라지고, 지나간 자리에는 두 줄기 불꽃 궤적이 남아요. 잠시 뒤 하늘에 유리 편지 창이 떠올라 마음이 도착하고, 내 편지를 적어 링크 하나로 보내요.',
+      tags: [['번개', 't-peach'], ['쿠페', 't-butter'], ['편지', 't-mint']],
+      cap: '번개와 불꽃 궤적을 가르고 도착하는 편지',
+      url: 'apps/lightning-letter/',
+      tint: '#E8ECF4', accent: '#24406E', cta1: '#3E5C94', cta2: '#1E3158',
+      thumb: 'apps/lightning-letter/thumb.jpg',
+      published: true, pinned: false, order: 4.0001
+    },
+    {
       slug: 'vault-dial', title: '금고 다이얼', sub: '3칸을 맞추면 철컥 열리는 비밀 편지', cat: 'letter',
       desc: '힌트를 보고 12칸 금고 다이얼을 딸깍딸깍 돌려 정답 3칸을 위쪽 주황 괄호 안에 맞추면, 철컥! 하고 크림빛 비밀 편지가 열려요. 나만의 힌트·12칸 테마·정답 3칸·편지를 적어 링크 하나로 보내요.',
       tags: [['금고 다이얼', 't-peach'], ['비밀 편지', 't-butter'], ['5060 추천', 't-mint']],
