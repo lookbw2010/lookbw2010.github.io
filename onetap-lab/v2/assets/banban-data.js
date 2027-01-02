@@ -187,6 +187,16 @@
       published: true, pinned: false, order: 4.0002
     },
     {
+      slug: 'owl-parchment-letter', title: '마법 양피지 편지', sub: '흰 부엉이가 물어온 양피지를 손끝으로 문질러 깨워요', cat: 'letter',
+      desc: '편지 받기를 누르면 흰 부엉이가 촛불 사이로 날아들며 금빛 깃털과 가루가 소용돌이쳐 빈 양피지가 돼요. 양피지 위 금빛 안개를 손가락으로 문질러 지우면 숨은 편지가 금빛 반짝임과 함께 드러나고, 내 편지를 적어 링크 하나로 보내요.',
+      tags: [['부엉이', 't-butter'], ['양피지', 't-peach'], ['문지르기', 't-mint']],
+      cap: '부엉이와 금빛 가루, 문질러 깨우는 마법 양피지 편지',
+      url: 'apps/owl-parchment-letter/',
+      tint: '#F2E3C2', accent: '#5A3410', cta1: '#B47A34', cta2: '#7A4E1C',
+      thumb: 'apps/owl-parchment-letter/thumb.jpg',
+      published: true, pinned: false, order: 4.0003
+    },
+    {
       slug: 'vault-dial', title: '금고 다이얼', sub: '3칸을 맞추면 철컥 열리는 비밀 편지', cat: 'letter',
       desc: '힌트를 보고 12칸 금고 다이얼을 딸깍딸깍 돌려 정답 3칸을 위쪽 주황 괄호 안에 맞추면, 철컥! 하고 크림빛 비밀 편지가 열려요. 나만의 힌트·12칸 테마·정답 3칸·편지를 적어 링크 하나로 보내요.',
       tags: [['금고 다이얼', 't-peach'], ['비밀 편지', 't-butter'], ['5060 추천', 't-mint']],
