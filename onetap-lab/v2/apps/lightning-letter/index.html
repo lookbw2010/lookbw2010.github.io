@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0A1220">
+<meta name="theme-color" content="#070C16">
 <meta name="format-detection" content="telephone=no">
 <title>번개를 가르고 편지가 도착했어요</title>
 <meta name="description" content="눌러서 불꽃 궤적과 함께 열리는 마음을 보세요.">
@@ -14,17 +14,16 @@
 <meta property="og:title" content="번개를 가르고 편지가 도착했어요">
 <meta property="og:description" content="눌러서 불꽃 궤적과 함께 열리는 마음을 보세요.">
 <meta property="og:url" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/">
-<meta property="og:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/thumb.jpg?v=20270102c">
+<meta property="og:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/thumb.jpg?v=20270103a">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="1000">
-<meta property="og:image:alt" content="비 내리는 밤 거리, 번개가 내리친 하늘 아래 은회색 쿠페가 도로를 달리며 양쪽에 불꽃 궤적을 남긴 번개 편지">
+<meta property="og:image:alt" content="비 내리는 밤 거리, 하늘에서 번개가 내리쳐 은회색 쿠페와 불꽃 사이로 폭발하는 번개 편지">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="번개를 가르고 편지가 도착했어요">
 <meta name="twitter:description" content="눌러서 불꽃 궤적과 함께 열리는 마음을 보세요.">
-<meta name="twitter:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/thumb.jpg?v=20270102c">
-<link rel="preload" as="image" href="assets/bg-street-calm-v2.webp?v=20270102c">
-<link rel="preload" as="image" href="assets/bg-street-fire.webp?v=20270102c">
-<link rel="preload" as="image" href="assets/car-silver.webp?v=20270102c">
+<meta name="twitter:image" content="https://lookbw2010.github.io/onetap-lab/v2/apps/lightning-letter/thumb.jpg?v=20270103a">
+<link rel="preload" as="image" href="assets/poster.webp?v=20270103a">
+<link rel="preload" as="image" href="assets/end-frame.webp?v=20270103a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -38,22 +37,18 @@
   --dock-h:98px;
   --W:390px;
   --H:844px;
-  --sh:844px;                       /* 장면(scene) 높이 px — JS가 설정 */
-  --night:#0A1220;
-  --night2:#111E36;
+  --sh:844px;
   --ink:#EAF1FF;
   --ink2:#C3D4F0;
   --ink3:#8FA6C9;
   --line:rgba(140,175,235,.24);
-  --ice:#BFD8FF;
-  --ice2:#8FB8FF;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{
   margin:0;padding:0;height:100%;width:100%;
   overflow:hidden;overscroll-behavior:none;
-  background:#05090F;color:var(--ink);
+  background:#04070D;color:var(--ink);
   font-family:var(--ui);font-size:18px;line-height:1.4;
   -webkit-text-size-adjust:100%;text-size-adjust:100%;
   -webkit-font-smoothing:antialiased;
@@ -61,7 +56,7 @@ html,body{
 body{
   position:fixed;inset:0;
   display:flex;align-items:flex-start;justify-content:center;
-  background:radial-gradient(120% 80% at 50% 12%,#132038 0%,#080E1A 72%,#05090F 100%);
+  background:radial-gradient(120% 80% at 50% 12%,#101B30 0%,#070C16 72%,#04070D 100%);
 }
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 a{color:inherit;text-decoration:none}
@@ -71,7 +66,7 @@ a{color:inherit;text-decoration:none}
 #stage{
   position:relative;width:100%;max-width:min(440px,100vw);
   height:100vh;height:100svh;height:100dvh;max-height:940px;
-  overflow:hidden;background:#060B14;
+  overflow:hidden;background:#04070D;
 }
 @media (min-width:441px){
   body{align-items:center}
@@ -81,251 +76,60 @@ a{color:inherit;text-decoration:none}
 .screen.on{animation:scrIn .24s ease both}
 @keyframes scrIn{from{opacity:0}to{opacity:1}}
 
-/* ══════════ 1. 편지(장면) 화면 ══════════ */
-#play{background:#060B14}
+/* ══════════ 1. 편지(영상 장면) 화면 ══════════ */
+#play{background:#04070D}
 .scene{
   position:absolute;left:0;top:0;z-index:1;
-  width:100%;height:100%;
-  overflow:hidden;
-  background:#060B14;
-  will-change:transform;
+  width:100%;height:100%;overflow:hidden;background:#04070D;
 }
-.bg{
+.scene img,.scene video{
   position:absolute;left:0;top:0;width:100%;height:100%;display:block;
-  pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
-  object-fit:fill;
+  object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
 }
-.bg.calm{z-index:1}
-/* 불꽃 레이어 — 상단 10% 소프트 페더 마스크(투명→불투명)로 가속 중 불꽃이 수평 직선 없이 자연스럽게 피어오른다.
-   커튼(.firePane)을 아래로 100%→47% 이동 + 내부 이미지를 반대로 -100%→-47% 상쇄 이동하면
-   이미지는 제자리에 고정된 채 페더 경계만 화면 100%→57%까지 올라온다. (transform만 사용 → 합성 레이어) */
-.firePane{
-  position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;overflow:hidden;pointer-events:none;
-  visibility:hidden;                 /* 대기·작성 화면에서는 페인트 0 (WebKit 메모리 절약) */
-  transform:translate3d(0,100%,0);
-}
-.firePane .bg.fire{transform:translate3d(0,-100%,0)}
-.firePane.go,.firePane.full{visibility:visible}
-.firePane.go{
-  transform:translate3d(0,47%,0);
-  transition:transform 2.55s cubic-bezier(.55,.05,.85,.4);
-  will-change:transform;
-  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 5%,#000 10%,#000 100%);
-  mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 5%,#000 10%,#000 100%);
-  -webkit-mask-size:100% 100%;mask-size:100% 100%;
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-}
-.firePane.go .bg.fire{transform:translate3d(0,-47%,0);transition:transform 2.55s cubic-bezier(.55,.05,.85,.4);will-change:transform}
-.firePane.full{transform:none}
-.firePane.full .bg.fire{transform:none}
-/* ② 도로 반사광 일렁임 — 불꽃 양옆 호박빛 반사만 은은하게 호흡 (opacity 0.08~0.18 · opacity만 애니메이션)
-   firePane 안에 넣어 불꽃이 드러난 구간에만 함께 나타나고, .bg.fire와 반대로 상쇄 이동해 이미지에 고정된다. */
-.roadShimmer{
-  position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;
-  visibility:hidden;opacity:0;will-change:opacity;
-  transform:translate3d(0,-100%,0);
+#poster{z-index:1}
+#vid{z-index:2;opacity:0;background:#04070D}
+.scene.playing #vid{opacity:1}
+#endFrame{z-index:3;opacity:0;transition:opacity .16s linear}
+.scene.ended #endFrame{opacity:1}
+.scene.vidoff #vid{visibility:hidden}
+
+/* 표지 비네트 — 하단 제목·버튼 가독성 (+ 상단 바 아래 옅은 어둠) */
+.veil{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  opacity:0;transition:opacity .42s ease;
   background:
-    radial-gradient(ellipse 12% 8% at 36% 68%,rgba(255,170,72,.56) 0%,rgba(255,140,40,.22) 40%,rgba(255,120,30,0) 74%),
-    radial-gradient(ellipse 14% 9% at 27% 75.5%,rgba(255,162,64,.54) 0%,rgba(255,136,36,.22) 42%,rgba(255,120,30,0) 76%),
-    radial-gradient(ellipse 16% 10% at 17.5% 83.5%,rgba(255,156,58,.52) 0%,rgba(255,132,32,.22) 44%,rgba(255,120,30,0) 76%),
-    radial-gradient(ellipse 18% 11% at 8.5% 91.5%,rgba(255,150,52,.52) 0%,rgba(255,128,30,.22) 46%,rgba(255,120,30,0) 78%),
-    radial-gradient(ellipse 12% 8% at 64% 68%,rgba(255,170,72,.56) 0%,rgba(255,140,40,.22) 40%,rgba(255,120,30,0) 74%),
-    radial-gradient(ellipse 14% 9% at 72.5% 75.5%,rgba(255,162,64,.54) 0%,rgba(255,136,36,.22) 42%,rgba(255,120,30,0) 76%),
-    radial-gradient(ellipse 16% 10% at 81.5% 83.5%,rgba(255,156,58,.52) 0%,rgba(255,132,32,.22) 44%,rgba(255,120,30,0) 76%),
-    radial-gradient(ellipse 18% 11% at 90.5% 91.5%,rgba(255,150,52,.52) 0%,rgba(255,128,30,.22) 46%,rgba(255,120,30,0) 78%);
+    linear-gradient(180deg,rgba(3,7,14,.6) 0%,rgba(3,7,14,.26) 7%,rgba(3,7,14,0) 15%),
+    linear-gradient(0deg,rgba(3,7,14,.96) 0%,rgba(3,7,14,.9) 9%,rgba(3,7,14,.68) 19%,rgba(3,7,14,.34) 29%,rgba(3,7,14,.1) 37%,rgba(3,7,14,0) 45%);
 }
-.firePane.go .roadShimmer{
-  visibility:visible;
-  transform:translate3d(0,-47%,0);
-  transition:transform 2.55s cubic-bezier(.55,.05,.85,.4);
-  animation:shimmerBreath 2.9s ease-in-out infinite alternate;
-}
-.firePane.full .roadShimmer{
-  visibility:visible;transform:none;
-  animation:shimmerBreath 2.9s ease-in-out infinite alternate;
-}
-@keyframes shimmerBreath{0%{opacity:.08}100%{opacity:.18}}
-.rain{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transition:opacity .5s ease}
-.rain.off{opacity:0}
+#play[data-state="cover"] .veil{opacity:1}
 
-/* ── 은회색 쿠페 스프라이트 (원본 756×1344: x230 y816 296×218) ── */
-.car{
-  position:absolute;left:30.423%;top:60.714%;width:39.153%;height:16.220%;
-  z-index:4;pointer-events:none;
-  transform-origin:50% 78.9%;
-  transform:translate3d(0,0,0) scale(1);
-  will-change:transform,opacity;
-  opacity:1;
+/* ── 도착한 편지 (마지막 프레임의 위쪽 밤하늘 안) ── */
+.letterWrap{
+  position:absolute;left:7%;right:7%;z-index:20;
+  top:var(--l-top,72px);height:var(--l-h,270px);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .95s ease,transform .95s cubic-bezier(.2,.7,.25,1);
 }
-.car img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-.car.go{
-  transform:translate3d(0,-72.5%,0) scale(.135);
-  transition:transform 2.55s cubic-bezier(.55,.05,.85,.4),opacity .12s linear;
-}
-.car.gone{opacity:0}
-/* 공회전 미세 떨림 — 표지에서만 (차체 안쪽 이미지만 1px 미만으로 떨림) */
-.car:not(.go):not(.gone) img{animation:idle .34s steps(2,end) infinite}
-@keyframes idle{0%{transform:translate3d(0,.55px,0)}100%{transform:translate3d(0,-.55px,0)}}
-/* 테일램프 호흡 */
-.tail{
-  position:absolute;width:30%;height:24%;top:34%;pointer-events:none;
-  border-radius:50%;mix-blend-mode:screen;opacity:.55;
-  background:radial-gradient(closest-side,rgba(255,96,64,.85) 0%,rgba(255,70,44,.42) 42%,rgba(255,60,40,0) 100%);
-  animation:tailBreath 2.4s ease-in-out infinite alternate;
-}
-.tail.tl{left:4%}
-.tail.tr{right:4%}
-@keyframes tailBreath{0%{opacity:.38;transform:scale(.94)}100%{opacity:.8;transform:scale(1.06)}}
-
-/* ① 하늘 번개 2연타 — 실제 사진 속 번개 줄기 위치 전용 빛 레이어 (opacity만 애니메이션 · GPU 합성)
-   배경 756×1344 기준: 번개 줄기 (508,135)→(435,438) 중심 (62.3%, 레이어 41.2%) · 기울기 13.5° */
-.skyFlash{
-  position:absolute;left:0;top:0;width:100%;height:52%;z-index:3;pointer-events:none;
-  opacity:0;visibility:hidden;will-change:opacity;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 56%,rgba(0,0,0,.5) 76%,rgba(0,0,0,0) 96%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 56%,rgba(0,0,0,.5) 76%,rgba(0,0,0,0) 96%);
-}
-.skyFlash i{position:absolute;display:block;pointer-events:none}
-.skyFlash .sfAura{
-  inset:0;
-  background:radial-gradient(ellipse 46% 44% at 62.3% 41.2%,rgba(230,242,255,.95) 0%,rgba(178,212,255,.6) 24%,rgba(114,158,242,.28) 50%,rgba(60,96,196,0) 76%);
-}
-.skyFlash .sfStreak{
-  left:62.3%;top:41.2%;width:21%;height:80%;
-  transform:translate(-50%,-50%) rotate(13.5deg);
-  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,255,255,.96) 0%,rgba(204,230,255,.76) 16%,rgba(130,176,255,.4) 40%,rgba(80,120,224,0) 72%);
-}
-.skyFlash .sfCore{
-  left:62.3%;top:40%;width:8.5%;height:54%;
-  transform:translate(-50%,-50%) rotate(13.5deg);
-  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,255,255,1) 0%,rgba(238,247,255,.85) 22%,rgba(172,208,255,.34) 52%,rgba(120,160,255,0) 78%);
-}
-.skyFlash.idle{visibility:visible;animation:idleFlick .7s ease-out both}
-.skyFlash.strike{visibility:visible;animation:boltDouble .64s linear both}
-@keyframes idleFlick{
-  0%{opacity:0}
-  14%{opacity:.17}
-  34%{opacity:.05}
-  52%{opacity:.13}
-  100%{opacity:0}
-}
-/* 따닥! — 1차 0.06s(잽) → 꺼짐 → 2차 0.09s(묵직) */
-@keyframes boltDouble{
-  0%{opacity:0}
-  5%{opacity:1}
-  10%{opacity:1}
-  16%{opacity:.06}
-  25%{opacity:.08}
-  32%{opacity:1}
-  46%{opacity:.82}
-  70%{opacity:.26}
-  100%{opacity:0}
-}
-/* 번개 전체 노출 — 하늘 번개 위치 중심의 가벼운 방사형, 2연타 리듬 동기화 */
-.flash{
-  position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
-  background:radial-gradient(72% 54% at 62% 22%,rgba(255,255,255,.95) 0%,rgba(228,240,255,.62) 44%,rgba(160,196,255,.2) 72%,rgba(120,160,255,0) 100%);
-}
-.flash.on{animation:flashDouble .64s linear both}
-@keyframes flashDouble{
-  0%{opacity:0}
-  5%{opacity:.8}
-  10%{opacity:.74}
-  18%{opacity:.04}
-  27%{opacity:.04}
-  32%{opacity:.7}
-  48%{opacity:.46}
-  72%{opacity:.12}
-  100%{opacity:0}
-}
-/* ③ 시계탑 도착 순간 — 청백색 충격파 링 (border 원 1개 · transform/opacity만 · blur 없음)
-   시계탑 중심 = 배경 756×1344 기준 (380, 690) → 50.26% / 51.34% */
-.shockRing{
-  position:absolute;z-index:5;pointer-events:none;
-  left:50.26%;top:51.34%;
-  width:calc(var(--sh) * 0.165);height:calc(var(--sh) * 0.165);
-  margin-left:calc(var(--sh) * -0.0825);margin-top:calc(var(--sh) * -0.0825);
-  border-radius:50%;
-  border:1.5px solid rgba(216,238,255,.96);
-  box-shadow:0 0 9px rgba(150,205,255,.5),inset 0 0 6px rgba(170,215,255,.32);
-  opacity:0;visibility:hidden;transform:scale(.08);transform-origin:50% 50%;
-  will-change:transform,opacity;
-}
-.shockRing.on{visibility:visible;animation:shockRing .42s cubic-bezier(.16,.72,.3,1) both}
-@keyframes shockRing{
-  0%{opacity:.9;transform:scale(.08)}
-  55%{opacity:.55}
-  100%{opacity:0;transform:scale(2.4)}
-}
-/* ③ 짧고 묵직한 2단 카메라 타격 (0.28s) */
-.scene.shake{animation:shake .28s cubic-bezier(.3,.6,.35,1) both}
-@keyframes shake{
-  0%,100%{transform:translate3d(0,0,0)}
-  12%{transform:translate3d(4px,-2.6px,0)}
-  26%{transform:translate3d(-3.6px,2.2px,0)}
-  40%{transform:translate3d(2.2px,1.2px,0)}
-  54%{transform:translate3d(-1.4px,-.8px,0)}
-  68%{transform:translate3d(.9px,.5px,0)}
-  84%{transform:translate3d(-.4px,0,0)}
-}
-
-/* ── 유리 편지 창 ── */
-.letterGlass{
-  position:absolute;z-index:6;
-  /* 위치·폭은 화면(stage) 폭 기준 — 시안(756 기준 133..622)을 390px 화면에 얹은 비율(좌 10% · 폭 80%) */
-  left:calc(var(--W) * 0.10 - var(--sc-left,0px));
-  width:calc(var(--W) * 0.80);
-  top:calc(var(--sh) * 0.204 - var(--sc-top,0px));
-  padding:calc(var(--W) * 0.050) calc(var(--W) * 0.046) calc(var(--W) * 0.040);
-  border-radius:calc(var(--W) * 0.058);
-  background:linear-gradient(165deg,rgba(34,58,98,.66) 0%,rgba(14,27,50,.7) 46%,rgba(8,16,32,.74) 100%);
-  border:1px solid rgba(196,222,255,.52);
-  box-shadow:0 12px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.32);
-  text-align:center;
-  opacity:0;transform:translateY(16px) scale(.975);
-  transition:opacity .62s ease,transform .62s cubic-bezier(.2,.8,.24,1);
-  pointer-events:none;
-}
-.letterGlass::before{ /* 유리 윗면 하이라이트 */
-  content:"";position:absolute;left:6%;right:6%;top:2px;height:38%;border-radius:inherit;
-  background:linear-gradient(180deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,0) 100%);
-  pointer-events:none;
-}
-.letterGlass.in{opacity:1;transform:none}
-.lgHead{
-  margin:0 0 .34em;
-  font-family:var(--serif);font-weight:700;
-  font-size:clamp(21px,calc(var(--W) * 0.066),28px);
-  line-height:1.32;letter-spacing:-.01em;
-  color:#FAFCFF;
-  text-shadow:0 0 18px rgba(150,195,255,.55),0 2px 10px rgba(0,0,0,.45);
-  white-space:pre-wrap;overflow-wrap:anywhere;
-}
+.letterWrap.in{opacity:1;transform:none}
+.letterInner{width:100%}
 .lgBody{
   margin:0;
   font-family:var(--serif);font-weight:400;
-  font-size:clamp(18px,calc(var(--W) * 0.050),21px);
-  line-height:1.46;letter-spacing:-.005em;
-  color:#E2EDFF;
-  text-shadow:0 1px 8px rgba(0,0,0,.5);
-  white-space:pre-wrap;overflow-wrap:anywhere;
+  font-size:var(--lfs,25px);line-height:var(--llh,1.4);letter-spacing:-.005em;
+  color:#F8FBFF;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;
+  text-shadow:0 1px 3px rgba(0,0,0,.92),0 0 16px rgba(5,11,24,.82);
 }
-.lgHead[hidden]+.lgBody{margin-top:0}
 .lgFrom{
-  margin:.62em 0 0;
+  margin:.52em 0 0;
   font-family:var(--serif);font-style:italic;font-weight:400;
-  font-size:clamp(14px,calc(var(--W) * 0.039),16px);
-  line-height:1.3;color:#BED6F8;
-  text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;
-  text-shadow:0 1px 6px rgba(0,0,0,.5);
-}
-@media (max-width:350px){
-  .letterGlass{
-    left:calc(var(--W) * 0.06 - var(--sc-left,0px));
-    width:calc(var(--W) * 0.88);
-    top:calc(var(--sh) * 0.182 - var(--sc-top,0px));
-    padding:14px 14px 12px;border-radius:18px;
-  }
+  font-size:max(13px,calc(var(--lfs,25px) * 0.76));
+  line-height:1.3;letter-spacing:.01em;
+  color:#EFD9A6;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  text-shadow:0 1px 4px rgba(0,0,0,.86),0 0 12px rgba(5,11,24,.7);
 }
 
 /* ── 상단 바 ── */
@@ -333,13 +137,16 @@ a{color:inherit;text-decoration:none}
   position:absolute;left:0;right:0;top:0;z-index:50;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:calc(var(--safe-t) + 10px) 14px 0;pointer-events:none;
+  transition:opacity .3s ease;
 }
 .top>*{pointer-events:auto}
+#play[data-state="run"] .top{opacity:0}
+#play[data-state="run"] .top>*{pointer-events:none}
 .top .bb-home{
   display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
   height:46px;min-width:46px;padding:0 16px 0 11px;border-radius:999px;
   font-family:var(--ui);font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1;color:#EAF1FF;
-  background:rgba(10,19,36,.74);border:1px solid rgba(165,200,250,.32);
+  background:rgba(8,15,28,.72);border:1px solid rgba(165,200,250,.32);
   transition:transform .12s ease;
 }
 .top .bb-home::after{display:none}
@@ -348,44 +155,38 @@ a{color:inherit;text-decoration:none}
 .topR{display:flex;align-items:center;gap:8px}
 .rnd{
   display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;
-  background:rgba(10,19,36,.74);border:1px solid rgba(165,200,250,.32);color:#EAF1FF;
+  background:rgba(8,15,28,.72);border:1px solid rgba(165,200,250,.32);color:#EAF1FF;
   transition:transform .12s ease;
 }
 .rnd:active{transform:scale(.95)}
-.rnd svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rnd .qm{font-size:17px;font-weight:800;line-height:1}
-.rnd[aria-pressed="true"]{color:#7F96B8;border-color:rgba(165,200,250,.14)}
-.rnd .off{display:none}
-.rnd[aria-pressed="true"] .on{display:none}
-.rnd[aria-pressed="true"] .off{display:block}
 
 /* ── 표지 ── */
 .coverUI{
-  position:absolute;left:0;right:0;z-index:8;
-  top:calc(var(--safe-t) + 54px);
-  bottom:calc(var(--H) * 0.405);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:0 22px;text-align:center;
+  position:absolute;left:0;right:0;z-index:12;
+  bottom:calc(var(--safe-b) + clamp(22px, 3.4vh, 34px));
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 18px;text-align:center;
   opacity:1;transform:none;
-  transition:opacity .26s ease,transform .26s ease;
+  transition:opacity .28s ease,transform .28s ease;
   pointer-events:none;
 }
-.coverUI.out{opacity:0;transform:translateY(-8px)}
+.coverUI.out{opacity:0;transform:translateY(10px)}
 .coverUI>*{pointer-events:auto}
+.coverKicker{
+  margin:0 0 8px;font-family:var(--ui);font-size:15.5px;font-weight:800;letter-spacing:.09em;
+  color:#F1D9A2;text-shadow:0 1px 10px rgba(0,0,0,.85);
+  word-break:keep-all;max-width:100%;overflow-wrap:anywhere;
+}
 .coverTitle{
   margin:0;font-family:var(--serif);font-weight:700;
-  font-size:clamp(26px,calc(var(--W) * 0.082),34px);line-height:1.34;letter-spacing:-.015em;
-  color:#F6FAFF;word-break:keep-all;overflow-wrap:anywhere;
-  text-shadow:0 0 26px rgba(120,170,255,.5),0 3px 16px rgba(0,0,0,.7);
-}
-.coverSub{
-  margin:12px 0 0;font-size:clamp(16px,calc(var(--W) * 0.044),17.5px);font-weight:600;line-height:1.55;
-  color:#C9D9F2;word-break:keep-all;max-width:19em;
-  text-shadow:0 1px 10px rgba(0,0,0,.65);
+  font-size:clamp(22px,6.3vw,29px);line-height:1.3;letter-spacing:-.015em;
+  color:#F8FBFF;white-space:nowrap;max-width:100%;
+  text-shadow:0 2px 18px rgba(0,0,0,.92),0 0 30px rgba(90,140,255,.3);
 }
 .cta{
-  margin-top:clamp(22px,5.2vh,34px);
-  height:62px;padding:0 42px;border-radius:999px;
+  margin-top:clamp(16px,2.4vh,22px);
+  height:62px;padding:0 46px;border-radius:999px;
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   background:linear-gradient(180deg,#F2F7FF 0%,#BED3F3 100%);
   color:#0B1830;font-size:19.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
@@ -395,23 +196,23 @@ a{color:inherit;text-decoration:none}
 .cta:active{transform:scale(.97);filter:brightness(1.06)}
 .cta .dot{width:9px;height:9px;border-radius:50%;background:#FFC24A;box-shadow:0 0 10px rgba(255,196,74,.95),0 0 20px rgba(255,180,60,.6)}
 .coverLink{
-  margin-top:14px;display:inline-flex;align-items:center;justify-content:center;
+  margin-top:10px;display:inline-flex;align-items:center;justify-content:center;
   min-height:44px;padding:0 14px;border-radius:999px;
   font-size:16.5px;font-weight:700;color:#DCE8FF;text-decoration:underline;text-underline-offset:3px;
   text-decoration-color:rgba(220,232,255,.45);
-  text-shadow:0 1px 8px rgba(0,0,0,.6);
+  text-shadow:0 1px 8px rgba(0,0,0,.7);
 }
 .coverLink:active{opacity:.7}
 
 /* ── 건너뛰기 ── */
 .skipWrap{
-  position:absolute;left:0;right:0;top:calc(var(--safe-t) + 62px);z-index:40;
+  position:absolute;left:0;right:0;top:calc(var(--safe-t) + 12px);z-index:40;
   display:flex;justify-content:center;pointer-events:none;
 }
 .skipBtn{
   pointer-events:auto;height:44px;padding:0 18px;border-radius:999px;
   display:inline-flex;align-items:center;gap:5px;
-  background:rgba(10,19,36,.84);border:1px solid rgba(165,200,250,.32);color:#EAF1FF;
+  background:rgba(8,15,28,.84);border:1px solid rgba(175,205,250,.34);color:#EAF1FF;
   font-size:16.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
   box-shadow:0 4px 12px rgba(0,0,0,.3);
   transition:transform .12s ease,opacity .2s ease;
@@ -427,6 +228,8 @@ a{color:inherit;text-decoration:none}
   border:1px solid rgba(150,185,240,.24);
   box-shadow:0 10px 24px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.08);
 }
+#dockDone{opacity:0;transform:translateY(12px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.25,1)}
+#dockDone.in{opacity:1;transform:none}
 .dock>*{flex:1 1 0;min-width:0}
 .btn{
   height:54px;border-radius:999px;padding:0 8px;
@@ -435,7 +238,6 @@ a{color:inherit;text-decoration:none}
   transition:transform .12s ease,filter .12s ease;
 }
 .btn:active{transform:scale(.975)}
-.btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .btn.ghost{background:rgba(255,255,255,.05);border:1.5px solid rgba(170,200,245,.34);color:#E6EFFF}
 .btn.solid{
   background:linear-gradient(180deg,#F0F6FF 0%,#B4CCF0 100%);color:#0B1830;
@@ -465,7 +267,7 @@ a{color:inherit;text-decoration:none}
   position:absolute;left:0;right:0;top:0;bottom:0;z-index:12;
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   touch-action:pan-y;
-  padding:calc(var(--safe-t) + 66px) 16px calc(var(--dock-h) + 26px);
+  padding:calc(var(--safe-t) + 80px) 16px calc(var(--dock-h) + 26px);
 }
 .cmpInner{width:100%;max-width:420px;margin:0 auto}
 .cmpHead{margin:0 4px 18px}
@@ -494,8 +296,8 @@ a{color:inherit;text-decoration:none}
 }
 .field input::placeholder,.field textarea::placeholder{color:rgba(159,181,216,.62);font-weight:400;opacity:1}
 .field textarea{
-  min-height:136px;padding:10px 52px 10px 0;line-height:32px;
-  resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-break:keep-all;
+  min-height:150px;padding:10px 52px 10px 0;line-height:30px;
+  resize:none;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-break:keep-all;
 }
 .clr{
   position:absolute;right:-2px;top:50%;transform:translateY(-50%);
@@ -567,25 +369,19 @@ a{color:inherit;text-decoration:none}
 @media (max-width:350px){
   .dock{gap:6px;padding:8px}
   .btn{padding:0 4px}
+  .coverTitle{font-size:21px}
 }
 @media (max-height:700px){
-  .coverSub{margin-top:10px}
-  .cta{height:58px;margin-top:16px}
-  .coverLink{margin-top:8px}
+  .cta{height:56px;margin-top:14px}
+  .coverLink{margin-top:6px;min-height:40px}
   .btn{height:50px}
   .dock{padding:8px;bottom:calc(var(--safe-b) + 8px)}
   :root{--dock-h:88px}
 }
 @media (prefers-reduced-motion:reduce){
   .screen.on{animation:none}
-  .sheet,.toast,.scrim,.coverUI,.letterGlass{transition-duration:.01ms!important}
-  .firePane.go,.firePane.go .bg.fire{transition:none}
-  .firePane.go .roadShimmer{transition:none}
-  .car.go{transition:none}
-  .car:not(.go):not(.gone) img{animation:none}
-  .tail{animation:none}
-  .flash.on,.scene.shake,.shockRing.on,.skyFlash.idle,.skyFlash.strike{animation:none!important;opacity:0}
-  .firePane.go .roadShimmer,.firePane.full .roadShimmer{animation:none;opacity:.08}
+  .sheet,.toast,.scrim,.coverUI,.letterWrap,#dockDone{transition-duration:.01ms!important}
+  .veil,#endFrame,.top{transition:none!important}
 }
 </style>
 </head>
@@ -595,52 +391,40 @@ a{color:inherit;text-decoration:none}
   <defs>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></symbol>
-    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
   </defs>
 </svg>
 
 <div id="stage">
 
   <!-- ══════════ 1. 번개 편지 화면 ══════════ -->
-  <section class="screen on" id="play" aria-label="번개를 가르고 온 편지 — 불꽃 궤적과 함께 도착하는 편지">
+  <section class="screen on" id="play" data-state="cover" aria-label="번개를 가르고 온 편지 — 번개 폭발 영상과 함께 도착하는 편지">
     <div class="scene" id="scene">
-      <img class="bg calm" id="bgCalm" src="assets/bg-street-calm-v2.webp?v=20270102c" width="756" height="1344" alt="" aria-hidden="true" draggable="false">
-      <div class="firePane" id="firePane" aria-hidden="true">
-        <img class="bg fire" id="bgFire" src="assets/bg-street-fire.webp?v=20270102c" width="756" height="1344" alt="" aria-hidden="true" draggable="false">
-        <div class="roadShimmer" id="roadShimmer"></div>
+      <img id="poster" src="assets/poster.webp?v=20270103a" width="720" height="1280" alt="" aria-hidden="true" draggable="false">
+      <video id="vid" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" draggable="false">
+        <source id="vidSrc" src="assets/lightning-run.mp4?v=20270103a" type="video/mp4">
+      </video>
+      <img id="endFrame" src="assets/end-frame.webp?v=20270103a" width="720" height="1280" alt="" aria-hidden="true" draggable="false">
+    </div>
+    <div class="veil" id="veil" aria-hidden="true"></div>
+
+    <header class="top" id="playTop">
+      <a class="bb-home" href="../../index.html" aria-label="반반 홈으로 돌아가기"><svg class="arw" aria-hidden="true"><use href="#i-back"/></svg><span>반반</span></a>
+      <div class="topR">
+        <button class="rnd" id="howBtn" type="button" aria-haspopup="dialog" aria-controls="howSheet" aria-label="플레이 방법 보기"><span class="qm" aria-hidden="true">?</span></button>
       </div>
-      <div class="skyFlash" id="skyFlash" aria-hidden="true"><i class="sfAura"></i><i class="sfStreak"></i><i class="sfCore"></i></div>
-      <canvas class="rain" id="rain" aria-hidden="true"></canvas>
-      <div class="car" id="car" aria-hidden="true">
-        <img src="assets/car-silver.webp?v=20270102c" width="296" height="218" alt="" draggable="false">
-        <span class="tail tl"></span>
-        <span class="tail tr"></span>
-      </div>
-      <div class="flash" id="flash" aria-hidden="true"></div>
-      <div class="shockRing" id="shockRing" aria-hidden="true"></div>
-      <div class="letterGlass" id="letterGlass" role="group" aria-label="도착한 유리 편지 창">
-        <p class="lgHead" id="lgHead"></p>
+    </header>
+
+    <div class="letterWrap" id="letterWrap" role="group" aria-label="도착한 편지" hidden>
+      <div class="letterInner" id="letterInner">
         <p class="lgBody" id="lgBody"></p>
         <p class="lgFrom" id="lgFrom" hidden></p>
       </div>
     </div>
 
-    <header class="top">
-      <a class="bb-home" href="../../index.html" aria-label="반반 홈으로 돌아가기"><svg class="arw" aria-hidden="true"><use href="#i-back"/></svg><span>반반</span></a>
-      <div class="topR">
-        <button class="rnd" id="muteBtn" type="button" aria-pressed="false" aria-label="소리 끄기">
-          <svg class="on" aria-hidden="true"><use href="#i-snd"/></svg>
-          <svg class="off" aria-hidden="true"><use href="#i-mute"/></svg>
-        </button>
-        <button class="rnd" id="howBtn" type="button" aria-haspopup="dialog" aria-controls="howSheet" aria-label="플레이 방법 보기"><span class="qm" aria-hidden="true">?</span></button>
-      </div>
-    </header>
-
     <div class="coverUI" id="coverUI">
-      <h1 class="coverTitle" id="coverTitle">번개를 가르고<br>온 편지</h1>
-      <p class="coverSub" id="coverSub">이런 느낌으로 도착해요</p>
-      <button class="cta" id="btnReceive" type="button"><span class="dot" aria-hidden="true"></span><span id="btnReceiveLabel">미리 보기</span></button>
+      <p class="coverKicker" id="coverKicker" hidden></p>
+      <h1 class="coverTitle" id="coverTitle">번개를 가르고 온 편지</h1>
+      <button class="cta" id="btnReceive" type="button" aria-label="열기 — 5초 무음 번개 영상 재생"><span class="dot" aria-hidden="true"></span><span id="btnReceiveLabel">열기</span></button>
       <button class="coverLink" id="btnCoverCompose" type="button">바로 내 편지 쓰기 →</button>
     </div>
 
@@ -675,9 +459,9 @@ a{color:inherit;text-decoration:none}
         <div class="formStack">
           <!-- 편지 내용 -->
           <div class="formCard">
-            <div class="flabel"><label for="cmpMsg">편지 내용 <span class="opt">(필수 · 첫 줄이 제목처럼 커져요)</span></label><span class="cnt" id="cmpMsgCount">0/48</span></div>
+            <div class="flabel"><label for="cmpMsg">편지 내용 <span class="opt">(필수 · 최대 140자 · 7줄)</span></label><span class="cnt" id="cmpMsgCount">0/140</span></div>
             <div class="field">
-              <textarea id="cmpMsg" rows="4" placeholder="올해도 함께해요.&#10;늘 곁에 있어 주셔서&#10;진심으로 고마워요." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="편지 내용 (필수, 최대 48자, 최대 4줄)" maxlength="96"></textarea>
+              <textarea id="cmpMsg" rows="5" placeholder="올해도 함께해요.&#10;늘 곁에 있어 주셔서&#10;진심으로 고마워요." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="편지 내용 (필수, 최대 140자, 최대 7줄)" maxlength="320"></textarea>
               <button class="clr" id="cmpMsgClear" type="button" aria-label="편지 내용 지우기" data-empty="true"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
           </div>
@@ -718,17 +502,17 @@ a{color:inherit;text-decoration:none}
       <h2 id="howTitle">? 플레이 방법</h2>
       <button class="xbtn" type="button" data-close aria-label="닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <p class="sub">은회색 쿠페가 번개처럼 도로를 가르고, 불꽃 궤적 위로 편지가 떠올라요.</p>
+    <p class="sub">표지에서 열기를 누르면 5초짜리 무음 영상으로 번개가 도로에 내리치고, 영상이 끝나면 밤하늘 위로 편지가 조용히 떠올라요.</p>
     <ol class="steps">
-      <li><b>편지 받기</b>·<b>미리 보기</b>를 누르면 쿠페가 시계탑 앞 소실점을 향해 가속해요.</li>
-      <li>차가 지나간 자리 뒤에서부터 <b>두 줄기 불꽃 궤적</b>이 도로를 태우며 따라 드러나요.</li>
-      <li>차가 닿는 순간 <b>번쩍!</b> 번개가 치고, 잠시 뒤 하늘에 <b>유리 편지 창</b>이 떠올라요.</li>
-      <li>다 도착하면 <b>다시 보기 · 공유</b>와 <b>내 편지 쓰기</b>(받은 편지는 <b>답장 쓰기</b>)를 고를 수 있어요.</li>
+      <li><b>열기</b>를 누르면 은회색 쿠페가 불꽃 궤적을 남기며 번개 폭발 속으로 달려가요.</li>
+      <li>영상이 끝나는 순간, 마지막 장면의 <b>밤하늘 위로 편지와 From.</b>이 부드럽게 나타나요.</li>
+      <li>기다리지 않으려면 재생 중 상단 가운데 <b>건너뛰기</b>를 누르세요.</li>
+      <li>도착하면 <b>다시 보기 · 공유</b>와 <b>내 편지 쓰기</b>(받은 편지는 <b>답장 쓰기</b>)를 고를 수 있어요.</li>
     </ol>
-    <details class="faq"><summary>받은 사람은 어떻게 열어요?</summary><div class="a">보낸 링크를 열고 <b>편지 받기</b>를 누르면 같은 번개 편지가 도착해요. 편지 내용은 링크 주소의 # 뒤에만 담겨요.</div></details>
+    <details class="faq"><summary>받은 사람은 어떻게 열어요?</summary><div class="a">보낸 링크를 열고 <b>열기</b>를 누르면 같은 번개 편지가 도착해요. 편지 내용은 링크 주소의 # 뒤에만 담겨요.</div></details>
     <details class="faq"><summary>공유하면 무엇이 복사되나요?</summary><div class="a">편지 내용과 보내는 사람이 담긴 주소가 클립보드에 복사돼요. 링크를 받은 사람은 같은 편지를 그대로 받아요.</div></details>
     <details class="faq"><summary>내가 쓴 내용이 저장되나요?</summary><div class="a">아니요. 서버에 아무것도 저장하지 않아요. 내용은 링크 주소에만 담겨 전달돼요.</div></details>
-    <details class="faq"><summary>소리와 진동이 안 나요?</summary><div class="a">소리는 아이폰 무음 모드나 브라우저 설정에 따라 들리지 않을 수 있어요. 오른쪽 위 스피커 버튼으로 끄고 켤 수 있어요. 진동은 안드로이드에서만 울려요.</div></details>
+    <details class="faq"><summary>영상이 재생되지 않아요</summary><div class="a">영상은 소리 없이 재생돼요. 기기 설정이나 네트워크 때문에 재생되지 않으면 마지막 장면과 편지가 바로 나타나요.</div></details>
     <button class="btn solid sheetCta" id="howCompose" type="button">지금 내 편지 쓰기 →</button>
   </section>
 
@@ -752,12 +536,17 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
 /* ══════════ 상수 ══════════ */
-var MAX_MSG = 48, MAX_FROM = 12, MAX_LINES = 4, HEAD_MAX = 10;
-var IMG_W = 756, IMG_H = 1344;
-var RUN_MS = 2550;          /* 차량 가속 + 불꽃 궤적이 따라 드러나는 시간 */
-var AFTER_MS = 560;         /* 번개 섬광 뒤 여운 */
-var DOCK_MS = 620;          /* 유리 편지 창이 다 뜬 뒤 버튼 */
-var EMBER_COUNT = 26;       /* 불꽃 위 금빛 불티 수 (22~28) */
+var MAX_MSG = 140, MAX_FROM = 12, MAX_LINES = 7;
+var FRAME_W = 720, FRAME_H = 1280;
+/* 마지막 프레임 실측: 밤하늘 텍스트 안전 영역(프레임 좌표) — 위 24px ~ 지평선(마을 지붕 566px) 위 520px */
+var SKY_TOP = 24 / FRAME_H;        /* 0.01875 */
+var SKY_BOTTOM = 520 / FRAME_H;    /* 0.40625 */
+var HORIZON_F = 566 / FRAME_H;     /* 지평선(마을 지붕 시작) 0.4422 */
+var FLAMES_F = 840 / FRAME_H;      /* 불꽃 꼭대기 0.65625 */
+var HARD_TIMEOUT_MS = 8200;        /* 영상 5초 + 여유 — ended/stalled 미수신 시 폴백 */
+var PLAY_GRACE_MS = 2200;          /* 열기 후 이 시간 안에 재생이 시작되지 않으면 폴백 */
+var STALL_GRACE_MS = 2600;
+var DOCK_DELAY_MS = 480;
 var DEMO = { m: "올해도 함께해요.\n늘 곁에 있어 주셔서\n진심으로 고마워요.", f: "반반" };
 var PRESETS = {
   newyear: "올해도 함께해요.\n늘 곁에 있어 주셔서\n진심으로 고마워요.",
@@ -768,15 +557,14 @@ var PRESETS = {
 /* ══════════ DOM ══════════ */
 var stage = $('#stage');
 var playEl = $('#play'), composeEl = $('#compose');
-var sceneEl = $('#scene'), bgFire = $('#bgFire'), bgCalm = $('#bgCalm'), firePane = $('#firePane');
-var rainCv = $('#rain'), carEl = $('#car'), flashEl = $('#flash');
-var skyFlash = $('#skyFlash'), shockRing = $('#shockRing'), roadShimmer = $('#roadShimmer');
-var letterGlass = $('#letterGlass'), lgHead = $('#lgHead'), lgBody = $('#lgBody'), lgFrom = $('#lgFrom');
-var coverUI = $('#coverUI'), coverTitle = $('#coverTitle'), coverSubEl = $('#coverSub');
+var sceneEl = $('#scene'), vid = $('#vid'), endFrame = $('#endFrame'), posterEl = $('#poster');
+var playTop = $('#playTop');
+var letterWrap = $('#letterWrap'), letterInner = $('#letterInner'), lgBody = $('#lgBody'), lgFrom = $('#lgFrom');
+var coverUI = $('#coverUI'), coverKicker = $('#coverKicker'), coverTitle = $('#coverTitle');
 var btnReceive = $('#btnReceive'), btnReceiveLabel = $('#btnReceiveLabel'), btnCoverCompose = $('#btnCoverCompose');
 var skipWrap = $('#skipWrap'), btnSkip = $('#btnSkip');
 var dockDone = $('#dockDone'), btnReplay = $('#btnReplay'), btnReply = $('#btnReply'), btnShare = $('#btnShare');
-var muteBtn = $('#muteBtn'), howBtn = $('#howBtn'), howCompose = $('#howCompose');
+var howBtn = $('#howBtn'), howCompose = $('#howCompose');
 var backPlay = $('#btnBackPlay');
 var cmpScroll = $('#cmpScroll');
 var cmpMsg = $('#cmpMsg'), cmpMsgCount = $('#cmpMsgCount'), cmpMsgClear = $('#cmpMsgClear');
@@ -790,10 +578,10 @@ var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: r
 function reduceMotion(){ return !!(mqReduce && mqReduce.matches); }
 
 /* ══════════ 상태 ══════════ */
-var S = { screen:'play', state:'cover', letter:DEMO, origin:'demo', muted:false, run:0 };
-var M = { W:390, H:844, sw:474, sh:844, left:0, top:0, dpr:1 };
-
+var S = { screen:'play', state:'cover', letter:DEMO, origin:'demo', run:0 };
+var M = { W:390, H:844, sw:474, sh:844, left:0, top:0, lh:270, lw:335 };
 var T = { timers:[] };
+var STALL = { t:0 };
 
 /* ══════════ 글자 수(그래핌 단위) ══════════ */
 var SEG = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('ko', {granularity:'grapheme'}) : null;
@@ -833,6 +621,17 @@ function b64uDec(s){
   for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
+/* 글자 수는 줄바꿈을 뺀 실제 글자(그래핌) 기준 — 140자 + 최대 7줄(줄바꿈 6개) */
+function msgLen(s){ return glen(String(s).replace(/\n/g, '')); }
+function cutMsg(s, max){
+  var lines = String(s).split('\n'), out = [], used = 0;
+  for(var i = 0; i < lines.length; i++){
+    var g = glist(lines[i]);
+    if(used + g.length <= max){ out.push(lines[i]); used += g.length; }
+    else { out.push(g.slice(0, Math.max(0, max - used)).join('')); break; }
+  }
+  return out.join('\n');
+}
 function cleanMsg(m){
   var s = String(m).replace(/\r\n?/g, '\n')
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
@@ -842,7 +641,7 @@ function cleanMsg(m){
     .replace(/\s+$/, '');
   var lines = s.split('\n');
   if(lines.length > MAX_LINES){ lines = lines.slice(0, MAX_LINES); s = lines.join('\n'); }
-  return gcut(s, MAX_MSG);
+  return cutMsg(s, MAX_MSG);
 }
 function cleanFrom(f){
   return gcut(String(f).replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim(), MAX_FROM);
@@ -867,355 +666,13 @@ function shareUrlFor(l){
   return location.origin + location.pathname + '#' + encodeLetter(l);
 }
 
-/* ══════════ 사운드 (Web Audio · 첫 터치 뒤 활성 · 무음/차단 안전) ══════════ */
-var AC = null, noiseBuf = null, master = null;
-function resumeAC(){
-  try{
-    if(AC && AC.state === 'suspended' && AC.resume){
-      var pr = AC.resume();
-      if(pr && typeof pr.catch === 'function') pr.catch(function(){});
-    }
-  }catch(e){}
-}
-function initAudio(){
-  if(AC){ resumeAC(); return; }
-  try{
-    var Ctx = window.AudioContext || window.webkitAudioContext;
-    if(!Ctx) return;
-    AC = new Ctx();
-    master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
-    var len = Math.floor(AC.sampleRate * 1.0);
-    noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
-    var d = noiseBuf.getChannelData(0);
-    for(var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-  }catch(e){ AC = null; }
-}
-function achk(){
-  if(!AC || S.muted) return false;
-  resumeAC();
-  return true;
-}
-function noiseAt(t, dur, type, freq, q, gain){
-  var src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-  var f = AC.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(freq, t); f.Q.value = q || 1;
-  var g = AC.createGain(); g.gain.setValueAtTime(0.0001, t);
-  src.connect(f); f.connect(g); g.connect(master);
-  src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.03);
-  return { src:src, f:f, g:g };
-}
-/* 엔진 가속 — 낮은 배기음이 고조되고 바람이 밀려오는 소리 (볼륨 절제) */
-function sndEngine(){
-  if(!achk()) return;
-  try{
-    var t = AC.currentTime, dur = RUN_MS / 1000;
-    var o = AC.createOscillator(), og = AC.createGain(), lp = AC.createBiquadFilter();
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(46, t);
-    o.frequency.exponentialRampToValueAtTime(92, t + dur * 0.45);
-    o.frequency.exponentialRampToValueAtTime(190, t + dur * 0.96);
-    lp.type = 'lowpass'; lp.Q.value = 1.2;
-    lp.frequency.setValueAtTime(220, t);
-    lp.frequency.exponentialRampToValueAtTime(620, t + dur * 0.5);
-    lp.frequency.exponentialRampToValueAtTime(1450, t + dur * 0.96);
-    og.gain.setValueAtTime(0.0001, t);
-    og.gain.exponentialRampToValueAtTime(0.075, t + 0.22);
-    og.gain.exponentialRampToValueAtTime(0.085, t + dur * 0.8);
-    og.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.06);
-    o.connect(lp); lp.connect(og); og.connect(master);
-    o.start(t); o.stop(t + dur + 0.1);
-    /* 2배음 — 터보 휘파람처럼 얇게 */
-    var o2 = AC.createOscillator(), g2 = AC.createGain();
-    o2.type = 'triangle';
-    o2.frequency.setValueAtTime(220, t);
-    o2.frequency.exponentialRampToValueAtTime(980, t + dur * 0.96);
-    g2.gain.setValueAtTime(0.0001, t);
-    g2.gain.exponentialRampToValueAtTime(0.022, t + dur * 0.55);
-    g2.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.04);
-    o2.connect(g2); g2.connect(master); o2.start(t); o2.stop(t + dur + 0.06);
-    /* 젖은 도로를 가르는 바람·빗물 */
-    var n = noiseAt(t, dur + 0.1, 'bandpass', 500, 0.8, 0.0001);
-    n.f.frequency.setValueAtTime(420, t);
-    n.f.frequency.exponentialRampToValueAtTime(1600, t + dur * 0.95);
-    n.g.gain.setValueAtTime(0.0001, t);
-    n.g.gain.exponentialRampToValueAtTime(0.05, t + 0.3);
-    n.g.gain.exponentialRampToValueAtTime(0.075, t + dur * 0.9);
-    n.g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.08);
-  }catch(e){}
-}
-/* 천둥 따닥! — 번개 2연타(0.06s + 0.09s)와 동기화된 이중 파열음 + 낮게 울리는 천둥 */
-function sndThunder(){
-  if(!achk()) return;
-  try{
-    var t = AC.currentTime;
-    function crackAt(t0, amp, hp){
-      var c = noiseAt(t0, 0.14, 'highpass', hp, 0.7, 0.0001);
-      c.g.gain.setValueAtTime(0.0001, t0);
-      c.g.gain.exponentialRampToValueAtTime(amp, t0 + 0.006);
-      c.g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
-    }
-    crackAt(t, 0.22, 1500);            /* 따 — 1차 섬광 */
-    crackAt(t + 0.19, 0.28, 1900);     /* 닥! — 2차 섬광(0.205s)과 동기 */
-    var rum = noiseAt(t + 0.02, 2.6, 'lowpass', 420, 0.7, 0.0001);
-    rum.f.frequency.setValueAtTime(520, t + 0.02);
-    rum.f.frequency.exponentialRampToValueAtTime(80, t + 2.2);
-    rum.g.gain.setValueAtTime(0.0001, t + 0.02);
-    rum.g.gain.exponentialRampToValueAtTime(0.3, t + 0.09);
-    rum.g.gain.exponentialRampToValueAtTime(0.09, t + 0.7);
-    rum.g.gain.exponentialRampToValueAtTime(0.0001, t + 2.55);
-    var sub = AC.createOscillator(), sg = AC.createGain();
-    sub.type = 'sine';
-    sub.frequency.setValueAtTime(58, t);
-    sub.frequency.exponentialRampToValueAtTime(34, t + 1.6);
-    sg.gain.setValueAtTime(0.0001, t);
-    sg.gain.exponentialRampToValueAtTime(0.26, t + 0.05);
-    sg.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
-    sub.connect(sg); sg.connect(master); sub.start(t); sub.stop(t + 1.75);
-    /* 지직 — 번개 잔류 */
-    var zap = noiseAt(t + 0.16, 0.3, 'bandpass', 3200, 2.2, 0.0001);
-    zap.g.gain.setValueAtTime(0.0001, t + 0.16);
-    zap.g.gain.exponentialRampToValueAtTime(0.035, t + 0.2);
-    zap.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
-  }catch(e){}
-}
-/* 유리 편지 창이 떠오를 때 — 맑은 두 음 */
-function sndChime(){
-  if(!achk()) return;
-  try{
-    var t = AC.currentTime;
-    var tones = [[1046.5, 0.05, 1.2], [1568, 0.036, 1.0]];
-    for(var i = 0; i < tones.length; i++){
-      var o = AC.createOscillator(), g = AC.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(tones[i][0], t + i * 0.1);
-      g.gain.setValueAtTime(0.0001, t + i * 0.1);
-      g.gain.exponentialRampToValueAtTime(tones[i][1], t + i * 0.1 + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.1 + tones[i][2]);
-      o.connect(g); g.connect(master); o.start(t + i * 0.1); o.stop(t + i * 0.1 + tones[i][2] + 0.05);
-    }
-  }catch(e){}
-}
-function vib(p){ try{ if(!S.muted && navigator.vibrate) navigator.vibrate(p); }catch(e){} }
-
-/* ══════════ 빗줄기 + 금빛 불티(엠버) — 기존 캔버스 1장 · rAF 1개로 함께 그린다 ══════════ */
-var rain = { ctx:null, drops:[], on:false, raf:0, last:0, speed:1 };
-var ember = { list:[], active:false, runT0:0, poseTop:null };
-var TAU = Math.PI * 2;
-/* 불꽃 두 줄기 중심선 (배경 이미지 756×1344 px 좌표) — 실제 bg-street-fire.webp 불꽃 위치 실측 */
-var FIRE_L = [[825,365],[860,330],[900,298],[940,272],[980,248],[1020,225],[1060,200],[1100,175],[1140,150],[1180,125],[1220,95],[1260,65],[1300,35],[1344,8]];
-var FIRE_R = [[825,395],[860,424],[900,453],[940,480],[980,508],[1020,535],[1060,560],[1100,585],[1140,610],[1180,635],[1220,660],[1260,688],[1300,715],[1344,742]];
-function fireTrack(side, imgY){
-  var pts = side ? FIRE_R : FIRE_L;
-  if(imgY <= pts[0][0]) return pts[0][1];
-  for(var i = 1; i < pts.length; i++){
-    if(imgY <= pts[i][0]){
-      var a = pts[i-1], b = pts[i];
-      return a[1] + (b[1] - a[1]) * ((imgY - a[0]) / (b[0] - a[0]));
-    }
-  }
-  return pts[pts.length-1][1];
-}
-/* 가속 곡선 cubic-bezier(.55,.05,.85,.4) — 불꽃이 드러난 구간(화면 y 비율)을 계산 */
-function cbzEase(x1, y1, x2, y2){
-  var cx = 3*x1, bx = 3*(x2 - x1) - cx, ax = 1 - cx - bx;
-  var cy = 3*y1, by = 3*(y2 - y1) - cy, ay = 1 - cy - by;
-  function fx(t){ return ((ax*t + bx)*t + cx)*t; }
-  function fy(t){ return ((ay*t + by)*t + cy)*t; }
-  function dxf(t){ return (3*ax*t + 2*bx)*t + cx; }
-  return function(x){
-    var t = x;
-    for(var i = 0; i < 6; i++){
-      var v = fx(t) - x, d = dxf(t);
-      if(Math.abs(v) < 1e-4 || Math.abs(d) < 1e-6) break;
-      t -= v / d;
-    }
-    t = Math.max(0, Math.min(1, t));
-    return fy(t);
-  };
-}
-var easeRun = cbzEase(.55, .05, .85, .4);
-function nowMs(){ return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
-function rainInit(){
-  var c = rainCv;
-  if(!c || !c.getContext) return;
-  rain.ctx = c.getContext('2d');
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  M.dpr = dpr;
-  c.width = Math.round(M.sw * dpr);
-  c.height = Math.round(M.sh * dpr);
-  c.style.width = M.sw + 'px';
-  c.style.height = M.sh + 'px';
-  try{ rain.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }catch(e){}
-  var n = Math.round(74 * (M.sw / 470));
-  if(n < 42) n = 42;
-  if(rain.drops.length !== n){
-    rain.drops = [];
-    for(var i = 0; i < n; i++) rain.drops.push(newDrop(true));
-  } else {
-    for(var j = 0; j < rain.drops.length; j++) rain.drops[j] = newDrop(true);
-  }
-}
-function newDrop(anywhere){
-  var len = 13 + Math.random() * 22;
-  return {
-    x: Math.random() * (M.sw + 120) - 40,
-    y: anywhere ? Math.random() * (M.sh + 80) - 60 : -60 - Math.random() * 120,
-    len: len,
-    sp: 520 + Math.random() * 520,
-    a: 0.07 + Math.random() * 0.17,
-    w: 0.8 + Math.random() * 0.7
-  };
-}
-function rainDraw(dt){
-  var g = rain.ctx; if(!g) return;
-  g.clearRect(0, 0, M.sw, M.sh);
-  var slant = 0.19;    /* 대각선 기울기 (x 이동 / y 이동) */
-  g.lineCap = 'round';
-  for(var i = 0; i < rain.drops.length; i++){
-    var d = rain.drops[i];
-    d.y += d.sp * dt * rain.speed;
-    d.x += d.sp * dt * rain.speed * slant;
-    if(d.y - d.len > M.sh + 10 || d.x > M.sw + 40){
-      var nd = newDrop(false);
-      /* 새 방울은 위쪽에서 다시 — x는 화면 폭 안에서 고르게 */
-      d.x = Math.random() * (M.sw + 90) - 90 * slant;
-      if(d.x < -30) d.x = -30;
-      d.y = nd.y; d.len = nd.len; d.sp = nd.sp; d.a = nd.a; d.w = nd.w;
-    }
-    g.strokeStyle = 'rgba(188,212,246,' + d.a.toFixed(3) + ')';
-    g.lineWidth = d.w;
-    g.beginPath();
-    g.moveTo(d.x, d.y);
-    g.lineTo(d.x - d.len * slant, d.y - d.len);
-    g.stroke();
-  }
-}
-/* ── 금빛·호박빛 불티(엠버) — 불꽃이 드러난 구간에만 띄운다 ── */
-function emberClear(){
-  ember.active = false; ember.list.length = 0; ember.runT0 = 0; ember.poseTop = null;
-  if(rain.ctx){ try{ rain.ctx.globalCompositeOperation = 'source-over'; rain.ctx.clearRect(0, 0, M.sw, M.sh); }catch(e){} }
-}
-function emberBegin(){
-  ember.list.length = 0; ember.active = false; ember.runT0 = 0; ember.poseTop = null;
-  if(!rain.ctx || reduceMotion()) return;
-  ember.active = true;
-  ember.runT0 = nowMs();
-  rainCv.classList.remove('off');
-  fxStart();
-}
-function emberDone(){
-  if(!rain.ctx || reduceMotion()){ ember.active = false; ember.list.length = 0; return; }
-  ember.active = true; ember.runT0 = 0; ember.poseTop = null;
-  rainCv.classList.remove('off');
-  fxStart();
-}
-function emberRevealTop(now){
-  /* firePane이 드러난 상단(+페더 10%) 아래부터만 — 가속 중 미노출 구간엔 불티 0 */
-  if(ember.poseTop != null) return ember.poseTop;
-  if(S.state === 'run' && ember.runT0){
-    var t = Math.max(0, Math.min(1, (now - ember.runT0) / RUN_MS));
-    var d = 100 - 53 * easeRun(t);
-    return (d + 11) / 100;
-  }
-  return 0.62;
-}
-function spawnEmber(topFrac){
-  var hi = 0.985, lo = Math.max(0.625, topFrac);
-  if(lo >= hi - 0.01 || !M.sw || !M.sh) return null;
-  var side = Math.random() < 0.5 ? 0 : 1;
-  var yf = hi - (hi - lo) * Math.pow(Math.random(), 0.82);
-  var imgY = yf * 1344;
-  var tx = fireTrack(side, imgY);
-  var reach = Math.max(0, Math.min(1, (imgY - 825) / 470));
-  var band = 9 + 44 * reach;
-  var imgX = tx + (Math.random() * 2 - 1) * band;
-  var px = imgX / 756 * M.sw, py = imgY / 1344 * M.sh;
-  var rr = Math.random();
-  var cr = rr < 0.45 ? [255, 208, 104] : (rr < 0.82 ? [255, 158, 60] : [255, 232, 176]);
-  var life = 1.5 + Math.random() * 1.7;
-  return {
-    x: px, y: py,
-    vy: -(16 + Math.random() * 30) * (M.sh / 844),
-    vx: 1.5 + Math.random() * 6,
-    amp: 4 + Math.random() * 10,
-    w: 1.5 + Math.random() * 1.9,
-    ph: Math.random() * TAU,
-    size: 1.0 + Math.random() * 1.6,
-    life: life, age: 0,
-    peak: 0.72 + Math.random() * 0.28,
-    cr: cr
-  };
-}
-function emberDraw(dt, now){
-  var g = rain.ctx; if(!g) return;
-  g.clearRect(0, 0, M.sw, M.sh);
-  var topFrac = emberRevealTop(now);
-  var i, p;
-  for(i = 0; i < ember.list.length; i++){
-    p = ember.list[i];
-    p.age += dt;
-    if(p.age >= p.life){
-      var np = spawnEmber(topFrac);
-      if(np){ ember.list[i] = np; p = np; }
-      else { ember.list.splice(i, 1); i--; continue; }
-    }
-  }
-  while(ember.list.length < EMBER_COUNT){
-    var q = spawnEmber(topFrac);
-    if(!q) break;
-    q.age = Math.random() * q.life * 0.6;
-    ember.list.push(q);
-  }
-  g.globalCompositeOperation = 'lighter';
-  for(i = 0; i < ember.list.length; i++){
-    p = ember.list[i];
-    p.y += p.vy * dt;
-    p.x += p.vx * dt;
-    var u = p.age / p.life;
-    var a = Math.pow(Math.sin(Math.PI * u), 0.72) * p.peak;
-    if(a <= 0.004) continue;
-    var sx = p.x + Math.sin(p.age * p.w + p.ph) * p.amp;
-    var sy = p.y;
-    g.fillStyle = 'rgba(' + p.cr[0] + ',' + p.cr[1] + ',' + p.cr[2] + ',' + (a * 0.32).toFixed(3) + ')';
-    g.beginPath(); g.arc(sx, sy, p.size * 2.6, 0, TAU); g.fill();
-    g.fillStyle = 'rgba(255,' + Math.min(255, p.cr[1] + 22) + ',' + Math.min(255, p.cr[2] + 46) + ',' + a.toFixed(3) + ')';
-    g.beginPath(); g.arc(sx, sy, p.size, 0, TAU); g.fill();
-  }
-  g.globalCompositeOperation = 'source-over';
-}
-function fxLoop(ts){
-  if(!rain.on) return;
-  rain.raf = requestAnimationFrame(fxLoop);
-  if(rain.last && ts - rain.last < 32) return;      /* 초당 ~30장 — 얇은 빗줄기·불티에는 충분하고 가볍게 */
-  var dt = rain.last ? Math.min(0.06, (ts - rain.last) / 1000) : 0.016;
-  rain.last = ts;
-  if(ember.active) emberDraw(dt, ts);
-  else rainDraw(dt);
-}
-function fxStart(){
-  if(!rain.ctx || reduceMotion()) return;
-  if(rain.on) return;
-  rain.on = true; rain.last = 0;
-  rain.raf = requestAnimationFrame(fxLoop);
-}
-function fxStop(){
-  rain.on = false;
-  if(rain.raf) cancelAnimationFrame(rain.raf);
-  rain.raf = 0;
-}
-function rainStart(){
-  if(!rain.ctx || reduceMotion()) return;
-  if(!ember.active) rainCv.classList.remove('off');
-  fxStart();
-}
-function rainStop(){ fxStop(); }
-
-/* ══════════ 레이아웃 ══════════ */
+/* ══════════ 레이아웃 (9:16 영상 장면을 화면에 꽉 차게 cover) ══════════ */
 function layout(){
   var W = stage.clientWidth || 390, H = stage.clientHeight || 844;
   M.W = W; M.H = H;
-  var ratio = IMG_W / IMG_H;
+  var ratio = FRAME_W / FRAME_H;
   var sw = Math.max(W, H * ratio);
   var sh = sw / ratio;
-  if(sh > H + 0.5){ sh = H; sw = sh * ratio; }
   M.sw = sw; M.sh = sh;
   M.left = (W - sw) / 2; M.top = (H - sh) / 2;
   sceneEl.style.width = sw.toFixed(2) + 'px';
@@ -1226,262 +683,232 @@ function layout(){
   root.setProperty('--W', W + 'px');
   root.setProperty('--H', H + 'px');
   root.setProperty('--sh', sh.toFixed(2) + 'px');
-  root.setProperty('--sc-left', M.left.toFixed(2) + 'px');
-  root.setProperty('--sc-top', M.top.toFixed(2) + 'px');
-  if(rain.ctx) rainInit();
-  if(rain.on && !ember.active) rainDraw(0);
+  /* 편지 안전 영역: 마지막 프레임의 밤하늘(프레임 24~520px) ∩ (상단 바 아래) */
+  var frTop = M.top + sh * SKY_TOP;
+  var frBot = M.top + sh * SKY_BOTTOM;
+  var tb = playTop.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+  var barBottom = (tb.height ? (tb.bottom - sr.top) : 0) + 8;
+  var lTop = Math.max(frTop, barBottom);
+  var lBot = Math.min(H - 8, frBot);
+  if(lBot - lTop < 90){ lTop = frTop; lBot = frBot; }
+  M.lh = Math.max(40, lBot - lTop);
+  M.lw = Math.round(W * 0.86);
+  letterWrap.style.setProperty('--l-top', Math.round(lTop) + 'px');
+  letterWrap.style.setProperty('--l-h', Math.round(M.lh) + 'px');
+  if(S.state === 'done' && !letterWrap.hidden) fitLetter();
 }
 
-/* ══════════ 유리 편지 창 글자 ══════════ */
-function renderGlass(letter){
+/* ══════════ 편지 글자 · 동적 글자 크기 ══════════ */
+function renderLetter(letter){
   var m = (letter && letter.m) ? String(letter.m) : '';
-  var lines = m.split('\n');
-  var head = '', body = lines;
-  if(lines.length && lines[0] !== '' && glen(lines[0]) <= HEAD_MAX){
-    head = lines[0];
-    body = lines.slice(1);
-  }
-  lgHead.textContent = head;
-  lgHead.hidden = !head;
-  var bt = body.join('\n').replace(/^\n+/, '').replace(/\n+$/, '');
-  lgBody.textContent = bt;
-  lgBody.hidden = bt === '';
+  lgBody.textContent = m.replace(/^\n+/, '').replace(/\n+$/, '');
   var f = (letter && letter.f) ? String(letter.f).trim() : '';
   lgFrom.textContent = f ? ('From. ' + f) : '';
   lgFrom.hidden = !f;
+  fitLetter();
+}
+function contentHeight(){
+  var a = lgBody.getBoundingClientRect();
+  if(lgFrom.hidden) return a.height;
+  var b = lgFrom.getBoundingClientRect();
+  return b.bottom - a.top;
+}
+function applyFit(fs, lh){
+  letterWrap.style.setProperty('--lfs', fs.toFixed(2) + 'px');
+  letterWrap.style.setProperty('--llh', String(lh));
+}
+/* 짧은 글 23~25px · 중간 18.5~20px · 긴 글 15.5~16.5px(줄간격 1.48)에서 시작해
+   밤하늘 안전 영역을 넘으면 0.5px씩 줄여 절대 넘치지 않게 맞춘다 */
+function fitLetter(){
+  if(letterWrap.hidden) return;
+  var m = (S.letter && S.letter.m) ? String(S.letter.m) : '';
+  var n = msgLen(m);
+  var sc = Math.max(0.9, Math.min(1.06, M.W / 390));
+  var minS, baseS, cap, lh;
+  if(n <= 36){ minS = 23; baseS = 25 * sc; cap = 25; lh = 1.38; }
+  else if(n <= 80){ minS = 18.5; baseS = 20 * sc; cap = 20; lh = 1.44; }
+  else { minS = 15.5; baseS = 16.5 * sc; cap = 16.5; lh = 1.48; }
+  var fs = Math.min(cap, Math.max(minS, baseS));
+  var floor = 12.5;
+  var cur = fs, guard = 0;
+  applyFit(cur, lh);
+  while(guard++ < 40){
+    var h = contentHeight();
+    var ox = lgBody.scrollWidth > lgBody.clientWidth + 1;
+    if(h <= M.lh + 0.5 && !ox) break;
+    if(cur <= floor) break;
+    cur = Math.max(floor, cur - 0.5);
+    applyFit(cur, lh);
+  }
+  var finalH = contentHeight();
+  M.fit = {
+    n: n, fs: Math.round(cur * 100) / 100, lh: lh,
+    h: Math.round(finalH), boxH: Math.round(M.lh), boxW: Math.round(M.lw),
+    over: finalH > M.lh + 0.5 || lgBody.scrollWidth > lgBody.clientWidth + 1
+  };
 }
 
 /* ══════════ 흐름 ══════════ */
-function setCoverUI(show){
-  if(show){
-    coverUI.hidden = false;
-    requestAnimationFrame(function(){ coverUI.classList.remove('out'); });
-  } else {
-    coverUI.classList.add('out');
-    setTimeout(function(){ if(S.state !== 'cover') coverUI.hidden = true; }, 280);
-  }
+function clearTimers(){
+  for(var i = 0; i < T.timers.length; i++) clearTimeout(T.timers[i]);
+  T.timers = [];
+  if(STALL.t){ clearTimeout(STALL.t); STALL.t = 0; }
 }
-/* 표지 문구 — 기본 진입(미리 보기) / 공유 링크 진입(편지 받기) 분기 */
+function later(fn, ms){ var id = setTimeout(fn, ms); T.timers.push(id); return id; }
+
 function updateCover(){
   var shared = (S.origin === 'custom');
   var f = (shared && S.letter && S.letter.f) ? String(S.letter.f).trim() : '';
-  coverTitle.textContent = '';
   if(shared){
-    var l1 = document.createElement('span');
-    l1.textContent = f ? (f + '님이 보낸') : '도착한';
-    var l2 = document.createElement('span');
-    l2.textContent = '번개 편지';
-    coverTitle.appendChild(l1); coverTitle.appendChild(document.createElement('br')); coverTitle.appendChild(l2);
+    coverKicker.textContent = f ? (f + ' 님이 보낸') : '도착한 편지';
+    coverKicker.hidden = false;
   } else {
-    var a1 = document.createElement('span'); a1.textContent = '번개를 가르고';
-    var a2 = document.createElement('span'); a2.textContent = '온 편지';
-    coverTitle.appendChild(a1); coverTitle.appendChild(document.createElement('br')); coverTitle.appendChild(a2);
+    coverKicker.textContent = '';
+    coverKicker.hidden = true;
   }
-  coverSubEl.textContent = shared
-    ? '편지 받기를 누르면 번개와 함께 도착해요'
-    : '이런 느낌으로 도착해요';
-  btnReceiveLabel.textContent = shared ? '편지 받기' : '미리 보기';
+  btnReceiveLabel.textContent = shared ? '편지 열기' : '열기';
   btnCoverCompose.textContent = shared ? '나도 편지 써서 보내기 →' : '바로 내 편지 쓰기 →';
+  btnReceive.setAttribute('aria-label', (shared ? '편지 열기' : '열기') + ' — 5초 무음 번개 영상 재생');
 }
 function updateDockLabels(){
   if(S.origin === 'custom') btnReply.textContent = '답장 쓰기';
   else if(S.origin === 'mine') btnReply.textContent = '편지 고치기';
   else btnReply.textContent = '내 편지 쓰기';
 }
-function clearTimers(){ for(var i = 0; i < T.timers.length; i++) clearTimeout(T.timers[i]); T.timers = []; }
-function later(fn, ms){ var id = setTimeout(fn, ms); T.timers.push(id); return id; }
-
-/* ══════════ ① 하늘 번개 — 표지 원거리 번쩍임(4~6초) + 도착 순간 따닥 2연타 ══════════ */
-var sky = { idleT:0, dueAt:0, count:0 };
-function skyClearIdle(){
-  if(sky.idleT){ clearTimeout(sky.idleT); sky.idleT = 0; }
-  sky.dueAt = 0;
-  skyFlash.classList.remove('idle');
+function stopVideo(){
+  try{ vid.pause(); }catch(e){}
+  try{ if(vid.readyState >= 1) vid.currentTime = 0; }catch(e){}
 }
-function skyScheduleIdle(){
-  skyClearIdle();
-  if(reduceMotion()) return;
-  if(S.screen !== 'play' || S.state !== 'cover' || document.hidden) return;
-  var wait = 4000 + Math.round(Math.random() * 2000);   /* 4~6초 */
-  sky.dueAt = Date.now() + wait;
-  sky.idleT = setTimeout(function(){
-    sky.idleT = 0; sky.dueAt = 0;
-    if(S.screen !== 'play' || S.state !== 'cover' || document.hidden || reduceMotion()) return;
-    sky.count++;
-    skyFlash.classList.remove('idle', 'strike');
-    void skyFlash.offsetWidth;
-    skyFlash.classList.add('idle');
-  }, wait);
-}
-function clearPoseInline(){
-  var els = [skyFlash, flashEl, shockRing];
-  for(var i = 0; i < els.length; i++){
-    els[i].style.animation = ''; els[i].style.animationDelay = ''; els[i].style.animationPlayState = '';
-  }
-}
-function skyStrike(){
-  if(reduceMotion()) return;
-  skyClearIdle();
-  sky.count++;
-  skyFlash.style.animation = ''; skyFlash.style.animationDelay = ''; skyFlash.style.animationPlayState = '';
-  skyFlash.classList.remove('idle', 'strike');
-  void skyFlash.offsetWidth;
-  skyFlash.classList.add('strike');
-}
-skyFlash.addEventListener('animationend', function(ev){
-  if(ev.target !== skyFlash) return;
-  if(skyFlash.classList.contains('idle')){
-    skyFlash.classList.remove('idle');
-    if(S.screen === 'play' && S.state === 'cover') skyScheduleIdle();
-  } else if(skyFlash.classList.contains('strike')){
-    skyFlash.classList.remove('strike');
-  }
-});
-/* ══════════ ③ 시계탑 도착 순간 — 청백색 충격파 링 ══════════ */
-function shockStrike(){
-  if(reduceMotion()) return;
-  shockRing.style.animation = ''; shockRing.style.animationDelay = ''; shockRing.style.animationPlayState = '';
-  shockRing.classList.remove('on');
-  void shockRing.offsetWidth;
-  shockRing.classList.add('on');
-}
-shockRing.addEventListener('animationend', function(ev){
-  if(ev.target === shockRing) shockRing.classList.remove('on');
-});
-
-function resetPlayVisual(){
+function resetPlay(){
   clearTimers();
-  clearPoseInline();
-  carEl.style.transition = 'none';
-  firePane.style.transition = 'none';
-  bgFire.style.transition = 'none';
-  carEl.style.transform = '';
-  firePane.style.transform = '';
-  bgFire.style.transform = '';
-  roadShimmer.style.transition = '';
-  roadShimmer.style.transform = '';
-  carEl.classList.remove('go', 'gone');
-  firePane.classList.remove('go', 'full');
-  flashEl.classList.remove('on');
-  shockRing.classList.remove('on');
-  skyFlash.classList.remove('idle', 'strike');
-  skyClearIdle();
-  emberClear();
-  sceneEl.classList.remove('shake');
-  letterGlass.classList.remove('in');
+  S.run++;
+  stopVideo();
+  /* 표지·재생으로 되돌릴 때 마지막 프레임이 겹쳐 보이지 않게 즉시 걷어낸다 */
+  endFrame.style.transition = 'none';
+  sceneEl.classList.remove('playing', 'ended', 'vidoff');
+  void sceneEl.offsetWidth;
+  requestAnimationFrame(function(){ endFrame.style.transition = ''; });
+  letterWrap.classList.remove('in');
+  letterWrap.hidden = true;
+  dockDone.classList.remove('in');
   dockDone.hidden = true;
   skipWrap.hidden = true;
-  void carEl.offsetWidth;
-  carEl.style.transition = '';
-  firePane.style.transition = '';
-  bgFire.style.transition = '';
-  rain.speed = 1;
-  rainCv.classList.remove('off');
-}
-function toCoverInstant(){
-  resetPlayVisual();
+  coverUI.hidden = false;
+  coverUI.classList.remove('out');
+  playEl.dataset.state = 'cover';
   S.state = 'cover';
-  renderGlass(S.letter);
-  updateCover();
-  setCoverUI(true);
-  rainStart();
-  skyScheduleIdle();
 }
-function showLetterGlass(){
-  letterGlass.classList.add('in');
-  vib([10, 40, 12]);
-  sndChime();
+function toCover(){
+  resetPlay();
+  updateCover();
 }
 function finishDone(){
+  if(S.state === 'done') return;
   S.state = 'done';
   clearTimers();
-  carEl.style.transform = '';
-  firePane.style.transform = '';
-  bgFire.style.transform = '';
+  try{ vid.pause(); }catch(e){}
+  if(sceneEl.classList.contains('playing')){
+    sceneEl.classList.add('ended');
+    later(function(){ sceneEl.classList.add('vidoff'); }, 300);
+  } else {
+    sceneEl.classList.add('ended', 'vidoff');
+  }
   skipWrap.hidden = true;
-  /* 차량의 가속 전환을 즉시 끝내고(보이지 않는 레이어가 계속 움직이지 않게) 숨긴다 */
-  carEl.style.transition = 'none';
-  carEl.classList.remove('go');
-  carEl.classList.add('gone');
-  firePane.classList.remove('go'); firePane.classList.add('full');
-  letterGlass.classList.add('in');
+  coverUI.hidden = true;
+  coverUI.classList.remove('out');
+  playEl.dataset.state = 'done';
+  letterWrap.hidden = false;
+  renderLetter(S.letter);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ if(S.state === 'done') letterWrap.classList.add('in'); });
+  });
   updateDockLabels();
   dockDone.hidden = false;
+  later(function(){ if(S.state === 'done') dockDone.classList.add('in'); }, DOCK_DELAY_MS);
   count('done');
-  /* 완성 화면은 불꽃 궤적 + 금빛 불티·반사광이 주인공 (빗줄기는 표지에서만) */
-  skyFlash.classList.remove('strike');
-  shockRing.classList.remove('on');
-  emberDone();
+}
+function failVideo(run){
+  if(S.run !== run || S.state !== 'run') return;
+  finishDone();
 }
 function startSequence(){
   if(S.state !== 'cover') return;
   S.run++;
   var run = S.run;
   if(reduceMotion()){ finishDone(); return; }
-  initAudio();
   S.state = 'run';
-  setCoverUI(false);
-  skipWrap.hidden = false;
+  playEl.dataset.state = 'run';
+  coverUI.classList.add('out');
+  later(function(){ if(S.run === run && S.state === 'run') coverUI.hidden = true; }, 320);
+  dockDone.classList.remove('in');
   dockDone.hidden = true;
-  letterGlass.classList.remove('in');
-  renderGlass(S.letter);
-  sndEngine();
-  /* 빗줄기 캔버스를 그대로 불티(엠버) 캔버스로 전환 — 드러난 불꽃 구간에만 */
-  skyClearIdle();
-  skyFlash.classList.remove('idle', 'strike');
-  shockRing.classList.remove('on');
-  emberBegin();
-  void sceneEl.offsetWidth;
-  carEl.classList.remove('gone');
-  carEl.classList.add('go');
-  firePane.classList.add('go');
+  skipWrap.hidden = false;
+  sceneEl.classList.remove('ended', 'vidoff');
+  sceneEl.classList.add('playing');
+  var played = null;
+  try{
+    vid.muted = true;
+    vid.currentTime = 0;
+    played = vid.play();
+  }catch(e){ played = null; }
+  if(played && typeof played.catch === 'function'){
+    played.catch(function(){ failVideo(run); });
+  } else if(!vid || typeof vid.play !== 'function'){
+    failVideo(run);
+  }
+  /* 재생이 시작되지 않으면(코덱 미지원·로딩 실패·정지) 기다리지 않고 마지막 장면+편지로 */
   later(function(){
     if(S.run !== run || S.state !== 'run') return;
-    /* 도착 찰나: 번개 따닥 2연타 + 청백색 충격파 링 + 묵직한 2단 쉐이크 + 천둥 */
-    carEl.classList.add('gone');
-    firePane.classList.remove('go');
-    firePane.classList.add('full');
-    flashEl.style.animation = ''; flashEl.style.animationDelay = ''; flashEl.style.animationPlayState = '';
-    flashEl.classList.remove('on');
-    void flashEl.offsetWidth;
-    flashEl.classList.add('on');
-    skyStrike();
-    shockStrike();
-    sceneEl.classList.remove('shake');
-    void sceneEl.offsetWidth;
-    sceneEl.classList.add('shake');
-    sndThunder();
-    vib([26, 140, 44]);
-    later(function(){
-      if(S.run !== run || S.state !== 'run') return;
-      sceneEl.classList.remove('shake');
-      showLetterGlass();
-      later(function(){
-        if(S.run !== run || S.state !== 'run') return;
-        finishDone();
-      }, DOCK_MS);
-    }, AFTER_MS);
-  }, RUN_MS);
+    if(!vid || vid.currentTime < 0.12) finishDone();
+  }, PLAY_GRACE_MS);
+  later(function(){ if(S.run === run && S.state === 'run') finishDone(); }, HARD_TIMEOUT_MS);
 }
 function skipRun(){
   if(S.state !== 'run') return;
-  S.run++;
-  flashEl.classList.remove('on');
-  sceneEl.classList.remove('shake');
   finishDone();
 }
 function replayLetter(){
   if(S.state === 'run') return;
-  S.run++;
-  resetPlayVisual();
-  S.state = 'cover';
-  renderGlass(S.letter);
+  resetPlay();
   updateCover();
-  setCoverUI(true);
-  if(reduceMotion()){ finishDone(); return; }
-  skyScheduleIdle();
+  if(reduceMotion()){ later(function(){ finishDone(); }, 260); return; }
   later(function(){ startSequence(); }, 420);
 }
+/* 영상 이벤트 — ended 우선, 끝 무렵 timeupdate 보조, error/stalled 폴백 */
+vid.addEventListener('ended', function(){
+  if(S.state === 'run') finishDone();
+});
+vid.addEventListener('error', function(){
+  if(S.state === 'run') finishDone();
+});
+/* <source> 자식의 로드 실패는 source 요소에만 error 이벤트가 온다 */
+(function(){
+  var srcEl = document.getElementById('vidSrc');
+  if(srcEl) srcEl.addEventListener('error', function(){
+    if(S.state === 'run') finishDone();
+  });
+})();
+vid.addEventListener('timeupdate', function(){
+  if(S.state !== 'run') return;
+  var d = vid.duration;
+  if(d && isFinite(d) && vid.currentTime >= d - 0.04) finishDone();
+});
+function onStall(){
+  if(S.state !== 'run') return;
+  var run = S.run, t0 = vid.currentTime;
+  if(STALL.t) clearTimeout(STALL.t);
+  STALL.t = setTimeout(function(){
+    STALL.t = 0;
+    if(S.run !== run || S.state !== 'run') return;
+    if(Math.abs(vid.currentTime - t0) < 0.12) finishDone();
+  }, STALL_GRACE_MS);
+  T.timers.push(STALL.t);
+}
+vid.addEventListener('stalled', onStall);
+vid.addEventListener('waiting', onStall);
+vid.addEventListener('playing', function(){
+  if(STALL.t){ clearTimeout(STALL.t); STALL.t = 0; }
+});
 
 /* ══════════ 복사 · 공유 ══════════ */
 function openCopyModal(text){
@@ -1534,12 +961,7 @@ function showScreen(name){
   composeEl.hidden = isPlay;
   playEl.classList.toggle('on', isPlay);
   composeEl.classList.toggle('on', !isPlay);
-  if(!isPlay){
-    fxStop(); skyClearIdle();
-  } else {
-    if(S.state === 'cover'){ rainStart(); skyScheduleIdle(); }
-    else if(ember.active){ fxStart(); }
-  }
+  if(!isPlay && S.state === 'run') finishDone();
 }
 function openCompose(fromLetter){
   if(fromLetter && S.letter){
@@ -1556,9 +978,9 @@ function backToPlay(){
 
 /* ══════════ 작성 입력 ══════════ */
 /* 한글 조합 보호 + 글자 수·줄 수 즉시 차단:
-   - maxlength 속성은 코드 단위 2배(96/24)로 두어 이모지·조합 문자를 담고, 실제 한도는 그래핌 기준 48/12 로 beforeinput 가드가 그 자리에서 막는다.
+   - maxlength 속성은 코드 단위 2배(280/24)로 두어 이모지·조합 문자를 담고, 실제 한도는 그래핌 기준 140/12 로 beforeinput 가드가 그 자리에서 막는다.
    - beforeinput 가드로 한도가 꽉 찬 뒤 새 글자를 넣으려 하면 즉시 막고 안내. 조합 입력(e.isComposing)은 통과.
-   - 줄바꿈은 최대 4줄(줄바꿈 3번)까지 — 넘으면 Enter 를 즉시 막는다.
+   - 줄바꿈은 최대 7줄(줄바꿈 6번)까지 — 넘으면 Enter 를 즉시 막는다.
    - iOS 는 input 중에 value 를 자르지 않는다(조합 중 값 변조 금지). 넘긴 값은 compositionend·blur·change 에서 정리. */
 var IS_IOS = /iP(hone|od|ad)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 var composingMsg = false, composingFrom = false;
@@ -1581,12 +1003,12 @@ function autoGrow(){
   try{
     cmpMsg.style.height = 'auto';
     var h = cmpMsg.scrollHeight;
-    cmpMsg.style.height = Math.max(136, Math.min(h, 152)) + 'px';
+    cmpMsg.style.height = Math.max(150, Math.min(h, 450)) + 'px';
   }catch(e){}
 }
 function syncInputs(){
   var m = cmpMsg.value, f = cmpFrom.value;
-  var mn = glen(m), fn = glen(f);
+  var mn = msgLen(m), fn = glen(f);
   cmpMsgCount.textContent = Math.min(mn, 999) + '/' + MAX_MSG;
   cmpMsgCount.classList.toggle('over', mn > MAX_MSG);
   cmpFromCount.textContent = Math.min(fn, 999) + '/' + MAX_FROM;
@@ -1600,14 +1022,14 @@ function syncInputs(){
     b.setAttribute('aria-pressed', m === PRESETS[b.getAttribute('data-preset')] ? 'true' : 'false');
   });
 }
-function trimToLimit(el, max, maxLines){
+function trimToLimit(el, max, maxLines, isMsg){
   var v = el.value, changed = false;
   if(maxLines){
     var ls = v.split('\n');
     if(ls.length > maxLines){ v = ls.slice(0, maxLines).join('\n'); changed = true; }
   }
-  if(glen(v) > max){
-    v = gcut(v, max); changed = true;
+  if((isMsg ? msgLen(v) : glen(v)) > max){
+    v = isMsg ? cutMsg(v, max) : gcut(v, max); changed = true;
   }
   if(!changed) return false;
   el.value = v;
@@ -1633,7 +1055,7 @@ function bindComposeField(el, kind, max, overToast, blockToast, maxLines){
     if(t !== 'insertText' && t !== 'insertReplacementText') return;
     if(e.isComposing || composing()) return;
     var v = el.value || '';
-    if(glen(v) < max) return;
+    if((kind === 'msg' ? msgLen(v) : glen(v)) < max) return;
     var ss = null, se = null;
     try{ ss = el.selectionStart; se = el.selectionEnd; }catch(err){}
     if(ss != null && se != null){
@@ -1648,25 +1070,25 @@ function bindComposeField(el, kind, max, overToast, blockToast, maxLines){
   el.addEventListener('compositionstart', function(){ setComposing(true); });
   el.addEventListener('compositionend', function(){
     setComposing(false);
-    if(trimToLimit(el, max, maxLines)) toast(lineCount(el.value) > maxLines ? LINE_BLOCK_TOAST : overToast);
+    if(trimToLimit(el, max, maxLines, kind === 'msg')) toast(lineCount(el.value) > maxLines ? LINE_BLOCK_TOAST : overToast);
     syncInputs(); if(kind === 'msg') autoGrow();
   });
   el.addEventListener('input', function(e){
     var busy = composing() || (e && e.isComposing);
-    if(!busy && !IS_IOS && (glen(el.value) > max || (maxLines && lineCount(el.value) > maxLines))){
+    if(!busy && !IS_IOS && ((kind === 'msg' ? msgLen(el.value) : glen(el.value)) > max || (maxLines && lineCount(el.value) > maxLines))){
       var hadLines = lineCount(el.value);
-      if(trimToLimit(el, max, maxLines)) toast(hadLines > maxLines ? LINE_BLOCK_TOAST : overToast);
+      if(trimToLimit(el, max, maxLines, kind === 'msg')) toast(hadLines > maxLines ? LINE_BLOCK_TOAST : overToast);
     }
     syncInputs();
     if(kind === 'msg') autoGrow();
   });
   el.addEventListener('blur', function(){
     setComposing(false);
-    if(trimToLimit(el, max, maxLines)) toast(overToast);
+    if(trimToLimit(el, max, maxLines, kind === 'msg')) toast(overToast);
     syncInputs();
   });
   el.addEventListener('change', function(){
-    if(trimToLimit(el, max, maxLines)) toast(overToast);
+    if(trimToLimit(el, max, maxLines, kind === 'msg')) toast(overToast);
     syncInputs();
   });
 }
@@ -1698,7 +1120,8 @@ btnPreview.addEventListener('click', function(){
   S.letter = l; S.origin = 'mine';
   try{ history.replaceState(null, '', location.pathname + '#' + encodeLetter(l)); }catch(e){}
   showScreen('play');
-  toCoverInstant();
+  resetPlay();
+  updateCover();
   startSequence();
 });
 btnCopyLink.addEventListener('click', function(){
@@ -1721,13 +1144,6 @@ btnReply.addEventListener('click', function(){
 btnShare.addEventListener('click', function(){
   var l = S.letter || DEMO;
   copyText(shareUrlFor(l), '링크를 복사했어요');
-});
-muteBtn.addEventListener('click', function(){
-  S.muted = !S.muted;
-  muteBtn.setAttribute('aria-pressed', S.muted ? 'true' : 'false');
-  muteBtn.setAttribute('aria-label', S.muted ? '소리 켜기' : '소리 끄기');
-  if(!S.muted){ initAudio(); toast('소리를 켰어요'); }
-  else toast('소리를 껐어요');
 });
 
 /* ══════════ 시트 ══════════ */
@@ -1760,7 +1176,7 @@ function initFromLocation(){
   var hl = hashLetter();
   if(hl){ S.letter = hl; S.origin = 'custom'; }
   else { S.letter = DEMO; S.origin = 'demo'; }
-  toCoverInstant();
+  toCover();
   syncInputs();
   if(hl){ count('view'); }
 }
@@ -1769,140 +1185,74 @@ window.addEventListener('hashchange', function(){
   var hl = hashLetter();
   if(hl){ S.letter = hl; S.origin = 'custom'; }
   else { S.letter = DEMO; S.origin = 'demo'; }
-  if(S.state === 'done'){ renderGlass(S.letter); updateDockLabels(); }
-  else toCoverInstant();
+  if(S.state === 'done'){
+    renderLetter(S.letter); updateDockLabels();
+  } else toCover();
   if(hl) count('view');
 });
 window.addEventListener('resize', layout);
 window.addEventListener('orientationchange', function(){ setTimeout(layout, 120); });
 if(window.ResizeObserver){ try{ new ResizeObserver(layout).observe(stage); }catch(e){} }
-document.addEventListener('visibilitychange', function(){
-  if(document.hidden){ fxStop(); skyClearIdle(); }
-  else if(S.screen === 'play'){
-    if(S.state === 'cover'){ rainStart(); skyScheduleIdle(); }
-    else if(ember.active){ fxStart(); }
-  }
-});
+if(document.fonts && document.fonts.ready){
+  try{ document.fonts.ready.then(function(){ if(S.state === 'done' && !letterWrap.hidden) fitLetter(); }); }catch(e){}
+}
 
 initFromLocation();
 layout();
-rainInit();
-rainStart();
+syncInputs();
 
 /* ══════════ QA 노출 ══════════ */
+function rectOf(el){
+  var b = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  return { top: Math.round(b.top - s.top), left: Math.round(b.left - s.left), w: Math.round(b.width), h: Math.round(b.height), bottom: Math.round(b.bottom - s.top), right: Math.round(b.right - s.left) };
+}
 window.__ll = {
   state: function(){
-    var r = function(el){ var b = el.getBoundingClientRect(); return { top: Math.round(b.top), left: Math.round(b.left), w: Math.round(b.width), h: Math.round(b.height), bottom: Math.round(b.bottom), right: Math.round(b.right) }; };
+    var bodyR = rectOf(lgBody), fromR = lgFrom.hidden ? null : rectOf(lgFrom);
+    var horizonY = Math.round(M.top + M.sh * HORIZON_F);
+    var flamesY = Math.round(M.top + M.sh * FLAMES_F);
+    var bottomY = fromR ? fromR.bottom : bodyR.bottom;
     return {
-      screen: S.screen, state: S.state, origin: S.origin, muted: S.muted,
+      screen: S.screen, state: S.state, origin: S.origin, reduced: reduceMotion(),
+      playState: playEl.dataset.state, sceneCls: sceneEl.className,
       letter: { m: S.letter && S.letter.m, f: S.letter && S.letter.f },
-      W: M.W, H: M.H, sw: Math.round(M.sw), sh: Math.round(M.sh),
-      glass: r(letterGlass), glassIn: letterGlass.classList.contains('in'),
-      car: r(carEl), carClass: carEl.className, fireClass: firePane.className,
-      cover: r(coverUI), coverHidden: coverUI.hidden,
-      dockHidden: dockDone.hidden, skipHidden: skipWrap.hidden,
+      W: M.W, H: M.H, sw: Math.round(M.sw), sh: Math.round(M.sh), sceneTop: Math.round(M.top), sceneLeft: Math.round(M.left),
+      coverHidden: coverUI.hidden, coverOut: coverUI.classList.contains('out'), kicker: coverKicker.hidden ? '' : coverKicker.textContent,
+      btnLabel: btnReceiveLabel.textContent, coverLink: btnCoverCompose.textContent,
+      skipHidden: skipWrap.hidden, dockHidden: dockDone.hidden, dockIn: dockDone.classList.contains('in'),
+      dockReply: btnReply.textContent,
+      letterShown: (!letterWrap.hidden && letterWrap.classList.contains('in')),
+      letterHidden: letterWrap.hidden,
+      letterOpacity: parseFloat(getComputedStyle(letterWrap).opacity) || 0,
+      lgBody: lgBody.textContent, lgFrom: lgFrom.textContent,
+      bodyRect: bodyR, fromRect: fromR, wrapRect: rectOf(letterWrap),
+      horizonY: horizonY, flamesY: flamesY, gapHorizon: horizonY - bottomY, gapFlames: flamesY - bottomY,
+      fit: M.fit || null,
+      video: { t: Math.round((vid.currentTime || 0) * 1000) / 1000, d: Math.round((vid.duration || 0) * 1000) / 1000, rs: vid.readyState, paused: vid.paused, w: vid.videoWidth, h: vid.videoHeight, muted: vid.muted, src: String(vid.currentSrc || '').split('/').pop() },
       scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth,
-      counts: (window.__llCounts || []).slice(),
       hash: location.hash, share: shareUrlFor(S.letter || DEMO),
-      toast: toastEl.textContent,
-      lgHead: lgHead.textContent, lgBody: lgBody.textContent, lgFrom: lgFrom.textContent,
-      lgOverflow: (lgBody.scrollHeight > lgBody.clientHeight + 2) || (lgHead.scrollHeight > lgHead.clientHeight + 2) || (lgBody.scrollWidth > lgBody.clientWidth + 2) || (lgHead.scrollWidth > lgHead.clientWidth + 2) || (lgFrom.scrollWidth > lgFrom.clientWidth + 2),
-      reduced: reduceMotion(),
-      skyCls: skyFlash.className, skyOpacity: parseFloat(getComputedStyle(skyFlash).opacity) || 0,
-      flashOpacity: parseFloat(getComputedStyle(flashEl).opacity) || 0,
-      ringCls: shockRing.className, ringOpacity: parseFloat(getComputedStyle(shockRing).opacity) || 0,
-      ringTransform: getComputedStyle(shockRing).transform,
-      shimmerVis: getComputedStyle(roadShimmer).visibility, shimmerOpacity: parseFloat(getComputedStyle(roadShimmer).opacity) || 0,
-      emberActive: ember.active, emberCount: ember.list.length,
-      canvasOff: rainCv.classList.contains('off'), canvasOn: rain.on,
-      skyDueIn: sky.idleT ? Math.max(0, Math.round(sky.dueAt - Date.now())) : -1, skyCount: sky.count
+      toast: toastEl.textContent, counts: (window.__llCounts || []).slice()
     };
   },
   start: startSequence,
-  pose: function(p){
-    /* QA 전용: 가속 진행률 p(0~1)의 정지 프레임을 정확히 재현 */
-    p = Math.max(0, Math.min(1, +p || 0));
-    clearTimers();
-    S.run++;
-    S.state = 'run';
-    coverUI.classList.add('out'); coverUI.hidden = true;
-    skyClearIdle(); skyFlash.classList.remove('idle', 'strike'); shockRing.classList.remove('on');
-    skipWrap.hidden = false; dockDone.hidden = true; letterGlass.classList.remove('in');
-    carEl.style.transition = 'none'; firePane.style.transition = 'none'; bgFire.style.transition = 'none';
-    carEl.classList.remove('gone'); carEl.classList.add('go');
-    firePane.classList.add('go');
-    carEl.style.transform = 'translate3d(0,' + (-72.5 * p).toFixed(2) + '%,0) scale(' + (1 - 0.865 * p).toFixed(4) + ')';
-    var fd = (100 - 53 * p).toFixed(2);
-    firePane.style.transform = 'translate3d(0,' + fd + '%,0)';
-    bgFire.style.transform = 'translate3d(0,-' + fd + '%,0)';
-    roadShimmer.style.transition = 'none';
-    roadShimmer.style.transform = 'translate3d(0,-' + fd + '%,0)';
-    /* QA 정지 프레임에서도 드러난 구간의 불티가 보이도록 */
-    if(!reduceMotion() && rain.ctx){
-      ember.list.length = 0; ember.active = true; ember.runT0 = 0;
-      ember.poseTop = Math.max(0.62, (100 - 53 * p + 11) / 100);
-      rainCv.classList.remove('off'); fxStart();
-    } else { emberClear(); }
-    return {p:p};
-  },
-  resumeAnim: function(){ carEl.style.transition = ''; firePane.style.transition = ''; bgFire.style.transition = ''; carEl.style.transform = ''; firePane.style.transform = ''; bgFire.style.transform = ''; roadShimmer.style.transition = ''; roadShimmer.style.transform = ''; },
   skip: skipRun,
   replay: replayLetter,
   finish: finishDone,
+  toCover: toCover,
   openCompose: openCompose,
   showScreen: showScreen,
-  toCover: toCoverInstant,
+  render: function(l){ if(l){ S.letter = l; } renderLetter(S.letter); },
+  fit: fitLetter,
   encode: encodeLetter,
   decode: decodeLetter,
-  render: renderGlass,
   toast: toast,
-  rain: rain,
-  ember: ember,
-  sky: sky,
-  skyIdle: function(){ if(S.state !== 'cover' || S.screen !== 'play') return false; skyClearIdle(); skyFlash.classList.remove('idle', 'strike'); void skyFlash.offsetWidth; skyFlash.classList.add('idle'); sky.count++; return true; },
-  skyStrike: skyStrike,
-  shockStrike: shockStrike,
-  shockPose: function(ms){
-    /* QA 전용: 충격파 링 애니메이션을 ms 시점에 정지 */
-    ms = Math.max(0, Math.min(420, +ms || 0));
-    shockRing.style.animation = 'none';
-    shockRing.classList.add('on');
-    void shockRing.offsetWidth;
-    shockRing.style.animation = 'shockRing 420ms cubic-bezier(.16,.72,.3,1) both';
-    shockRing.style.animationDelay = (-ms) + 'ms';
-    shockRing.style.animationPlayState = 'paused';
-    var cs = getComputedStyle(shockRing);
-    return { ms: ms, opacity: parseFloat(cs.opacity), transform: cs.transform };
-  },
-  shockReset: function(){
-    shockRing.style.animation = '';
-    shockRing.style.animationDelay = '';
-    shockRing.style.animationPlayState = '';
-    shockRing.classList.remove('on');
-  },
-  skyPose: function(ms){
-    /* QA 전용: 하늘 번개 2연타(64+64ms?)를 ms 시점에 정지 */
-    ms = Math.max(0, Math.min(640, +ms || 0));
-    skyClearIdle();
-    skyFlash.style.animation = 'none'; skyFlash.classList.remove('idle'); skyFlash.classList.add('strike');
-    void skyFlash.offsetWidth;
-    skyFlash.style.animation = 'boltDouble 640ms linear both';
-    skyFlash.style.animationDelay = (-ms) + 'ms';
-    skyFlash.style.animationPlayState = 'paused';
-    flashEl.style.animation = 'none'; flashEl.classList.add('on');
-    void flashEl.offsetWidth;
-    flashEl.style.animation = 'flashDouble 640ms linear both';
-    flashEl.style.animationDelay = (-ms) + 'ms';
-    flashEl.style.animationPlayState = 'paused';
-    var cs = getComputedStyle(skyFlash);
-    return { ms: ms, opacity: parseFloat(cs.opacity) };
-  },
-  skyReset: function(){
-    skyFlash.style.animation = ''; skyFlash.style.animationDelay = ''; skyFlash.style.animationPlayState = ''; skyFlash.classList.remove('strike');
-    flashEl.style.animation = ''; flashEl.style.animationDelay = ''; flashEl.style.animationPlayState = ''; flashEl.classList.remove('on');
-  },
-  fxStop: fxStop,
-  fxStart: fxStart
+  initFromLocation: initFromLocation,
+  pauseVid: function(){ try{ vid.pause(); }catch(e){} return vid.currentTime; },
+  playVid: function(){ try{ return vid.play(); }catch(e){} },
+  seekVid: function(t){ try{ vid.currentTime = Math.max(0, Math.min((vid.duration || 5) - 0.05, +t || 0)); }catch(e){} return vid.currentTime; },
+  simError: function(){ try{ vid.dispatchEvent(new Event('error')); }catch(e){} },
+  simStall: function(){ try{ vid.dispatchEvent(new Event('stalled')); }catch(e){} },
+  vidEl: vid
 };
 })();
 </script>
